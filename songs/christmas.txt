@@ -162,8 +162,9 @@ end
 
 song: We Wish You a Merry Christmas
 title: WE WISH YOU / A MERRY / CHRISTMAS
-source: Traditional English, West Country; first printed in the late
-  nineteenth century. Tune and words public domain.
+source: West Country, origin unknown; first documented in Arthur Warrell's
+  arrangement, Oxford University Press, 1935 (Warrell died 1939). See
+  SOURCES.md: public domain where copyright ends 70 years after death.
 time: 3/4
 tempo: 24
 melody:

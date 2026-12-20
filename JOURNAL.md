@@ -82,3 +82,13 @@ Michael asked for full songs: every traditional verse back on both cartridges, a
 **Left out, and why.** We Wish You a Merry Christmas keeps two verses. A search found no printing of the figgy-pudding verses before Arthur Warrell's arrangement of 1935, so "We won't go until we get some" was not added, and the figgy-pudding verse already on the cartridge has the same open question. Drunken Sailor's "Put him in bed with the captain's daughter" was left out as not suited to a family singalong; it can go in if wanted. "Heave him by the leg in a runnin' bowline" and "Tie him to the taffrail" did not fit the tune without changing it more than the other verses do.
 
 **Not settled.** Where a held syllable goes in the new verses is a guess in places: Spanish Ladies' verses 3 to 5 have several, and Jingle Bells' "lank, _ mis-fortune".
+
+## 2026-12-20: sources, other cartridges, and where the series goes
+
+Michael asked that every source be kept track of, along with the other cartridges that play songs and how this one is made. Two files now do that: SOURCES.md (each song's tune and words, songs left out and why, the other song cartridges, and the clean-room approach) and VOLUMES.md (every volume, built or planned).
+
+**Other cartridges.** A search found carols on the 2600 before: Ben Larson's *A Very 2600 Christmas* (2011), whose joystick changes song much as version 1 does; *Reindeer Rescue* (2005), a game with seven carols as its music; the AtariAge holiday cartridges, including *Stella's Stocking*; and *Mean Santa*, a Christmas game whose source was later released. None found shows the words with a bouncing ball or has a play-along mode, and none has an open-source licence. Their code was not looked at.
+
+**Decisions.** Michael chose: clean room; the cartridges open source; music only from the public domain or under CC0 or CC BY; full songs, with the cartridge as big as needed and no ARM chip; and, in the end, one cartridge holding every volume, as Wake Diver grew to 256K. Birthday and Party is the next volume. Happy Birthday to You is in the public domain (a US court in 2016; the EU from 2017), so it can go in. Kookaburra Sits in the Old Gum Tree and The Wheels on the Bus are still in copyright and stay out.
+
+**A source corrected.** The song file said We Wish You a Merry Christmas was first printed in the late nineteenth century. Checking the full verses showed that the tune as sung today is first documented in Arthur Warrell's arrangement of 1935. It is free in the UK, the EU and Australia, but may stay protected in the United States until the end of 2030. SOURCES.md says so, and whether it stays is Michael's call.

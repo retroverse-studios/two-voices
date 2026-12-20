@@ -15,12 +15,14 @@ Where the songs come from, what was looked at before building, and how Two Voice
 | Song | Tune | Words |
 | --- | --- | --- |
 | Jingle Bells | James Lord Pierpont, "One Horse Open Sleigh", 1857 | Pierpont, as sung since the 1859 edition |
-| We Wish You a Merry Christmas | Traditional English, West Country, printed late 19th century | Traditional |
+| We Wish You a Merry Christmas | West Country, origin unknown. First documented in Arthur Warrell's arrangement, Oxford University Press, 1935 (Warrell died 1939) | West Country, as in Warrell's arrangement |
 | Deck the Halls | Traditional Welsh, "Nos Galan" | Thomas Oliphant, 1862 |
 | Good King Wenceslas | "Tempus adest floridum", *Piae Cantiones*, 1582 | John Mason Neale, 1853 |
 | Silent Night | Franz Xaver Gruber, 1818 | Joseph Mohr; English by John Freeman Young, 1859 |
 | Hark! The Herald Angels Sing | Felix Mendelssohn, 1840, arranged by William H. Cummings, 1855 | Charles Wesley, 1739, altered by George Whitefield, 1753 |
 | Deck the Den | "Nos Galan", as Deck the Halls | RetroVerse Studios, 2026, written for Third Voice |
+
+We Wish You a Merry Christmas is the one carol here not clearly in the public domain everywhere. The tune as sung today is known only from Warrell's 1935 arrangement ([Wikipedia](https://en.wikipedia.org/wiki/We_Wish_You_a_Merry_Christmas), [University of Bristol](https://bristol.ac.uk/news/2017/december/we-wish-merry-christmas.html)). It is free where copyright lasts 70 years after the author's death, as in the UK, the EU and Australia, since 2010. In the United States a 1935 publication can stay protected until the end of 2030. Whether it stays on the cartridge is being decided.
 
 Deck the Den's words are the studio's own. They are published on Third Voice under CC BY-NC-SA 4.0; their licence for the cartridge is being settled so that it matches the cartridge's open licence.
 
