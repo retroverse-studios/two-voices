@@ -1,0 +1,24 @@
+# The volumes
+
+Every volume is its own cartridge, as big as its songs need, with no ARM chip. Songs are complete: every traditional verse goes in. A volume with more songs than suit one cartridge becomes two.
+
+Every tune and every word must be in the public domain, or under a free licence that allows any use (CC0 or CC BY). Nothing under a non-commercial or no-changes licence, because the cartridges are open source. Where each song comes from, and the songs left out and why, are in [SOURCES.md](SOURCES.md).
+
+Status: **Built** is on a cartridge, **Next** is being made, **Planned** is chosen and waiting.
+
+| Volume | Status | Songs | Modes | Picture |
+| --- | --- | --- | --- | --- |
+| Christmas | Built | Jingle Bells, We Wish You a Merry Christmas, Deck the Halls, Good King Wenceslas, Silent Night, Hark! The Herald Angels Sing, Deck the Den | Sing, Play | A Christmas tree whose lights follow the tune |
+| Sea Shanties | Built | Drunken Sailor, Spanish Ladies, Blow the Man Down, Leave Her Johnny, Shenandoah | Sing, Play | A ship on the waves |
+| Birthday and Party | Next | Happy Birthday to You, For He's a Jolly Good Fellow, Auld Lang Syne, Pop Goes the Weasel; more to choose | Sing, Play | A cake whose candles flicker with the tune |
+| Nursery Rhymes | Planned | Twinkle Twinkle Little Star, Mary Had a Little Lamb, Baa Baa Black Sheep, Old MacDonald Had a Farm, Row Row Row Your Boat, London Bridge Is Falling Down, Humpty Dumpty, Hickory Dickory Dock, Itsy Bitsy Spider, Frère Jacques | Sing, Play | To choose. Rounds (Frère Jacques, Row Row Row Your Boat) could be sung by the two voices as a round |
+| Lullabies | Planned | Brahms' Lullaby, Rock-a-bye Baby, Hush Little Baby, All Through the Night, Golden Slumbers (the traditional song) | Sing | A night sky and a moon, dim and slow. Could share a cartridge with Nursery Rhymes, as its night side |
+| Popular Classics | Planned | Ode to Joy, Für Elise, In the Hall of the Mountain King, William Tell Overture (finale), the Can-can, Eine kleine Nachtmusik, The Entertainer, The Blue Danube, Morning Mood | Play only (no words) | To choose |
+| Campfire and Folk | Planned | Oh! Susanna, Clementine, Home on the Range, She'll Be Coming Round the Mountain, Camptown Races, Yankee Doodle | Sing, Play | A campfire |
+| Australian Bush Songs | Planned | Waltzing Matilda, Click Go the Shears, Botany Bay | Sing, Play | To choose |
+| Halloween | Idea | Toccata and Fugue in D minor, Chopin's Funeral March; songs to find | Play | To choose |
+
+## Ideas for later
+
+- Easter, New Year and other seasons, to match the seasonal songs on Switchbox Radio.
+- More volumes: suggestions are welcome as an issue, with where the song comes from.
