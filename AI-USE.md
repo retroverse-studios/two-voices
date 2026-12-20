@@ -15,7 +15,7 @@ More than one model was used.
 
 ## What Michael did
 
-Michael Borck had the idea of a cartridge of public-domain carols, then of turning it into a series of singalong cartridges with the words on screen and a bouncing ball. He chose the name Two Voices, after the 2600's two sound channels, and decided what each cartridge should do: the volumes and their songs, SING and PLAY, words two lines of about 12 letters at a time, and an 8K cartridge with no ARM chip and no extra RAM. He is a long-time watcher of the 2600 scene who makes things with AI, not a 2600 expert.
+Michael Borck had the idea of a cartridge of public-domain carols, then of turning it into a series of singalong cartridges with the words on screen and a bouncing ball. He chose the name Two Voices, after the 2600's two sound channels, and decided what each cartridge should do: the volumes and their songs, SING and PLAY, words two lines of about 12 letters at a time, and plain bank-switched cartridges, 8K or 16K, with no ARM chip and no extra RAM. He is a long-time watcher of the 2600 scene who makes things with AI, not a 2600 expert.
 
 ## What AI did not make
 

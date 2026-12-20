@@ -405,7 +405,7 @@ It writes the screenshots to `build/<volume>/screens/`, one WAV a song to `build
 
 A song goes in only when both its tune and its words are in the public domain, with the source noted in the song file. In Sea Shanties, the verses that do not fit stay in the song file as comments.
 
-Each song's MP3, rendered from the cartridge's own sound, can go to Third Voice as an instrumental (the Christmas ones to its Seasons album, for Switchbox Radio in December).
+Each song's MP3, rendered from the cartridge's own sound, is kept here with its cartridge: the cartridge is the music, so this repository holds the masters. Third Voice publishes copies in a Two Voices album, one section per volume, so Switchbox Radio can play them between songs: the Christmas ones only in season, the rest all year.
 
 ---
 
