@@ -20,6 +20,8 @@ quiet     ds 1         ; 1 = half volume (the menu's preview)
 prevLo    ds 1         ; frames left of a preview; 0 = play to the end
 prevHi    ds 1
 mute      ds 1         ; PLAY: 1 = the melody's current note was not hit
+mBank     ds 1         ; the bank holding the tune now playing
+fetchX    ds 1         ; FetchMusic keeps X here
 
 ; ---- control ----
 frame     ds 1

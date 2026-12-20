@@ -3,9 +3,9 @@
 ; Switching bank swaps the 4K the processor sees in the middle of a
 ; routine. Because these routines are identical in every bank, the
 ; instruction after a switch is the same one, just read from the new bank.
-; HOTBASE is the address that selects bank 0: $1FF8 for 8K, $1FF6 for 16K.
-; Reading HOTBASE + n selects bank n. LOGIC_HOT ($1FF9) selects the last
-; bank, the logic bank, in both.
+; HOTBASE is the address that selects bank 0: $1FF8 for 8K, $1FF6 for 16K,
+; $1FF4 for 32K. Reading HOTBASE + n selects bank n. LOGIC_HOT selects the
+; last bank, the logic bank.
 
     include "stubs.inc"
 
@@ -63,6 +63,19 @@ TextDone                ; 65
     sta GRP0            ; 76
 PG_TEXT_END
     lda HOTBASE         ; back to bank 0, where the kernels are
+    rts
+
+; ---------------------------------------------------------------------------
+; FetchMusic: A = the byte at (tmp),y in the bank holding the tune (mBank).
+; Called from the logic bank, returns to it. Leaves X and Y alone.
+; ---------------------------------------------------------------------------
+FetchMusic
+    stx fetchX
+    ldx mBank
+    lda HOTBASE,x       ; the tune's bank (the same code there)
+    ldx fetchX
+    lda (tmp),y         ; sets the flags the callers test
+    sta LOGIC_HOT
     rts
 
 CORE_END

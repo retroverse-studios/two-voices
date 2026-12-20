@@ -132,6 +132,13 @@ class Ctx:
         so = self.layout["shared_org"]
         self.digit_of = {(so + 5 * k) & 0xFF: ch for k, ch in enumerate(songc.WIDE_ORDER)}
         self.timing = {}            # screen name -> [vcsemu frames, 6502.ts frames, bad]
+        # verses in the song file, counted apart from the compiler
+        self.verses_in_file = []
+        for line in open(os.path.join(ROOT, "songs", f"{volume}.txt"), encoding="utf-8"):
+            if line.startswith("song:"):
+                self.verses_in_file.append(0)
+            elif self.verses_in_file and re.match(r"(words|verse):", line):
+                self.verses_in_file[-1] += 1
 
     def c(self, name):
         return self.sym[name]
@@ -257,7 +264,7 @@ def sing_song(ctx, k, pixel_checks=3):
     start = cart.frame() + 1
     cart.press(start, fire=True)
     state = {"verse": None, "base": None, "prev": None, "notes": 0, "bad": [], "shots": [],
-             "counts": []}
+             "counts": [], "times": []}
     rest = ctx.c("BANDH") - ctx.c("BALLH")
 
     def hook(c, i):
@@ -269,6 +276,7 @@ def sing_song(ctx, k, pixel_checks=3):
             state["verse"] = vi
             state["base"] = ptr
             state["counts"].append(0)
+            state["times"].append([])
         n = ptr - state["base"]
         if n != state["prev"] and n > 0:
             note = n - 1
@@ -276,6 +284,7 @@ def sing_song(ctx, k, pixel_checks=3):
             if note < len(v["x"]):
                 state["notes"] += 1
                 state["counts"][-1] += 1
+                state["times"][-1].append(i)
                 line = v["line"][note]
                 want = (ctx.c("BALLX0") + v["x"][note], rest, line & 1)
                 got = (c.ram("BALLPOS"), c.ram("BALLLINE"), c.ram("BALLSLOT"))
@@ -293,9 +302,18 @@ def sing_song(ctx, k, pixel_checks=3):
     ok = cart.run_until(lambda c: c.ram("SCREEN") == ctx.c("SC_MENU"), 60 * 60 * 6)
     end = cart.frame()
     nv = len(meta["verses"])
+    check(len(state["counts"]) == nv == ctx.verses_in_file[k],
+          f"SING {meta['title']}: every verse is sung ({len(state['counts'])} of the "
+          f"{ctx.verses_in_file[k]} in the song file)")
     check(ok and state["counts"] == [len(v["x"]) for v in meta["verses"]],
           f"SING {meta['title']}: {nv} verse{'s' if nv > 1 else ''}, every note reached "
           f"({state['counts']}), then back to the menu")
+    # each verse plays its own tune: the notes start when that tune says
+    late = [vi + 1 for vi, (t, v) in enumerate(zip(state["times"], meta["verses"]))
+            if [f - t[0] for f in t] != [f - v["starts"][0] for f in v["starts"]]]
+    tunes = len({v["tune"] for v in meta["verses"]})
+    check(not late, f"SING {meta['title']}: every verse's notes start on its tune's beats "
+          f"({tunes} tune{'s' if tunes > 1 else ''}; wrong in verses {late})")
     check(cart.ram("SONG") == (k + 1) % ctx.nsongs, f"SING {meta['title']}: the menu has the next song chosen")
     check(not state["bad"], f"SING {meta['title']}: the ball lands on each syllable's centre as its note "
           f"starts, over the right line ({state['notes']} notes; wrong: {state['bad'][:2]})")
@@ -487,6 +505,13 @@ def independent(ctx, k_play):
     if d is None:
         print("SKIP harness: node or 6502.ts not found")
         return
+    want = {"F8": "F8", "F6": "F6", "F4": "F4"}[ctx.meta["scheme"]]
+    check(want in d["type"], f"6502.ts reads the cartridge as {want} ({d['type']})")
+    if shutil.which("stella"):
+        info = subprocess.run(["stella", "-rominfo", ctx.rom_path], capture_output=True, text=True).stdout
+        m = re.search(r"Bankswitch Type:\s*(\S+)", info)
+        check(m and m.group(1).rstrip("*") == want, f"Stella reads the cartridge as {want} "
+              f"({m.group(1) if m else info.strip()[:80]})")
     lines = d["lines"][2:]
     check(set(lines) == {262}, f"6502.ts (harness), title to SING to Select: every frame 262 lines "
           f"({len(lines)} frames)")

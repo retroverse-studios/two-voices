@@ -2,7 +2,7 @@
 """vcsemu: a minimal Atari 2600 emulation for testing this cartridge.
 
 Not a general emulator. It runs the 6502 with cycle counts, models WSYNC,
-VSYNC/VBLANK, the RIOT timer, inputs and F8/F6 bank switching, and logs
+VSYNC/VBLANK, the RIOT timer, inputs and F8/F6/F4 bank switching, and logs
 every TIA write with its cycle. From that log it can:
   * check frame timing (lines per frame, visible lines),
   * render a frame to PNG (approximate NTSC palette; players with copies and
@@ -26,7 +26,8 @@ TIA_NAMES = {0x00: "VSYNC", 0x01: "VBLANK", 0x02: "WSYNC", 0x04: "NUSIZ0", 0x05:
 
 # Bank-switching hotspots: address -> bank, by cartridge size
 HOTSPOTS = {4096: {}, 8192: {0x1FF8: 0, 0x1FF9: 1},
-            16384: {0x1FF6: 0, 0x1FF7: 1, 0x1FF8: 2, 0x1FF9: 3}}
+            16384: {0x1FF6: 0, 0x1FF7: 1, 0x1FF8: 2, 0x1FF9: 3},
+            32768: {0x1FF4 + n: n for n in range(8)}}
 
 
 class VCS:

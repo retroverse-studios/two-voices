@@ -1,6 +1,7 @@
 ; layout.inc: fixed addresses shared by every bank.
 ;
-; The cartridge is 8K (F8, two 4K banks) or 16K (F6, four banks). The last
+; The cartridge is 8K (F8, two 4K banks), 16K (F6, four) or 32K (F4,
+; eight). config.inc gives HOTBASE and LOGIC_HOT for the size built. The last
 ; bank holds the program and the music (the "logic bank"). Bank 0 holds the
 ; screen-drawing code (the "kernels"). Lines of words fill the space left in
 ; every bank. Every bank starts with the same few small routines at the same
@@ -11,7 +12,6 @@ STUBS        = $F000     ; stubs.inc, identical in every bank
 CORE         = $F020     ; common.inc: the part that draws a line of words
 KERNEL_ENTRY = $F080     ; bank 0: the screen kernels start here
 RESET_ADDR   = $F080     ; logic bank: the program starts here
-LOGIC_HOT    = $1FF9     ; reading or writing here selects the last bank
 
 ; Screens
 SC_TITLE  = 0

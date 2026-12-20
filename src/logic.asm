@@ -397,11 +397,16 @@ GPClear
     sta AUDV1
     sta outv
     sta outv+1
-    ldx song
-    lda Ch0Lo,x
+    ldx song            ; the lead reads the first verse's melody
+    lda SV0,x
+    tax
+    lda VMusB,x
+    sta mBank
+    lda VMelL,x
     sta leadL
-    lda Ch0Hi,x
+    lda VMelH,x
     sta leadH
+    ldx song
     lda #1
     sta leadCnt
     sta countin
@@ -457,16 +462,23 @@ GoResult
 ; Music engine (as version 1): two streams of (frames, tone) pairs, 0 ends.
 ; ===========================================================================
 
-; InitMusic: start the chosen song from its first note.
+; InitMusic: start the chosen song's first verse from its first note.
 InitMusic
     ldx song
-    lda Ch0Lo,x
+    lda SV0,x
+    tax
+; InitMusicV: start the tune of verse X (an index into the verse tables).
+; Each verse names its tune: the bank it is in and its two streams.
+InitMusicV
+    lda VMusB,x
+    sta mBank
+    lda VMelL,x
     sta ptrLo
-    lda Ch0Hi,x
+    lda VMelH,x
     sta ptrHi
-    lda Ch1Lo,x
+    lda VBasL,x
     sta ptrLo+1
-    lda Ch1Hi,x
+    lda VBasH,x
     sta ptrHi+1
     lda #1
     sta cnt
@@ -525,7 +537,7 @@ UpdateChannel           ; X = channel
     lda ptrHi,x
     sta tmp+1
     ldy #0
-    lda (tmp),y
+    jsr FetchMusic
     bne UCNote
     lda #1              ; end of the stream: hold silence
     sta cnt,x
@@ -539,7 +551,7 @@ UpdateChannel           ; X = channel
 UCNote
     sta cnt,x
     iny
-    lda (tmp),y
+    jsr FetchMusic
     sta tone,x
     clc
     lda ptrLo,x
@@ -656,13 +668,13 @@ LyricNoteOn
     lda cnt
     sta toNext
     ldy #2
-    lda (tmp),y         ; next event's length; 0 = this was the last note
+    jsr FetchMusic      ; next event's length; 0 = this was the last note
     beq LNTime
     iny
-    lda (tmp),y         ; next event's tone
+    jsr FetchMusic      ; next event's tone
     bne LNTime
     dey
-    lda (tmp),y         ; a rest: add its length
+    jsr FetchMusic      ; a rest: add its length
     clc
     adc toNext
     bcc LNSum
@@ -746,7 +758,8 @@ StartVerse
     and #$3F
     sta ballFrom
     sta ballTo
-    jmp InitMusic
+    ldx vIndex
+    jmp InitMusicV
 
 ; LoadNextLine: the slot not being sung gets the next line in the list.
 LoadNextLine
@@ -946,8 +959,12 @@ LeadTick
     bne LTDone
     dec leadCnt
     bne LTDone
+    lda leadL
+    sta tmp
+    lda leadH
+    sta tmp+1
     ldy #0
-    lda (leadL),y
+    jsr FetchMusic
     bne LTEvent
     inc leadDone
 LTDone
@@ -955,7 +972,7 @@ LTDone
 LTEvent
     sta leadCnt
     iny
-    lda (leadL),y       ; tone, 0 = rest
+    jsr FetchMusic      ; tone, 0 = rest
     sta tmp
     lda leadL
     clc

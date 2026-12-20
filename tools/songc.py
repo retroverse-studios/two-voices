@@ -29,10 +29,14 @@ import sys
 
 # --------------------------------------------------------------------- layout
 # Addresses in every 4K bank ($F000-$FFFF as the processor sees it).
-DATA_END = 0xFFF6            # $FFF6-$FFF9 switch banks; $FFFA-$FFFF vectors
+DATA_END = 0xFFF4            # $FFF4-$FFFB switch banks in 32K (F4), $FFF6-$FFF9 in 16K,
+                             # $FFF8-$FFF9 in 8K; $FFFC-$FFFF the start vectors
 DRY_ADDR = 0xF800            # a dry run's stand-in address for every piece of data
 DRY_SHARED = 0xFC00          # and for the shared data
 LINE_BYTES = 30              # 6 columns x 5 rows
+# Bank-switching schemes, smallest first: the build takes the first that fits.
+SCHEMES = ("F8", "F6", "F4")                 # 8K, 16K, 32K
+SCHEME_OF = {2: "F8", 4: "F6", 8: "F4"}
 MAX_LINE_PX = 48
 
 # ----------------------------------------------------------------- TIA tuning
@@ -197,6 +201,11 @@ def parse_file(path):
         elif not indented and key == "title":
             cur["title_lines"] = [t.strip() for t in val.split("/")]
             section = None
+        elif not indented and key in ("melody", "chords") and cur["verses"]:
+            # after a verse's words: a tune of the verse's own (the same
+            # pitches with notes split or joined to fit its words)
+            section = "v" + key
+            cur["verses"][-1][key] = cur["verses"][-1].get(key, "") + " " + val
         elif not indented and key in ("melody", "chords"):
             section = key
             cur[section] += " " + val
@@ -207,6 +216,8 @@ def parse_file(path):
             cur["verses"][-1]["text"] += " " + s
         elif indented and section in ("melody", "chords"):
             cur[section] += " " + s
+        elif indented and section in ("vmelody", "vchords"):
+            cur["verses"][-1][section[1:]] += " " + s
         else:
             fail(f"{where}: unexpected '{s}'")
     if not vol["name"]:
@@ -611,35 +622,55 @@ def compile_volume(vol, outdir, layout=None):
         fail("a volume holds 1 to 9 songs")
     compiled, tone_ids = [], {}
     for s in songs:
-        notes, bar_lens = parse_melody(s)
-        mel = [(n["midi"], n["units"]) for n in notes]
-        bass = parse_chords(s, bar_lens)
-        if sum(u for _, u in mel) != sum(u for _, u in bass):
-            fail(f"{s['title']}: melody and bass lengths differ")
-        res = optimise(mel, bass)
+        # The song's tune, then any tune a verse has of its own. All of a
+        # song's tunes share one key, detune and bass octave.
+        tunes = []
+        for vi, v in enumerate([None] + s["verses"]):
+            if vi and "melody" not in v:
+                continue
+            src = s if not vi else {"title": f"{s['title']}, verse {vi}", "time": s["time"],
+                                    "melody": v["melody"], "chords": v.get("chords", s["chords"])}
+            notes, bar_lens = parse_melody(src)
+            mel = [(n["midi"], n["units"]) for n in notes]
+            bass = parse_chords(src, bar_lens)
+            if sum(u for _, u in mel) != sum(u for _, u in bass):
+                fail(f"{src['title']}: melody and bass lengths differ")
+            tunes.append({"title": src["title"], "notes": notes, "bar_lens": bar_lens,
+                          "mel": mel, "bass": bass, "verse": vi})
+        res = optimise([x for t in tunes for x in t["mel"]], [x for t in tunes for x in t["bass"]])
         fpu = int(s["tempo"]) / 4.0
-        res["mel_ev"] = to_events(res["mel"], fpu, s["title"])
-        res["bass_ev"] = to_events(res["bass"], fpu, s["title"])
-        for ev in (res["mel_ev"], res["bass_ev"]):
-            for _, tone in ev:
-                if tone is not None and tone not in tone_ids:
-                    tone_ids[tone] = None
+        mi = bi = 0
+        for t in tunes:
+            t["mel_tones"] = res["mel"][mi:mi + len(t["mel"])]
+            t["bass_tones"] = res["bass"][bi:bi + len(t["bass"])]
+            mi += len(t["mel"])
+            bi += len(t["bass"])
+            t["mel_ev"] = to_events(t["mel_tones"], fpu, t["title"])
+            t["bass_ev"] = to_events(t["bass_tones"], fpu, t["title"])
+            for ev in (t["mel_ev"], t["bass_ev"]):
+                for _, tone in ev:
+                    if tone is not None and tone not in tone_ids:
+                        tone_ids[tone] = None
+            # note start frames (melody, notes only)
+            tt, starts = 0, []
+            for fr, tone in t["mel_ev"]:
+                if tone is not None:
+                    starts.append(tt)
+                tt += fr
+            t["starts"] = starts
+            t["length"] = tt
+            for a, b in zip(starts, starts[1:]):
+                if b - a < 4:
+                    fail(f"{t['title']}: two melody notes start {b - a} frames apart; PLAY needs "
+                         f"at least 4. Raise the tempo value")
+        base = tunes[0]
         res["song"] = s
-        res["notes"] = notes
-        res["bar_lens"] = bar_lens
+        res["tunes"] = tunes
+        res["notes"] = notes = base["notes"]
+        res["bar_lens"] = bar_lens = base["bar_lens"]
         res["fpu"] = fpu
-        # note start frames (melody, notes only)
-        t, starts = 0, []
-        for fr, tone in res["mel_ev"]:
-            if tone is not None:
-                starts.append(t)
-            t += fr
-        res["starts"] = starts
-        res["length"] = t
-        for a, b in zip(starts, starts[1:]):
-            if b - a < 4:
-                fail(f"{s['title']}: two melody notes start {b - a} frames apart; PLAY needs "
-                     f"at least 4. Raise the tempo value")
+        res["starts"] = starts = base["starts"]
+        res["length"] = base["length"]
         if len(starts) > 255:
             fail(f"{s['title']}: {len(starts)} notes; PLAY counts up to 255")
         # lanes by pitch within the song's range
@@ -656,11 +687,13 @@ def compile_volume(vol, outdir, layout=None):
         pick = 1 if bar_lens[0] < full else 0
         res["preview"] = int(sum(bar_lens[:2 + pick]) * fpu)
         res["intro"] = int(sum(bar_lens[:4 + pick]) * fpu)
-        # words
+        # words, each verse to its own tune
         res["verses"] = []
+        tune_of = {t["verse"]: t for t in tunes}
         for vi, v in enumerate(s["verses"]):
-            lines, per_note = parse_words(s, vi + 1, v["text"], notes, bar_lens)
-            res["verses"].append({"lines": lines, "notes": per_note})
+            t = tune_of.get(vi + 1, base)
+            lines, per_note = parse_words(s, vi + 1, v["text"], t["notes"], t["bar_lens"])
+            res["verses"].append({"lines": lines, "notes": per_note, "tune": t})
         compiled.append(res)
 
     ordered = sorted(tone_ids, key=lambda t: (t[0], t[1]))
@@ -806,7 +839,28 @@ def compile_volume(vol, outdir, layout=None):
                 return None
         return banks, where
 
-    need = sum(len(b["bytes"]) for b in blobs)
+    # ------------------------------------------------------- the music
+    # Every tune's two streams, (frames, tone) pairs ending in 0, one after
+    # another in one block. Each verse's tables give its streams' bank and
+    # addresses, so the block can sit in any bank; the music engine reads it
+    # through FetchMusic (common.inc). For now it goes at the start of the
+    # free space in the bank before the logic bank.
+    music, stream_at, streams = [], {}, []
+    for i, r in enumerate(compiled):
+        for ti, t in enumerate(r["tunes"]):
+            for kind, ev in (("Mel", t["mel_ev"]), ("Bass", t["bass_ev"])):
+                data = []
+                for fr, tone in ev:
+                    data += [fr, tone_ids[tone] if tone else 0]
+                data.append(0)
+                key = tuple(data)
+                if key not in stream_at:
+                    stream_at[key] = len(music)
+                    streams.append((len(music), r["song"]["title"], ti, kind, len(data)))
+                    music += data
+                t[kind] = stream_at[key]
+
+    need = sum(len(b["bytes"]) for b in blobs) + len(music)
     if layout is None:
         # A dry run: every address is a stand-in. It gives the program's
         # size, so the build knows how much room is left for the words.
@@ -814,21 +868,30 @@ def compile_volume(vol, outdir, layout=None):
         where = {blob["name"]: (0, DRY_ADDR) for blob in blobs}
         banks = [{"cursor": 0, "end": 0, "gaps": [], "items": []} for _ in range(nbanks)]
         shared_org = DRY_SHARED
+        music_addr = DRY_ADDR
     else:
         shared_org = layout["shared_org"]
         choice = None
-        schemes = [layout["scheme"]] if layout.get("scheme") else ["F8", "F6"]
+        schemes = [layout["scheme"]] if layout.get("scheme") else list(SCHEMES)
         for scheme in schemes:
-            got = place(layout[scheme])
+            ranges = list(layout[scheme])
+            mb = len(ranges) - 2
+            st, en = ranges[mb]
+            if st + len(music) > en:
+                continue
+            ranges[mb] = (st + len(music), en)
+            got = place(ranges)
             if got:
-                choice = (len(layout[scheme]), got)
+                choice = (len(ranges), got, st)
                 break
         if not choice:
             room = sum(en - st for st, en in layout[schemes[-1]])
-            fail(f"the words and text need about {need} bytes, but a "
-                 f"{'16K' if schemes[-1] == 'F6' else '8K'} cartridge has about {room} "
-                 f"free; drop a verse")
-        nbanks, (banks, where) = choice
+            fail(f"the music, words and text need about {need} bytes, but a "
+                 f"{4 * len(layout[schemes[-1]])}K cartridge has about {room} free; drop a verse")
+        nbanks, (banks, where), music_addr = choice
+        banks[nbanks - 2]["items"].append((music_addr, music))
+    music_bank = nbanks - 2
+    scheme_name = SCHEME_OF[nbanks]
 
     def desc(key):
         b, addr = where[("text", key)]
@@ -854,7 +917,7 @@ def compile_volume(vol, outdir, layout=None):
     # ------------------------------------------------------- write files
     os.makedirs(outdir, exist_ok=True)
     total_cart = 4096 * nbanks
-    hotbase = 0x1FF8 if nbanks == 2 else 0x1FF6
+    hotbase = {2: 0x1FF8, 4: 0x1FF6, 8: 0x1FF4}[nbanks]
     rows_pic = vol["picture"]
     if not rows_pic:
         fail("the volume needs a picture")
@@ -871,6 +934,7 @@ def compile_volume(vol, outdir, layout=None):
     cfg = ["; config.inc: generated by tools/songc.py. Do not edit.", "",
            f"NBANKS     = {nbanks}",
            f"HOTBASE    = ${hotbase:04X}      ; reading here + n selects bank n",
+           f"LOGIC_HOT  = ${hotbase + nbanks - 1:04X}      ; selects the logic bank, the last",
            f"CART_BYTES = {total_cart}", "",
            f"PIC_ROWS   = {R}",
            f"TITLE_LPR  = {lpr['TITLE']}",
@@ -925,36 +989,29 @@ def compile_volume(vol, outdir, layout=None):
         open(os.path.join(outdir, f"bank{bi}.inc"), "w").write("\n".join(L) + "\n")
 
     # music.inc: the logic bank
-    stream_labels = {}
     M = [f"; music.inc: generated by tools/songc.py from the {vol['name']} volume.",
          "; Do not edit by hand; edit the song file and rebuild.", "",
          f"NUMSONGS = {len(compiled)}", ""]
-    streams = []
-    for i, r in enumerate(compiled):
-        for kind, ev in (("Mel", r["mel_ev"]), ("Bass", r["bass_ev"])):
-            data = []
-            for fr, t in ev:
-                data += [fr, tone_ids[t] if t else 0]
-            data.append(0)
-            key = tuple(data)
-            if key not in stream_labels:
-                stream_labels[key] = f"Song{i}{kind}"
-                streams.append((f"Song{i}{kind}", r["song"]["title"], kind, data))
-            r[kind] = stream_labels[key]
 
     def table(name, vals, fmt="{}"):
         M.append(name)
         for k in range(0, len(vals), 12):
             M.append("    .byte " + ", ".join(fmt.format(v) for v in vals[k:k + 12]))
 
-    table("Ch0Lo", [f"<{r['Mel']}" for r in compiled])
-    table("Ch0Hi", [f">{r['Mel']}" for r in compiled])
-    table("Ch1Lo", [f"<{r['Bass']}" for r in compiled])
-    table("Ch1Hi", [f">{r['Bass']}" for r in compiled])
     vstart, verses_flat = [], []
     for r in compiled:
         vstart.append(len(verses_flat))
         verses_flat += r["verses"]
+    # each verse's tune: the bank holding it, its melody and its bass
+    for v in verses_flat:
+        v["mus_bank"] = music_bank
+        v["mel_addr"] = music_addr + v["tune"]["Mel"]
+        v["bass_addr"] = music_addr + v["tune"]["Bass"]
+    table("VMusB", [v["mus_bank"] for v in verses_flat])
+    table("VMelL", [f"${v['mel_addr'] & 0xFF:02X}" for v in verses_flat])
+    table("VMelH", [f"${v['mel_addr'] >> 8:02X}" for v in verses_flat])
+    table("VBasL", [f"${v['bass_addr'] & 0xFF:02X}" for v in verses_flat])
+    table("VBasH", [f"${v['bass_addr'] >> 8:02X}" for v in verses_flat])
     table("SVerses", [len(r["verses"]) for r in compiled])
     table("SV0", vstart)
     table("STotal", [len(r["starts"]) for r in compiled])
@@ -983,18 +1040,17 @@ def compile_volume(vol, outdir, layout=None):
     for k in range(0, len(ordered) + 1, 16):
         M.append("    .byte " + ", ".join(f"{v:2d}" for v in ([0] + [t[1] for t in ordered])[k:k + 16]))
     M.append("")
-    music_bytes = 0
-    for label, title, kind, data in streams:
-        M.append(f"; {title}: {'melody' if kind == 'Mel' else 'bass'}")
-        M.append(label)
-        music_bytes += len(data)
-        for k in range(0, len(data), 16):
-            M.append("    .byte " + ", ".join(str(v) for v in data[k:k + 16]))
+    M.append(f"; The music ({len(music)} bytes) is in bank {music_bank} at ${music_addr:04X}:")
+    for off, title, ti, kind, n in streams:
+        M.append(f";   ${music_addr + off:04X}  {title}{', tune ' + str(ti + 1) if ti else ''}: "
+                 f"{'melody' if kind == 'Mel' else 'bass'}, {n} bytes")
+    music_bytes = len(music)
     open(os.path.join(outdir, "music.inc"), "w").write("\n".join(M) + "\n")
 
     # meta.json for the tests
     meta = {"volume": vol["name"], "nbanks": nbanks, "cart_bytes": total_cart,
-            "scheme": "F8" if nbanks == 2 else "F6", "data_bytes": need,
+            "scheme": scheme_name, "data_bytes": need, "music_bank": music_bank,
+            "music_addr": music_addr, "music_bytes": len(music),
             "hotbase": hotbase, "consts": {n: list(desc(consts[n])) for n in const_order},
             "const_rows": {n: texts[consts[n]]["rows"] for n in const_order},
             "picture_rows": R, "lpr": lpr, "songs": []}
@@ -1011,29 +1067,35 @@ def compile_volume(vol, outdir, layout=None):
                         "line_desc": [list(desc(k)) for k in v["line_keys"]],
                         "x": [n["x"] for n in v["notes"]],
                         "hold": [n["hold"] for n in v["notes"]],
-                        "line": [n["line"] for n in v["notes"]]} for v in r["verses"]],
+                        "line": [n["line"] for n in v["notes"]],
+                        "starts": v["tune"]["starts"], "length": v["tune"]["length"],
+                        "tune": v["tune"]["Mel"]} for v in r["verses"]],
         })
     json.dump(meta, open(os.path.join(outdir, "meta.json"), "w"), indent=1)
 
     # report
     rep = [f"# {vol['name']}: build report", "",
-           f"Cartridge: {total_cart // 1024}K ({'F8' if nbanks == 2 else 'F6'}), {nbanks} banks of 4K. "
-           f"Bank {nbanks - 1} holds the program and the music; bank 0 the screens.", "",
-           "| # | Song | Key | Detune | Melody avg / max error | Bass avg / max error | Length | Notes | Verses | Lines |",
-           "|---|------|-----|--------|------------------------|----------------------|--------|-------|--------|-------|"]
+           f"Cartridge: {total_cart // 1024}K ({scheme_name}), {nbanks} banks of 4K. "
+           f"Bank {nbanks - 1} holds the program, bank {music_bank} the music "
+           f"({len(music)} bytes) and words, bank 0 the screens.", "",
+           "| # | Song | Key | Detune | Melody avg / max error | Bass avg / max error | Length | Notes | Verses | Tunes | Lines |",
+           "|---|------|-----|--------|------------------------|----------------------|--------|-------|--------|-------|-------|"]
     for i, r in enumerate(compiled):
         nlines = sum(len(v["lines"]) for v in r["verses"])
+        total = sum(v["tune"]["length"] for v in r["verses"]) + 45 * (len(r["verses"]) - 1)
         rep.append(f"| {i + 1} | {r['song']['title']} | shifted {r['transpose']:+d} st "
                    f"| {r['detune']:+d} cents | {r['mel_avg']:.0f} / {r['mel_max']:.0f} cents "
-                   f"| {r['bass_avg']:.0f} / {r['bass_max']:.0f} cents | {r['length'] / 60:.0f} s a verse "
-                   f"| {len(r['starts'])} | {len(r['verses'])} | {nlines} |")
-    rep += ["", f"Distinct TIA tones: {len(ordered)}. Music data: {music_bytes} bytes.",
+                   f"| {r['bass_avg']:.0f} / {r['bass_max']:.0f} cents | {total // 60 // 60}:{total // 60 % 60:02d} "
+                   f"| {len(r['starts'])} | {len(r['verses'])} | {len({t['Mel'] for t in r['tunes']})} | {nlines} |")
+    rep += ["", "Length is the whole song in SING, every verse. Notes are the first verse's (PLAY).",
+            "Tunes: a verse can have a tune of its own, the same notes split or joined to fit its words.",
+            "", f"Distinct TIA tones: {len(ordered)}. Music data: {music_bytes} bytes.",
             f"Distinct text lines: {len(text_list)} ({len(text_list) * LINE_BYTES} bytes).", ""]
     if layout is not None:
-        ranges = layout["F8" if nbanks == 2 else "F6"]
+        ranges = layout[scheme_name]
         for bi, (bank, (st, en)) in enumerate(zip(banks, ranges)):
             used = sum(len(d) for _, d in bank["items"])
-            rep.append(f"Bank {bi}: {used} of the {en - st} bytes left for words used; "
+            rep.append(f"Bank {bi}: {used} of the {en - st} bytes left after the code used; "
                        f"{en - st - used} free.")
     rep += ["", "Error is measured after the detune, so it is how far each note sits from",
             "the song's own (slightly shifted) tuning: what your ear actually judges.",

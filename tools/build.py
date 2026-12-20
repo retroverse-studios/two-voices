@@ -7,14 +7,14 @@ Steps:
   1. Compile songs/<volume>.txt with songc.py as a dry run, and assemble, to
      measure the program: where the kernels end in bank 0, where the program
      and music end in the last bank.
-  2. Compile again with the space that is left in each bank, so the words
-     fill it: 8K (F8) if they fit, else 16K (F6).
+  2. Compile again with the space that is left in each bank, so the music
+     and words fill it: 8K (F8) if they fit, else 16K (F6), else 32K (F4).
   3. Assemble each bank (dasm if installed, else tools/asm2600.py), join
      them, and check the layout.
 
-Bank 0: the screen kernels (src/display.asm). Last bank: the program and the
-music (src/logic.asm). Any banks between hold only words. Every bank starts
-with src/common.inc.
+Bank 0: the screen kernels (src/display.asm). Last bank: the program
+(src/logic.asm). The bank before it holds the music, then words; the others
+hold only words. Every bank starts with src/common.inc.
 """
 import argparse
 import json
@@ -69,8 +69,10 @@ def assemble(src, out, workdir, use_dasm):
 def write_sources(work, nbanks):
     """One small source file for each bank."""
     with open(os.path.join(work, "vectors.inc"), "w") as fh:
+        # $FFF4-$FFFB are hotspots in 32K, so only the reset and IRQ
+        # vectors are written (the 6507 has no NMI).
         fh.write("; vectors.inc: every bank starts at Start (stubs.inc)\n"
-                 "    org $FFFA\n    .word Start, Start, Start\n")
+                 "    org $FFFC\n    .word Start, Start\n")
     names = []
     for b in range(nbanks):
         if b == 0:
@@ -129,7 +131,7 @@ def check_layout(images, syms, layout):
 
 def detection_problems(rom):
     """Stella and the studio's checker guess the cartridge type from byte
-    patterns. Make sure ours reads as F8 (8K) or F6 (16K)."""
+    patterns. Make sure ours reads as F8 (8K), F6 (16K) or F4 (32K)."""
     def count(pat):
         n, i = 0, rom.find(bytes(pat))
         while i >= 0:
@@ -154,6 +156,19 @@ def detection_problems(rom):
                     [0x0C, 0xE7, 0x1F], [0x8D, 0xE7, 0xFF], [0x8D, 0xE7, 0x1F]):
             if count(pat):
                 problems.append(f"bytes {bytes(pat).hex()} look like an E7 cartridge")
+    if len(rom) == 32768:
+        # Stella reads 32K as F4SC if every bank's first 128 bytes repeat as
+        # the next 128 (the Superchip's RAM), as 3E or 3F if it sees their
+        # bank-switching stores, and as CTY, DPC+ or CDF by their markers.
+        if all(rom[b:b + 128] == rom[b + 128:b + 256] for b in range(0, 32768, 4096)):
+            problems.append("every bank starts with a repeated 128 bytes, like an F4SC cartridge")
+        if count([0x85, 0x3E, 0xA9, 0x00]):
+            problems.append("bytes 853ea900 look like a 3E cartridge")
+        if count([0x85, 0x3F]) >= 2:
+            problems.append("bytes 853f look like a 3F cartridge")
+        for marker in (b"LENIN", b"DPC+", b"CDF"):
+            if count(list(marker)):
+                problems.append(f"the bytes '{marker.decode()}' are a marker of another cartridge type")
     return problems
 
 
@@ -182,9 +197,9 @@ def build(volume, use_dasm=None, scheme=None):
         shared_org = (shared_org | 0xFF) + 1
     first = shared_org + shared_len
     end = songc.DATA_END
-    layout = {"shared_org": shared_org,
-              "F8": [(first, end), (logic_end, end)],
-              "F6": [(first, end), (core_end, end), (core_end, end), (logic_end, end)]}
+    layout = {"shared_org": shared_org}
+    for name, nb in (("F8", 2), ("F6", 4), ("F4", 8)):
+        layout[name] = [(first, end)] + [(core_end, end)] * (nb - 2) + [(logic_end, end)]
     if scheme:
         layout["scheme"] = scheme
 
@@ -215,7 +230,8 @@ def build(volume, use_dasm=None, scheme=None):
              f"Common code (every bank): $F000-${core_end - 1:04X}.",
              f"Bank 0: kernels end at ${kernel_end:04X}; digits, picture and tables "
              f"${shared_org:04X}-${k['SHARED_END'] - 1:04X}; words from ${first:04X}.",
-             f"Logic bank: program and music end at ${logic_end:04X}; words from there.",
+             f"Logic bank: program and tables end at ${logic_end:04X}; words from there. "
+             f"Music: bank {meta['music_bank']}, ${meta['music_addr']:04X}, {meta['music_bytes']} bytes.",
              f"RAM: variables end at ${ram_end:04X}; {0x100 - ram_end} bytes left for the stack.",
              f"ROM: build/two-voices-{volume}.bin, {len(rom)} bytes ({meta['scheme']}); "
              f"about {free_total} bytes free in all."]
@@ -230,7 +246,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("volume", help="song file name in songs/, without .txt")
     ap.add_argument("--asm2600", action="store_true", help="use the fallback assembler")
-    ap.add_argument("--scheme", choices=("F8", "F6"), help="force 8K (F8) or 16K (F6)")
+    ap.add_argument("--scheme", choices=songc.SCHEMES, help="force 8K (F8), 16K (F6) or 32K (F4)")
     args = ap.parse_args()
     build(args.volume, False if args.asm2600 else None, args.scheme)
 
