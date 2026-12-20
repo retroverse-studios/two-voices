@@ -95,7 +95,7 @@ Everything in Part B section 12 that still applies, and:
 | Volume | Songs | Picture |
 | --- | --- | --- |
 | Christmas | Jingle Bells, We Wish You a Merry Christmas, Deck the Halls, Good King Wenceslas, Silent Night, Hark! The Herald Angels Sing, Deck the Den | The tree and star |
-| Sea Shanties | Drunken Sailor, The Wellerman, Blow the Man Down, Leave Her Johnny, Shenandoah | A ship on the waves |
+| Sea Shanties | Drunken Sailor, Spanish Ladies, Blow the Man Down, Leave Her Johnny, Shenandoah | A ship on the waves |
 | Later | Western and campfire (Home on the Range, Red River Valley, Clementine, Streets of Laredo); party (Auld Lang Syne, For He's a Jolly Good Fellow, When the Saints Go Marching In); classics with words (Ode to Joy); instrumental classics and ragtime (In the Hall of the Mountain King, The Entertainer) | |
 
 A song goes in only when both its tune and its words are in the public domain, with the source noted in the song file.
