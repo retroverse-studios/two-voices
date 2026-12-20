@@ -16,7 +16,7 @@
 <body class="page-journal">
 <div class="bar"><div class="in">
   <a class="mark" href="./"><span class="voices" aria-hidden="true"><i></i><i></i></span>TWO VOICES</a>
-  <nav aria-label="The site"><a href="./#play">Play</a><a href="./#listen">Listen</a><a href="ai-use.html">How it is made</a><a href="journal.html">Journal</a><a href="https://github.com/retroverse-studios/two-voices">GitHub</a></nav>
+  <nav aria-label="The site"><a href="./#play">Play</a><a href="./#listen">Listen</a><a href="volumes.html">Volumes</a><a href="sources.html">Sources</a><a href="ai-use.html">How it is made</a><a href="https://github.com/retroverse-studios/two-voices">GitHub</a></nav>
 </div></div>
 
 <header class="doc-head"><div class="in">
@@ -26,7 +26,7 @@
 </div></header>
 
 <main class="in doc-wrap has-toc">
-  <nav class="toc" aria-label="Contents"><ol><li class="l2"><a href="#2026-12-20-under-git-and-a-name">2026-12-20: Under git, and a name</a></li></ol></nav>
+  <nav class="toc" aria-label="Contents"><ol><li class="l2"><a href="#2026-12-20-under-git-and-a-name">2026-12-20: Under git, and a name</a></li><li class="l2"><a href="#2026-12-20-version-2-built-words-the-ball-play-and-a-second-volume">2026-12-20: Version 2 built: words, the ball, PLAY, and a second volume</a></li><li class="l2"><a href="#2026-12-20-full-songs">2026-12-20: Full songs</a></li><li class="l2"><a href="#2026-12-20-sources-other-cartridges-and-where-the-series-goes">2026-12-20: sources, other cartridges, and where the series goes</a></li></ol></nav>
   <article class="doc">
 <p>Raw notes for a later account of how this was made.</p>
 <h2 id="2026-12-20-under-git-and-a-name">2026-12-20: Under git, and a name</h2>
@@ -41,6 +41,122 @@
 <li>The cart's instrumental carols go to Third Voice's Seasons album for Switchbox Radio's Christmas playlist.</li>
 <li>How it was made, for <code>AI-USE.md</code>: generative AI models under his direction, like the other carts.</li>
 </ul>
+<h2 id="2026-12-20-version-2-built-words-the-ball-play-and-a-second-volume">2026-12-20: Version 2 built: words, the ball, PLAY, and a second volume</h2>
+<p><strong>The 262-line fix.</strong> The test emulation's model of the console's timer dropped its first count one step late. The cartridge's two timer values had been tuned against it, so they were one short: the studio's checker counted 260 lines a frame, the project's emulation 262. With the emulation fixed and both values raised by one (44 and 36 in version 1), both emulators counted 262. Version 2 uses 44 and 35, measured the same way.</p>
+<p><strong>What was built.</strong></p>
+<ul>
+<li>One engine, one song file a volume, one ROM a volume. <code>tools/build.py christmas</code> builds <code>build/two-voices-christmas.bin</code>.</li>
+<li>Five screens: title, menu, SING, PLAY and result, with the controls the design asked for.</li>
+<li>Every line of words is drawn by the compiler as a 48-pixel picture. The cartridge only copies pictures to the screen.</li>
+<li>The ball hops from syllable to syllable along an arc and lands as each note starts.</li>
+<li>PLAY: notes fall in three lanes by pitch; a missed note is silent and the bass plays on; the left difficulty switch at B makes it one lane.</li>
+<li>Christmas has seven songs, with <em>Deck the Den</em> to the Deck the Halls tune. Sea Shanties has five.</li>
+</ul>
+<p><strong>What was hard.</strong></p>
+<ul>
+<li>Space. Each line of words is a 30-byte picture, and Christmas has 303 different lines: about 9K before the words are matched to notes. A plain 8K layout could not hold them, so the program was split: the screen-drawing code lives in the first bank, the program and music in the last, and a short piece of code that draws one line of words sits at the same address in every bank. That piece switches to whichever bank holds the line, draws it, and switches back. Words fill every gap in every bank. Christmas still needed 16K, and Good King Wenceslas lost its third verse. Sea Shanties fits in 8K with three verses left out.</li>
+<li>The 48-pixel text. The first build drew garbled right-hand columns. The block's left edge was 3 pixels too far left of the range the 48-pixel trick needs. Moving it to x 58 fixed it in both emulators.</li>
+<li>The ball. Both emulators showed it one pixel left of where the players show for the same position, so its position is one less.</li>
+<li>Timing PLAY. Notes are kept in 4-frame slots, so a press counts as a hit from about 6 frames early to 9 late. The checks press 4 early, 5 late, and 12 late, and the last only on notes with no other note right after.</li>
+</ul>
+<p><strong>Choices.</strong></p>
+<ul>
+<li>The narrow font, not the six-letter fallback. In the emulators' pictures the narrow letters read clearly, and the wide font would have needed about twice as many lines and twice the ROM. <code>preview/christmas/font-compare.png</code> shows both. Readability on a real TV is still to be seen.</li>
+<li>Words that are too long for a line break at a syllable with a hyphen (RIGHT-EOUS- / NESS).</li>
+<li>The tuning search now avoids any melody note more than 50 cents out. That changed We Wish You a Merry Christmas: its worst note went from 60 cents to 34.</li>
+<li>For Sea Shanties: tunes from public-domain scores on flutetunes.com and two ABC files on Mainly Norfolk (from the BBC's <em>Singing Together</em>), with the traditional words. Spanish Ladies keeps its first verse; Drunken Sailor, Blow the Man Down and Shenandoah keep two; Leave Her Johnny one.</li>
+</ul>
+<p><strong>What the checks showed.</strong> Every check passed for both volumes. Every frame was 262 lines on every screen in the project's emulation and in the studio's checker. In SING the ball was on the middle of every syllable of every verse as its note started. In PLAY a perfect run scored 100%, no input 0%, and the one-lane setting 100% with fire alone.</p>
+<p><strong>Not settled.</strong> Where a syllable is held over several notes is a guess in places: Good King Wenceslas's last line, the second "heav-en-ly" in Silent Night, a few holds in Hark!, and in the shanties Spanish Ladies' "thirty-five leagues" and Shenandoah's "away". The Christmas build leaves out Jingle Bells' second verse.</p>
+<h2 id="2026-12-20-full-songs">2026-12-20: Full songs</h2>
+<p>Michael asked for full songs: every traditional verse back on both cartridges, as big a cartridge as that needs.</p>
+<p><strong>What changed.</strong></p>
+<ul>
+<li>Both volumes are now 32K, with F4 bank switching (eight 4K banks). The build still takes the smallest size that holds a volume, 8K, 16K or 32K. No ARM chip and no extra RAM.</li>
+<li>The tunes moved out of the program's bank. They sit at the start of the free space in the bank before it, and the music engine reads each byte through a short routine that is the same in every bank (<code>FetchMusic</code>): switch to the tune's bank, read, switch back. Each verse's table says which bank its tune is in, so no bank number is fixed in the code. That leaves room for the program to grow, and keeps every piece of data findable by bank and address, which a later cartridge holding every volume will need.</li>
+<li>A verse can have a tune of its own. Jingle Bells' later verses have more syllables than the first ("A day or two ago, I thought I'd take a ride, and soon Miss Fanny Bright..."), so their tunes split a few long notes into a dotted half and a quarter, the way songbooks print them. All of a song's tunes are tuned together, so they share one key.</li>
+<li>The checks now count the verses in each song file apart from the compiler and check that SING sings every one, that each verse's notes start on its own tune's beats, and that the studio's checker and Stella both read the cartridge as F4.</li>
+</ul>
+<p><strong>Verses, before and after.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Song</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jingle Bells</td>
+<td>1</td>
+<td>4, each with the chorus</td>
+</tr>
+<tr>
+<td>We Wish You a Merry Christmas</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Deck the Halls</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Good King Wenceslas</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Silent Night</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Hark! The Herald Angels Sing</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Deck the Den</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Drunken Sailor</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Spanish Ladies</td>
+<td>1</td>
+<td>5, each with the chorus</td>
+</tr>
+<tr>
+<td>Blow the Man Down</td>
+<td>1 couplet and the chorus</td>
+<td>8 couplets, the chorus after the first and the last</td>
+</tr>
+<tr>
+<td>Leave Her Johnny</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Shenandoah</td>
+<td>2</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Where the words came from.</strong> Jingle Bells and Good King Wenceslas: the texts on their Wikipedia pages (Pierpont's four verses as now sung; Neale's five). Spanish Ladies: Wikipedia gives Marryat's 1840 text with the lines usually sung beside it; the cartridge uses the usual lines. Drunken Sailor: the plug and scuppers verses as printed by Terry (1921), the razor verse as commonly sung. Blow the Man Down: the Paradise Street couplets documented from 19th-century sailors; the later Black Ball couplets were left for another time. Leave Her Johnny: the four verses that come with the <em>Singing Together</em> tune on Mainly Norfolk. Shenandoah: "'Tis seven years" as commonly sung, and Whall's 1910 "I long to hear you, across that wide and rolling river".</p>
+<p><strong>Left out, and why.</strong> We Wish You a Merry Christmas keeps two verses. A search found no printing of the figgy-pudding verses before Arthur Warrell's arrangement of 1935, so "We won't go until we get some" was not added, and the figgy-pudding verse already on the cartridge has the same open question. Drunken Sailor's "Put him in bed with the captain's daughter" was left out as not suited to a family singalong; it can go in if wanted. "Heave him by the leg in a runnin' bowline" and "Tie him to the taffrail" did not fit the tune without changing it more than the other verses do.</p>
+<p><strong>Not settled.</strong> Where a held syllable goes in the new verses is a guess in places: Spanish Ladies' verses 3 to 5 have several, and Jingle Bells' "lank, _ mis-fortune".</p>
+<h2 id="2026-12-20-sources-other-cartridges-and-where-the-series-goes">2026-12-20: sources, other cartridges, and where the series goes</h2>
+<p>Michael asked that every source be kept track of, along with the other cartridges that play songs and how this one is made. Two files now do that: SOURCES.md (each song's tune and words, songs left out and why, the other song cartridges, and the clean-room approach) and VOLUMES.md (every volume, built or planned).</p>
+<p><strong>Other cartridges.</strong> A search found carols on the 2600 before: Ben Larson's <em>A Very 2600 Christmas</em> (2011), whose joystick changes song much as version 1 does; <em>Reindeer Rescue</em> (2005), a game with seven carols as its music; the AtariAge holiday cartridges, including <em>Stella's Stocking</em>; and <em>Mean Santa</em>, a Christmas game whose source was later released. None found shows the words with a bouncing ball or has a play-along mode, and none has an open-source licence. Their code was not looked at.</p>
+<p><strong>Decisions.</strong> Michael chose: clean room; the cartridges open source; music only from the public domain or under CC0 or CC BY; full songs, with the cartridge as big as needed and no ARM chip; and, in the end, one cartridge holding every volume, as Wake Diver grew to 256K. Birthday and Party is the next volume. Happy Birthday to You is in the public domain (a US court in 2016; the EU from 2017), so it can go in. Kookaburra Sits in the Old Gum Tree and The Wheels on the Bus are still in copyright and stay out.</p>
+<p><strong>A source corrected.</strong> The song file said We Wish You a Merry Christmas was first printed in the late nineteenth century. Checking the full verses showed that the tune as sung today is first documented in Arthur Warrell's arrangement of 1935. It is free in the UK, the EU and Australia, but may stay protected in the United States until the end of 2030. SOURCES.md says so, and whether it stays is Michael's call.</p>
 
   </article>
 </main>

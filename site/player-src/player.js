@@ -5,10 +5,11 @@
 //
 //   TwoVoicesPlayer.mount({ canvas, rom: 'two-voices-christmas.bin',
 //                           worker: 'player/worker.js', keys: element, onState: fn })
-//   -> { start(), reset(down), select(down), sound(on), resize(), stop() }
+//   -> { start(), load(rom), reset(down), select(down), lanes(three),
+//        sound(on), resize(), stop() }
 //
-// The cartridge type is left for Stellerator to detect: the first volume is
-// 4K now and 8K (F8) from version 2.
+// The cartridge type is left for Stellerator to detect (F4, 32K, for both
+// volumes now). load() swaps the cartridge for another volume.
 import * as stelleratorModule from '6502.ts/lib/web/embedded/stellerator/Stellerator';
 
 // The module is CommonJS and bundlers wrap its export in different ways.
@@ -41,6 +42,7 @@ function mount({ canvas, rom, worker, keys, onState }) {
   const panel = () => s.getControlPanel();
   const say = (state) => onState && onState(state);
   let bytes = null;
+  let running = false;
   return {
     async start() {
       say('loading');
@@ -51,16 +53,26 @@ function mount({ canvas, rom, worker, keys, onState }) {
       }
       const state = await s.run(bytes, 'ntsc');
       if (state === 'error') throw s.lastError() || new Error('The emulator could not start the game.');
+      running = true;
       say('running');
       s.resize();
+    },
+    // Another volume: stop, forget the old bytes, and start the new ROM.
+    async load(next) {
+      rom = next;
+      bytes = null;
+      if (running) { await s.stop(); running = false; await this.start(); }
     },
     // The console's switches. RESET and SELECT are buttons: held while down.
     reset(down) { panel().reset().toggle(down); },
     select(down) { panel().select().toggle(down); },
+    // The left difficulty switch: A gives PLAY three lanes, B one. The
+    // emulator's switch reads true for B.
+    lanes(three) { panel().difficultyPlayer1().toggle(!three); },
     // Sound off sets the volume to nothing; the game plays on as before.
     sound(on) { s.setVolume(on ? VOLUME : 0); },
     resize() { s.resize(); },
-    async stop() { await s.stop(); say('stopped'); },
+    async stop() { await s.stop(); running = false; say('stopped'); },
   };
 }
 

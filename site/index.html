@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Two Voices: Christmas · carols on the Atari 2600</title>
-<meta name="description" content="Six Christmas carols on the Atari 2600's two sound channels, the melody on one and the bass on the other, with a Christmas tree whose lights change with the tune. Play it in your browser or download the ROM.">
-<meta property="og:title" content="Two Voices: Christmas">
-<meta property="og:description" content="Christmas carols on the Atari 2600's two sound channels. The first of the Two Voices singalong cartridges.">
+<title>Two Voices · singalong cartridges for the Atari 2600</title>
+<meta name="description" content="Songs everyone knows on the Atari 2600's two sound channels, with the words on screen and a ball that bounces along them. Or play the tune yourself. Christmas carols and sea shanties, full songs, open source. Play in your browser or download the ROMs.">
+<meta property="og:title" content="Two Voices: sing along with the Atari 2600">
+<meta property="og:description" content="Christmas carols and sea shanties on the 2600's two sound channels, with the words on screen and a bouncing ball. Open source, with songs from the public domain.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://two-voices.retroverse.studio/img/screen.png">
+<meta property="og:image" content="https://two-voices.retroverse.studio/img/christmas/sing.png">
 <meta name="theme-color" content="#070b2e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,32 +18,36 @@
 <body>
 <div class="bar"><div class="in">
   <a class="mark" href="./"><span class="voices" aria-hidden="true"><i></i><i></i></span>TWO VOICES</a>
-  <nav aria-label="The site"><a href="#play">Play</a><a href="#listen">Listen</a><a href="#next">Coming next</a><a href="ai-use.html">How it is made</a><a href="https://github.com/retroverse-studios/two-voices">GitHub</a></nav>
+  <nav aria-label="The site"><a href="#play">Play</a><a href="#screens">Screens</a><a href="#listen">Listen</a><a href="volumes.html">Volumes</a><a href="ai-use.html">How it is made</a><a href="https://github.com/retroverse-studios/two-voices">GitHub</a></nav>
 </div></div>
 
 <header class="hero"><div class="in">
   <div>
-    <p class="over">An Atari 2600 cartridge</p>
-    <h1>Two Voices<span>Christmas</span></h1>
-    <p class="lede">Six carols on the console's two sound channels: the melody on one, the bass on the other. A Christmas tree on the screen changes its lights with every note.</p>
-    <p class="sub">The first of a series of singalong cartridges. The singalong version, with the words on screen and a bouncing ball, is being built now.</p>
+    <p class="over">Singalong cartridges for the Atari 2600</p>
+    <h1>Two Voices<span>Sing along</span></h1>
+    <p class="lede">Songs everyone knows, on the console's two sound channels: the tune on one, the bass on the other. Sing along with the words on screen and a ball that bounces from syllable to syllable, or play the tune yourself as the notes fall.</p>
+    <p class="sub">Two volumes so far, Christmas and Sea Shanties, every song complete with all its verses. Open source, with songs from the public domain.</p>
     <div class="buttons">
       <a class="btn go" href="#play">Play it in your browser</a>
       <a class="btn" href="#listen">Listen</a>
-      <a class="btn" href="two-voices-christmas.bin" download>Download the ROM&nbsp;<small>4K</small></a>
+      <a class="btn" href="#download">Download the ROMs</a>
     </div>
   </div>
-  <div class="tv"><img src="img/screen.png" width="640" height="384" alt="The cartridge on screen: a green Christmas tree in tiers with strings of coloured lights, a gold star on top, snow, the carol number 1 and a red volume bar, on a night-blue sky."></div>
+  <div class="tv"><img src="img/christmas/sing.png" width="640" height="424" alt="Singing Jingle Bells: a Christmas tree with coloured lights above the words OPEN SLEIGH, with the next lines dimmer below and a small yellow ball over the words."></div>
 </div></header>
 
 <main>
 <section id="play"><div class="in two">
   <div>
     <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Play</h2>
+    <div class="vols" role="group" aria-label="Choose the cartridge">
+      <button class="btn" type="button" data-vol="christmas" aria-pressed="true">Christmas</button>
+      <button class="btn" type="button" data-vol="sea-shanties" aria-pressed="false">Sea Shanties</button>
+    </div>
     <div class="screen" id="screen" tabindex="0" aria-label="The Atari 2600 screen. Click it, then use the arrow keys and Space.">
       <canvas id="tv"></canvas>
       <div class="cover" id="cover">
-        <img src="img/screen.png" alt="">
+        <img id="cover-img" src="img/christmas/title.png" alt="">
         <button class="btn go" id="power" type="button">Switch on</button>
         <p class="status" id="status">Runs the cartridge's own ROM in your browser.</p>
       </div>
@@ -51,100 +55,161 @@
     <div class="switches">
       <button class="btn" id="select" type="button" disabled>SELECT</button>
       <button class="btn" id="reset" type="button" disabled>RESET</button>
+      <button class="btn" id="lanes" type="button" aria-pressed="false" title="The left difficulty switch: A gives PLAY three lanes, B one">Lanes: 3</button>
       <button class="btn" id="sound" type="button">Sound on</button>
     </div>
-    <p class="keys">Click the screen, then <kbd>←</kbd> <kbd>→</kbd> to change carol and <kbd>Space</kbd> to start it again. <kbd>M</kbd> turns the sound off and on. A gamepad works too.</p>
+    <p class="keys">Click the screen, then use the arrow keys for the joystick and <kbd>Space</kbd> for fire. <kbd>M</kbd> turns the sound off and on. A gamepad works too.</p>
   </div>
   <div class="prose">
-    <p>The cartridge plays the six carols in order, with a short pause between them, and starts again from the first.</p>
+    <p>Press fire on the title, choose a song with up and down, and SING or PLAY with left and right. Fire starts it.</p>
     <table>
       <tr><th>Joystick or switch</th><th>What it does</th></tr>
-      <tr><td>Right, or SELECT</td><td>The next carol</td></tr>
-      <tr><td>Left</td><td>The carol before</td></tr>
-      <tr><td>Fire</td><td>Start this carol again</td></tr>
-      <tr><td>RESET</td><td>Back to the first carol</td></tr>
+      <tr><td>Up and down</td><td>Choose the song, on the menu</td></tr>
+      <tr><td>Left and right</td><td>SING or PLAY, on the menu. In PLAY: the low, middle or high lane</td></tr>
+      <tr><td>Fire</td><td>Start. In PLAY, hit the note</td></tr>
+      <tr><td>SELECT</td><td>The next song, from anywhere</td></tr>
+      <tr><td>RESET</td><td>Back to the menu, from anywhere</td></tr>
+      <tr><td>Lanes (left difficulty)</td><td>A: three lanes in PLAY. B: one lane, fire only</td></tr>
     </table>
-    <p>The tree is drawn with the console's playfield, the coarse background blocks it uses for walls and fields. Each tier carries a string of lights whose colours move on with each note of the melody. The star brightens with every note and fades as it dies away, and the two bars under the snow show the two voices: red for the melody, teal for the bass.</p>
-    <p>The 2600 can't play every note exactly. Each sound channel divides a fixed clock by a whole number, so most notes fall between two pitches it can make. The cartridge's song compiler tries every key, nudges the whole carol a little sharp or flat, and picks the closest pitches it can, so each carol is in tune with itself. A few notes still land off. That is part of how 2600 music sounds.</p>
+    <p><b>SING.</b> The words come two lines at a time: the line being sung is bright, the next one waits below it. The ball hops along and lands on each syllable as it is sung, through every verse.</p>
+    <p><b>PLAY.</b> The tune's notes fall in three lanes by pitch. Point the joystick at the lane and press fire as a note reaches the line. A note you miss stays silent while the bass plays on, so you hear the tune only as well as you play it. At the end you get your hits, your score and your longest streak.</p>
+    <p>The 2600 can't play every note exactly, so the song compiler tries every key and a little sharp or flat, and keeps the version closest to true. A few notes still land off. That is part of how 2600 music sounds.</p>
+  </div>
+</div></section>
+
+<section id="screens"><div class="in">
+  <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Screens</h2>
+  <h3 class="vol-head">Christmas <small>· a tree whose lights change with the tune</small></h3>
+  <div class="shots">
+    <figure><img src="img/christmas/title.png" width="640" height="424" loading="lazy" alt="The Christmas title: a tree of green, yellow and blue tiers with a star, and TWO VOICES CHRISTMAS, PRESS FIRE."><figcaption>Title</figcaption></figure>
+    <figure><img src="img/christmas/menu.png" width="640" height="424" loading="lazy" alt="The menu: SONG 3 OF 7, DECK THE HALLS, with SING chosen and PLAY beside it, FIRE TO START."><figcaption>Choose a song</figcaption></figure>
+    <figure><img src="img/christmas/play-difficulty-A.png" width="640" height="424" loading="lazy" alt="PLAY: hits and streak at the top, yellow notes falling in three lanes towards a white line."><figcaption>PLAY, three lanes</figcaption></figure>
+    <figure><img src="img/christmas/result.png" width="640" height="424" loading="lazy" alt="The result: the song's name, notes hit out of 52, the score and the best streak."><figcaption>The result</figcaption></figure>
+  </div>
+  <h3 class="vol-head">Sea Shanties <small>· a ship on the waves</small></h3>
+  <div class="shots">
+    <figure><img src="img/sea-shanties/title.png" width="640" height="424" loading="lazy" alt="The Sea Shanties title: a ship with white sails on blue checked waves, TWO VOICES SEA SHANTIES, PRESS FIRE."><figcaption>Title</figcaption></figure>
+    <figure><img src="img/sea-shanties/sing.png" width="640" height="424" loading="lazy" alt="Singing Drunken Sailor: the ship above the words WHAT SHALL, with WE DO WITH A and DRUNKEN below, and the ball over the words."><figcaption>SING</figcaption></figure>
+    <figure><img src="img/sea-shanties/menu.png" width="640" height="424" loading="lazy" alt="The Sea Shanties menu, with a song chosen and SING or PLAY."><figcaption>Choose a song</figcaption></figure>
+    <figure><img src="img/sea-shanties/play-difficulty-B.png" width="640" height="424" loading="lazy" alt="PLAY with one lane: notes falling in a single lane towards the line."><figcaption>PLAY, one lane</figcaption></figure>
   </div>
 </div></section>
 
 <section id="listen"><div class="in two">
   <div class="prose">
     <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Listen</h2>
-    <p>These recordings are made from the cartridge itself: every note is a value the ROM writes to the console's sound chip, turned into sound. Nothing is added.</p>
-    <p><a class="btn" href="audio/all-carols.mp3" download>All six, one file&nbsp;<small>MP3</small></a></p>
-    <p class="sub">All six carols are traditional or long in the public domain, words and tunes.</p>
+    <p>These recordings are the cartridges themselves: every note is a value the ROM writes to the console's sound chip, turned into sound, through every verse. Nothing is added.</p>
+    <p class="sub">They are going on <a href="https://third-voice.retroverse.studio/">Third Voice</a> too, beside the studio's songs about the 2600, to play on its radio station between the songs.</p>
+    <div id="download">
+      <h3 class="vol-head">Download the ROMs</h3>
+      <p><a class="btn" href="two-voices-christmas.bin" download>Christmas&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-sea-shanties.bin" download>Sea Shanties&nbsp;<small>32K</small></a></p>
+      <p class="sub">NTSC, F4 bank switching, no extra chips. They run in <a href="https://stella-emu.github.io/">Stella</a> or on a 2600 from a flash cartridge. In Stella: arrow keys and Space, F1 for SELECT, F2 for RESET, F5 and F6 for the left difficulty switch.</p>
+    </div>
   </div>
-  <ol class="songs">
-    <li><b>Jingle Bells</b><span>James Lord Pierpont, 1857</span><audio controls preload="none" src="audio/carol-1.mp3"></audio></li>
-    <li><b>We Wish You a Merry Christmas</b><span>Traditional English</span><audio controls preload="none" src="audio/carol-2.mp3"></audio></li>
-    <li><b>Deck the Halls</b><span>Traditional Welsh tune</span><audio controls preload="none" src="audio/carol-3.mp3"></audio></li>
-    <li><b>Good King Wenceslas</b><span>Tune from <i>Piae Cantiones</i>, 1582; words by John Mason Neale</span><audio controls preload="none" src="audio/carol-4.mp3"></audio></li>
-    <li><b>Silent Night</b><span>Franz Xaver Gruber and Joseph Mohr</span><audio controls preload="none" src="audio/carol-5.mp3"></audio></li>
-    <li><b>Hark! The Herald Angels Sing</b><span>Felix Mendelssohn; words by Charles Wesley</span><audio controls preload="none" src="audio/carol-6.mp3"></audio></li>
-  </ol>
+  <div>
+    <h3 class="vol-head">Christmas</h3>
+    <ol class="songs">
+      <li><b>Jingle Bells</b><span>James Lord Pierpont, 1857 · four verses</span><audio controls preload="none" src="audio/christmas/01-jingle-bells.mp3"></audio></li>
+      <li><b>We Wish You a Merry Christmas</b><span>West Country carol, as arranged by Arthur Warrell, 1935</span><audio controls preload="none" src="audio/christmas/02-we-wish-you-a-merry-christmas.mp3"></audio></li>
+      <li><b>Deck the Halls</b><span>Welsh tune "Nos Galan"; words by Thomas Oliphant, 1862</span><audio controls preload="none" src="audio/christmas/03-deck-the-halls.mp3"></audio></li>
+      <li><b>Good King Wenceslas</b><span>Tune from <i>Piae Cantiones</i>, 1582; words by John Mason Neale · five verses</span><audio controls preload="none" src="audio/christmas/04-good-king-wenceslas.mp3"></audio></li>
+      <li><b>Silent Night</b><span>Franz Xaver Gruber and Joseph Mohr</span><audio controls preload="none" src="audio/christmas/05-silent-night.mp3"></audio></li>
+      <li><b>Hark! The Herald Angels Sing</b><span>Felix Mendelssohn; words by Charles Wesley</span><audio controls preload="none" src="audio/christmas/06-hark-the-herald-angels-sing.mp3"></audio></li>
+      <li><b>Deck the Den</b><span>Deck the Halls with new words about the 2600, from <a href="https://third-voice.retroverse.studio/seasons.html">Third Voice</a></span><audio controls preload="none" src="audio/christmas/07-deck-the-den.mp3"></audio></li>
+    </ol>
+    <h3 class="vol-head">Sea Shanties</h3>
+    <ol class="songs">
+      <li><b>Drunken Sailor</b><span>Traditional · five verses</span><audio controls preload="none" src="audio/sea-shanties/01-drunken-sailor.mp3"></audio></li>
+      <li><b>Spanish Ladies</b><span>Traditional English naval song · five verses</span><audio controls preload="none" src="audio/sea-shanties/02-spanish-ladies.mp3"></audio></li>
+      <li><b>Blow the Man Down</b><span>Traditional halyard shanty · eight couplets</span><audio controls preload="none" src="audio/sea-shanties/03-blow-the-man-down.mp3"></audio></li>
+      <li><b>Leave Her Johnny</b><span>Traditional pumping shanty · four verses</span><audio controls preload="none" src="audio/sea-shanties/04-leave-her-johnny.mp3"></audio></li>
+      <li><b>Shenandoah</b><span>Traditional American · four verses</span><audio controls preload="none" src="audio/sea-shanties/05-shenandoah.mp3"></audio></li>
+    </ol>
+  </div>
 </div></section>
 
 <section id="next"><div class="in">
   <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Coming next</h2>
   <div class="prose">
-    <p>Version 2 turns the cartridge into a singalong, and the start of a series. Each cartridge is a volume of songs everyone knows, in the public domain, words and tunes.</p>
+    <p>Every volume will end up on one cartridge: choose a volume, then a song. It grows as the volumes are added, with plain bank switching and no extra chips. <a href="volumes.html">The volumes</a> lists them all.</p>
   </div>
   <div class="cards">
-    <div class="card"><span class="tag soon">BEING BUILT</span><h3>Sing</h3><p>A title screen and a menu to choose the song. Then the words on screen, two lines at a time, with a ball that bounces from syllable to syllable in time with the tune.</p></div>
-    <div class="card"><span class="tag soon">BEING BUILT</span><h3>Play</h3><p>The melody's notes fall towards a line. Hold the joystick for the lane and press fire on the beat. Miss one and the tune drops out until you catch it again.</p></div>
-    <div class="card"><span class="tag soon">BEING BUILT</span><h3>The volumes</h3><p>Christmas first, with a seventh song: <a href="https://third-voice.retroverse.studio/seasons.html">Deck the Den</a>, sung to the real tune. Then sea shanties, and later western and campfire songs.</p></div>
+    <div class="card"><span class="tag soon">NEXT</span><h3>Birthday and Party</h3><p>Happy Birthday to You, For He's a Jolly Good Fellow, Auld Lang Syne and more, under a cake whose candles flicker with the tune. In time for the 2600's fiftieth birthday in 2027.</p></div>
+    <div class="card"><span class="tag soon">PLANNED</span><h3>Nursery Rhymes and Lullabies</h3><p>Twinkle Twinkle, Row Row Row Your Boat and Frère Jacques, with the two voices singing the rounds. Then Brahms' Lullaby and All Through the Night, slow and dim.</p></div>
+    <div class="card"><span class="tag soon">PLANNED</span><h3>And more</h3><p>Popular classics to play, from Ode to Joy to the Can-can. Campfire songs, Australian bush songs, and a Halloween set.</p></div>
   </div>
 </div></section>
 
 <section id="made"><div class="in prose">
   <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Who made this, and how</h2>
-  <p>Two Voices is made with the help of generative AI models, under the direction of Michael Borck: the carol transcriptions, the song compiler, the 6507 code and these pages. <a href="ai-use.html">How AI was used</a> says which parts, what the models did not make, and how the work is checked. The carols themselves belong to everyone.</p>
-  <p>The songs with words about the console, made the same way, are on <a href="https://third-voice.retroverse.studio/">Third Voice</a>: the 2600's two voices, and then a third. More of the studio's 2600 work is at <a href="https://2600.retroverse.studio/">2600.retroverse.studio</a>.</p>
-  <p><a href="spec.html">The specification</a> · <a href="journal.html">The journal</a> · <a href="https://github.com/retroverse-studios/two-voices">The code on GitHub</a></p>
+  <p>Two Voices is made with the help of generative AI models, under the direction of Michael Borck: the song files, the song compiler, the 6507 code and these pages. <a href="ai-use.html">How AI was used</a> says which parts, what the models did not make, and how the work is checked.</p>
+  <p>It is built clean room: none of its code comes from other cartridges. The code, ROMs and song files are open source under the MIT licence, and the songs come from the public domain, apart from Deck the Den's words, which are the studio's own. <a href="sources.html">Sources</a> says where each song comes from, which songs were left out and why, and which other 2600 cartridges have played songs before.</p>
+  <p>The studio's songs with words about the console are on <a href="https://third-voice.retroverse.studio/">Third Voice</a>. More of its 2600 work is at <a href="https://2600.retroverse.studio/">2600.retroverse.studio</a>.</p>
+  <p><a href="volumes.html">The volumes</a> · <a href="sources.html">Sources</a> · <a href="spec.html">The specification</a> · <a href="journal.html">The journal</a> · <a href="https://github.com/retroverse-studios/two-voices">The code on GitHub</a></p>
 </div></section>
 </main>
 
 <footer><div class="in">
-  <p>RetroVerse Studios · Michael Borck · 2026. Code and ROM under MIT; documents under CC BY-NC-SA 4.0. Browser emulator: <a href="https://github.com/6502ts/6502.ts">6502.ts</a> (MIT).</p>
+  <p>RetroVerse Studios · Michael Borck · 2026. Code, ROMs and song files under MIT; documents under CC BY-NC-SA 4.0. Browser emulator: <a href="https://github.com/6502ts/6502.ts">6502.ts</a> (MIT).</p>
   <p>Atari and Atari 2600 are trademarks of their owner. This is a fan project, not made or endorsed by them.</p>
 </div></footer>
 
 <script src="player/player.js"></script>
 <script>
-// The cartridge in the page: 6502.ts's Stellerator, with the console's switches as buttons.
+// The cartridges in the page: 6502.ts's Stellerator, with the console's switches as buttons.
 (() => {
   const screen = document.getElementById("screen");
   const cover = document.getElementById("cover");
+  const coverImg = document.getElementById("cover-img");
   const power = document.getElementById("power");
   const status = document.getElementById("status");
   const reset = document.getElementById("reset");
   const select = document.getElementById("select");
+  const lanes = document.getElementById("lanes");
   const sound = document.getElementById("sound");
+  const vols = document.querySelectorAll(".vols button");
   if (!window.TwoVoicesPlayer) {
     power.disabled = true;
     status.textContent = "The emulator did not load. Reload the page to try again.";
     return;
   }
+  const rom = (v) => "two-voices-" + v + ".bin";
   const player = window.TwoVoicesPlayer.mount({
     canvas: document.getElementById("tv"),
-    rom: "two-voices-christmas.bin",
+    rom: rom("christmas"),
     worker: "player/worker.js",
     keys: screen
   });
+  let threeLanes = true;
+  function setLanes(three) {
+    threeLanes = three;
+    lanes.textContent = three ? "Lanes: 3" : "Lanes: 1";
+    lanes.setAttribute("aria-pressed", three ? "false" : "true");
+    player.lanes(three);
+  }
   power.addEventListener("click", () => {
     power.disabled = true;
     status.textContent = "Loading the cartridge...";
     player.start().then(() => {
       cover.hidden = true;
       reset.disabled = select.disabled = false;
+      setLanes(threeLanes);
       screen.focus();
     }).catch((e) => {
       power.disabled = false;
       status.textContent = "The emulator could not start: " + e.message;
     });
   });
+  // Choosing a volume swaps the cartridge; if it is running, the new one starts.
+  vols.forEach((b) => b.addEventListener("click", () => {
+    if (b.getAttribute("aria-pressed") === "true") return;
+    vols.forEach((o) => o.setAttribute("aria-pressed", o === b ? "true" : "false"));
+    coverImg.src = "img/" + b.dataset.vol + "/title.png";
+    player.load(rom(b.dataset.vol)).then(() => {
+      if (cover.hidden) { setLanes(threeLanes); screen.focus(); }
+    }).catch((e) => { status.textContent = "The emulator could not start: " + e.message; cover.hidden = false; power.disabled = false; });
+  }));
+  lanes.addEventListener("click", () => { setLanes(!threeLanes); if (cover.hidden) screen.focus(); });
   // RESET and SELECT are held while the button is down, for at least a tenth of a second.
   function hold(button, set) {
     let since = 0, isDown = false;
