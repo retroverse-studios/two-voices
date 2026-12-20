@@ -1,0 +1,194 @@
+# Two Voices: Sea Shanties
+#
+# Every tune and every set of words here is traditional and in the public
+# domain. Each song says where its tune was transcribed from on its
+# source: line. The format is described at the top of songs/christmas.txt.
+#
+# A note token can join lengths with ~ for a tied note: A5h~e is a half
+# note tied to an eighth.
+
+volume: SEA SHANTIES
+sky: $80
+ball: $1E
+words: $0E
+next: $06
+dim: $86
+
+picture:
+  ...................# red
+  ...............##### sail
+  ..............###### sail
+  ..............###### sail
+  ...................# wood
+  .............####### sail
+  ............######## sail
+  ............######## sail
+  ...................# wood
+  ...........######### sail
+  ..........########## sail
+  ..........########## sail
+  ...................# wood
+  ......############## wood
+  .......############# wood
+  ........############ wood
+  #..#..#..#..#..#..#. lightblue
+  .##.##.##.##.##.##.# lightblue
+  #################### sea
+  #################### sea
+
+song: Drunken Sailor
+title: DRUNKEN / SAILOR
+source: Traditional; tune transcribed from the flutetunes.com score
+  (public domain tune). Words traditional, as commonly sung.
+time: 2/4
+tempo: 24
+melody:
+  A4e A4s A4s A4e A4s A4s | A4e D4e F4e A4e | G4e G4s G4s G4e G4s G4s | G4e C4e E4e G4e |
+  A4e A4s A4s A4e A4s A4s | A4e B4e C5e D5e | C5e A4e G4e E4e | D4q D4q |
+  A4q A4e. A4s | A4e D4e F4e A4e | G4q G4e. G4s | G4e C4e E4e G4e |
+  A4q A4e. A4s | A4e B4e C5e D5e | C5e A4e G4e E4e | D4q D4q
+chords:
+  Dm | Dm | C | C | Dm | Dm | C | Dm |
+  Dm | Dm | C | C | Dm | Dm | C | Dm
+words:
+  What shall / we do with a / | drunk-en / sail-or? / |
+  what shall / we do with a / | drunk-en / sail-or? / |
+  what shall / we do with a / | drunk-en / sail-or? / |
+  ear-ly in / the | morn-ing! / |
+  Way, hay, / and | up she / ris-es, / |
+  way, hay, / and | up she / ris-es, / |
+  way, hay, / and | up she / ris-es, / |
+  ear-ly in / the | morn-ing!
+verse:
+  Put him in / the long boat / | till he's / so-ber, / |
+  put him in / the long boat / | till he's / so-ber, / |
+  put him in / the long boat / | till he's / so-ber, / |
+  ear-ly in / the | morn-ing! / |
+  Way, hay, / and | up she / ris-es, / |
+  way, hay, / and | up she / ris-es, / |
+  way, hay, / and | up she / ris-es, / |
+  ear-ly in / the | morn-ing!
+# This verse does not fit in the 8K cartridge with the others;
+# it is kept here, ready to use.
+# verse:
+#   Shave his / bel-ly with a / | rus-ty ra-zor, / |
+#   shave his / bel-ly with a / | rus-ty ra-zor, / |
+#   shave his / bel-ly with a / | rus-ty ra-zor, / |
+#   ear-ly in / the | morn-ing! / |
+#   Way, hay, / and | up she / ris-es, / |
+#   way, hay, / and | up she / ris-es, / |
+#   way, hay, / and | up she / ris-es, / |
+#   ear-ly in / the | morn-ing!
+end
+
+song: Spanish Ladies
+title: SPANISH / LADIES
+source: Traditional English naval song (Roud 687); tune transcribed from
+  the flutetunes.com score (public domain tune). Words traditional; the
+  chorus is sung here to the verse's tune.
+time: 3/4
+tempo: 28
+melody:
+  B4q |
+  E5q E5q F#5q | E5h E5e F#5e | G5q F#5q E5q | E5e D5e B4q B4q |
+  E5q E5q F#5q | E5q. E5e F#5q | G5q A5q G5q | F#5h F#5q |
+  G5q F#5q G5q | A5q G5q A5q | B5e A5e G5q E5q | E5e D5e B4q B5e A5e |
+  G5q E5q E5q | E5e D5e B4q A4q | B4q G5q F#5q | E5h
+chords:
+  - |
+  Em | Em | G | Em:1 B:2 |
+  Em | Em | C | D |
+  G | D | Em | Em:1 B:2 |
+  Em | Em:1 B:2 | B | Em
+words:
+  Fare-|well and / a-|dieu to you, / | fair Span-ish / | la-_-dies, /
+  Fare-|well and / a-|dieu to you, / | la-dies of / | Spain. / For |
+  we've / re-ceived / | or-ders for / | to sail / for old / | Eng-_-land, /
+  and we / | may nev-er / | see you fair / la-|dies a-_-|gain.
+# This verse does not fit in the 8K cartridge with the others;
+# it is kept here, ready to use.
+# verse:
+#   We'll | rant / and we'll / | roar _ like / | true Brit-ish / | sail-_-ors, /
+#   we'll | rant / and we'll / | roar all on / | the salt seas | _ /
+#   Un-|til we / strike / | sound-ings in / | the Chan-nel / of | old / Eng-land, /
+#   from Ush-|ant / to Scil-|ly / is thir-ty / | five _ _ | leagues.
+end
+
+song: Blow the Man Down
+title: BLOW THE / MAN DOWN
+source: Traditional halyard shanty; tune transcribed from the ABC on
+  mainlynorfolk.info (from Singing Together, BBC, 1969; the tune itself is
+  traditional and public domain). Words traditional.
+time: 6/8
+tempo: 24
+melody:
+  F4e A4e |
+  C5e. D5s C5e A4e F4e A4e | C5e. D5s C5e A4e F4e A4e | C5q. D5q. | Bb4e. A4s Bb4e G4q A4e |
+  Bb4e. A4s Bb4e G4e E4e G4e | Bb4e A4e G4e D5q F5e | C5e. C5s C5e C5q Bb4e | A4e. G4s A4e F4q Re
+chords:
+  - |
+  F | F | F:3 Bb:3 | C |
+  C | Gm | C | F
+words:
+  As I | was a / walk-ing / down / Par-|a-dise / Street _ / To me | way, /
+  hay, | blow the / man down! / A | pret-ty / young dam-sel / I | chanced /
+  for to meet. / Oh | give us / some time to | / blow the / man down.
+verse:
+  Oh _ | blow the / man down, / bul-lies, | / blow the / man down, /
+  and a-|way, / hay, | blow the / man down! / Oh |
+  blow the / man down, / bul-lies, | / blow the / man down! / Oh |
+  give us a / chance to | / blow the / man down.
+end
+
+song: Leave Her Johnny
+title: LEAVE HER / JOHNNY
+source: Traditional pumping shanty; tune transcribed from the ABC on
+  mainlynorfolk.info (from Singing Together, BBC, 1968; the tune itself is
+  traditional and public domain). Words traditional.
+time: 2/4
+tempo: 48
+melody:
+  F4s G4s |
+  A4e A4e A4s G4s F4s G4s | A4e A4s G4s F4q | G4e G4e G4e. F4s | A4e C5q C5e |
+  D5e D5e C5e A4e | A4e A4s G4s F4e C5e | A4e. F4s A4e. G4s | G4e F4q
+chords:
+  - |
+  F | F | C | F |
+  Bb | F | F C | F
+words:
+  I _ | thought I / heard _ the _ / | skip-per _ say, / |
+  Leave her, / John-ny, / | leave her! / To-|mor-row / you will | get /
+  your _ pay, / It's | time / for us to | / leave her.
+# This verse does not fit in the 8K cartridge with the others;
+# it is kept here, ready to use.
+# verse:
+#   The _ | work was / hard _ and the / | voy-age _ long, / |
+#   Leave her, / John-ny, / | leave her! / The / | seas were / high and | /
+#   the gales / were strong, / It's | time / for us to | / leave her.
+end
+
+song: Shenandoah
+title: SHENANDOAH
+source: Traditional American; tune transcribed from the flutetunes.com
+  score (public domain tune). Words traditional, as commonly sung.
+time: 4/4
+tempo: 44
+melody:
+  A4q |
+  D5e D5e D5q. E5e F#5e G5e | B5e A5h~e D6e C#6e | B5h~e A5e B5e A5e | F#5e A5h~e A5q |
+  B5e B5e B5q. F#5e A5e F#5e | E5e D5h~e E5q | F#5h~e D5e F#5e B5e | A5h. D5e E5e |
+  F#5h~e D5e E5q | D5h.
+chords:
+  - |
+  D | G:2 D:2 | G:2 D:2 | D |
+  Bm | A | D:2 Bm:2 | A |
+  D:2 A:2 | D
+words:
+  Oh / | Shen-an-doah, / I long to / | see you, / a-way | _ /
+  you roll-ing / | riv-er. / Oh / | Shen-an-doah, / I long to / | see you, /
+  a-|way, I'm / bound a-|way, / 'cross the / | wide / Mis-sou-|ri.
+verse:
+  Oh / | Shen-an-doah, / I love your / | daugh-ter, / a-way | _ /
+  you roll-ing / | riv-er. / For / | her I'd / cross your / roam-ing /
+  | wa-ters, / a-|way, I'm / bound a-|way, / 'cross the / | wide / Mis-sou-|ri.
+end

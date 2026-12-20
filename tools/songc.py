@@ -45,7 +45,8 @@ BASS_RANGE = (50.0, 270.0)
 
 DUR = {"w": 16, "h": 8, "q": 4, "e": 2, "s": 1}
 NOTE_PC = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
-TOKEN = re.compile(r"^(?:(R)|([A-G])([#b]?)(-?\d))([whqes])(\.?)$")
+TOKEN = re.compile(r"^(?:(R)|([A-G])([#b]?)(-?\d))([whqes])(\.?)((?:~[whqes]\.?)*)$")
+TIE = re.compile(r"~([whqes])(\.?)")
 CHORD = re.compile(r"^([A-G])([#b]?)[^:]*(?::(\d+))?$")
 
 # --------------------------------------------------------------------- fonts
@@ -247,10 +248,12 @@ def parse_melody(song):
             m = TOKEN.match(tok)
             if not m:
                 fail(f"{song['title']}: bad note '{tok}' in bar {i + 1}")
-            rest, name, acc, octv, d, dot = m.groups()
-            if dot and DUR[d] == 1:
-                fail(f"{song['title']}: dotted sixteenth not supported")
-            units = DUR[d] * 3 // 2 if dot else DUR[d]
+            rest, name, acc, octv, d, dot, ties = m.groups()
+            units = 0
+            for d, dot in [(d, dot)] + TIE.findall(ties):
+                if dot and DUR[d] == 1:
+                    fail(f"{song['title']}: dotted sixteenth not supported")
+                units += DUR[d] * 3 // 2 if dot else DUR[d]
             midi = None
             if not rest:
                 midi = 12 * (int(octv) + 1) + NOTE_PC[name] + {"#": 1, "b": -1, "": 0}[acc]
@@ -301,7 +304,7 @@ def parse_chords(song, bar_lens):
             root = place_bass(pc)
             fifth = root + 7 if root + 7 <= 55 else root - 5
             if len(segs) == 1 and not last and length == full:
-                first = {16: 8, 12: 8 if upb == 4 else 6}[full]
+                first = {16: 8, 12: 8 if upb == 4 else 6, 8: 4, 6: 4}[full]
                 out.append((root, first))
                 out.append((fifth, length - first))
             else:
@@ -354,7 +357,11 @@ def optimise(mel, bass):
                 eb = [nearest(bass_t, bass_k, midi_cents(m + t + b)[0] + d)[0] for m in bass_p]
                 am = sum(abs(e) for e in em) / len(em)
                 ab = sum(abs(e) for e in eb) / len(eb)
-                cost = 2 * am + ab + 0.6 * max(abs(e) for e in em) + 0.2 * max([abs(e) for e in eb] or [0])
+                mm = max(abs(e) for e in em)
+                cost = 2 * am + ab + 0.6 * mm + 0.2 * max([abs(e) for e in eb] or [0])
+                # a melody note more than 50 cents out is a wrong note:
+                # avoid it even at some cost to the average
+                cost += 10 * max(0, mm - 50)
                 if best is None or cost < best[0]:
                     best = (cost, t, b, d, am, max(abs(e) for e in em), ab, max(abs(e) for e in eb))
     if best is None:
