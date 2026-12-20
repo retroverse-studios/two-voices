@@ -2,10 +2,11 @@
 """vcsemu: a minimal Atari 2600 emulation for testing this cartridge.
 
 Not a general emulator. It runs the 6502 with cycle counts, models WSYNC,
-VSYNC/VBLANK, the RIOT timer and inputs, and logs every TIA write with its
-cycle. From that log it can:
-  * check frame timing (lines per frame, visible lines, HBLANK writes),
-  * render a frame to PNG (approximate NTSC palette, players + playfield only),
+VSYNC/VBLANK, the RIOT timer, inputs and F8/F6 bank switching, and logs
+every TIA write with its cycle. From that log it can:
+  * check frame timing (lines per frame, visible lines),
+  * render a frame to PNG (approximate NTSC palette; players with copies and
+    vertical delay, the ball, the playfield; no missiles),
   * synthesise the audio from the AUDC/AUDF/AUDV writes (pure-tone modes).
 """
 import os
@@ -18,15 +19,22 @@ CYC_PER_LINE = 76
 TIA_NAMES = {0x00: "VSYNC", 0x01: "VBLANK", 0x02: "WSYNC", 0x04: "NUSIZ0", 0x05: "NUSIZ1",
              0x06: "COLUP0", 0x07: "COLUP1", 0x08: "COLUPF", 0x09: "COLUBK", 0x0A: "CTRLPF",
              0x0D: "PF0", 0x0E: "PF1", 0x0F: "PF2", 0x10: "RESP0", 0x11: "RESP1",
-             0x15: "AUDC0", 0x16: "AUDC1", 0x17: "AUDF0", 0x18: "AUDF1", 0x19: "AUDV0",
-             0x1A: "AUDV1", 0x1B: "GRP0", 0x1C: "GRP1", 0x20: "HMP0", 0x21: "HMP1",
-             0x2A: "HMOVE", 0x2B: "HMCLR"}
+             0x14: "RESBL", 0x15: "AUDC0", 0x16: "AUDC1", 0x17: "AUDF0", 0x18: "AUDF1",
+             0x19: "AUDV0", 0x1A: "AUDV1", 0x1B: "GRP0", 0x1C: "GRP1", 0x1F: "ENABL",
+             0x20: "HMP0", 0x21: "HMP1", 0x24: "HMBL", 0x25: "VDELP0", 0x26: "VDELP1",
+             0x27: "VDELBL", 0x2A: "HMOVE", 0x2B: "HMCLR"}
+
+# Bank-switching hotspots: address -> bank, by cartridge size
+HOTSPOTS = {4096: {}, 8192: {0x1FF8: 0, 0x1FF9: 1},
+            16384: {0x1FF6: 0, 0x1FF7: 1, 0x1FF8: 2, 0x1FF9: 3}}
 
 
 class VCS:
-    def __init__(self, rom):
-        assert len(rom) == 4096
+    def __init__(self, rom, bank=0):
+        assert len(rom) in HOTSPOTS, f"cartridge of {len(rom)} bytes not modelled"
         self.rom = rom
+        self.hot = HOTSPOTS[len(rom)]
+        self.bank = bank            # the console may start in any bank
         self.ram = bytearray(128)
         self.a = self.x = self.y = 0
         self.sp = 0xFD
@@ -39,13 +47,20 @@ class VCS:
         self.writes = []
         self.frame_start = 0
         self.inputs = lambda frame: (0xFF, 0x80, 0x0B)   # SWCHA, INPT4, SWCHB
-        self.pc = self.read16(0xFFFC)
+        self.pc = self.peek(0xFFFC) | (self.peek(0xFFFD) << 8)
 
     # ---------------------------------------------------------------- bus
+    def peek(self, addr):
+        """A cartridge byte, without switching bank (operand fetches)."""
+        return self.rom[self.bank * 4096 + (addr & 0xFFF)]
+
     def read(self, addr):
         addr &= 0x1FFF
         if addr & 0x1000:
-            return self.rom[addr & 0xFFF]
+            v = self.rom[self.bank * 4096 + (addr & 0xFFF)]
+            if addr in self.hot:
+                self.bank = self.hot[addr]
+            return v
         if not addr & 0x80:
             if addr & 0x0F == 0x0C:
                 return self.inputs(len(self.frames))[1]
@@ -86,6 +101,8 @@ class VCS:
     def write(self, addr, v):
         addr &= 0x1FFF
         if addr & 0x1000:
+            if addr in self.hot:
+                self.bank = self.hot[addr]
             return
         if not addr & 0x80:
             reg = addr & 0x3F
@@ -124,12 +141,12 @@ class VCS:
 
     def step(self):
         pc = self.pc
-        op = self.read(pc)
+        op = self.peek(pc)
         if op not in DECODE:
-            raise RuntimeError(f"illegal opcode {op:02X} at {pc:04X}")
+            raise RuntimeError(f"illegal opcode {op:02X} at {pc:04X} in bank {self.bank}")
         mn, mode, cyc, pen = DECODE[op]
-        b1 = self.read(pc + 1)
-        b2 = self.read(pc + 2)
+        b1 = self.peek(pc + 1)
+        b2 = self.peek(pc + 2)
         ea = None
         extra = 0
         if mode == "imm":
@@ -309,36 +326,90 @@ def ntsc_rgb(c):
     return (int(r * 255), int(g * 255), int(b * 255))
 
 
-def render(frames, index, path, scale=(4, 2)):
-    """Render frames[index]; earlier frames are replayed for register state."""
-    import numpy as np
-    from PIL import Image
+COPIES = {0: (0,), 1: (0, 16), 2: (0, 32), 3: (0, 16, 32), 4: (0, 64), 5: (0,),
+          6: (0, 32, 64), 7: (0,)}
+
+
+class TIAState:
+    """The parts of the TIA's picture state this cartridge uses."""
+
+    def __init__(self):
+        self.regs = {k: 0 for k in range(0x40)}
+        self.pos = [0, 0, 0]            # player 0, player 1, ball
+        self.new = [0, 0]               # GRP0/GRP1 as last written
+        self.old = [0, 0]               # the delayed copies (VDELPx)
+        self.bl_new = self.bl_old = 0
+
+    def apply(self, reg, v, cc):
+        r = self.regs
+        r[reg] = v
+        if reg in (0x10, 0x11, 0x14):
+            i = {0x10: 0, 0x11: 1, 0x14: 2}[reg]
+            delay = 4 if i == 2 else 5
+            self.pos[i] = delay - 2 if cc < 68 else (cc - 68 + delay) % 160
+        elif reg == 0x1B:
+            self.new[0] = v
+            self.old[1] = self.new[1]
+        elif reg == 0x1C:
+            self.new[1] = v
+            self.old[0] = self.new[0]
+            self.bl_old = self.bl_new
+        elif reg == 0x1F:
+            self.bl_new = v
+        elif reg == 0x2A:
+            for i, hm in ((0, 0x20), (1, 0x21), (2, 0x24)):
+                m = r[hm] >> 4
+                m = m - 16 if m >= 8 else m
+                self.pos[i] = (self.pos[i] - m) % 160
+        elif reg == 0x2B:
+            for hm in (0x20, 0x21, 0x22, 0x23, 0x24):
+                r[hm] = 0
+
+    def pixel(self, x):
+        """Colour at screen x (0-159) now. Priority: players, then ball and
+        playfield, then background."""
+        r = self.regs
+        for i in (0, 1):
+            g = self.old[i] if r[0x25 + i] & 1 else self.new[i]
+            if g:
+                mode = r[0x04 + i] & 7
+                size = {5: 2, 7: 4}.get(mode, 1)
+                for c in COPIES[mode]:
+                    dx = (x - self.pos[i] - c) % 160
+                    if dx < 8 * size and (g >> (7 - dx // size)) & 1:
+                        return r[0x06 + i]
+        en = self.bl_old if r[0x27] & 1 else self.bl_new
+        if en & 2:
+            w = 1 << ((r[0x0A] >> 4) & 3)
+            if (x - self.pos[2]) % 160 < w:
+                return r[0x08]
+        px = x % 80 // 4
+        if x >= 80 and r[0x0A] & 1:
+            px = 19 - px
+        if px < 4:
+            bit = (r[0x0D] >> (4 + px)) & 1
+        elif px < 12:
+            bit = (r[0x0E] >> (11 - px)) & 1
+        else:
+            bit = (r[0x0F] >> (px - 12)) & 1
+        return r[0x08] if bit else r[0x09]
+
+
+def render_rows(frames, index):
+    """The visible picture of frames[index] as rows of colour codes (192 or
+    so lines of 160). Earlier frames are replayed for the register state."""
     fr = frames[index]
     spans = visible_range(fr)
     if not spans:
         raise RuntimeError("no visible lines in frame")
     v0, v1 = spans[0]
-    regs = {k: 0 for k in TIA_NAMES}
-    pos = [0, 0]
-    img = np.zeros((v1 - v0, 160, 3), np.uint8)
-    writes = sorted(fr["writes"])
-    wi = 0
-
-    def apply(reg, v, cc):
-        regs[reg] = v
-        if reg in (0x10, 0x11):
-            pos[reg - 0x10] = 3 if cc < 68 else (cc - 68 + 5) % 160
-        if reg == 0x2A:
-            for i in (0, 1):
-                m = regs[0x20 + i] >> 4
-                m = m - 16 if m >= 8 else m
-                pos[i] = (pos[i] - m) % 160
-
+    tia = TIAState()
     for prev in frames[:index]:
         for t, reg, v in prev["writes"]:
-            cc = (t - prev["start"]) % CYC_PER_LINE * 3 + 3
-            apply(reg, v, cc)
-
+            tia.apply(reg, v, (t - prev["start"]) % CYC_PER_LINE * 3 + 3)
+    writes = sorted(fr["writes"])
+    wi = 0
+    rows = []
     for line in range(0, v1):
         lstart = fr["start"] + line * CYC_PER_LINE
         lw = []
@@ -347,39 +418,34 @@ def render(frames, index, path, scale=(4, 2)):
             lw.append(((t - lstart) * 3 + 3, reg, v))
             wi += 1
         k = 0
-        row = None if line < v0 else img[line - v0]
+        row = [] if line >= v0 else None
         for cc in range(0, 228):
             while k < len(lw) and lw[k][0] <= cc:
-                apply(lw[k][1], lw[k][2], lw[k][0])
+                tia.apply(lw[k][1], lw[k][2], lw[k][0])
                 k += 1
-            if row is None or cc < 68:
-                continue
-            x = cc - 68
-            col = regs[0x09]
-            half = x // 80
-            px = x % 80 // 4
-            if half and regs[0x0A] & 1:
-                px = 19 - px
-            if px < 4:
-                bit = (regs[0x0D] >> (4 + px)) & 1
-            elif px < 12:
-                bit = (regs[0x0E] >> (11 - px)) & 1
-            else:
-                bit = (regs[0x0F] >> (px - 12)) & 1
-            if bit:
-                col = regs[0x08]
-            for i in (1, 0):
-                dx = (x - pos[i]) % 160
-                size = 2 if regs[0x04 + i] & 7 == 5 else 1
-                if dx < 8 * size and (regs[0x1B + i] >> (7 - dx // size)) & 1:
-                    col = regs[0x06 + i]
-            row[x] = ntsc_rgb(col)
+            if row is not None and cc >= 68:
+                row.append(tia.pixel(cc - 68))
         while k < len(lw):
-            apply(lw[k][1], lw[k][2], lw[k][0])
+            tia.apply(lw[k][1], lw[k][2], lw[k][0])
             k += 1
-    im = Image.fromarray(img).resize((160 * scale[0], (v1 - v0) * scale[1]), Image.NEAREST)
+        if row is not None:
+            rows.append(row)
+    return rows, tia
+
+
+def save_rows(rows, path, scale=(4, 2)):
+    import numpy as np
+    from PIL import Image
+    img = np.array([[ntsc_rgb(c) for c in row] for row in rows], np.uint8)
+    im = Image.fromarray(img).resize((160 * scale[0], len(rows) * scale[1]), Image.NEAREST)
     im.save(path)
-    return pos
+
+
+def render(frames, index, path, scale=(4, 2)):
+    """Render frames[index] to a PNG; returns the rows of colour codes."""
+    rows, _ = render_rows(frames, index)
+    save_rows(rows, path, scale)
+    return rows
 
 
 # -------------------------------------------------------------------- audio

@@ -1,39 +1,36 @@
-# Atari 2600 Christmas Carols
-#   make          build build/carols.bin (uses dasm if installed, else tools/asm2600.py)
-#   make test     run the emulation checks and render previews into build/
-#   make preview  encode build/*.wav to MP3 (needs ffmpeg)
-#   make stella   build and launch in Stella
+# Two Voices: singalong cartridges for the Atari 2600, one per volume.
+#   make              build every volume: build/two-voices-<volume>.bin
+#   make test         check every volume in two emulators (vcsemu and 6502.ts)
+#   make preview      test, then MP3s and screenshots into preview/<volume>/
+#   make stella       build and open one volume in Stella (VOL=christmas)
+#   make VOLUMES=sea-shanties test     work on one volume
+# Builds with dasm if it is installed, else tools/asm2600.py.
 
-DASM   ?= dasm
-PYTHON ?= python3
+VOLUMES ?= christmas
+VOL     ?= christmas
+PYTHON  ?= python3
+SOURCES := $(wildcard src/*.asm src/*.inc) tools/songc.py tools/build.py
 
-all: build/carols.bin
+all: $(VOLUMES:%=build/two-voices-%.bin)
 
-src/music.inc: songs/carols.txt tools/carolc.py
-	@mkdir -p build
-	$(PYTHON) tools/carolc.py songs/carols.txt -o src/music.inc -r build/tuning.md
+build/two-voices-%.bin: songs/%.txt $(SOURCES)
+	$(PYTHON) tools/build.py $*
+	cp build/$*/report.md build/two-voices-$*.md
 
-build/carols.bin: src/carols.asm src/music.inc
-	@mkdir -p build
-	@if command -v $(DASM) >/dev/null 2>&1; then \
-		$(DASM) src/carols.asm -Isrc -f3 -obuild/carols.bin -lbuild/carols.lst -sbuild/carols.sym; \
-	else \
-		echo "dasm not found, using tools/asm2600.py"; \
-		$(PYTHON) tools/asm2600.py src/carols.asm -o build/carols.bin -l build/carols.lst; \
-	fi
-
-test: build/carols.bin
-	$(PYTHON) tools/test_rom.py build/carols.bin --out build
+test: all
+	@for v in $(VOLUMES); do $(PYTHON) tools/test_rom.py $$v || exit 1; done
 
 preview: test
-	cd build && for f in *.wav; do \
-		ffmpeg -loglevel error -y -i $$f -af "highpass=f=30,lowpass=f=12000" -ar 44100 -b:a 160k $${f%.wav}.mp3; \
+	@for v in $(VOLUMES); do \
+		mkdir -p preview/$$v; \
+		for f in build/$$v/audio/*.wav; do \
+			n=$$(basename $${f%.wav}); \
+			ffmpeg -loglevel error -y -i $$f -af "highpass=f=30,lowpass=f=12000" -ar 44100 -b:a 160k preview/$$v/$$n.mp3; \
+		done; \
+		cp build/$$v/screens/*.png preview/$$v/; \
 	done
 
-stella: build/carols.bin
-	stella build/carols.bin
+stella: build/two-voices-$(VOL).bin
+	stella build/two-voices-$(VOL).bin
 
-clean:
-	rm -f build/*.bin build/*.lst build/*.sym build/*.wav build/*.mp3 build/*.png
-
-.PHONY: all test preview stella clean
+.PHONY: all test preview stella

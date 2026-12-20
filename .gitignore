@@ -1,6 +1,7 @@
 ._*
 .DS_Store
 journal-raw/
+build/*/
 build/*.wav
 build/*.png
 build/*.sym

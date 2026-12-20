@@ -2,8 +2,8 @@
 """asm2600: a small two-pass 6502 assembler for the dasm subset this project uses.
 
 It exists so the ROM can be built and tested where dasm is not installed.
-The source stays plain dasm syntax; `dasm src/carols.asm -f3 -obuild/carols.bin`
-should give an identical image.
+The source stays plain dasm syntax, and each 4K bank assembles the same with
+either (apart from unused bytes).
 
 Supported: labels in column 0, NAME = expr, processor, seg, seg.u, org,
 ds, .byte / dc.b, .word / dc.w, align, include, all official opcodes
@@ -11,7 +11,7 @@ ds, .byte / dc.b, .word / dc.w, align, include, all official opcodes
 expressions with + - * / & | ^ << >> and unary < > -, [ ] grouping,
 $hex, %binary and decimal numbers.
 
-Usage: python3 tools/asm2600.py src/carols.asm -o build/carols.bin [-l build/carols.lst]
+Usage: python3 tools/asm2600.py bank.asm -o bank.bin [-l bank.lst] [-s bank.sym] [-I folder]
 """
 import argparse
 import os
@@ -125,6 +125,19 @@ def split_args(s):
     return [a.strip() for a in out]
 
 
+INCLUDE_DIRS = []
+
+
+def find_include(name, base):
+    # As dasm: the current folder first, then each -I folder in order, then
+    # (as a last resort) the including file's own folder.
+    for d in [os.getcwd()] + INCLUDE_DIRS + [base]:
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            return p
+    raise AsmError(f"include file not found: {name}")
+
+
 def read_source(path, seen=None):
     seen = seen or set()
     base = os.path.dirname(path)
@@ -133,7 +146,7 @@ def read_source(path, seen=None):
         code = raw.split(";", 1)[0].rstrip()
         m = re.match(r"^\s+include\s+\"([^\"]+)\"", code, re.I)
         if m:
-            inc = os.path.join(base, m.group(1))
+            inc = find_include(m.group(1), base)
             if inc in seen:
                 raise AsmError(f"recursive include {inc}")
             lines += read_source(inc, seen | {inc})
@@ -300,8 +313,15 @@ def main():
     ap.add_argument("source")
     ap.add_argument("-o", "--out", required=True)
     ap.add_argument("-l", "--listing")
+    ap.add_argument("-s", "--symbols", help="write NAME ADDR lines, like dasm's -s")
+    ap.add_argument("-I", dest="include", action="append", default=[], help="include folder")
     args = ap.parse_args()
+    INCLUDE_DIRS.extend(args.include)
     mem, symbols = assemble(args.source, args.listing)
+    if args.symbols:
+        with open(args.symbols, "w") as fh:
+            for k in sorted(symbols):
+                fh.write(f"{k:<24} {symbols[k] & 0xFFFF:04X}\n")
     rom = bytearray(4096)
     for addr, b in mem.items():
         if addr < 0xF000:

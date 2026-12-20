@@ -1,0 +1,331 @@
+# Two Voices: Christmas
+#
+# Every tune and every set of words here is in the public domain, except
+# Deck the Den, whose words are RetroVerse Studios' own (CC BY-NC-SA 4.0).
+# Each song says where it comes from on its source: line.
+#
+# tools/songc.py transposes and detunes each song to fit the TIA's coarse
+# pitch table, so write them in whatever key is convenient.
+#
+# Volume settings (before the first song):
+#   volume:   the name on the title screen
+#   picture:  20 characters a row, . or #, then a colour. The playfield
+#             mirrors each row, so the right-hand character is the centre.
+#             The colour "lights" makes the row change colour with the tune.
+#   sky, ball, words, next, ...: colours, by name or as $hex
+#
+# Song settings:
+#   title:    up to three lines for the menu, split with /
+#   source:   where the tune and the words come from
+#   tune:     use another song's melody, chords, time and tempo
+#   time, tempo, melody, chords: as version 1 (see SPECIFICATION.md)
+#   words:    the first verse; verse: each verse after it
+#
+# Note tokens:  <pitch><octave><duration>   e.g. G4q  F#4e.  Bb3h
+#   durations:  w=whole h=half q=quarter e=eighth s=sixteenth, "." = dotted
+#   rest:       R<duration>                  e.g. Rq  Rh.
+# Bars are separated by "|" and are checked against the time signature
+# (the first bar may be a pickup, the last may be short).
+#
+# chords: one entry per bar, separated by "|".
+#   One chord per bar, or several split evenly, or Name:beats to set lengths.
+#   "-" is a rest bar (used under a pickup).
+#   Only the root is used for the bass line, so C, Cm, C7 all give C.
+#
+# tempo: frames per quarter note at 60 Hz (NTSC).
+#
+# Words: one syllable for each melody note, in order; rests take none.
+#   -   joins the syllables of one word:  Dash-ing
+#   _   holds the syllable before over one more note
+#   /   ends a line on the screen (a line is at most 48 pixels, about
+#       11 letters; the compiler says if one is too long)
+#   |   marks a bar line. Optional, but if a verse has any it must mark
+#       every bar, and then the compiler checks the syllables bar by bar.
+
+volume: CHRISTMAS
+sky: $80
+ball: $1E
+words: $0E
+next: $06
+dim: $86
+
+picture:
+  ...................# yellow
+  ..................## yellow
+  ...................# yellow
+  ...................# green
+  ..................## lights
+  .................### green
+  ................#### lights
+  .................### green
+  ...............##### lights
+  ..............###### green
+  .............####### lights
+  ...............##### green
+  .............####### lights
+  ...........######### green
+  ..........########## lights
+  .........########### green
+  ........############ lights
+  ..................## brown
+  ..................## brown
+  #################### snow
+
+song: Jingle Bells
+title: JINGLE / BELLS
+source: James Lord Pierpont, "One Horse Open Sleigh", 1857; words of the
+  first verse and chorus as commonly sung since the 1859 edition. Public domain.
+time: 4/4
+tempo: 20
+melody:
+  G4q E4q D4q C4q | G3h. G3e G3e | G4q E4q D4q C4q | A3w |
+  A3q F4q E4q D4q | B3w | G4q G4q F4q D4q | E4w |
+  G4q E4q D4q C4q | G3w | G4q E4q D4q C4q | A3h. A3q |
+  A3q F4q E4q D4q | G4q G4q G4q G4q | A4q G4q F4q D4q | C4h Rh |
+  E4q E4q E4h | E4q E4q E4h | E4q G4q C4q. D4e | E4w |
+  F4q F4q F4q. F4e | F4q E4q E4q E4e E4e | E4q D4q D4q E4q | D4h G4h |
+  E4q E4q E4h | E4q E4q E4h | E4q G4q C4q. D4e | E4w |
+  F4q F4q F4q. F4e | F4q E4q E4q E4e E4e | G4q G4q F4q D4q | C4w
+chords:
+  C | C | C | F | Dm | G | G7 | C |
+  C | C | C | F | Dm | G | G7 | C |
+  C | C | C | C | F | C | D7 | G |
+  C | C | C | C | F | C | G7 | C
+words:
+  Dash-ing / through the / | snow, in a / | one horse / o-pen | sleigh. / |
+  O'er the / fields we | go / | laugh-ing all / the | way. / |
+  Bells on / bob-tail | ring / | mak-ing / spir-its | bright / What |
+  fun it is / to | ride and / sing a / | sleigh-ing / song to-|night! / |
+  Jin-gle bells / | jin-gle bells / | jin-gle all / the | way! / |
+  Oh, what fun / it | is to ride / in a | one / horse o-pen / | sleigh, hey! / |
+  Jin-gle bells / | jin-gle bells / | jin-gle all / the | way! / |
+  Oh, what fun / it | is to ride / in a | one / horse o-pen / | sleigh!
+end
+
+song: We Wish You a Merry Christmas
+title: WE WISH YOU / A MERRY / CHRISTMAS
+source: Traditional English, West Country; first printed in the late
+  nineteenth century. Tune and words public domain.
+time: 3/4
+tempo: 24
+melody:
+  D4q |
+  G4q G4e A4e G4e F#4e | E4q E4q E4q | A4q A4e B4e A4e G4e | F#4q D4q D4q |
+  B4q B4e C5e B4e A4e | G4q E4q D4e D4e | E4q A4q F#4q | G4h D4q |
+  G4q G4q G4q | F#4h F#4q | G4q F#4q E4q | D4h A4q |
+  B4q A4q G4q | D5q D4q D4e D4e | E4q A4q F#4q | G4h.
+chords:
+  - |
+  G | C | A7 | D | B7 | Em | C:1 D7:2 | G |
+  G | D | A7 | D | G | D | C:1 D7:2 | G
+words:
+  We | wish you / a mer-ry / | Christ-mas / we | wish you / a mer-ry / |
+  Christ-mas / we | wish you / a mer-ry / | Christ-mas / and a |
+  hap-py / new | year. /
+  Good | tid-ings / we | bring to / | you and / your | kin. Good / |
+  tid-ings for / | Christ-mas / and a | hap-py / new | year.
+verse:
+  Oh, | bring us / some fig-gy / | pud-ding / oh | bring us / some fig-gy / |
+  pud-ding / oh | bring us / some fig-gy / | pud-ding / and a |
+  cup of / good | cheer. /
+  Good | tid-ings / we | bring to / | you and / your | kin. Good / |
+  tid-ings for / | Christ-mas / and a | hap-py / new | year.
+end
+
+song: Deck the Halls
+title: DECK THE / HALLS
+source: Traditional Welsh tune "Nos Galan"; English words by Thomas
+  Oliphant, 1862, as commonly sung. Public domain.
+time: 4/4
+tempo: 20
+melody:
+  C5q. Bb4e A4q G4q | F4q G4q A4q F4q | G4e A4e Bb4e G4e A4q. G4e | F4q E4q F4h |
+  C5q. Bb4e A4q G4q | F4q G4q A4q F4q | G4e A4e Bb4e G4e A4q. G4e | F4q E4q F4h |
+  G4q. A4e Bb4q G4q | A4q. Bb4e C5q G4q | A4e B4e C5q D5e E5e F5q | E5q D5q C5h |
+  C5q. Bb4e A4q G4q | F4q G4q A4q F4q | D5e D5e D5e D5e C5q. Bb4e | A4q G4q F4h
+chords:
+  F | F | C | C F |
+  F | F | C | C F |
+  C | F C | Am G7 | C |
+  F | F | Bb C | F
+words:
+  Deck the / halls / with | boughs / of hol-ly / |
+  fa la la la la / la | la la la. / |
+  'Tis the / sea-son / | to be jol-ly / |
+  fa la la la la / la | la la la. / |
+  Don we now / our | gay / ap-par-el / |
+  fa la la / la la la / | la la la. / |
+  Troll the / an-cient / | Yule-tide / car-ol / |
+  fa la la la la / la | la la la.
+verse:
+  See the / blaz-ing | Yule / be-fore us / |
+  fa la la la la / la | la la la. / |
+  Strike the / harp and | join / the cho-rus / |
+  fa la la la la / la | la la la. / |
+  Fol-low me in / | mer-ry / mea-sure / |
+  fa la la / la la la / | la la la. / |
+  While I tell / of | Yule-tide / trea-sure / |
+  fa la la la la / la | la la la.
+verse:
+  Fast a-way / the | old year / pass-es / |
+  fa la la la la / la | la la la. / |
+  Hail the new, / ye | lads and / lass-es / |
+  fa la la la la / la | la la la. / |
+  Sing we / joy-ous, / | all to-geth-er / |
+  fa la la / la la la / | la la la. / |
+  Heed-less / of the | wind / and weath-er / |
+  fa la la la la / la | la la la.
+end
+
+song: Good King Wenceslas
+title: GOOD KING / WENCESLAS
+source: Tune "Tempus adest floridum" from Piae Cantiones, 1582; words by
+  John Mason Neale, 1853. Public domain.
+time: 4/4
+tempo: 24
+melody:
+  G4q G4q G4q A4q | G4q G4q D4h | E4q D4q E4q F#4q | G4h G4h |
+  G4q G4q G4q A4q | G4q G4q D4h | E4q D4q E4q F#4q | G4h G4h |
+  D5q C5q B4q A4q | B4q A4q G4h | E4q D4q E4q F#4q | G4h G4h |
+  D4q D4q E4q F#4q | G4q G4q A4h | D5q C5q B4q A4q | G4h C5h | G4w
+chords:
+  G | G D | C D | G |
+  G | G D | C D | G |
+  G D | G | C D | G |
+  D | G D | G D | G C | G
+words:
+  Good King / Wen-ces-|las / looked out / | on the Feast / of | Ste-phen. / |
+  When the / snow lay / | round a-bout / | deep and / crisp and / | e-ven. / |
+  Bright-ly / shone the / | moon that / night / | though the / frost was / | cru-el / |
+  when a / poor man / | came in / sight / | gath-'ring / win-ter / | fu-_-|el.
+verse:
+  Hith-er, / page, and / | stand by me / | if thou / know'st it / | tell-ing. / |
+  Yon-der / peas-ant / | who is he? / | Where and / what his / | dwell-ing? / |
+  Sire, he / lives a / | good league / hence / | un-der-neath / the | moun-tain / |
+  right a-gainst / the | for-est / fence / | by Saint / Ag-nes' / | foun-_-|tain.
+end
+
+song: Silent Night
+title: SILENT / NIGHT
+source: Franz Xaver Gruber, 1818; English words translated by John
+  Freeman Young, 1859. Public domain.
+time: 6/8
+tempo: 32
+melody:
+  G4q. A4e G4q | E4h. | G4q. A4e G4q | E4h. |
+  D5h D5q | B4h. | C5h C5q | G4h. |
+  A4h A4q | C5q. B4e A4q | G4q. A4e G4q | E4h. |
+  A4h A4q | C5q. B4e A4q | G4q. A4e G4q | E4h. |
+  D5h D5q | F5q. D5e B4q | C5h. | E5h. |
+  C5q. G4e E4q | G4q. F4e D4q | C4h. | C4h.
+chords:
+  C | C | C | C |
+  G | G | C | C |
+  F | F | C | C |
+  F | F | C | C |
+  G | G7 | C | C |
+  C | G7 | C | C
+words:
+  Si-_-lent | night / | ho-_-ly | night. / | All is | calm / | all is | bright. / |
+  Round yon / | vir-gin / moth-|er _ and / | child / |
+  ho-ly | in-fant / so | ten-der / and | mild. / |
+  Sleep in / | heav-en-ly / | peace | _ / | sleep in / heav-|en-_-ly / | peace. | _
+verse:
+  Si-_-lent | night / | ho-_-ly | night. / | Shep-herds / | quake / | at the | sight. / |
+  Glo-ries / | stream from / heav-|en _ a-|far / |
+  heav'n-ly / | hosts sing / Al-|le-_-lu-|ia. / |
+  Christ the / | Sav-iour is / | born! | _ / | Christ the / Sav-|iour _ is / | born! | _
+verse:
+  Si-_-lent | night / | ho-_-ly | night. / | Son of | God / | love's pure / | light. / |
+  Ra-diant / | beams from / thy | ho-_-ly / | face / |
+  with the / | dawn of / re-|deem-_-ing / | grace. / |
+  Je-sus / | Lord, at / thy | birth | _ / | Je-sus / Lord | at _ thy / | birth. | _
+end
+
+song: Hark! The Herald Angels Sing
+title: HARK! THE / HERALD / ANGELS SING
+source: Tune by Felix Mendelssohn, 1840, arranged by William H. Cummings,
+  1855; words by Charles Wesley, 1739, altered by George Whitefield, 1753.
+  Public domain.
+time: 4/4
+tempo: 24
+melody:
+  D4q G4q G4q. F#4e | G4q B4q B4q A4q | D5q D5q D5q. C5e | B4q A4q B4h |
+  D4q G4q G4q. F#4e | G4q B4q B4q A4q | D4q A4q A4q. F#4e | F#4q E4q D4h |
+  D5q D5q D5q G4q | C5q B4q B4q A4q | D5q D5q D5q G4q | C5q B4q B4q A4q |
+  E5q E5q E5q. D5e | C5q B4q C5h | A4q B4e C5e D5q. G4e | G4q A4q B4h |
+  E5q E5q E5q. D5e | C5q B4q C5h | A4q B4e C5e D5q. G4e | G4q A4q G4h
+chords:
+  G | G D | G C | D G |
+  G | G D | D | A7 D |
+  G Em | C D | G Em | C D |
+  C | C | Am D | G |
+  C | C | Am D | D7 G
+words:
+  Hark! the / her-ald / | an-gels sing _ / |
+  glo-ry to / the | new-born / King. / |
+  Peace on / earth and / | mer-cy mild _ / |
+  God and / sin-ners / | rec-on-ciled! / |
+  Joy-ful, all / ye | na-tions / rise _ / |
+  join the / tri-umph / | of the skies _ / |
+  with / th'an-gel-ic / | host / pro-claim / |
+  Christ is _ / born in / | Beth-le-hem! / |
+  Hark! the / her-ald / | an-gels sing / |
+  glo-ry _ to / the | new-born / King.
+verse:
+  Christ, by / high-est / | heav'n a-dored _ / |
+  Christ the / ev-er-|last-ing / Lord! / |
+  Late in time / be-|hold Him / come _ / |
+  off-spring / of the / | Vir-gin's / womb. / |
+  Veiled in / flesh the / | God-head / see _ / |
+  hail / th'in-car-nate / | De-i-ty _ / |
+  pleased as / man with / | man to dwell / |
+  Je-sus, _ our / Em-|man-u-el. / |
+  Hark! the / her-ald / | an-gels sing / |
+  glo-ry _ to / the | new-born / King.
+verse:
+  Hail the / heav'n-born / | Prince of / Peace! _ / |
+  Hail the / Sun of / | Right-eous- / ness! / |
+  Light and / life to / | all He / brings _ / |
+  ris'n with / heal-ing / | in His wings. / |
+  Mild He / lays His / | glo-ry by _ / |
+  born that / man no / | more may / die _ / |
+  born to / raise the / | sons of / earth / |
+  born to _ / give them / | sec-ond / birth. / |
+  Hark! the / her-ald / | an-gels sing / |
+  glo-ry _ to / the | new-born / King.
+end
+
+song: Deck the Den
+title: DECK THE / DEN
+source: Words by RetroVerse Studios, 2026, CC BY-NC-SA 4.0, written for
+  Third Voice. Tune: Deck the Halls (traditional Welsh, public domain).
+tune: Deck the Halls
+words:
+  Deck the den / with | joy-stick / ca-bles / |
+  fa la la la la / la | la la la. / |
+  Clear the / pres-ents | off / the ta-bles / |
+  fa la la la la / la | la la la. / |
+  Pull the / pad-dles | from / the pack-ing / |
+  fa la la / la la la / | la la la. / |
+  Plug the / car-tridge | in, / no slack-ing / |
+  fa la la la la / la | la la la.
+verse:
+  See the tanks / be-|fore us / blaz-ing / |
+  fa la la la la / la | la la la. / |
+  Flick the / switch-es / | start the / play-ing / |
+  fa la la la la / la | la la la. / |
+  Fol-low me / a-|cross the / field now / |
+  fa la la / la la la / | la la la. / |
+  Not a sin-gle / | tank will / yield now / |
+  fa la la la la / la | la la la.
+verse:
+  Fast a-way / the | old year / pass-es / |
+  fa la la la la / la | la la la. / |
+  Hand the / stick to / | lads and / lass-es / |
+  fa la la la la / la | la la la. / |
+  Sing we / joy-ous, / | all to-geth-er / |
+  fa la la / la la la / | la la la. / |
+  Heed-less / of the | wind / and weath-er / |
+  fa la la la la / la | la la la.
+end

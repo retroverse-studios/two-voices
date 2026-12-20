@@ -1,13 +1,22 @@
 #!/usr/bin/env python3
-"""Test the cartridge in vcsemu and render previews.
+"""Test a Two Voices cartridge in two emulators and render previews.
 
-  python3 tools/test_rom.py build/carols.bin --out build
+  python3 tools/test_rom.py christmas
 
-Checks: 262 lines every frame, 192 visible lines, playfield/colour writes in
-HBLANK, songs play in order and loop, controls work. Writes a screenshot,
-a WAV of the whole cartridge and one WAV per carol.
+Reads build/two-voices-<volume>.bin and what the build wrote beside it
+(build/<volume>/meta.json and symbols.json). Two emulators run it:
+
+  vcsemu       this project's emulation (tools/vcsemu.py), which can read
+               the cartridge's RAM, render frames and record the sound;
+  6502.ts      the emulator inside the studio's 2600 checker, independent of
+               vcsemu: the checker itself (check.mjs) for timing and
+               screenshots of each screen, and tools/check6502.mjs where the
+               console's switches or RAM are needed.
+
+Writes build/<volume>/screens/*.png and build/<volume>/audio/*.wav.
 """
 import argparse
+import json
 import os
 import re
 import shutil
@@ -15,31 +24,34 @@ import subprocess
 import sys
 import tempfile
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
 import vcsemu  # noqa: E402
+import songc  # noqa: E402
 
-SONG = 0x00          # RAM offsets (see carols.asm Variables)
-PTRLO = 0x01
+CHECKER = os.path.expanduser("~/.claude/skills/atari-2600/scripts/check.mjs")
+HARNESS = os.path.join(HERE, "check6502.mjs")
+
+# joystick (SWCHA), fire (INPT4), console switches (SWCHB)
+CENTRE, RIGHT, LEFT, DOWN, UP = 0xFF, 0x7F, 0xBF, 0xDF, 0xEF
+DIFF_A, DIFF_B = 0x4B, 0x0B          # left difficulty A (pro) or B (amateur)
 
 
 def check(cond, msg):
-    print(("PASS " if cond else "FAIL ") + msg)
+    print(("PASS " if cond else "FAIL ") + msg, flush=True)
     if not cond:
         check.failed = True
+    return cond
 
 
 check.failed = False
 
 
-CHECKER = os.path.expanduser("~/.claude/skills/atari-2600/scripts/check.mjs")
-
-
 def riot_timer_check():
     """The 6532 timer drops its first count on the cycle after the write.
-
     Version 1's emulation dropped it one interval late, so it measured 262
-    lines a frame where the hardware (and the studio's checker) gave 260.
-    """
+    lines a frame where the hardware (and the studio's checker) gave 260."""
     v = vcsemu.VCS(bytes(4096))
     v.timer = (1000, 10, 64)
     reads = {}
@@ -47,125 +59,527 @@ def riot_timer_check():
         v.cyc = 1000 + t
         reads[t] = v.intim()
     want = {1: 9, 64: 9, 65: 8, 1 + 64 * 9: 0, 64 * 10: 0, 1 + 64 * 10: 0xFF, 2 + 64 * 10: 0xFE}
-    check(reads == want, f"RIOT timer counts as the hardware does ({reads})")
+    check(reads == want, "vcsemu: the RIOT timer counts as the hardware does")
 
 
-def independent_check(rom_path, args, label):
-    """Run the studio's 2600 checker (6502.ts, independent of vcsemu)."""
-    if not (shutil.which("node") and os.path.exists(CHECKER)):
-        print(f"SKIP {label}: node or the studio checker is not installed")
+class Cart:
+    """One run of the cartridge in vcsemu, with inputs set frame by frame."""
+
+    def __init__(self, ctx, swchb=DIFF_A, bank=0):
+        self.ctx = ctx
+        self.vcs = vcsemu.VCS(ctx.rom, bank)
+        self.script = {}
+        self.swchb = swchb
+        self.vcs.inputs = lambda f: self.script.get(f, (CENTRE, 0x80, self.swchb))
+        self.screens = []          # screen at the end of each frame
+        self.bad = []              # (frame, lines, visible) that were not 262 / 192
+        self.hooks = []
+
+    def ram(self, name, off=0):
+        return self.vcs.ram[self.ctx.sym[name] + off - 0x80]
+
+    def frame(self):
+        return len(self.vcs.frames)
+
+    def press(self, at, swcha=CENTRE, fire=False, swchb=None, n=2):
+        for f in range(at, at + n):
+            self.script[f] = (swcha, 0x00 if fire else 0x80, self.swchb if swchb is None else swchb)
+
+    def _on_frame(self, v, i):
+        fr = v.frames[i]
+        self.screens.append(self.ram("SCREEN"))
+        if i >= 2:
+            n = vcsemu.frame_lines(fr)
+            spans = vcsemu.visible_range(fr)
+            vis = spans[0][1] - spans[0][0] if len(spans) == 1 else None
+            if n != 262 or vis != 192:
+                self.bad.append((i, n, vis, self.screens[-1]))
+        for h in self.hooks:
+            h(self, i)
+
+    def run(self, n):
+        self.vcs.run_frames(n, self._on_frame)
+
+    def run_until(self, cond, limit):
+        for _ in range(limit):
+            self.run(1)
+            if cond(self):
+                return True
+        return False
+
+    def tap(self, swcha=CENTRE, fire=False, swchb=None, wait=8):
+        """Press for 2 frames from the next frame, then run `wait` frames."""
+        self.press(self.frame() + 1, swcha, fire, swchb)
+        self.run(2 + wait)
+
+
+class Ctx:
+    def __init__(self, volume):
+        self.volume = volume
+        self.rom_path = os.path.join(ROOT, "build", f"two-voices-{volume}.bin")
+        self.rom = open(self.rom_path, "rb").read()
+        work = os.path.join(ROOT, "build", volume)
+        self.work = work
+        self.meta = json.load(open(os.path.join(work, "meta.json")))
+        syms = json.load(open(os.path.join(work, "symbols.json")))
+        self.sym = syms["logic"]
+        self.layout = syms["layout"]
+        self.screens_dir = os.path.join(work, "screens")
+        self.audio_dir = os.path.join(work, "audio")
+        os.makedirs(self.screens_dir, exist_ok=True)
+        os.makedirs(self.audio_dir, exist_ok=True)
+        self.nsongs = len(self.meta["songs"])
+        so = self.layout["shared_org"]
+        self.digit_of = {(so + 5 * k) & 0xFF: ch for k, ch in enumerate(songc.WIDE_ORDER)}
+        self.timing = {}            # screen name -> [vcsemu frames, 6502.ts frames, bad]
+
+    def c(self, name):
+        return self.sym[name]
+
+
+SCREEN_NAMES = ["title", "menu", "sing", "play", "result"]
+
+
+def tally(ctx, cart, label):
+    """Record vcsemu's line counts by screen."""
+    for i, s in enumerate(cart.screens[2:], 2):
+        name = SCREEN_NAMES[s] if s < len(SCREEN_NAMES) else str(s)
+        t = ctx.timing.setdefault(name, [0, 0, 0, 0])
+        t[0] += 1
+    for i, n, vis, s in cart.bad:
+        t = ctx.timing.setdefault(SCREEN_NAMES[s], [0, 0, 0, 0])
+        t[2] += 1
+    check(not cart.bad, f"vcsemu, {label}: every frame 262 lines with 192 visible "
+          f"({len(cart.screens)} frames; wrong: {cart.bad[:3]})")
+
+
+def to_menu(ctx, swchb=DIFF_A):
+    cart = Cart(ctx, swchb)
+    cart.run(40)
+    cart.tap(fire=True, wait=6)
+    return cart
+
+
+def choose(cart, song, mode):
+    """From the menu: move down to the song, set the mode."""
+    for _ in range(song):
+        cart.tap(DOWN, wait=4)
+    cart.tap(RIGHT if mode else LEFT, wait=4)
+
+
+# ---------------------------------------------------------------------- menu
+
+def test_menu(ctx):
+    n = ctx.nsongs
+    cart = Cart(ctx)
+    cart.run(30)
+    check(cart.ram("SCREEN") == ctx.c("SC_TITLE"), "title screen at power-on")
+    audible = sum(1 for fr in cart.vcs.frames[2:] for w in fr["writes"] if w[1] == 0x19 and w[2])
+    check(audible > 0, "the title plays a tune")
+    cart.tap(fire=True)
+    check(cart.ram("SCREEN") == ctx.c("SC_MENU") and cart.ram("SONG") == 0 and cart.ram("MODE") == 0,
+          "fire on the title goes to the menu: song 1, SING")
+    steps = []
+    for swcha, want_song, want_mode, label in (
+            (DOWN, 1, 0, "down: next song"), (DOWN, 2 % n, 0, "down again"),
+            (UP, 1, 0, "up: previous song"), (UP, 0, 0, "up again"), (UP, n - 1, 0, "up from song 1 wraps to the last"),
+            (DOWN, 0, 0, "down from the last wraps to song 1"),
+            (RIGHT, 0, 1, "right: PLAY"), (LEFT, 0, 0, "left: SING")):
+        cart.tap(swcha)
+        steps.append(check(cart.ram("SONG") == want_song and cart.ram("MODE") == want_mode,
+                           f"menu, {label} (song {cart.ram('SONG') + 1}, mode {cart.ram('MODE')})"))
+    cart.tap(swchb=DIFF_A & ~2)       # Select
+    check(cart.ram("SONG") == 1 % n and cart.ram("SCREEN") == ctx.c("SC_MENU"),
+          "Game Select moves to the next song")
+    # menu shows the song's number and title
+    ok = all(cart.ram("SLOTB", k) == ctx.meta["songs"][1 % n]["title_desc"][k - 1][0] and
+             cart.ram("SLOTL", k) == ctx.meta["songs"][1 % n]["title_desc"][k - 1][1] for k in (1, 2, 3))
+    check(ok, "the menu shows the chosen song's title")
+    cart.tap(UP)
+    cart.tap(fire=True)
+    check(cart.ram("SCREEN") == ctx.c("SC_SING"), "fire on the menu starts SING")
+    v0 = ctx.meta["songs"][0]["verses"][0]
+    ok = all(cart.ram("SLOTB", k) == v0["line_desc"][k][0] and cart.ram("SLOTL", k) == v0["line_desc"][k][1]
+             and cart.ram("SLOTH", k) == v0["line_desc"][k][2] for k in (0, 1))
+    check(ok, "SING starts with the first two lines of words")
+    cart.run(200)
+    cart.tap(swchb=DIFF_A & ~1)       # Reset
+    check(cart.ram("SCREEN") == ctx.c("SC_MENU") and cart.ram("SONG") == 0,
+          "Game Reset in SING returns to the menu, same song")
+    cart.tap(RIGHT)
+    cart.tap(fire=True)
+    check(cart.ram("SCREEN") == ctx.c("SC_PLAY"), "fire with PLAY chosen starts PLAY")
+    cart.run(150)
+    cart.tap(swchb=DIFF_A & ~1)
+    check(cart.ram("SCREEN") == ctx.c("SC_MENU"), "Game Reset in PLAY returns to the menu")
+    tally(ctx, cart, "title, menu, SING and PLAY with the controls")
+
+
+# ---------------------------------------------------------------------- sing
+
+def text_at(rows, y, x0, bitmap, bg):
+    """Does the 48x5 bitmap (rows doubled) sit at (x0, y) of the frame?"""
+    for r in range(5):
+        for dy in (0, 1):
+            line = rows[y + 2 * r + dy]
+            for x in range(48):
+                if (line[x0 + x] != bg) != bool(bitmap[r][x]):
+                    return False
+    return True
+
+
+def find_all_text(rows, bitmap, bg, xs=range(50, 67)):
+    return [(x0, y) for y in range(len(rows) - 10) for x0 in xs if text_at(rows, y, x0, bitmap, bg)]
+
+
+def find_text(rows, bitmap, bg, xs=range(50, 67)):
+    for y in range(len(rows) - 10):
+        for x0 in xs:
+            if text_at(rows, y, x0, bitmap, bg):
+                return x0, y
+    return None
+
+
+def find_ball(rows, colour, y0, y1):
+    pts = [(x, y) for y in range(y0, y1) for x, c in enumerate(rows[y]) if c == colour]
+    if not pts:
         return None
+    xs = sorted({p[0] for p in pts})
+    ys = sorted({p[1] for p in pts})
+    return xs[0], xs[-1] - xs[0] + 1, ys[0], ys[-1] - ys[0] + 1
+
+
+def sing_song(ctx, k, pixel_checks=3):
+    """SING song k all the way through. Checks the ball at every note."""
+    meta = ctx.meta["songs"][k]
+    cart = to_menu(ctx)
+    choose(cart, k, 0)
+    start = cart.frame() + 1
+    cart.press(start, fire=True)
+    state = {"verse": None, "base": None, "prev": None, "notes": 0, "bad": [], "shots": [],
+             "counts": []}
+    rest = ctx.c("BANDH") - ctx.c("BALLH")
+
+    def hook(c, i):
+        if c.ram("SCREEN") != ctx.c("SC_SING"):
+            return
+        ptr = c.ram("LYRL") | c.ram("LYRH") << 8
+        vi = c.ram("VERSE")
+        if vi != state["verse"]:
+            state["verse"] = vi
+            state["base"] = ptr
+            state["counts"].append(0)
+        n = ptr - state["base"]
+        if n != state["prev"] and n > 0:
+            note = n - 1
+            v = meta["verses"][vi]
+            if note < len(v["x"]):
+                state["notes"] += 1
+                state["counts"][-1] += 1
+                line = v["line"][note]
+                want = (ctx.c("BALLX0") + v["x"][note], rest, line & 1)
+                got = (c.ram("BALLPOS"), c.ram("BALLLINE"), c.ram("BALLSLOT"))
+                s = line & 1
+                shown = [c.ram("SLOTB", s), c.ram("SLOTL", s), c.ram("SLOTH", s)]
+                if got != want or shown != v["line_desc"][line]:
+                    state["bad"].append((vi, note, want, got, shown, v["line_desc"][line]))
+                if len(state["shots"]) < pixel_checks and (note in (2, 3) or v["hold"][note]):
+                    if not state["shots"] or state["shots"][-1][0] < i - 30:
+                        state["shots"].append((i, vi, note))
+        state["prev"] = n
+
+    cart.hooks.append(hook)
+    cart.run(3)
+    ok = cart.run_until(lambda c: c.ram("SCREEN") == ctx.c("SC_MENU"), 60 * 60 * 6)
+    end = cart.frame()
+    nv = len(meta["verses"])
+    check(ok and state["counts"] == [len(v["x"]) for v in meta["verses"]],
+          f"SING {meta['title']}: {nv} verse{'s' if nv > 1 else ''}, every note reached "
+          f"({state['counts']}), then back to the menu")
+    check(cart.ram("SONG") == (k + 1) % ctx.nsongs, f"SING {meta['title']}: the menu has the next song chosen")
+    check(not state["bad"], f"SING {meta['title']}: the ball lands on each syllable's centre as its note "
+          f"starts, over the right line ({state['notes']} notes; wrong: {state['bad'][:2]})")
+    # pixels: the words and the ball where they should be, in vcsemu's picture
+    bg = None
+    for i, vi, note in state["shots"]:
+        rows, _ = vcsemu.render_rows(cart.vcs.frames, i)
+        bg = rows[-1][0]
+        v = meta["verses"][vi]
+        line = v["line"][note]
+        bitmap, _ = songc.render_line(v["lines"][line], "")
+        found = find_all_text(rows, bitmap, bg)
+        if not check(bool(found), f"SING {meta['title']}, verse {vi + 1} note {note + 1}: "
+                     f"'{v['lines'][line]}' is drawn"):
+            continue
+        x0, y = found[line & 1] if len(found) > 1 else found[0]
+        ball = find_ball(rows, ctx.c("BALLCOL"), y - 17, y)
+        want = x0 + v["x"][note]
+        check(ball is not None and ball[1] == 4 and ball[0] + 2 == want,
+              f"SING {meta['title']}, verse {vi + 1} note {note + 1}: the ball's centre is over "
+              f"the syllable's centre (ball {ball}, syllable centre x {want})")
+    if k == 0 and state["shots"]:
+        vcsemu.render(cart.vcs.frames, state["shots"][0][0],
+                      os.path.join(ctx.screens_dir, "vcsemu-sing.png"))
+    # audio: the song as the cartridge plays it in SING
+    name = f"{k + 1:02d}-{slug(meta['title'])}.wav"
+    secs = vcsemu.synth(cart.vcs.frames[start:end], os.path.join(ctx.audio_dir, name))
+    print(f"     audio: {name}, {secs:.0f} s")
+    tally(ctx, cart, f"SING {meta['title']}")
+
+
+def slug(t):
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+
+
+# ---------------------------------------------------------------------- play
+
+def play_song(ctx, k, swchb, how, offset=0, only=None):
+    """PLAY song k. how: 'perfect' (fire on every note, joystick on its lane),
+    'centre' (fire on every note, joystick centred), 'none'."""
+    meta = ctx.meta["songs"][k]
+    cart = to_menu(ctx, swchb)
+    choose(cart, k, 1)
+    cart.tap(fire=True, wait=0)
+    p = None
+    for _ in range(5):
+        if cart.ram("SCREEN") == ctx.c("SC_PLAY"):
+            break
+        cart.run(1)
+    # The first PLAY frame is the one after GoPlay; the music's frame 0 is
+    # LEAD frames later.
+    first = cart.frame() - 1
+    while cart.vcs.frames and cart.screens[first - 1] == ctx.c("SC_PLAY"):
+        first -= 1
+    t0 = first + 1 + ctx.c("LEAD")
+    if how != "none":
+        for j, (s, lane) in enumerate(zip(meta["starts"], meta["lanes"])):
+            if only is not None and j not in only:
+                continue
+            f = t0 + s + offset
+            stick = (LEFT, CENTRE, RIGHT)[lane] if how == "perfect" else CENTRE
+            cart.script[f] = (stick, 0x00, swchb)
+            cart.script[f - 1] = (stick, 0x80, swchb)
+    audv = {0: [], 1: []}
+
+    def hook(c, i):
+        if c.ram("SCREEN") == ctx.c("SC_PLAY") and c.ram("COUNTIN") == 0:
+            for _, reg, v in c.vcs.frames[i]["writes"]:
+                if reg in (0x19, 0x1A):
+                    audv[reg - 0x19].append(v)
+    cart.hooks.append(hook)
+    ok = cart.run_until(lambda c: c.ram("SCREEN") == ctx.c("SC_RESULT"), 60 * 60 * 3)
+    hits, best = cart.ram("HITS"), cart.ram("BEST")
+    buf = [ctx.digit_of.get(cart.ram("WIDEBUF", j), "?") for j in range(24)]
+    shown = ["".join(buf[r * 6:r * 6 + 6]).strip() for r in range(4)]
+    return cart, ok, hits, best, shown, audv
+
+
+def test_play(ctx, k):
+    meta = ctx.meta["songs"][k]
+    total = meta["notes"]
+    title = meta["title"]
+    mids = sum(1 for lane in meta["lanes"] if lane == 1)
+    cart, ok, hits, best, shown, audv = play_song(ctx, k, DIFF_A, "perfect")
+    check(ok and hits == total and best == total and shown == [str(total), str(total), "100%", str(total)],
+          f"PLAY {title}, difficulty A: fire on every note in its lane scores {hits} of {total}, "
+          f"the result screen shows {shown}")
+    check(any(audv[0]), f"PLAY {title}: hit notes are heard")
+    cart.run(60)
+    check(cart.ram("SCREEN") == ctx.c("SC_RESULT"), f"PLAY {title}: the result stays until fire")
+    tally(ctx, cart, f"PLAY {title} (perfect) and the result")
+    shot = cart.frame() - 1
+    vcsemu.render(cart.vcs.frames, shot, os.path.join(ctx.screens_dir, "vcsemu-result.png"))
+
+    for off in (-4, 5):
+        cart, ok, hits, *_ = play_song(ctx, k, DIFF_A, "perfect", off)
+        check(hits == total, f"PLAY {title}: fire {abs(off)} frames {'early' if off < 0 else 'late'} "
+              f"still hits every note ({hits} of {total})")
+    alone = [j for j, s in enumerate(meta["starts"])
+             if all(not 0 < t - s <= 24 for t in meta["starts"])]
+    cart, ok, hits, *_ = play_song(ctx, k, DIFF_A, "perfect", 12, only=alone)
+    check(hits == 0, f"PLAY {title}: fire 12 frames late misses the note ({hits} hits from "
+          f"{len(alone)} presses, each late for a note with no other note just after it)")
+
+    cart, ok, hits, best, shown, audv = play_song(ctx, k, DIFF_A, "centre")
+    check(hits == mids, f"PLAY {title}, difficulty A: joystick centred hits only the middle "
+          f"lane's {mids} notes ({hits})")
+
+    cart, ok, hits, best, shown, audv = play_song(ctx, k, DIFF_B, "centre")
+    check(ok and hits == total and shown[2] == "100%",
+          f"PLAY {title}, difficulty B (one lane): fire alone on every note scores {shown[2]}")
+
+    cart, ok, hits, best, shown, audv = play_song(ctx, k, DIFF_A, "none")
+    check(ok and hits == 0 and shown[2] == "0%" and best == 0,
+          f"PLAY {title}: no input scores {shown[2]}, best streak {best}")
+    check(not any(audv[0]) and any(audv[1]),
+          f"PLAY {title}: with every note missed the melody is silent and the bass plays")
+    tally(ctx, cart, f"PLAY {title} (no input)")
+
+
+# ------------------------------------------------------------ the checker
+
+def run_checker(ctx, args, name, frames):
+    """The studio's checker, unchanged: timing, and a screenshot at the end."""
+    if not (shutil.which("node") and os.path.exists(CHECKER)):
+        print(f"SKIP independent checker ({name}): node or the checker is not installed")
+        return
     with tempfile.TemporaryDirectory() as tmp:
         rom = os.path.join(tmp, "rom.bin")
-        shutil.copy(rom_path, rom)
-        out = subprocess.run(["node", CHECKER, rom] + args, capture_output=True, text=True).stdout
-    m = re.search(r"TIMING OK: every frame was exactly 262 lines", out)
-    seen = re.search(r"TIMING.*", out)
-    check(bool(m), f"{label}: independent checker, {seen.group(0) if seen else out.strip()[:200]}")
-    return out
+        shutil.copy(ctx.rom_path, rom)
+        out = subprocess.run(["node", CHECKER, rom, "--frames", str(frames)] + args,
+                             capture_output=True, text=True).stdout
+        png = os.path.join(tmp, "rom.png")
+        if os.path.exists(png):
+            shutil.copy(png, os.path.join(ctx.screens_dir, f"{name}.png"))
+    m = re.search(r"TIMING.*", out)
+    ok = bool(re.search(r"TIMING OK: every frame was exactly 262 lines", out))
+    t = ctx.timing.setdefault(name, [0, 0, 0, 0])
+    t[1] += frames - 20
+    check(ok, f"checker, {name} screen ({frames} frames): {m.group(0) if m else out.strip()[:200]}")
 
+
+def run_harness(ctx, args, frames, peek=()):
+    if not (shutil.which("node") and os.path.exists(CHECKER)):
+        return None
+    out = subprocess.run(["node", HARNESS, ctx.rom_path, "--frames", str(frames),
+                          "--peek", ",".join(str(p) for p in peek) or "128", "--out", ctx.screens_dir] + args,
+                         capture_output=True, text=True)
+    if out.returncode:
+        print(out.stderr)
+        return None
+    return json.loads(out.stdout)
+
+
+def taps_to(ctx, song, mode):
+    """Checker taps: title -> menu -> song -> mode -> start. Returns (taps, frame started)."""
+    taps, f = ["fire@40-42"], 70
+    for _ in range(song):
+        taps.append(f"down@{f}-{f + 2}")
+        f += 12
+    if mode:
+        taps.append(f"right@{f}-{f + 2}")
+        f += 12
+    taps.append(f"fire@{f}-{f + 2}")
+    return taps, f
+
+
+def independent(ctx, k_play):
+    """The studio's checker on every screen, and the harness for the switches."""
+    run_checker(ctx, [], "title", 200)
+    taps, f = taps_to(ctx, 2 % ctx.nsongs, 0)
+    run_checker(ctx, [a for t in taps[:-1] for a in ("--tap", t)], "menu", f + 30)
+    sing = ctx.meta["songs"][0]
+    taps, f = taps_to(ctx, 0, 0)
+    run_checker(ctx, [a for t in taps for a in ("--tap", t)], "sing", f + 60 + sing["starts"][6])
+    taps, f = taps_to(ctx, 0, 1)
+    run_checker(ctx, [a for t in taps for a in ("--tap", t)], "play", f + 3 + ctx.c("LEAD") + 200)
+    song = ctx.meta["songs"][k_play]
+    taps, f = taps_to(ctx, k_play, 1)
+    run_checker(ctx, [a for t in taps for a in ("--tap", t)], "result",
+                f + 3 + ctx.c("LEAD") + song["length"] + 45 + 60)
+
+    # the harness: every screen, the console switches, the ball's landing
+    peek = [ctx.c(n) for n in ("SCREEN", "SONG", "MODE", "ONELANE", "LYRL", "BALLPOS", "HITS")]
+    taps, f = taps_to(ctx, 0, 0)
+    tap_args = [a for t in taps for a in ("--tap", t)]
+    d = run_harness(ctx, tap_args + ["--tap", f"select@{f + 120}-{f + 122}", "--diff", "A"],
+                    f + 200, peek)
+    if d is None:
+        print("SKIP harness: node or 6502.ts not found")
+        return
+    lines = d["lines"][2:]
+    check(set(lines) == {262}, f"6502.ts (harness), title to SING to Select: every frame 262 lines "
+          f"({len(lines)} frames)")
+    scr = [r[0] for r in d["ram"]]
+    check(ctx.c("SC_SING") in scr and scr[-1] == ctx.c("SC_MENU") and d["ram"][-1][1] == 1,
+          "6502.ts (harness): Game Select in SING goes to the menu with song 2 chosen")
+    # ball landing in 6502.ts: find a note start, then screenshot that frame
+    lyr = [r[4] for r in d["ram"]]
+    sing_frames = [j for j in range(1, len(scr)) if scr[j] == ctx.c("SC_SING")]
+    starts = [j for j in sing_frames if lyr[j] != lyr[j - 1]]
+    if len(starts) > 4:
+        j = starts[4]
+        note = 3        # the 4th change after the first fetch
+        d2 = run_harness(ctx, tap_args + ["--shot", f"harness-sing@{j + 1}"], j + 3, peek)
+        x = sing["verses"][0]["x"]
+        n = None
+        for cand in range(len(x)):
+            if ctx.c("BALLX0") + x[cand] == d2["ram"][j][5]:
+                n = cand
+                break
+        check(d2["ram"][j][5] in [ctx.c("BALLX0") + v for v in x],
+              f"6502.ts (harness): at a note start the ball is at a syllable's centre "
+              f"(ballPos {d2['ram'][j][5]})")
+        shot = os.path.join(ctx.screens_dir, "harness-sing.png")
+        if os.path.exists(shot):
+            check_shot_ball(ctx, shot, sing, d2["ram"][j][5])
+    for diff, want in (("A", 0), ("B", 1)):
+        taps, f = taps_to(ctx, 0, 1)
+        d = run_harness(ctx, [a for t in taps for a in ("--tap", t)] +
+                        ["--diff", diff, "--shot", f"play-difficulty-{diff}@{f + 3 + ctx.c('LEAD') + 200}"],
+                        f + ctx.c("LEAD") + 210, peek)
+        check(set(d["lines"][2:]) == {262} and d["ram"][-1][3] == want,
+              f"6502.ts (harness), PLAY with the left difficulty at {diff}: "
+              f"{'one lane' if want else 'three lanes'}, every frame 262 lines")
+
+
+def check_shot_ball(ctx, path, sing, ballpos):
+    """In 6502.ts's picture, is the ball's centre over the syllable's centre?
+    The ball is the only thing drawn as a single 4-pixel run on its lines."""
+    from PIL import Image
+    im = Image.open(path).convert("RGB")
+    w, h = im.size
+    sx, sy = w // 160, 2
+    px = [[im.getpixel((x * sx + 1, y * sy)) for x in range(160)] for y in range(h // sy)]
+    bg = px[len(px) // 2][0]
+    mask = [[0 if p == bg else 1 for p in r] for r in px]
+    at = None
+    for text in sing["verses"][0]["lines"][:6]:
+        bitmap, _ = songc.render_line(text, "")
+        at = find_text(mask, bitmap, 0)
+        if at:
+            break
+    if not check(at is not None, "6502.ts screenshot: the words are drawn as the song file says"):
+        return
+    x0 = at[0]
+    ball = []
+    for y, r in enumerate(mask):
+        runs = []
+        for x, v in enumerate(r):
+            if v and (x == 0 or not r[x - 1]):
+                runs.append([x, 1])
+            elif v:
+                runs[-1][1] += 1
+        if len(runs) == 1 and runs[0][1] == 4:
+            ball.append((y, runs[0][0]))
+    xs = {x for _, x in ball}
+    check(len(xs) == 1 and len(ball) == 4 and xs.pop() + 2 - x0 == ballpos - ctx.c("BALLX0"),
+          f"6502.ts screenshot: the ball's centre is over the syllable's centre "
+          f"(ball rows {ball[:1]}, words from x {x0})")
+
+
+# ---------------------------------------------------------------------- main
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("rom")
-    ap.add_argument("--out", default="build")
-    ap.add_argument("--titles", nargs="*", default=[])
+    ap.add_argument("volume")
+    ap.add_argument("--quick", action="store_true", help="SING only the first song")
     args = ap.parse_args()
-    rom = open(args.rom, "rb").read()
-
+    ctx = Ctx(args.volume)
+    print(f"Testing {ctx.rom_path} ({len(ctx.rom)} bytes, {ctx.meta['scheme']}, {ctx.nsongs} songs)")
     riot_timer_check()
-    independent_check(args.rom, ["--frames", "1200", "--tap", "right@300", "--tap", "left@600",
-                                 "--tap", "fire@800", "--reset", "1000"], "all screens and controls")
-
-    # ---------------------------------------------------- run A: full playthrough
-    vcs = vcsemu.VCS(rom)
-    songs, bad_lines, bad_vis, late = [], [], [], []
-
-    def on_frame(v, i):
-        fr = v.frames[i]
-        songs.append(v.ram[SONG])
-        if i < 2:
-            return
-        n = vcsemu.frame_lines(fr)
-        if n != 262:
-            bad_lines.append((i, n))
-        spans = vcsemu.visible_range(fr)
-        if len(spans) != 1 or spans[0][1] - spans[0][0] != 192:
-            bad_vis.append((i, spans))
-        else:
-            v0, v1 = spans[0]
-            for t, reg, val in fr["writes"]:
-                line = (t - fr["start"]) // 76
-                if v0 <= line < v1 and reg in (0x08, 0x0D, 0x0E, 0x0F):
-                    cyc = (t - fr["start"]) % 76
-                    if cyc * 3 + 3 > 68:
-                        late.append((i, line - v0, vcsemu.TIA_NAMES[reg], cyc))
-
-    # play until the cartridge comes back round to carol 1
-    while True:
-        vcs.run_frames(60, on_frame)
-        seen = [s for k, s in enumerate(songs) if k == 0 or songs[k - 1] != s]
-        if len(seen) > 1 and seen[-1] == 0 and max(seen) > 0:
-            break
-        if len(songs) > 60 * 60 * 15:
-            break
-    order = [s for k, s in enumerate(songs) if k == 0 or songs[k - 1] != s]
-    nsongs = max(order) + 1
-    check(not bad_lines, f"every frame is 262 lines ({len(songs)} frames, bad: {bad_lines[:3]})")
-    check(not bad_vis, f"every frame has 192 visible lines (bad: {bad_vis[:2]})")
-    check(not late, f"playfield and colour writes land in HBLANK (late: {late[:3]})")
-    check(order == list(range(nsongs)) + [0], f"carols play in order and loop: {order}")
-
-    # screenshot: mid-way through carol 1, on a frame where the melody is sounding
-    os.makedirs(args.out, exist_ok=True)
-    shot = None
-    for i in range(600, 900):
-        if songs[i] == 0:
-            regs = [w for w in vcs.frames[i]["writes"] if w[1] == 0x19]
-            if regs and regs[-1][2] >= 10:
-                shot = i
-                break
-    pos = vcsemu.render(vcs.frames, shot or 700, os.path.join(args.out, "screenshot.png"))
-    check(all(p == 72 for p in pos), f"star and digit centred at x=72 (got {pos})")
-
-    # audio: whole cartridge, plus each carol
-    total = vcsemu.synth(vcs.frames[1:], os.path.join(args.out, "all-carols.wav"))
-    print(f"     audio: {total:.0f} s for the full cycle")
-    for s in range(nsongs):
-        idx = [i for i, v in enumerate(songs) if v == s and i > 0]
-        if s == 0:
-            idx = [i for i in idx if i < songs.index(1)]
-        name = f"carol-{s + 1}.wav"
-        vcsemu.synth([vcs.frames[i] for i in idx], os.path.join(args.out, name))
-
-    # ---------------------------------------------------- run B: controls
-    script = {}
-    def press(frames, swcha=0xFF, inpt4=0x80, swchb=0x0B):
-        for f in frames:
-            script[f] = (swcha, inpt4, swchb)
-    press(range(100, 104), swcha=0x7F)        # right
-    press(range(200, 204), swcha=0xBF)        # left
-    press(range(300, 304), swcha=0xBF)        # left again, wraps to last
-    press(range(400, 404), swchb=0x09)        # select
-    press(range(500, 504), swcha=0x7F)        # right
-    press(range(600, 604), swchb=0x0A)        # reset
-    press(range(700, 704), swcha=0x7F)        # right
-    press(range(900, 904), inpt4=0x00)        # fire: restart current carol
-    vcs = vcsemu.VCS(rom)
-    vcs.inputs = lambda f: script.get(f, (0xFF, 0x80, 0x0B))
-    log = {}
-    ptr = {}
-
-    def on_frame_b(v, i):
-        log[i] = v.ram[SONG]
-        ptr[i] = v.ram[PTRLO] | (v.ram[PTRLO + 2] << 8)
-    vcs.run_frames(1000, on_frame_b)
-    check(log[150] == 1, f"right moves to carol 2 (song={log[150] + 1})")
-    check(log[250] == 0, f"left moves back to carol 1 (song={log[250] + 1})")
-    check(log[350] == nsongs - 1, f"left from carol 1 wraps to carol {nsongs} (song={log[350] + 1})")
-    check(log[450] == 0, f"select wraps to carol 1 (song={log[450] + 1})")
-    check(log[650] == 0, f"reset returns to carol 1 (song={log[650] + 1})")
-    check(log[750] == 1 and ptr[905] < ptr[895], f"fire restarts carol 2 (ptr {ptr[895]:04X} -> {ptr[905]:04X})")
+    test_menu(ctx)
+    songs = range(1) if args.quick else range(ctx.nsongs)
+    for k in songs:
+        sing_song(ctx, k)
+    shortest = min(range(ctx.nsongs), key=lambda k: ctx.meta["songs"][k]["length"])
+    test_play(ctx, shortest)
+    independent(ctx, shortest)
+    print("\nLines a frame by screen:")
+    for name in SCREEN_NAMES:
+        t = ctx.timing.get(name, [0, 0, 0, 0])
+        print(f"  {name:7s} vcsemu {t[0]} frames, {t[2]} not 262; checker {t[1]} frames")
+    json.dump(ctx.timing, open(os.path.join(ctx.work, "timing.json"), "w"))
     sys.exit(1 if check.failed else 0)
 
 

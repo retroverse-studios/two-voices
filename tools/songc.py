@@ -1,0 +1,1049 @@
+#!/usr/bin/env python3
+"""songc: compile a Two Voices volume (songs/<volume>.txt) into cartridge data.
+
+For each song it fits the tune to the TIA's pitches (the tuning search from
+version 1: transposition, global detune and bass octave), matches the words'
+syllables to the melody's notes, renders every line of text to a 48-pixel
+picture, sorts the notes into three lanes for PLAY, and lays the data out in
+the cartridge's banks.
+
+Outputs (all in the output folder):
+  config.inc   constants for every bank: bank scheme, colours, fixed lines
+  music.inc    the logic bank's data: tunes and per-song tables
+  shared.inc   the display banks' common data: picture, fixed-line table, big digits
+  bank<N>.inc  the words and text pictures in display bank N
+  meta.json    what the tests need to know
+  report.md    tuning and words report
+
+Usage (tools/build.py runs it twice: a dry run to measure the program, then
+for real with the free space in each bank):
+  python3 tools/songc.py songs/christmas.txt -o build/christmas
+"""
+import argparse
+import bisect
+import json
+import math
+import os
+import re
+import sys
+
+# --------------------------------------------------------------------- layout
+# Addresses in every 4K bank ($F000-$FFFF as the processor sees it).
+DATA_END = 0xFFF6            # $FFF6-$FFF9 switch banks; $FFFA-$FFFF vectors
+DRY_ADDR = 0xF800            # a dry run's stand-in address for every piece of data
+DRY_SHARED = 0xFC00          # and for the shared data
+LINE_BYTES = 30              # 6 columns x 5 rows
+MAX_LINE_PX = 48
+
+# ----------------------------------------------------------------- TIA tuning
+TIA_CLK = 3579545.0 / 114.0
+MODE_DIV = {4: 2, 12: 6, 6: 31, 1: 15}
+LEAD_MODES = (4, 12)
+BASS_MODES = (6, 12)
+LEAD_RANGE = (150.0, 1200.0)
+BASS_RANGE = (50.0, 270.0)
+
+DUR = {"w": 16, "h": 8, "q": 4, "e": 2, "s": 1}
+NOTE_PC = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
+TOKEN = re.compile(r"^(?:(R)|([A-G])([#b]?)(-?\d))([whqes])(\.?)$")
+CHORD = re.compile(r"^([A-G])([#b]?)[^:]*(?::(\d+))?$")
+
+# --------------------------------------------------------------------- fonts
+# The narrow font: 5 rows, most letters 3 pixels wide, M and W 5, N 4, I 1.
+# Letters are 1 pixel apart, words 3.
+NARROW = {
+    "A": [".#.", "#.#", "###", "#.#", "#.#"],
+    "B": ["##.", "#.#", "##.", "#.#", "##."],
+    "C": [".##", "#..", "#..", "#..", ".##"],
+    "D": ["##.", "#.#", "#.#", "#.#", "##."],
+    "E": ["###", "#..", "##.", "#..", "###"],
+    "F": ["###", "#..", "##.", "#..", "#.."],
+    "G": [".##", "#..", "#.#", "#.#", ".##"],
+    "H": ["#.#", "#.#", "###", "#.#", "#.#"],
+    "I": ["#", "#", "#", "#", "#"],
+    "J": ["..#", "..#", "..#", "#.#", ".#."],
+    "K": ["#.#", "#.#", "##.", "#.#", "#.#"],
+    "L": ["#..", "#..", "#..", "#..", "###"],
+    "M": ["#...#", "##.##", "#.#.#", "#...#", "#...#"],
+    "N": ["#..#", "##.#", "#.##", "#..#", "#..#"],
+    "O": [".#.", "#.#", "#.#", "#.#", ".#."],
+    "P": ["##.", "#.#", "##.", "#..", "#.."],
+    "Q": [".#.", "#.#", "#.#", "##.", ".##"],
+    "R": ["##.", "#.#", "##.", "#.#", "#.#"],
+    "S": [".##", "#..", ".#.", "..#", "##."],
+    "T": ["###", ".#.", ".#.", ".#.", ".#."],
+    "U": ["#.#", "#.#", "#.#", "#.#", "###"],
+    "V": ["#.#", "#.#", "#.#", "#.#", ".#."],
+    "W": ["#...#", "#...#", "#.#.#", "##.##", "#...#"],
+    "X": ["#.#", "#.#", ".#.", "#.#", "#.#"],
+    "Y": ["#.#", "#.#", ".#.", ".#.", ".#."],
+    "Z": ["###", "..#", ".#.", "#..", "###"],
+    "0": ["###", "#.#", "#.#", "#.#", "###"],
+    "1": [".#", "##", ".#", ".#", ".#"],
+    "2": ["##.", "..#", ".#.", "#..", "###"],
+    "3": ["##.", "..#", ".#.", "..#", "##."],
+    "4": ["#.#", "#.#", "###", "..#", "..#"],
+    "5": ["###", "#..", "##.", "..#", "##."],
+    "6": [".##", "#..", "###", "#.#", "###"],
+    "7": ["###", "..#", ".#.", ".#.", ".#."],
+    "8": ["###", "#.#", "###", "#.#", "###"],
+    "9": ["###", "#.#", "###", "..#", "##."],
+    "'": ["#", "#", ".", ".", "."],
+    ",": [".", ".", ".", "#", "#"],
+    ".": [".", ".", ".", ".", "#"],
+    "!": ["#", "#", "#", ".", "#"],
+    "?": ["##.", "..#", ".#.", "...", ".#."],
+    "-": ["...", "...", "###", "...", "..."],
+    "<": ["..#", ".#.", "#..", ".#.", "..#"],
+    ">": ["#..", ".#.", "..#", ".#.", "#.."],
+    " ": ["."] * 5,
+}
+
+# Big digits for numbers the cartridge works out as it runs (the score).
+# Each is one 8-pixel column of the 48-pixel line.
+WIDE = {
+    "0": [".####.", "##..##", "##..##", "##..##", ".####."],
+    "1": ["..##..", ".###..", "..##..", "..##..", ".####."],
+    "2": ["#####.", "....##", ".####.", "##....", "######"],
+    "3": ["#####.", "....##", "..###.", "....##", "#####."],
+    "4": ["##..##", "##..##", "######", "....##", "....##"],
+    "5": ["######", "##....", "#####.", "....##", "#####."],
+    "6": [".####.", "##....", "#####.", "##..##", ".####."],
+    "7": ["######", "....##", "...##.", "..##..", "..##.."],
+    "8": [".####.", "##..##", ".####.", "##..##", ".####."],
+    "9": [".####.", "##..##", ".#####", "....##", ".####."],
+    " ": ["......"] * 5,
+    "%": ["##..##", "##.##.", "..##..", ".##.##", "##..##"],
+}
+WIDE_ORDER = list("0123456789 %")
+
+COLOURS = {
+    "lights": 0xFF, "yellow": 0x1E, "gold": 0x1A, "green": 0xC4, "darkgreen": 0xC2,
+    "brown": 0xF2, "white": 0x0E, "snow": 0x0C, "grey": 0x08, "red": 0x44,
+    "blue": 0x86, "sea": 0x84, "lightblue": 0x9A, "sail": 0x0C, "wood": 0xF4,
+    "orange": 0x2A,
+}
+
+DEFAULT_COLOURS = {
+    "sky": 0x80, "ball": 0x1E, "words": 0x0E, "next": 0x06, "dim": 0x04,
+    "title": 0x0E, "number": 0x1C, "mode": 0x1E, "hint": 0x08, "series": 0x0E,
+    "volume": 0x1E, "score": 0x1E, "notes": 0x1C, "hitline": 0x0E,
+    "catch": 0x86, "flash": 0x4E,
+}
+
+LIGHTS = [0x46, 0x1C, 0x86, 0x0E, 0x56, 0xAA, 0x38, 0xDA]
+
+
+def fail(msg):
+    sys.exit("songc: " + msg)
+
+
+# ------------------------------------------------------------------- parsing
+
+def parse_colour(text, where):
+    t = text.strip().lower()
+    if t in COLOURS:
+        return COLOURS[t]
+    m = re.fullmatch(r"\$([0-9a-f]{1,2})", t)
+    if m:
+        return int(m.group(1), 16)
+    fail(f"{where}: unknown colour '{text}'")
+
+
+def parse_file(path):
+    vol = {"name": None, "colours": dict(DEFAULT_COLOURS), "picture": [], "songs": []}
+    cur, section = None, None
+    for lineno, raw in enumerate(open(path, encoding="utf-8"), 1):
+        line = raw.rstrip("\n")
+        # "#" starts a comment at the start of a line or after a space,
+        # so sharps like F#4 survive.
+        line = re.split(r"(?:^|\s)#(?:\s|$)", line + " ", maxsplit=1)[0].rstrip()
+        if not line.strip():
+            continue
+        s = line.strip()
+        indented = line[0] in " \t"
+        key, _, val = s.partition(":")
+        key = key.strip().lower()
+        where = f"line {lineno}"
+        if not indented and key == "song":
+            cur = {"title": val.strip(), "melody": "", "chords": "", "verses": [],
+                   "line": lineno, "source": "", "title_lines": None}
+            vol["songs"].append(cur)
+            section = None
+        elif not indented and cur is None:
+            if key == "volume":
+                vol["name"] = val.strip()
+            elif key == "picture":
+                section = "picture"
+            elif key in DEFAULT_COLOURS:
+                vol["colours"][key] = parse_colour(val, where)
+            else:
+                fail(f"{where}: unexpected '{s}' before the first song")
+        elif indented and section == "picture" and cur is None:
+            parts = s.split()
+            if len(parts) != 2 or not re.fullmatch(r"[.#]{20}", parts[0]):
+                fail(f"{where}: a picture row is 20 characters of . and # then a colour")
+            vol["picture"].append((parts[0], parse_colour(parts[1], where)))
+        elif cur is None:
+            fail(f"{where}: unexpected '{s}'")
+        elif s == "end" and not indented:
+            cur, section = None, None
+        elif not indented and key in ("time", "tempo", "source", "tune"):
+            cur[key] = val.strip()
+            section = "source" if key == "source" else None
+        elif indented and section == "source":
+            cur["source"] += " " + s
+        elif not indented and key == "title":
+            cur["title_lines"] = [t.strip() for t in val.split("/")]
+            section = None
+        elif not indented and key in ("melody", "chords"):
+            section = key
+            cur[section] += " " + val
+        elif not indented and key in ("words", "verse"):
+            section = "words"
+            cur["verses"].append({"text": val, "line": lineno})
+        elif indented and section == "words":
+            cur["verses"][-1]["text"] += " " + s
+        elif indented and section in ("melody", "chords"):
+            cur[section] += " " + s
+        else:
+            fail(f"{where}: unexpected '{s}'")
+    if not vol["name"]:
+        fail("the file needs a 'volume:' line")
+    if not vol["songs"]:
+        fail("no songs")
+    by_title = {s["title"]: s for s in vol["songs"]}
+    for s in vol["songs"]:
+        if s.get("tune"):
+            src = by_title.get(s["tune"])
+            if not src:
+                fail(f"{s['title']}: tune '{s['tune']}' is not a song in this file")
+            for k in ("melody", "chords", "time", "tempo"):
+                s[k] = src[k]
+        for k in ("time", "tempo"):
+            if not s.get(k):
+                fail(f"{s['title']}: missing '{k}:'")
+        if not s["verses"]:
+            fail(f"{s['title']}: no words")
+        if not s["source"]:
+            fail(f"{s['title']}: say where the tune and words come from with 'source:'")
+    return vol
+
+
+def bar_units(time_sig):
+    num, den = (int(x) for x in time_sig.split("/"))
+    unit_per_beat = {4: 4, 8: 2}[den]
+    return num * unit_per_beat, unit_per_beat
+
+
+def parse_melody(song):
+    full, _ = bar_units(song["time"])
+    bars = [b.split() for b in song["melody"].split("|")]
+    bars = [b for b in bars if b]
+    notes, bar_lens = [], []
+    for i, bar in enumerate(bars):
+        total = 0
+        for j, tok in enumerate(bar):
+            m = TOKEN.match(tok)
+            if not m:
+                fail(f"{song['title']}: bad note '{tok}' in bar {i + 1}")
+            rest, name, acc, octv, d, dot = m.groups()
+            if dot and DUR[d] == 1:
+                fail(f"{song['title']}: dotted sixteenth not supported")
+            units = DUR[d] * 3 // 2 if dot else DUR[d]
+            midi = None
+            if not rest:
+                midi = 12 * (int(octv) + 1) + NOTE_PC[name] + {"#": 1, "b": -1, "": 0}[acc]
+            notes.append({"midi": midi, "units": units, "bar": i + 1, "pos": j + 1, "tok": tok})
+            total += units
+        bar_lens.append(total)
+        first, last = i == 0, i == len(bars) - 1
+        if total != full and not ((first and total < full) or (last and total < full)):
+            fail(f"{song['title']}: bar {i + 1} has {total} sixteenths, expected {full}")
+    return notes, bar_lens
+
+
+def place_bass(pc):
+    return 41 + ((pc - 41) % 12)
+
+
+def parse_chords(song, bar_lens):
+    full, upb = bar_units(song["time"])
+    bars = [b.split() for b in song["chords"].split("|")]
+    bars = [b for b in bars if b]
+    if len(bars) != len(bar_lens):
+        fail(f"{song['title']}: {len(bars)} chord bars but {len(bar_lens)} melody bars")
+    out = []
+    for i, (bar, length) in enumerate(zip(bars, bar_lens)):
+        last = i == len(bars) - 1
+        if bar == ["-"]:
+            out.append((None, length))
+            continue
+        segs = []
+        for tok in bar:
+            m = CHORD.match(tok)
+            if not m:
+                fail(f"{song['title']}: bad chord '{tok}' in bar {i + 1}")
+            name, acc, beats = m.groups()
+            pc = NOTE_PC[name] + {"#": 1, "b": -1, "": 0}[acc]
+            segs.append([pc, int(beats) * upb if beats else None])
+        unset = [s for s in segs if s[1] is None]
+        fixed = sum(s[1] for s in segs if s[1] is not None)
+        if unset:
+            share, rem = divmod(length - fixed, len(unset))
+            if rem:
+                fail(f"{song['title']}: bar {i + 1} chords do not split evenly; use Name:beats")
+            for s in unset:
+                s[1] = share
+        if sum(s[1] for s in segs) != length:
+            fail(f"{song['title']}: bar {i + 1} chord lengths do not fill the bar")
+        for pc, units in segs:
+            root = place_bass(pc)
+            fifth = root + 7 if root + 7 <= 55 else root - 5
+            if len(segs) == 1 and not last and length == full:
+                first = {16: 8, 12: 8 if upb == 4 else 6}[full]
+                out.append((root, first))
+                out.append((fifth, length - first))
+            else:
+                out.append((root, units))
+    return out
+
+
+# ----------------------------------------------------------------- tuning
+
+def tone_list(modes):
+    tones = []
+    for mode in modes:
+        for n in range(32):
+            f = TIA_CLK / (MODE_DIV[mode] * (n + 1))
+            tones.append((1200 * math.log2(f), mode, n, f))
+    tones.sort()
+    return tones
+
+
+def nearest(tones, keys, cents):
+    i = bisect.bisect_left(keys, cents)
+    best = None
+    for j in (i - 1, i):
+        if 0 <= j < len(tones):
+            err = tones[j][0] - cents
+            if best is None or abs(err) < abs(best[0]):
+                best = (err, tones[j])
+    return best
+
+
+def midi_cents(m):
+    f = 440.0 * 2 ** ((m - 69) / 12)
+    return 1200 * math.log2(f), f
+
+
+def optimise(mel, bass):
+    lead_t, bass_t = tone_list(LEAD_MODES), tone_list(BASS_MODES)
+    lead_k, bass_k = [t[0] for t in lead_t], [t[0] for t in bass_t]
+    mel_p = [m for m, _ in mel if m is not None]
+    bass_p = [m for m, _ in bass if m is not None]
+    best = None
+    for t in range(-12, 13):
+        if not all(LEAD_RANGE[0] <= midi_cents(m + t)[1] <= LEAD_RANGE[1] for m in mel_p):
+            continue
+        for b in (-12, 0, 12):
+            if not all(BASS_RANGE[0] <= midi_cents(m + t + b)[1] <= BASS_RANGE[1] for m in bass_p):
+                continue
+            for d in range(-50, 51, 2):
+                em = [nearest(lead_t, lead_k, midi_cents(m + t)[0] + d)[0] for m in mel_p]
+                eb = [nearest(bass_t, bass_k, midi_cents(m + t + b)[0] + d)[0] for m in bass_p]
+                am = sum(abs(e) for e in em) / len(em)
+                ab = sum(abs(e) for e in eb) / len(eb)
+                cost = 2 * am + ab + 0.6 * max(abs(e) for e in em) + 0.2 * max([abs(e) for e in eb] or [0])
+                if best is None or cost < best[0]:
+                    best = (cost, t, b, d, am, max(abs(e) for e in em), ab, max(abs(e) for e in eb))
+    if best is None:
+        fail("no transposition fits the TIA ranges")
+    _, t, b, d, am, mm, ab, mb = best
+
+    def assign(seq, shift, tones, keys):
+        out = []
+        for m, units in seq:
+            if m is None:
+                out.append((None, units))
+            else:
+                _, tone = nearest(tones, keys, midi_cents(m + shift)[0] + d)
+                out.append(((tone[1], tone[2]), units))
+        return out
+
+    return {
+        "transpose": t, "bass_octave": b, "detune": d,
+        "mel_avg": am, "mel_max": mm, "bass_avg": ab, "bass_max": mb,
+        "mel": assign(mel, t, lead_t, lead_k),
+        "bass": assign(bass, t + b, bass_t, bass_k),
+    }
+
+
+def to_events(seq, frames_per_unit, title):
+    ev = []
+    for tone, units in seq:
+        fr = units * frames_per_unit
+        if fr != int(fr):
+            fail(f"{title}: tempo does not divide note lengths evenly")
+        fr = int(fr)
+        if tone is None and ev and ev[-1][1] is None:
+            ev[-1][0] += fr
+        else:
+            ev.append([fr, tone])
+    out = []
+    for fr, tone in ev:
+        while fr > 255:
+            if tone is not None:
+                fail(f"{title}: a note longer than 255 frames; lower the tempo value")
+            out.append((255, None))
+            fr -= 255
+        out.append((fr, tone))
+    return out
+
+
+# --------------------------------------------------------------------- text
+
+def glyph(ch, where):
+    g = NARROW.get(ch)
+    if g is None:
+        fail(f"{where}: the font has no '{ch}'")
+    return g
+
+
+def render_line(text, where):
+    """Render text centred in 48 pixels. Returns (rows, char x ranges)."""
+    cols, spans = [], []
+    for i, ch in enumerate(text):
+        g = glyph(ch, where)
+        if i:
+            cols.append(0)                      # 1 pixel between letters
+        start = len(cols)
+        for x in range(len(g[0])):
+            cols.append(sum(1 << r for r in range(5) if g[r][x] == "#"))
+        spans.append((start, len(cols) - 1))
+    width = len(cols)
+    if width > MAX_LINE_PX:
+        fail(f"{where}: '{text}' is {width} pixels wide; a line holds {MAX_LINE_PX} "
+             f"(about 12 letters). Break it with /")
+    left = (MAX_LINE_PX - width) // 2
+    rows = [[0] * MAX_LINE_PX for _ in range(5)]
+    for x, bits in enumerate(cols):
+        for r in range(5):
+            if bits >> r & 1:
+                rows[r][left + x] = 1
+    return rows, [(a + left, b + left) for a, b in spans]
+
+
+def render_placed(parts, where):
+    """Render several pieces of text, each centred on its own x."""
+    rows = [[0] * MAX_LINE_PX for _ in range(5)]
+    for text, centre in parts:
+        r, spans = render_line(text, where)
+        lo = min(a for a, _ in spans)
+        hi = max(b for _, b in spans)
+        shift = centre - (lo + hi + 1) // 2
+        for y in range(5):
+            for x in range(MAX_LINE_PX):
+                if r[y][x]:
+                    nx = x + shift
+                    if not 0 <= nx < MAX_LINE_PX:
+                        fail(f"{where}: '{text}' does not fit at x {centre}")
+                    rows[y][nx] = 1
+    return rows
+
+
+def line_bytes(rows):
+    """Six columns of five bytes, bottom row first (the kernel counts down)."""
+    out = []
+    for c in range(6):
+        for r in range(4, -1, -1):
+            b = 0
+            for x in range(8):
+                if rows[r][c * 8 + x]:
+                    b |= 0x80 >> x
+            out.append(b)
+    return out
+
+
+def wide_bytes(ch):
+    g = WIDE[ch]
+    out = []
+    for r in range(4, -1, -1):
+        b = 0
+        for x, c in enumerate(g[r]):
+            if c == "#":
+                b |= 0x80 >> (x + 1)
+        out.append(b)
+    return out
+
+
+# --------------------------------------------------------------------- words
+
+def parse_words(song, vnum, text, notes, bar_lens):
+    """Match syllables to the melody's notes.
+
+    Returns a list of lines (each the text and its syllable spans) and one
+    entry per melody note: (line index, syllable index on the line, hold).
+    """
+    title = song["title"]
+    where = f"{title}, verse {vnum}"
+    toks = text.replace("/", " / ").split()
+    lines = [[]]            # each: list of words; each word: list of syllables
+    marks = []              # positions (in the note sequence) of bar marks
+    seq = []                # per note: (line, word, syllable, hold)
+
+    def hold():
+        if not seq:
+            fail(f"{where}: '_' holds the syllable before it, but nothing comes before")
+        li, wi, si, _ = seq[-1]
+        if li != len(lines) - 1:
+            fail(f"{where}: a line cannot start with '_'; put the _ before the /")
+        seq.append((li, wi, si, True))
+
+    for tok in toks:
+        if tok == "/":
+            if not lines[-1]:
+                fail(f"{where}: an empty line (two / together)")
+            lines.append([])
+            continue
+        # A word: syllables joined by "-". A "|" before a syllable marks a
+        # bar line there ("to-|night"); a syllable "_" holds the one before
+        # ("Si-_-lent"). A token of only "|" or "_" stands alone.
+        trail = len(tok) - len(tok.rstrip("|"))
+        core = tok.rstrip("|")
+        # A word that ends in "-" carries on at the start of the next line;
+        # the screen shows the hyphen ("Right-eous- / ness").
+        split_word = core.endswith("-") and len(core) > 1
+        if split_word:
+            core = core[:-1]
+        sylls = []
+        for part in core.split("-") if core else []:
+            lead = len(part) - len(part.lstrip("|"))
+            part = part.lstrip("|")
+            marks.extend([len(seq)] * lead)
+            if part == "_":
+                hold()
+            elif not part:
+                fail(f"{where}: '{tok}' has an empty syllable")
+            else:
+                if not sylls:
+                    lines[-1].append(sylls)
+                sylls.append(part.upper())
+                seq.append((len(lines) - 1, len(lines[-1]) - 1, len(sylls) - 1, False))
+        if split_word:
+            if not sylls:
+                fail(f"{where}: '{tok}' has nothing before its hyphen")
+            sylls[-1] += "-"
+        marks.extend([len(seq)] * trail)
+    if not lines[-1]:
+        lines.pop()
+
+    note_idx = [i for i, n in enumerate(notes) if n["midi"] is not None]
+    # optional bar marks: check each bar
+    if marks:
+        bars = len(bar_lens)
+        if len(marks) != bars - 1:
+            fail(f"{where}: {len(marks)} bar marks '|' but the tune has {bars} bars "
+                 f"(mark every bar or none)")
+        bounds = [0] + marks + [len(seq)]
+        for b in range(bars):
+            want = sum(1 for n in notes if n["bar"] == b + 1 and n["midi"] is not None)
+            got = bounds[b + 1] - bounds[b]
+            if want != got:
+                words = " ".join(word_text(lines, seq[k]) for k in range(bounds[b], bounds[b + 1]))
+                fail(f"{where}, bar {b + 1}: {want} notes but {got} syllables ({words or 'none'})")
+    if len(seq) != len(note_idx):
+        if len(seq) < len(note_idx):
+            n = notes[note_idx[len(seq)]]
+            fail(f"{where}: {len(note_idx)} notes but {len(seq)} syllables; "
+                 f"the words run out at bar {n['bar']}, note {n['pos']} ({n['tok']})")
+        n = notes[note_idx[-1]]
+        extra = " ".join(word_text(lines, s) for s in seq[len(note_idx):])
+        fail(f"{where}: {len(note_idx)} notes but {len(seq)} syllables; "
+             f"after the last note (bar {n['bar']}) these are left over: {extra}")
+
+    # render each line and find each syllable's centre
+    out_lines = []
+    for li, words in enumerate(lines):
+        display = " ".join("".join(w) for w in words)
+        rows, spans = render_line(display, f"{where}, line {li + 1}")
+        centres = []
+        pos = 0
+        for wi, w in enumerate(words):
+            for s in w:
+                chars = range(pos, pos + len(s))
+                letters = [c for c in chars if display[c].isalnum()] or list(chars)
+                lo = min(spans[c][0] for c in letters)
+                hi = max(spans[c][1] for c in letters)
+                centres.append((wi, (lo + hi + 1) // 2))
+                pos += len(s)
+            pos += 1
+        out_lines.append({"text": display, "rows": rows, "centres": centres, "words": words})
+    per_note = []
+    for li, wi, si, hold in seq:
+        # syllable index on the line
+        k = sum(len(w) for w in lines[li][:wi]) + si
+        per_note.append({"line": li, "syll": k, "hold": hold,
+                         "x": out_lines[li]["centres"][k][1]})
+    return out_lines, per_note
+
+
+def word_text(lines, entry):
+    li, wi, si, hold = entry
+    return "_" if hold else lines[li][wi][si]
+
+
+# ------------------------------------------------------------------ compile
+
+def compile_volume(vol, outdir, layout=None):
+    """Compile a volume. layout gives the free space in each bank:
+    {"shared_org": address, "F8": [(start, end), ...], "F6": [...]}, with
+    optionally "scheme" to force one. None means a dry run (see below)."""
+    songs = vol["songs"]
+    if not 1 <= len(songs) <= 9:
+        fail("a volume holds 1 to 9 songs")
+    compiled, tone_ids = [], {}
+    for s in songs:
+        notes, bar_lens = parse_melody(s)
+        mel = [(n["midi"], n["units"]) for n in notes]
+        bass = parse_chords(s, bar_lens)
+        if sum(u for _, u in mel) != sum(u for _, u in bass):
+            fail(f"{s['title']}: melody and bass lengths differ")
+        res = optimise(mel, bass)
+        fpu = int(s["tempo"]) / 4.0
+        res["mel_ev"] = to_events(res["mel"], fpu, s["title"])
+        res["bass_ev"] = to_events(res["bass"], fpu, s["title"])
+        for ev in (res["mel_ev"], res["bass_ev"]):
+            for _, tone in ev:
+                if tone is not None and tone not in tone_ids:
+                    tone_ids[tone] = None
+        res["song"] = s
+        res["notes"] = notes
+        res["bar_lens"] = bar_lens
+        res["fpu"] = fpu
+        # note start frames (melody, notes only)
+        t, starts = 0, []
+        for fr, tone in res["mel_ev"]:
+            if tone is not None:
+                starts.append(t)
+            t += fr
+        res["starts"] = starts
+        res["length"] = t
+        for a, b in zip(starts, starts[1:]):
+            if b - a < 4:
+                fail(f"{s['title']}: two melody notes start {b - a} frames apart; PLAY needs "
+                     f"at least 4. Raise the tempo value")
+        if len(starts) > 255:
+            fail(f"{s['title']}: {len(starts)} notes; PLAY counts up to 255")
+        # lanes by pitch within the song's range
+        pitches = [n["midi"] for n in notes if n["midi"] is not None]
+        lo, hi = min(pitches), max(pitches)
+        span = max(1, hi - lo)
+        lanes = []
+        for p in pitches:
+            f = (p - lo) / span
+            lanes.append(0 if f < 1 / 3 else 1 if f < 2 / 3 else 2)
+        res["lanes"] = lanes
+        # preview: the pickup and two bars; intro: the pickup and four bars
+        full, _ = bar_units(s["time"])
+        pick = 1 if bar_lens[0] < full else 0
+        res["preview"] = int(sum(bar_lens[:2 + pick]) * fpu)
+        res["intro"] = int(sum(bar_lens[:4 + pick]) * fpu)
+        # words
+        res["verses"] = []
+        for vi, v in enumerate(s["verses"]):
+            lines, per_note = parse_words(s, vi + 1, v["text"], notes, bar_lens)
+            res["verses"].append({"lines": lines, "notes": per_note})
+        compiled.append(res)
+
+    ordered = sorted(tone_ids, key=lambda t: (t[0], t[1]))
+    for i, t in enumerate(ordered, 1):
+        tone_ids[t] = i
+    if len(ordered) > 255:
+        fail("too many distinct tones")
+
+    # ------------------------------------------------------- text pictures
+    texts = {}            # bytes tuple -> line record
+
+    def add_text(rows, label):
+        b = tuple(line_bytes(rows))
+        if b not in texts:
+            texts[b] = {"bytes": list(b), "labels": [label], "rows": rows}
+        else:
+            texts[b]["labels"].append(label)
+        return b
+
+    def add_plain(text, label):
+        rows, _ = render_line(text.upper(), label)
+        return add_text(rows, label)
+
+    blank_key = add_text([[0] * 48 for _ in range(5)], "blank")
+    consts = {}
+    consts["BLANK"] = blank_key
+    consts["SERIES"] = add_plain("TWO VOICES", "series name")
+    consts["VOLUME"] = add_plain(vol["name"], "volume name")
+    consts["PRESSFIRE"] = add_plain("PRESS FIRE", "press fire")
+    consts["SING"] = add_text(render_placed([("<SING>", 12), ("PLAY", 36)], "mode"), "mode sing")
+    consts["PLAY"] = add_text(render_placed([("SING", 12), ("<PLAY>", 36)], "mode"), "mode play")
+    consts["FIRESTART"] = add_plain("FIRE TO START", "fire to start")
+    consts["HEADER"] = add_text(render_placed([("HITS", 12), ("STREAK", 36)], "header"), "header")
+    consts["NOTESHIT"] = add_plain("NOTES HIT", "notes hit")
+    consts["OUTOF"] = add_plain("OUT OF", "out of")
+    consts["SCORE"] = add_plain("SCORE", "score")
+    consts["BEST"] = add_plain("BEST STREAK", "best streak")
+    const_order = ["BLANK", "SERIES", "VOLUME", "PRESSFIRE", "SING", "PLAY", "FIRESTART",
+                   "HEADER", "NOTESHIT", "OUTOF", "SCORE", "BEST"]
+
+    for i, r in enumerate(compiled):
+        s = r["song"]
+        tl = s["title_lines"] or [s["title"]]
+        if len(tl) > 3:
+            fail(f"{s['title']}: a title has at most 3 lines")
+        r["title_keys"] = [add_plain(t, f"{s['title']}: title") for t in tl]
+        r["title_keys"] += [blank_key] * (3 - len(tl))
+        r["num_key"] = add_plain(f"SONG {i + 1} OF {len(compiled)}", f"song {i + 1} number")
+        for v in r["verses"]:
+            v["line_keys"] = [add_text(l["rows"], f"{s['title']}: {l['text']}") for l in v["lines"]]
+
+    # ------------------------------------------------------- blobs to place
+    blobs = []            # (name, bytes, is_text)
+    text_list = list(texts.values())
+    for t in text_list:
+        blobs.append({"name": ("text", tuple(t["bytes"])), "bytes": t["bytes"], "text": True})
+    for i, r in enumerate(compiled):
+        for vi, v in enumerate(r["verses"]):
+            stream = []
+            for k, n in enumerate(v["notes"]):
+                b = n["x"]
+                if n["hold"]:
+                    b |= 0x40
+                if k and not n["hold"] and n["line"] != v["notes"][k - 1]["line"]:
+                    b |= 0x80
+                stream.append(b)
+            stream.append(0xFF)
+            v["stream"] = stream
+            blobs.append({"name": ("lyr", i, vi), "bytes": stream, "text": False})
+            # the line list is filled in after the text is placed
+            blobs.append({"name": ("lin", i, vi), "bytes": [0] * (2 * len(v["line_keys"]) + 1),
+                          "text": False})
+        packed = []
+        for k in range(0, len(r["lanes"]), 4):
+            b = 0
+            for j, lane in enumerate(r["lanes"][k:k + 4]):
+                b |= lane << (2 * j)
+            packed.append(b)
+        blobs.append({"name": ("lane", i), "bytes": packed, "text": False})
+
+    def place(ranges):
+        """Lines of text in order, never across a page. When a page has no
+        room left for a line, put one of the other pieces of data there (a
+        verse's syllable stream, its line list, a song's lanes), choosing the
+        one that leaves the least space unused before the next line. What
+        is left over goes into the gaps, then after the last line."""
+        banks = [{"cursor": st, "end": en, "gaps": [], "items": []} for st, en in ranges]
+        where = {}
+        pool = [x for x in blobs if not x["text"]]
+        b = 0
+        for blob in blobs:
+            if not blob["text"]:
+                continue
+            while True:
+                if b >= len(banks):
+                    return None
+                bank = banks[b]
+                c = bank["cursor"]
+                if (c & 0xFF) + LINE_BYTES > 256 or c + LINE_BYTES > bank["end"]:
+                    fits = [x for x in pool if c + len(x["bytes"]) <= bank["end"]]
+                    if fits and c + LINE_BYTES <= bank["end"]:
+                        def waste(x):
+                            e = c + len(x["bytes"])
+                            return ((256 - (e & 0xFF)) % LINE_BYTES, -len(x["bytes"]))
+                        x = min(fits, key=waste)
+                        pool.remove(x)
+                        where[x["name"]] = (b, c)
+                        bank["items"].append((c, x["bytes"]))
+                        bank["cursor"] = c + len(x["bytes"])
+                        continue
+                    if c + LINE_BYTES > bank["end"]:
+                        bank["gaps"].append([c, bank["end"]])
+                        bank["cursor"] = bank["end"]
+                        b += 1
+                        continue
+                    bank["gaps"].append([c, (c | 0xFF) + 1])
+                    bank["cursor"] = c = (c | 0xFF) + 1
+                    continue
+                bank["cursor"] = c + LINE_BYTES
+                where[blob["name"]] = (b, c)
+                bank["items"].append((c, blob["bytes"]))
+                break
+        for blob in sorted(pool, key=lambda x: -len(x["bytes"])):
+            n = len(blob["bytes"])
+            done = False
+            for bi, bank in enumerate(banks):
+                for g in bank["gaps"]:
+                    if g[1] - g[0] >= n:
+                        where[blob["name"]] = (bi, g[0])
+                        bank["items"].append((g[0], blob["bytes"]))
+                        g[0] += n
+                        done = True
+                        break
+                if done:
+                    break
+                if bank["cursor"] + n <= bank["end"]:
+                    where[blob["name"]] = (bi, bank["cursor"])
+                    bank["items"].append((bank["cursor"], blob["bytes"]))
+                    bank["cursor"] += n
+                    done = True
+                    break
+            if not done:
+                return None
+        return banks, where
+
+    need = sum(len(b["bytes"]) for b in blobs)
+    if layout is None:
+        # A dry run: every address is a stand-in. It gives the program's
+        # size, so the build knows how much room is left for the words.
+        nbanks = 2
+        where = {blob["name"]: (0, DRY_ADDR) for blob in blobs}
+        banks = [{"cursor": 0, "end": 0, "gaps": [], "items": []} for _ in range(nbanks)]
+        shared_org = DRY_SHARED
+    else:
+        shared_org = layout["shared_org"]
+        choice = None
+        schemes = [layout["scheme"]] if layout.get("scheme") else ["F8", "F6"]
+        for scheme in schemes:
+            got = place(layout[scheme])
+            if got:
+                choice = (len(layout[scheme]), got)
+                break
+        if not choice:
+            room = sum(en - st for st, en in layout[schemes[-1]])
+            fail(f"the words and text need about {need} bytes, but a "
+                 f"{'16K' if schemes[-1] == 'F6' else '8K'} cartridge has about {room} "
+                 f"free; drop a verse")
+        nbanks, (banks, where) = choice
+
+    def desc(key):
+        b, addr = where[("text", key)]
+        return (b, addr & 0xFF, addr >> 8)
+
+    # fill in the line lists now the text has addresses
+    for i, r in enumerate(compiled):
+        for vi, v in enumerate(r["verses"]):
+            bi, addr = where[("lin", i, vi)]
+            data = []
+            for key in v["line_keys"]:
+                b, lo, hi = desc(key)
+                data += [b << 4 | (hi & 0x0F), lo]
+            data.append(0xFF)
+            for item_i, (a, bytes_) in enumerate(banks[bi]["items"]):
+                if a == addr:
+                    banks[bi]["items"][item_i] = (a, data)
+                    break
+            v["lin_addr"] = (bi, addr)
+            v["lyr_addr"] = where[("lyr", i, vi)]
+        r["lane_addr"] = where[("lane", i)]
+
+    # ------------------------------------------------------- write files
+    os.makedirs(outdir, exist_ok=True)
+    total_cart = 4096 * nbanks
+    hotbase = 0x1FF8 if nbanks == 2 else 0x1FF6
+    rows_pic = vol["picture"]
+    if not rows_pic:
+        fail("the volume needs a picture")
+    if len(rows_pic) > 24:
+        fail("a picture has at most 24 rows")
+    R = len(rows_pic)
+    lpr = {"TITLE": max(1, min(6, 110 // R)), "MENU": max(1, min(3, 44 // R)),
+           "SING": max(1, min(5, 84 // R))}
+    col = vol["colours"]
+
+    wide_addr = shared_org
+    wide_lo = [(wide_addr + 5 * k) & 0xFF for k in range(len(WIDE_ORDER))]
+
+    cfg = ["; config.inc: generated by tools/songc.py. Do not edit.", "",
+           f"NBANKS     = {nbanks}",
+           f"HOTBASE    = ${hotbase:04X}      ; reading here + n selects bank n",
+           f"CART_BYTES = {total_cart}", "",
+           f"PIC_ROWS   = {R}",
+           f"TITLE_LPR  = {lpr['TITLE']}",
+           f"MENU_LPR   = {lpr['MENU']}",
+           f"SING_LPR   = {lpr['SING']}", "",
+           f"WIDEHI     = ${wide_addr >> 8:02X}"]
+    for name, key in (("SKYCOL", "sky"), ("BALLCOL", "ball"), ("WORDCOL", "words"),
+                      ("NEXTCOL", "next"), ("DIMCOL", "dim"), ("TITLECOL", "title"),
+                      ("NUMCOL", "number"), ("MODECOL", "mode"), ("HINTCOL", "hint"),
+                      ("SERIESCOL", "series"), ("VOLUMECOL", "volume"), ("SCORECOL", "score"),
+                      ("NOTECOL", "notes"), ("HITCOL", "hitline"), ("CATCHCOL", "catch"),
+                      ("FLASHCOL", "flash")):
+        cfg.append(f"{name:<10} = ${col[key]:02X}")
+    cfg.append("")
+    for i, name in enumerate(const_order):
+        cfg.append(f"CL_{name:<9} = {i}")
+    bb, bl, bh = desc(blank_key)
+    cfg += ["", f"BLANK_B    = {bb}", f"BLANK_L    = ${bl:02X}", f"BLANK_H    = ${bh:02X}",
+            f"INTRO_FRAMES = {compiled[0]['intro']}"]
+    open(os.path.join(outdir, "config.inc"), "w").write("\n".join(cfg) + "\n")
+
+    # shared.inc: in every display bank
+    sh = ["; shared.inc: generated by tools/songc.py. Bank 0, after the kernels.", "",
+          f"    org ${shared_org:04X}", "", "; big digits for the score, 5 bytes each, bottom row first",
+          "WideFont"]
+    for ch in WIDE_ORDER:
+        sh.append("    .byte " + ", ".join(f"${b:02X}" for b in wide_bytes(ch)) + f"   ; '{ch}'")
+    sh += ["", "; the fixed lines of text: bank, low byte, high byte"]
+    for tbl, k in (("ConstB", 0), ("ConstL", 1), ("ConstH", 2)):
+        sh.append(tbl)
+        sh.append("    .byte " + ", ".join(f"${desc(consts[n])[k]:02X}" for n in const_order))
+    pf0, pf1, pf2, pc = [], [], [], []
+    for pat, c in rows_pic:
+        px = [ch == "#" for ch in pat]
+        pf0.append(sum((1 << (4 + i)) for i in range(4) if px[i]))
+        pf1.append(sum((0x80 >> (i - 4)) for i in range(4, 12) if px[i]))
+        pf2.append(sum((1 << (i - 12)) for i in range(12, 20) if px[i]))
+        pc.append(c)
+    sh += ["", f"; the picture: {R} rows, mirrored about the centre; colour $FF = lights"]
+    for tbl, vals in (("PicPF0", pf0), ("PicPF1", pf1), ("PicPF2", pf2), ("PicCol", pc)):
+        sh.append(tbl)
+        sh.append("    .byte " + ", ".join(f"${v:02X}" for v in vals))
+    sh += ["LightCol", "    .byte " + ", ".join(f"${v:02X}" for v in LIGHTS), "SHARED_END"]
+    open(os.path.join(outdir, "shared.inc"), "w").write("\n".join(sh) + "\n")
+
+    for bi, bank in enumerate(banks):
+        L = [f"; bank{bi}.inc: generated by tools/songc.py. Words and text for display bank {bi}."]
+        for addr, data in sorted(bank["items"]):
+            L.append(f"    org ${addr:04X}")
+            for k in range(0, len(data), 16):
+                L.append("    .byte " + ", ".join(f"${v:02X}" for v in data[k:k + 16]))
+        open(os.path.join(outdir, f"bank{bi}.inc"), "w").write("\n".join(L) + "\n")
+
+    # music.inc: the logic bank
+    stream_labels = {}
+    M = [f"; music.inc: generated by tools/songc.py from the {vol['name']} volume.",
+         "; Do not edit by hand; edit the song file and rebuild.", "",
+         f"NUMSONGS = {len(compiled)}", ""]
+    streams = []
+    for i, r in enumerate(compiled):
+        for kind, ev in (("Mel", r["mel_ev"]), ("Bass", r["bass_ev"])):
+            data = []
+            for fr, t in ev:
+                data += [fr, tone_ids[t] if t else 0]
+            data.append(0)
+            key = tuple(data)
+            if key not in stream_labels:
+                stream_labels[key] = f"Song{i}{kind}"
+                streams.append((f"Song{i}{kind}", r["song"]["title"], kind, data))
+            r[kind] = stream_labels[key]
+
+    def table(name, vals, fmt="{}"):
+        M.append(name)
+        for k in range(0, len(vals), 12):
+            M.append("    .byte " + ", ".join(fmt.format(v) for v in vals[k:k + 12]))
+
+    table("Ch0Lo", [f"<{r['Mel']}" for r in compiled])
+    table("Ch0Hi", [f">{r['Mel']}" for r in compiled])
+    table("Ch1Lo", [f"<{r['Bass']}" for r in compiled])
+    table("Ch1Hi", [f">{r['Bass']}" for r in compiled])
+    vstart, verses_flat = [], []
+    for r in compiled:
+        vstart.append(len(verses_flat))
+        verses_flat += r["verses"]
+    table("SVerses", [len(r["verses"]) for r in compiled])
+    table("SV0", vstart)
+    table("STotal", [len(r["starts"]) for r in compiled])
+    table("SPrevL", [r["preview"] & 0xFF for r in compiled])
+    table("SPrevH", [r["preview"] >> 8 for r in compiled])
+    table("VLyrB", [v["lyr_addr"][0] for v in verses_flat])
+    table("VLyrL", [f"${v['lyr_addr'][1] & 0xFF:02X}" for v in verses_flat])
+    table("VLyrH", [f"${v['lyr_addr'][1] >> 8:02X}" for v in verses_flat])
+    table("VLinB", [v["lin_addr"][0] for v in verses_flat])
+    table("VLinL", [f"${v['lin_addr'][1] & 0xFF:02X}" for v in verses_flat])
+    table("VLinH", [f"${v['lin_addr'][1] >> 8:02X}" for v in verses_flat])
+    table("SLanB", [r["lane_addr"][0] for r in compiled])
+    table("SLanL", [f"${r['lane_addr'][1] & 0xFF:02X}" for r in compiled])
+    table("SLanH", [f"${r['lane_addr'][1] >> 8:02X}" for r in compiled])
+    for tbl, keyf in (("SNum", lambda r: r["num_key"]), ("ST1", lambda r: r["title_keys"][0]),
+                      ("ST2", lambda r: r["title_keys"][1]), ("ST3", lambda r: r["title_keys"][2])):
+        ds = [desc(keyf(r)) for r in compiled]
+        table(tbl + "B", [d[0] for d in ds])
+        table(tbl + "L", [f"${d[1]:02X}" for d in ds])
+        table(tbl + "H", [f"${d[2]:02X}" for d in ds])
+    table("WideLoTab", [f"${v:02X}" for v in wide_lo])
+    M += ["", "; Tone table: index 0 is a rest. AUDC = waveform, AUDF = divider.", "ToneC"]
+    for k in range(0, len(ordered) + 1, 16):
+        M.append("    .byte " + ", ".join(f"{v:2d}" for v in ([0] + [t[0] for t in ordered])[k:k + 16]))
+    M.append("ToneF")
+    for k in range(0, len(ordered) + 1, 16):
+        M.append("    .byte " + ", ".join(f"{v:2d}" for v in ([0] + [t[1] for t in ordered])[k:k + 16]))
+    M.append("")
+    music_bytes = 0
+    for label, title, kind, data in streams:
+        M.append(f"; {title}: {'melody' if kind == 'Mel' else 'bass'}")
+        M.append(label)
+        music_bytes += len(data)
+        for k in range(0, len(data), 16):
+            M.append("    .byte " + ", ".join(str(v) for v in data[k:k + 16]))
+    open(os.path.join(outdir, "music.inc"), "w").write("\n".join(M) + "\n")
+
+    # meta.json for the tests
+    meta = {"volume": vol["name"], "nbanks": nbanks, "cart_bytes": total_cart,
+            "scheme": "F8" if nbanks == 2 else "F6", "data_bytes": need,
+            "hotbase": hotbase, "consts": {n: list(desc(consts[n])) for n in const_order},
+            "const_rows": {n: texts[consts[n]]["rows"] for n in const_order},
+            "picture_rows": R, "lpr": lpr, "songs": []}
+    for i, r in enumerate(compiled):
+        s = r["song"]
+        meta["songs"].append({
+            "title": s["title"], "title_lines": s["title_lines"] or [s["title"]],
+            "notes": len(r["starts"]), "starts": r["starts"], "length": r["length"],
+            "lanes": r["lanes"], "preview": r["preview"], "intro": r["intro"],
+            "title_rows": [texts[k]["rows"] for k in r["title_keys"]],
+            "title_desc": [list(desc(k)) for k in r["title_keys"]],
+            "num_desc": list(desc(r["num_key"])),
+            "verses": [{"lines": [l["text"] for l in v["lines"]],
+                        "line_desc": [list(desc(k)) for k in v["line_keys"]],
+                        "x": [n["x"] for n in v["notes"]],
+                        "hold": [n["hold"] for n in v["notes"]],
+                        "line": [n["line"] for n in v["notes"]]} for v in r["verses"]],
+        })
+    json.dump(meta, open(os.path.join(outdir, "meta.json"), "w"), indent=1)
+
+    # report
+    rep = [f"# {vol['name']}: build report", "",
+           f"Cartridge: {total_cart // 1024}K ({'F8' if nbanks == 2 else 'F6'}), {nbanks} banks of 4K. "
+           f"Bank {nbanks - 1} holds the program and the music; bank 0 the screens.", "",
+           "| # | Song | Key | Detune | Melody avg / max error | Bass avg / max error | Length | Notes | Verses | Lines |",
+           "|---|------|-----|--------|------------------------|----------------------|--------|-------|--------|-------|"]
+    for i, r in enumerate(compiled):
+        nlines = sum(len(v["lines"]) for v in r["verses"])
+        rep.append(f"| {i + 1} | {r['song']['title']} | shifted {r['transpose']:+d} st "
+                   f"| {r['detune']:+d} cents | {r['mel_avg']:.0f} / {r['mel_max']:.0f} cents "
+                   f"| {r['bass_avg']:.0f} / {r['bass_max']:.0f} cents | {r['length'] / 60:.0f} s a verse "
+                   f"| {len(r['starts'])} | {len(r['verses'])} | {nlines} |")
+    rep += ["", f"Distinct TIA tones: {len(ordered)}. Music data: {music_bytes} bytes.",
+            f"Distinct text lines: {len(text_list)} ({len(text_list) * LINE_BYTES} bytes).", ""]
+    if layout is not None:
+        ranges = layout["F8" if nbanks == 2 else "F6"]
+        for bi, (bank, (st, en)) in enumerate(zip(banks, ranges)):
+            used = sum(len(d) for _, d in bank["items"])
+            rep.append(f"Bank {bi}: {used} of the {en - st} bytes left for words used; "
+                       f"{en - st - used} free.")
+    rep += ["", "Error is measured after the detune, so it is how far each note sits from",
+            "the song's own (slightly shifted) tuning: what your ear actually judges.",
+            "Under about 25 cents sounds in tune; 25 to 50 sounds sour; above 50 is a wrong note."]
+    text = "\n".join(rep) + "\n"
+    open(os.path.join(outdir, "report.md"), "w").write(text)
+    return text
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("songs")
+    ap.add_argument("-o", "--out", required=True, help="output folder")
+    args = ap.parse_args()
+    vol = parse_file(args.songs)
+    print(compile_volume(vol, args.out))
+
+
+if __name__ == "__main__":
+    main()
