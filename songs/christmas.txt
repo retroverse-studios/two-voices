@@ -20,6 +20,8 @@
 #   tune:     use another song's melody, chords, time and tempo
 #   time, tempo, melody, chords: as version 1 (see SPECIFICATION.md)
 #   words:    the first verse; verse: each verse after it
+#   melody:, chords: after a verse's words give that verse a tune of its
+#             own (the same notes split or joined to fit its words)
 #
 # Note tokens:  <pitch><octave><duration>   e.g. G4q  F#4e.  Bb3h
 #   durations:  w=whole h=half q=quarter e=eighth s=sixteenth, "." = dotted
@@ -73,8 +75,10 @@ picture:
 
 song: Jingle Bells
 title: JINGLE / BELLS
-source: James Lord Pierpont, "One Horse Open Sleigh", 1857; words of the
-  first verse and chorus as commonly sung since the 1859 edition. Public domain.
+source: James Lord Pierpont, "One Horse Open Sleigh", 1857; all four verses
+  and the chorus, words as commonly sung since the 1859 edition ("up sot",
+  "snap! you'll take the lead"). Public domain. Verses 2 to 4 split or join
+  a few notes of the verse tune to fit their words, as songbooks do.
 time: 4/4
 tempo: 20
 melody:
@@ -100,6 +104,60 @@ words:
   Oh, what fun / it | is to ride / in a | one / horse o-pen / | sleigh, hey! / |
   Jin-gle bells / | jin-gle bells / | jin-gle all / the | way! / |
   Oh, what fun / it | is to ride / in a | one / horse o-pen / | sleigh!
+verse:
+  A day or / two a-|go, / I | thought I'd / take a | ride, / and |
+  soon / Miss Fan-ny / | Bright / was | seat-ed / by my | side. / The |
+  horse / was lean / and | lank, _ / mis- | for-tune / seemed / his | lot, / he |
+  got in-to / a | drift-ed / bank, / and | then we / got up | sot. / |
+  Jin-gle bells / | jin-gle bells / | jin-gle all / the | way! / |
+  Oh, what fun / it | is to ride / in a | one / horse o-pen / | sleigh, hey! / |
+  Jin-gle bells / | jin-gle bells / | jin-gle all / the | way! / |
+  Oh, what fun / it | is to ride / in a | one / horse o-pen / | sleigh!
+melody:
+  G4e G4e E4q D4q C4q | G3h. G3q | G4q E4q D4q C4q | A3h. A3q |
+  A3q F4q E4q D4q | B3h. B3q | G4q G4q F4q D4q | E4h. E4q |
+  G4q E4q D4q C4q | G3h. G3e G3e | G4q E4q D4q C4q | A3h. A3q |
+  A3q F4q E4q D4q | G4q G4q G4q G4q | A4q G4q F4q D4q | C4h Rh |
+  E4q E4q E4h | E4q E4q E4h | E4q G4q C4q. D4e | E4w |
+  F4q F4q F4q. F4e | F4q E4q E4q E4e E4e | E4q D4q D4q E4q | D4h G4h |
+  E4q E4q E4h | E4q E4q E4h | E4q G4q C4q. D4e | E4w |
+  F4q F4q F4q. F4e | F4q E4q E4q E4e E4e | G4q G4q F4q D4q | C4w
+verse:
+  A day or / two a-|go, / the | sto-ry / I must | tell, / I |
+  went out / on the | snow, / and | on my / back I | fell. / A |
+  gent was / rid-ing | by, in a / | one horse / o-pen | sleigh, / he |
+  laughed as / there I / | sprawl-ing / lie, / but | quick-ly / drove a-|way. / |
+  Jin-gle bells / | jin-gle bells / | jin-gle all / the | way! / |
+  Oh, what fun / it | is to ride / in a | one / horse o-pen / | sleigh, hey! / |
+  Jin-gle bells / | jin-gle bells / | jin-gle all / the | way! / |
+  Oh, what fun / it | is to ride / in a | one / horse o-pen / | sleigh!
+melody:
+  G4e G4e E4q D4q C4q | G3h. G3q | G4q E4q D4q C4q | A3h. A3q |
+  A3q F4q E4q D4q | B3h. B3q | G4q G4q F4q D4q | E4h. E4q |
+  G4q E4q D4q C4q | G3h. G3e G3e | G4q E4q D4q C4q | A3h. A3q |
+  A3q F4q E4q D4q | G4q G4q G4q G4q | A4q G4q F4q D4q | C4h Rh |
+  E4q E4q E4h | E4q E4q E4h | E4q G4q C4q. D4e | E4w |
+  F4q F4q F4q. F4e | F4q E4q E4q E4e E4e | E4q D4q D4q E4q | D4h G4h |
+  E4q E4q E4h | E4q E4q E4h | E4q G4q C4q. D4e | E4w |
+  F4q F4q F4q. F4e | F4q E4q E4q E4e E4e | G4q G4q F4q D4q | C4w
+verse:
+  Now the / ground / is | white, / | go it / while you're / | young, / |
+  take the / girls to-|night, / and | sing this / sleigh-ing / | song. / Just |
+  get a / bob-tailed / | bay, / two | for-ty / as his | speed, / |
+  hitch him / to an | o-pen / sleigh, / and | snap! / you'll take / the | lead. / |
+  Jin-gle bells / | jin-gle bells / | jin-gle all / the | way! / |
+  Oh, what fun / it | is to ride / in a | one / horse o-pen / | sleigh, hey! / |
+  Jin-gle bells / | jin-gle bells / | jin-gle all / the | way! / |
+  Oh, what fun / it | is to ride / in a | one / horse o-pen / | sleigh!
+melody:
+  G4q E4q D4q C4q | G3w | G4q E4q D4q C4q | A3w |
+  A3q F4q E4q D4q | B3h. B3q | G4q G4q F4q D4q | E4h. E4q |
+  G4q E4q D4q C4q | G3h. G3q | G4q E4q D4q C4q | A3w |
+  A3q F4q E4q D4q | G4q G4q G4q G4q | A4q G4q F4q D4q | C4h Rh |
+  E4q E4q E4h | E4q E4q E4h | E4q G4q C4q. D4e | E4w |
+  F4q F4q F4q. F4e | F4q E4q E4q E4e E4e | E4q D4q D4q E4q | D4h G4h |
+  E4q E4q E4h | E4q E4q E4h | E4q G4q C4q. D4e | E4w |
+  F4q F4q F4q. F4e | F4q E4q E4q E4e E4e | G4q G4q F4q D4q | C4w
 end
 
 song: We Wish You a Merry Christmas
@@ -180,7 +238,7 @@ end
 song: Good King Wenceslas
 title: GOOD KING / WENCESLAS
 source: Tune "Tempus adest floridum" from Piae Cantiones, 1582; words by
-  John Mason Neale, 1853. Public domain.
+  John Mason Neale, 1853, all five verses. Public domain.
 time: 4/4
 tempo: 24
 melody:
@@ -203,6 +261,21 @@ verse:
   Yon-der / peas-ant / | who is he? / | Where and / what his / | dwell-ing? / |
   Sire, he / lives a / | good league / hence / | un-der-neath / the | moun-tain / |
   right a-gainst / the | for-est / fence / | by Saint / Ag-nes' / | foun-_-|tain.
+verse:
+  Bring me / flesh, / and | bring me / wine, / | bring me / pine logs / | hith-er, / |
+  thou and I / shall | see him / dine, / | when we / bear them / | thith-er. / |
+  Page and / mon-arch, / | forth they / went, / | forth they / went / to-|geth-er, / |
+  through the / rude / wind's | wild / la-ment / | and the / bit-ter / | weath-_-|er.
+verse:
+  Sire, the / night / is | dark-er / now, / | and the / wind blows / | strong-er. / |
+  Fails my / heart, / I | know not / how, / | I can / go no / | long-er. / |
+  Mark my / foot-steps, / | good my / page, / | tread thou / in them / | bold-ly, / |
+  thou shalt / find the / | win-ter's / rage / | freeze thy / blood less / | cold-_-|ly.
+verse:
+  In his / mas-ter's / | steps he / trod, / | where the / snow lay / | dint-ed. / |
+  Heat was / in the | ver-y / sod / | which the / saint had / | print-ed. / |
+  There-fore, / Chris-tian / | men, be / sure, / | wealth or / rank / pos-|sess-ing, / |
+  ye who / now will / | bless the / poor / | shall your- / selves find / | bless-_-|ing.
 end
 
 song: Silent Night

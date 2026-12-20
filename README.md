@@ -6,8 +6,10 @@ Each cartridge is a volume, built from the same engine and its own song file.
 
 | Volume | Songs | Cartridge |
 | --- | --- | --- |
-| **Christmas** | Jingle Bells, We Wish You a Merry Christmas, Deck the Halls, Good King Wenceslas, Silent Night, Hark! The Herald Angels Sing, Deck the Den | 16K |
-| **Sea Shanties** | Drunken Sailor, Spanish Ladies, Blow the Man Down, Leave Her Johnny, Shenandoah | 8K |
+| **Christmas** | Jingle Bells, We Wish You a Merry Christmas, Deck the Halls, Good King Wenceslas, Silent Night, Hark! The Herald Angels Sing, Deck the Den | 32K |
+| **Sea Shanties** | Drunken Sailor, Spanish Ladies, Blow the Man Down, Leave Her Johnny, Shenandoah | 32K |
+
+The songs are whole: every traditional verse is on the cartridge, apart from two verses of We Wish You a Merry Christmas whose source is being checked ([SPECIFICATION.md](SPECIFICATION.md), section 17).
 
 ![The Christmas title screen](preview/christmas/title.png) ![SING: Jingle Bells, with the ball over the words](preview/christmas/sing.png)
 
@@ -67,7 +69,7 @@ make stella VOL=sea-shanties  # or another volume
 
 One volume by hand: `python3 tools/build.py sea-shanties`.
 
-The build puts the program in an 8K cartridge (F8 bank switching) if the words fit, otherwise 16K (F6). Christmas needs 16K; Sea Shanties fits in 8K.
+The build picks the smallest cartridge that holds the volume: 8K (F8 bank switching), 16K (F6) or 32K (F4). With every verse in, both volumes are 32K. None uses an ARM chip or extra RAM.
 
 ## Making a volume
 
@@ -90,15 +92,16 @@ verse:
 end
 ```
 
-In the words, `-` joins syllables, `_` stretches the syllable before over one more note, `/` starts a new line, and `|` marks a bar line (optional, but it makes mistakes easy to find). Then `python3 tools/build.py <name>`.
+In the words, `-` joins syllables, `_` stretches the syllable before over one more note, `/` starts a new line, and `|` marks a bar line (optional, but it makes mistakes easy to find). A verse with more syllables than the tune has notes can carry a `melody:` of its own after its words: the same notes, split to fit. Then `python3 tools/build.py <name>`.
 
 ## Testing
 
 `make test` runs each cartridge in two emulators. It checks:
 
 - every frame of every screen is exactly 262 lines (the NTSC TV's count), in the project's own emulation and in the studio's 2600 checker, a separate emulator written by other people;
+- the studio's checker and Stella read the cartridge as the bank-switching type it was built for;
 - the menu, Select and Reset do what the table above says;
-- in SING, every note of every verse of every song is reached, and at the start of each note the ball is on the middle of its syllable, over the right line of words;
+- in SING, every verse in the song file is sung, every note of every verse is reached on the beat its tune gives, and at the start of each note the ball is on the middle of its syllable, over the right line of words;
 - in PLAY, pressing fire on every note scores 100%, a little early or late still hits, much too late misses, no input scores 0% with the tune silent, the lanes work, and the one-lane setting works.
 
 It saves screenshots of every screen and a WAV of every song in `build/<volume>/`.

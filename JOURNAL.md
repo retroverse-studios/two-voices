@@ -48,3 +48,37 @@ Michael had built a 4K cartridge that plays six public-domain carols on the 2600
 **What the checks showed.** Every check passed for both volumes. Every frame was 262 lines on every screen in the project's emulation and in the studio's checker. In SING the ball was on the middle of every syllable of every verse as its note started. In PLAY a perfect run scored 100%, no input 0%, and the one-lane setting 100% with fire alone.
 
 **Not settled.** Where a syllable is held over several notes is a guess in places: Good King Wenceslas's last line, the second "heav-en-ly" in Silent Night, a few holds in Hark!, and in the shanties Spanish Ladies' "thirty-five leagues" and Shenandoah's "away". The Christmas build leaves out Jingle Bells' second verse.
+
+## 2026-12-20: Full songs
+
+Michael asked for full songs: every traditional verse back on both cartridges, as big a cartridge as that needs.
+
+**What changed.**
+
+- Both volumes are now 32K, with F4 bank switching (eight 4K banks). The build still takes the smallest size that holds a volume, 8K, 16K or 32K. No ARM chip and no extra RAM.
+- The tunes moved out of the program's bank. They sit at the start of the free space in the bank before it, and the music engine reads each byte through a short routine that is the same in every bank (`FetchMusic`): switch to the tune's bank, read, switch back. Each verse's table says which bank its tune is in, so no bank number is fixed in the code. That leaves room for the program to grow, and keeps every piece of data findable by bank and address, which a later cartridge holding every volume will need.
+- A verse can have a tune of its own. Jingle Bells' later verses have more syllables than the first ("A day or two ago, I thought I'd take a ride, and soon Miss Fanny Bright..."), so their tunes split a few long notes into a dotted half and a quarter, the way songbooks print them. All of a song's tunes are tuned together, so they share one key.
+- The checks now count the verses in each song file apart from the compiler and check that SING sings every one, that each verse's notes start on its own tune's beats, and that the studio's checker and Stella both read the cartridge as F4.
+
+**Verses, before and after.**
+
+| Song | Before | After |
+| --- | --- | --- |
+| Jingle Bells | 1 | 4, each with the chorus |
+| We Wish You a Merry Christmas | 2 | 2 |
+| Deck the Halls | 3 | 3 |
+| Good King Wenceslas | 2 | 5 |
+| Silent Night | 3 | 3 |
+| Hark! The Herald Angels Sing | 3 | 3 |
+| Deck the Den | 3 | 3 |
+| Drunken Sailor | 2 | 5 |
+| Spanish Ladies | 1 | 5, each with the chorus |
+| Blow the Man Down | 1 couplet and the chorus | 8 couplets, the chorus after the first and the last |
+| Leave Her Johnny | 1 | 4 |
+| Shenandoah | 2 | 4 |
+
+**Where the words came from.** Jingle Bells and Good King Wenceslas: the texts on their Wikipedia pages (Pierpont's four verses as now sung; Neale's five). Spanish Ladies: Wikipedia gives Marryat's 1840 text with the lines usually sung beside it; the cartridge uses the usual lines. Drunken Sailor: the plug and scuppers verses as printed by Terry (1921), the razor verse as commonly sung. Blow the Man Down: the Paradise Street couplets documented from 19th-century sailors; the later Black Ball couplets were left for another time. Leave Her Johnny: the four verses that come with the *Singing Together* tune on Mainly Norfolk. Shenandoah: "'Tis seven years" as commonly sung, and Whall's 1910 "I long to hear you, across that wide and rolling river".
+
+**Left out, and why.** We Wish You a Merry Christmas keeps two verses. A search found no printing of the figgy-pudding verses before Arthur Warrell's arrangement of 1935, so "We won't go until we get some" was not added, and the figgy-pudding verse already on the cartridge has the same open question. Drunken Sailor's "Put him in bed with the captain's daughter" was left out as not suited to a family singalong; it can go in if wanted. "Heave him by the leg in a runnin' bowline" and "Tie him to the taffrail" did not fit the tune without changing it more than the other verses do.
+
+**Not settled.** Where a held syllable goes in the new verses is a guess in places: Spanish Ladies' verses 3 to 5 have several, and Jingle Bells' "lank, _ mis-fortune".

@@ -39,7 +39,9 @@ picture:
 song: Drunken Sailor
 title: DRUNKEN / SAILOR
 source: Traditional; tune transcribed from the flutetunes.com score
-  (public domain tune). Words traditional, as commonly sung.
+  (public domain tune). Words traditional, as commonly sung; the plug and
+  scuppers verses as printed in R. R. Terry, The Shanty Book (1921). The
+  scuppers verse splits three notes to fit its words.
 time: 2/4
 tempo: 24
 melody:
@@ -68,24 +70,48 @@ verse:
   way, hay, / and | up she / ris-es, / |
   way, hay, / and | up she / ris-es, / |
   ear-ly in / the | morn-ing!
-# This verse does not fit in the 8K cartridge with the others;
-# it is kept here, ready to use.
-# verse:
-#   Shave his / bel-ly with a / | rus-ty ra-zor, / |
-#   shave his / bel-ly with a / | rus-ty ra-zor, / |
-#   shave his / bel-ly with a / | rus-ty ra-zor, / |
-#   ear-ly in / the | morn-ing! / |
-#   Way, hay, / and | up she / ris-es, / |
-#   way, hay, / and | up she / ris-es, / |
-#   way, hay, / and | up she / ris-es, / |
-#   ear-ly in / the | morn-ing!
+verse:
+  Pull out the / plug and wet / | him all / o-ver, / |
+  pull out the / plug and wet / | him all / o-ver, / |
+  pull out the / plug and wet / | him all / o-ver, / |
+  ear-ly in / the | morn-ing! / |
+  Way, hay, / and | up she / ris-es, / |
+  way, hay, / and | up she / ris-es, / |
+  way, hay, / and | up she / ris-es, / |
+  ear-ly in / the | morn-ing!
+verse:
+  Put him in / the scup-pers / | with a / hose-pipe / on him, / |
+  put him in / the scup-pers / | with a / hose-pipe / on him, / |
+  put him in / the scup-pers / | with a / hose-pipe / on him, / |
+  ear-ly in / the | morn-ing! / |
+  Way, hay, / and | up she / ris-es, / |
+  way, hay, / and | up she / ris-es, / |
+  way, hay, / and | up she / ris-es, / |
+  ear-ly in / the | morn-ing!
+melody:
+  A4e A4s A4s A4e A4s A4s | A4s A4s D4e F4s F4s A4e | G4e G4s G4s G4e G4s G4s | G4s G4s C4e E4s E4s G4e |
+  A4e A4s A4s A4e A4s A4s | A4s A4s B4e C5s C5s D5e | C5e A4e G4e E4e | D4q D4q |
+  A4q A4e. A4s | A4e D4e F4e A4e | G4q G4e. G4s | G4e C4e E4e G4e |
+  A4q A4e. A4s | A4e B4e C5e D5e | C5e A4e G4e E4e | D4q D4q
+verse:
+  Shave his / bel-ly with a / | rus-ty ra-zor, / |
+  shave his / bel-ly with a / | rus-ty ra-zor, / |
+  shave his / bel-ly with a / | rus-ty ra-zor, / |
+  ear-ly in / the | morn-ing! / |
+  Way, hay, / and | up she / ris-es, / |
+  way, hay, / and | up she / ris-es, / |
+  way, hay, / and | up she / ris-es, / |
+  ear-ly in / the | morn-ing!
 end
 
 song: Spanish Ladies
 title: SPANISH / LADIES
 source: Traditional English naval song (Roud 687); tune transcribed from
-  the flutetunes.com score (public domain tune). Words traditional; the
-  chorus is sung here to the verse's tune.
+  the flutetunes.com score (public domain tune). Words traditional: five
+  verses as commonly sung (the variant lines given by Wikipedia beside
+  Marryat's 1840 text in Poor Jack), each followed by the chorus, which is
+  sung here to the verse's tune. Verse 4 starts with two short notes in
+  place of one.
 time: 3/4
 tempo: 28
 melody:
@@ -105,20 +131,67 @@ words:
   Fare-|well and / a-|dieu to you, / | la-dies of / | Spain. / For |
   we've / re-ceived / | or-ders for / | to sail / for old / | Eng-_-land, /
   and we / | may nev-er / | see you fair / la-|dies a-_-|gain.
-# This verse does not fit in the 8K cartridge with the others;
-# it is kept here, ready to use.
-# verse:
-#   We'll | rant / and we'll / | roar _ like / | true Brit-ish / | sail-_-ors, /
-#   we'll | rant / and we'll / | roar all on / | the salt seas | _ /
-#   Un-|til we / strike / | sound-ings in / | the Chan-nel / of | old / Eng-land, /
-#   from Ush-|ant / to Scil-|ly / is thir-ty / | five _ _ | leagues.
+verse:
+  We'll | rant / and we'll / | roar _ like / | true Brit-ish / | sail-_-ors, /
+  we'll | rant / and we'll / | roar all on / | the salt seas | _ /
+  Un-|til we / strike / | sound-ings in / | the Chan-nel / of | old / Eng-land, /
+  from Ush-|ant / to Scil-|ly / is thir-ty / | five _ _ | leagues.
+verse:
+  We | hove our / ship | to, / with the / | wind at / sou'-|west, _ / boys, /
+  We | hove our / ship | to, _ / deep / | sound-ings / to | take. / 'Twas |
+  for-ty- / five / | fath-oms / with | a white / sand-y / | bot-_-tom, /
+  so we / | squared / our main | yard / and up / chan-|nel / did _ | make.
+verse:
+  We'll | rant / and we'll / | roar _ like / | true Brit-ish / | sail-_-ors, /
+  we'll | rant / and we'll / | roar all on / | the salt seas | _ /
+  Un-|til we / strike / | sound-ings in / | the Chan-nel / of | old / Eng-land, /
+  from Ush-|ant / to Scil-|ly / is thir-ty / | five _ _ | leagues.
+verse:
+  The | first / land we / | sight-ed / was | call-ed / the | Dod-_-man, /
+  Next | Rame / Head off / | Plym-outh, / Start, / | Port-land / and | Wight. / We |
+  sail-ed / by | Beach-_-y, / | by Fair-light / and | Do-_-ver, /
+  and then / | we bore / up | for the / South _ / | Fore-land _ / | light.
+verse:
+  We'll | rant / and we'll / | roar _ like / | true Brit-ish / | sail-_-ors, /
+  we'll | rant / and we'll / | roar all on / | the salt seas | _ /
+  Un-|til we / strike / | sound-ings in / | the Chan-nel / of | old / Eng-land, /
+  from Ush-|ant / to Scil-|ly / is thir-ty / | five _ _ | leagues.
+verse:
+  Then / the | sig-nal / was | made for / the | grand / fleet to / | an-_-chor, /
+  All | in the / Downs | _ that / night | for to / lie | _ / Let |
+  go your / shank / | paint-er, / let | go your / cat _ | stop-_-per, /
+  haul up / | your clew- / gar-|nets, / let tacks _ / | and sheets _ / | fly.
+melody:
+  B4e B4e |
+  E5q E5q F#5q | E5h E5e F#5e | G5q F#5q E5q | E5e D5e B4q B4q |
+  E5q E5q F#5q | E5q. E5e F#5q | G5q A5q G5q | F#5h F#5q |
+  G5q F#5q G5q | A5q G5q A5q | B5e A5e G5q E5q | E5e D5e B4q B5e A5e |
+  G5q E5q E5q | E5e D5e B4q A4q | B4q G5q F#5q | E5h
+verse:
+  We'll | rant / and we'll / | roar _ like / | true Brit-ish / | sail-_-ors, /
+  we'll | rant / and we'll / | roar all on / | the salt seas | _ /
+  Un-|til we / strike / | sound-ings in / | the Chan-nel / of | old / Eng-land, /
+  from Ush-|ant / to Scil-|ly / is thir-ty / | five _ _ | leagues.
+verse:
+  Now | let ev-'ry / | man / drink off / | his full _ / | bum-_-per, /
+  And | let ev-'ry / | man / drink off / | his full _ / | glass. / We'll |
+  drink / and be / | jol-ly and / | drown _ / mel-an- / | chol-_-y, /
+  and / here's | to the / health / | of each / true- / heart-|ed _ lass | _
+verse:
+  We'll | rant / and we'll / | roar _ like / | true Brit-ish / | sail-_-ors, /
+  we'll | rant / and we'll / | roar all on / | the salt seas | _ /
+  Un-|til we / strike / | sound-ings in / | the Chan-nel / of | old / Eng-land, /
+  from Ush-|ant / to Scil-|ly / is thir-ty / | five _ _ | leagues.
 end
 
 song: Blow the Man Down
 title: BLOW THE / MAN DOWN
 source: Traditional halyard shanty; tune transcribed from the ABC on
   mainlynorfolk.info (from Singing Together, BBC, 1969; the tune itself is
-  traditional and public domain). Words traditional.
+  traditional and public domain). Words traditional: the Paradise Street
+  couplets documented from 19th-century sailors (as gathered on Wikipedia's
+  page for the song), with the chorus after the first and the last. Couplets
+  2 and 5 split one note to fit their words.
 time: 6/8
 tempo: 24
 melody:
@@ -138,13 +211,48 @@ verse:
   and a-|way, / hay, | blow the / man down! / Oh |
   blow the / man down, / bul-lies, | / blow the / man down! / Oh |
   give us a / chance to | / blow the / man down.
+verse:
+  She / was | round in / the coun-ter / and | bluff / in the bow, / To me | way, /
+  hay, | blow the / man down! / So I | took in / all sail / and cried, / | 'Way / e-nough / now.' / Oh | give us / some time to | / blow the / man down.
+melody:
+  F4e A4e |
+  C5e. D5s C5e A4e F4e A4e | C5e. D5s C5e A4e F4e A4e | C5q. D5q. | Bb4e. A4s Bb4e G4q A4s A4s |
+  Bb4e. A4s Bb4e G4e E4e G4e | Bb4e A4e G4e D5q F5e | C5e. C5s C5e C5q Bb4e | A4e. G4s A4e F4q Re
+verse:
+  I / hailed | her in / Eng-lish, / she an-|swered / me clear _ / To me | way, /
+  hay, | blow the / man down! / I'm | from the / Black Ar-row / bound | to the / Shake-speare. / Oh | give us / some time to | / blow the / man down.
+verse:
+  So I / | tailed her / my flip-per / and | took her / in tow, / To me | way, /
+  hay, | blow the / man down! / And | yard-arm / to yard-arm / a-|way we / did go. / Oh | give us / some time to | / blow the / man down.
+verse:
+  But / as | we were / go-ing / she said | un-to / me _ / To me | way, /
+  hay, | blow the / man down! / There's a / | spank-ing / full- / rig-ger / just | read-y / for sea. / Oh | give us / some time to | / blow the / man down.
+melody:
+  F4e A4e |
+  C5e. D5s C5e A4e F4e A4e | C5e. D5s C5e A4e F4e A4e | C5q. D5q. | Bb4e. A4s Bb4e G4q A4s A4s |
+  Bb4e. A4s Bb4e G4e E4e G4e | Bb4e A4e G4e D5q F5e | C5e. C5s C5e C5q Bb4e | A4e. G4s A4e F4q Re
+verse:
+  That / spank-|ing / full- / rig-ger / to New | York / was bound _ / To me | way, /
+  hay, | blow the / man down! / She | was ver-y / well manned / and | ver-y / well found. / Oh | give us / some time to | / blow the / man down.
+verse:
+  But / as | soon as / that pack-et / was | clear / of the bar, / To me | way, /
+  hay, | blow the / man down! / The / | mate knocked / me down / with the | end / of a spar. / Oh | give us / some time to | / blow the / man down.
+verse:
+  So I | give you / fair warn-ing / be-|fore / we be-lay, / To me | way, /
+  hay, | blow the / man down! / Don't | ev-er / take heed / of what / | pret-ty / girls say. / Oh | give us / some time to | / blow the / man down.
+verse:
+  Oh _ | blow the / man down, / bul-lies, | / blow the / man down, /
+  and a-|way, / hay, | blow the / man down! / Oh |
+  blow the / man down, / bul-lies, | / blow the / man down! / Oh |
+  give us a / chance to | / blow the / man down.
 end
 
 song: Leave Her Johnny
 title: LEAVE HER / JOHNNY
 source: Traditional pumping shanty; tune transcribed from the ABC on
   mainlynorfolk.info (from Singing Together, BBC, 1968; the tune itself is
-  traditional and public domain). Words traditional.
+  traditional and public domain). Words traditional: the four verses given
+  with that tune.
 time: 2/4
 tempo: 48
 melody:
@@ -159,18 +267,24 @@ words:
   I _ | thought I / heard _ the _ / | skip-per _ say, / |
   Leave her, / John-ny, / | leave her! / To-|mor-row / you will | get /
   your _ pay, / It's | time / for us to | / leave her.
-# This verse does not fit in the 8K cartridge with the others;
-# it is kept here, ready to use.
-# verse:
-#   The _ | work was / hard _ and the / | voy-age _ long, / |
-#   Leave her, / John-ny, / | leave her! / The / | seas were / high and | /
-#   the gales / were strong, / It's | time / for us to | / leave her.
+verse:
+  The _ | work was / hard _ and the / | pas-sage _ long, / |
+  Leave her, / John-ny, / | leave her! / The / | seas were / high and | /
+  the gales / were strong, / It's | time / for us to | / leave her.
+verse:
+  The _ | food was / bad _ and the / | wa-ges _ low, / |
+  Leave her, / John-ny, / | leave her! / But / | now a-shore / a-|gain / we'll _ go, / It's | time / for us to | / leave her.
+verse:
+  The _ | sails are / furled _ / and our / | work is _ done, / |
+  Leave her, / John-ny, / | leave her! / But / | now on shore / we'll | have / some _ fun, / It's | time / for us to | / leave her.
 end
 
 song: Shenandoah
 title: SHENANDOAH
 source: Traditional American; tune transcribed from the flutetunes.com
-  score (public domain tune). Words traditional, as commonly sung.
+  score (public domain tune). Words traditional: verses 1 to 3 as commonly
+  sung; verse 4 from W. B. Whall, Ships, Sea Songs and Shanties (1910),
+  with the refrain as in the other verses.
 time: 4/4
 tempo: 44
 melody:
@@ -191,4 +305,12 @@ verse:
   Oh / | Shen-an-doah, / I love your / | daugh-ter, / a-way | _ /
   you roll-ing / | riv-er. / For / | her I'd / cross your / roam-ing /
   | wa-ters, / a-|way, I'm / bound a-|way, / 'cross the / | wide / Mis-sou-|ri.
+verse:
+  'Tis / | sev-en years / since / last I've / | seen you, / a-way | _ /
+  you roll-ing / | riv-er. / 'Tis / | sev-en years / since / last I've / | seen you, /
+  a-|way, I'm / bound a-|way, / 'cross the / | wide / Mis-sou-|ri.
+verse:
+  Oh / | Shen-an-doah, / I long to / | hear you, / a-way | _ /
+  you roll-ing / | riv-er. / A-|cross that / wide and / roll-ing / | riv-er, /
+  a-|way, I'm / bound a-|way, / 'cross the / | wide / Mis-sou-|ri.
 end
