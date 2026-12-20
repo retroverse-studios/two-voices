@@ -135,7 +135,7 @@ It also renders the screenshot and synthesises the audio from the ROM's own
 AUDC/AUDF/AUDV writes, so the MP3 previews are what the cartridge plays, not
 a separate rendering of the song data.
 
-A second, independent 2600 emulator counts 260 lines a frame, not 262, so the frame timing is being fixed.
+`make test` also runs the studio's 2600 checker, an independent emulator, when it is installed. It once counted 260 lines a frame where this project's emulation counted 262. The project's emulation was wrong: it started the console's timer one step late. Both now count 262.
 
 ## Who made this, and how
 

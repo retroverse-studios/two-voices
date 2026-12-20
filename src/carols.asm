@@ -131,8 +131,8 @@ MainLoop
     sta VSYNC
 
     ; ---- vertical blank: 37 lines, timed by the RIOT ----
-    lda #43
-    sta TIM64T
+    lda #44             ; the timer drops its first count straight away,
+    sta TIM64T          ; so 44 (not 43) ends the wait in the 37th line
 
     jsr Music
 
@@ -323,7 +323,7 @@ DigitLoop
     sta WSYNC
     lda #2
     sta VBLANK
-    lda #35
+    lda #36             ; likewise 36 (not 35) for 30 lines of overscan
     sta TIM64T
     lda #0
     sta PF0

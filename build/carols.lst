@@ -1,596 +1,754 @@
-F000  78                       sei
-F001  D8                       cld
-F002  A2 00                    ldx #0
-F004  8A                       txa
-F005  A8                       tay
-F006  CA                       dex
-F007  9A                       txs
-F008  48                       pha
-F009  D0 FB                    bne ClearMem
-F00B  A9 01                    lda #1
-F00D  85 0A                    sta CTRLPF
-F00F  A9 05                    lda #5
-F011  85 04                    sta NUSIZ0
-F013  85 05                    sta NUSIZ1
-F015  A9 80                    lda #SKYCOL
-F017  85 09                    sta COLUBK
-F019  A9 0E                    lda #DIGITCOL
-F01B  85 06                    sta COLUP0
-F01D  20 F9 F1                 jsr InitSong
-F020  A9 02                    lda #2
-F022  85 01                    sta VBLANK
-F024  85 00                    sta VSYNC
-F026  85 02                    sta WSYNC
-F028  85 02                    sta WSYNC
-F02A  85 02                    sta WSYNC
-F02C  A9 00                    lda #0
-F02E  85 00                    sta VSYNC
-F030  A9 2B                    lda #43
-F032  8D 96 02                 sta TIM64T
-F035  20 32 F2                 jsr Music
-F038  A5 89                    lda outv
-F03A  29 0E                    and #$0E
-F03C  09 10                    ora #$10
-F03E  85 91                    sta starCol
-F040  A2 00                    ldx #0
-F042  A9 48                    lda #SPRITEX
-F044  20 C3 F2                 jsr PosObject
-F047  A2 01                    ldx #1
-F049  A9 48                    lda #SPRITEX
-F04B  20 C3 F2                 jsr PosObject
-F04E  85 02                    sta WSYNC
-F050  85 2A                    sta HMOVE
-F052  AD 84 02                 lda INTIM
-F055  D0 FB                    bne WaitVBlank
-F057  85 02                    sta WSYNC
-F059  A9 00                    lda #0
-F05B  85 01                    sta VBLANK
-F05D  A2 0B                    ldx #11
-F05F  85 02                    sta WSYNC
-F061  CA                       dex
-F062  D0 FB                    bne SkyLoop
-F064  A5 91                    lda starCol
-F066  85 07                    sta COLUP1
-F068  A0 00                    ldy #0
-F06A  B9 30 F3                 lda StarGfx,y
-F06D  85 02                    sta WSYNC
-F06F  85 1C                    sta GRP1
-F071  85 02                    sta WSYNC
-F073  C8                       iny
-F074  C0 08                    cpy #8
-F076  D0 F2                    bne StarLoop
-F078  A0 00                    ldy #0
-F07A  BE E2 F2                 ldx TreeW,y
-F07D  BD 06 F3                 lda PFTab1,x
-F080  85 92                    sta tmp
-F082  BD 1B F3                 lda PFTab2,x
-F085  85 93                    sta tmp+1
-F087  BD F1 F2                 lda PFTab0,x
-F08A  85 02                    sta WSYNC
-F08C  85 0D                    sta PF0
-F08E  A5 92                    lda tmp
-F090  85 0E                    sta PF1
-F092  A5 93                    lda tmp+1
-F094  85 0F                    sta PF2
-F096  A9 C4                    lda #TREECOL
-F098  85 08                    sta COLUPF
-F09A  A9 00                    lda #0
-F09C  85 1C                    sta GRP1
-F09E  A2 05                    ldx #5
-F0A0  85 02                    sta WSYNC
-F0A2  CA                       dex
-F0A3  D0 FB                    bne TreeMid
-F0A5  98                       tya
-F0A6  18                       clc
-F0A7  65 8B                    adc tone
-F0A9  29 07                    and #7
-F0AB  AA                       tax
-F0AC  BD DA F2                 lda LightCol,x
-F0AF  85 02                    sta WSYNC
-F0B1  85 08                    sta COLUPF
-F0B3  85 02                    sta WSYNC
-F0B5  C8                       iny
-F0B6  C0 0F                    cpy #15
-F0B8  D0 C0                    bne TreeBand
-F0BA  A9 F2                    lda #TRUNKCOL
-F0BC  A2 02                    ldx #2
-F0BE  BC 1B F3                 ldy PFTab2,x
-F0C1  85 02                    sta WSYNC
-F0C3  85 08                    sta COLUPF
-F0C5  A9 00                    lda #0
-F0C7  85 0D                    sta PF0
-F0C9  85 0E                    sta PF1
-F0CB  84 0F                    sty PF2
-F0CD  A2 0B                    ldx #11
-F0CF  85 02                    sta WSYNC
-F0D1  CA                       dex
-F0D2  D0 FB                    bne TrunkLoop
-F0D4  A9 FF                    lda #$FF
-F0D6  A2 0C                    ldx #SNOWCOL
-F0D8  85 02                    sta WSYNC
-F0DA  85 0D                    sta PF0
-F0DC  85 0E                    sta PF1
-F0DE  85 0F                    sta PF2
-F0E0  86 08                    stx COLUPF
-F0E2  85 02                    sta WSYNC
-F0E4  85 02                    sta WSYNC
-F0E6  85 02                    sta WSYNC
-F0E8  A9 00                    lda #0
-F0EA  85 02                    sta WSYNC
-F0EC  85 0D                    sta PF0
-F0EE  85 0E                    sta PF1
-F0F0  85 0F                    sta PF2
-F0F2  85 02                    sta WSYNC
-F0F4  A0 00                    ldy #0
-F0F6  B1 94                    lda (fontPtr),y
-F0F8  85 02                    sta WSYNC
-F0FA  85 1B                    sta GRP0
-F0FC  85 02                    sta WSYNC
-F0FE  C8                       iny
-F0FF  C0 08                    cpy #8
-F101  D0 F3                    bne DigitLoop
-F103  A6 89                    ldx outv
-F105  BD 06 F3                 lda PFTab1,x
-F108  85 92                    sta tmp
-F10A  BD 1B F3                 lda PFTab2,x
-F10D  85 93                    sta tmp+1
-F10F  BD F1 F2                 lda PFTab0,x
-F112  85 02                    sta WSYNC
-F114  85 0D                    sta PF0
-F116  A5 92                    lda tmp
-F118  85 0E                    sta PF1
-F11A  A5 93                    lda tmp+1
-F11C  85 0F                    sta PF2
-F11E  A9 46                    lda #MELCOL
-F120  85 08                    sta COLUPF
-F122  A9 00                    lda #0
-F124  85 1B                    sta GRP0
-F126  85 02                    sta WSYNC
-F128  85 02                    sta WSYNC
-F12A  85 02                    sta WSYNC
-F12C  A6 8A                    ldx outv+1
-F12E  BD 06 F3                 lda PFTab1,x
-F131  85 92                    sta tmp
-F133  BD 1B F3                 lda PFTab2,x
-F136  85 93                    sta tmp+1
-F138  A9 00                    lda #0
-F13A  85 02                    sta WSYNC
-F13C  85 0D                    sta PF0
-F13E  85 0E                    sta PF1
-F140  85 0F                    sta PF2
-F142  BD F1 F2                 lda PFTab0,x
-F145  85 02                    sta WSYNC
-F147  85 02                    sta WSYNC
-F149  85 0D                    sta PF0
-F14B  A5 92                    lda tmp
-F14D  85 0E                    sta PF1
-F14F  A5 93                    lda tmp+1
-F151  85 0F                    sta PF2
-F153  A9 A6                    lda #BASSCOL
-F155  85 08                    sta COLUPF
-F157  85 02                    sta WSYNC
-F159  85 02                    sta WSYNC
-F15B  85 02                    sta WSYNC
-F15D  85 02                    sta WSYNC
-F15F  A9 02                    lda #2
-F161  85 01                    sta VBLANK
-F163  A9 23                    lda #35
-F165  8D 96 02                 sta TIM64T
-F168  A9 00                    lda #0
-F16A  85 0D                    sta PF0
-F16C  85 0E                    sta PF1
-F16E  85 0F                    sta PF2
-F170  85 1B                    sta GRP0
-F172  85 1C                    sta GRP1
-F174  E6 8E                    inc frame
-F176  20 83 F1                 jsr ReadInput
-F179  AD 84 02                 lda INTIM
-F17C  D0 FB                    bne WaitOverscan
-F17E  85 02                    sta WSYNC
-F180  4C 20 F0                 jmp MainLoop
-F183  AD 80 02                 lda SWCHA
-F186  49 FF                    eor #$FF
-F188  29 C0                    and #$C0
-F18A  85 92                    sta tmp
-F18C  A5 8F                    lda joyPrev
-F18E  49 FF                    eor #$FF
-F190  25 92                    and tmp
-F192  A6 92                    ldx tmp
-F194  86 8F                    stx joyPrev
-F196  0A                       asl
-F197  90 06                    bcc NotRight
-F199  20 E2 F1                 jsr NextSong
-F19C  4C A5 F1                 jmp ButtonsIn
-F19F  0A                       asl
-F1A0  90 03                    bcc ButtonsIn
-F1A2  20 F1 F1                 jsr PrevSong
-F1A5  AD 82 02                 lda SWCHB
-F1A8  49 FF                    eor #$FF
-F1AA  29 03                    and #$03
-F1AC  85 92                    sta tmp
-F1AE  A5 0C                    lda INPT4
-F1B0  49 FF                    eor #$FF
-F1B2  29 80                    and #$80
-F1B4  05 92                    ora tmp
-F1B6  85 92                    sta tmp
-F1B8  A5 90                    lda btnPrev
-F1BA  49 FF                    eor #$FF
-F1BC  25 92                    and tmp
-F1BE  A6 92                    ldx tmp
-F1C0  86 90                    stx btnPrev
-F1C2  85 93                    sta tmp+1
-F1C4  A5 93                    lda tmp+1
-F1C6  10 03                    bpl NoFire
-F1C8  20 F9 F1                 jsr InitSong
-F1CB  A5 93                    lda tmp+1
-F1CD  29 01                    and #$01
-F1CF  F0 07                    beq NoReset
-F1D1  A9 00                    lda #0
-F1D3  85 80                    sta song
-F1D5  20 F9 F1                 jsr InitSong
-F1D8  A5 93                    lda tmp+1
-F1DA  29 02                    and #$02
-F1DC  F0 03                    beq NoSelect
-F1DE  20 E2 F1                 jsr NextSong
-F1E1  60                       rts
-F1E2  E6 80                    inc song
-F1E4  A5 80                    lda song
-F1E6  C9 06                    cmp #NUMSONGS
-F1E8  90 0F                    bcc InitSong
-F1EA  A9 00                    lda #0
-F1EC  85 80                    sta song
-F1EE  4C F9 F1                 jmp InitSong
-F1F1  C6 80                    dec song
-F1F3  10 04                    bpl InitSong
-F1F5  A9 05                    lda #NUMSONGS-1
-F1F7  85 80                    sta song
-F1F9  A6 80                    ldx song
-F1FB  BD 80 F3                 lda Ch0Lo,x
-F1FE  85 81                    sta ptrLo
-F200  BD 86 F3                 lda Ch0Hi,x
-F203  85 83                    sta ptrHi
-F205  BD 8C F3                 lda Ch1Lo,x
-F208  85 82                    sta ptrLo+1
-F20A  BD 92 F3                 lda Ch1Hi,x
-F20D  85 84                    sta ptrHi+1
-F20F  A9 01                    lda #1
-F211  85 85                    sta cnt
-F213  85 86                    sta cnt+1
-F215  A9 00                    lda #0
-F217  85 8D                    sta gap
-F219  85 87                    sta vol
-F21B  85 88                    sta vol+1
-F21D  85 19                    sta AUDV0
-F21F  85 1A                    sta AUDV1
-F221  A5 80                    lda song
-F223  0A                       asl
-F224  0A                       asl
-F225  0A                       asl
-F226  18                       clc
-F227  69 38                    adc #<Font
-F229  85 94                    sta fontPtr
-F22B  A9 F3                    lda #>Font
-F22D  69 00                    adc #0
-F22F  85 95                    sta fontPtr+1
-F231  60                       rts
-F232  A5 8D                    lda gap
-F234  F0 12                    beq MusicPlay
-F236  C6 8D                    dec gap
-F238  D0 03                    bne MusicSilent
-F23A  4C E2 F1                 jmp NextSong
-F23D  A9 00                    lda #0
-F23F  85 19                    sta AUDV0
-F241  85 1A                    sta AUDV1
-F243  85 89                    sta outv
-F245  85 8A                    sta outv+1
-F247  60                       rts
-F248  A2 00                    ldx #0
-F24A  20 4F F2                 jsr UpdateChannel
-F24D  A2 01                    ldx #1
-F24F  D6 85                    dec cnt,x
-F251  D0 50                    bne UCSustain
-F253  B5 81                    lda ptrLo,x
-F255  85 92                    sta tmp
-F257  B5 83                    lda ptrHi,x
-F259  85 93                    sta tmp+1
-F25B  A0 00                    ldy #0
-F25D  B1 92                    lda (tmp),y
-F25F  D0 13                    bne UCNote
-F261  A9 01                    lda #1
-F263  95 85                    sta cnt,x
-F265  A9 00                    lda #0
-F267  95 87                    sta vol,x
-F269  E0 00                    cpx #0
-F26B  D0 47                    bne UCWrite
-F26D  A9 5A                    lda #SONGGAP
-F26F  85 8D                    sta gap
-F271  4C B4 F2                 jmp UCWrite
-F274  95 85                    sta cnt,x
-F276  C8                       iny
-F277  B1 92                    lda (tmp),y
-F279  95 8B                    sta tone,x
-F27B  18                       clc
-F27C  B5 81                    lda ptrLo,x
-F27E  69 02                    adc #2
-F280  95 81                    sta ptrLo,x
-F282  90 02                    bcc UCNoCarry
-F284  F6 83                    inc ptrHi,x
-F286  B4 8B                    ldy tone,x
-F288  F0 12                    beq UCRest
-F28A  B9 98 F3                 lda ToneC,y
-F28D  95 15                    sta AUDC0,x
-F28F  B9 C1 F3                 lda ToneF,y
-F292  95 17                    sta AUDF0,x
-F294  BD D6 F2                 lda StartVol,x
-F297  95 87                    sta vol,x
-F299  4C B4 F2                 jmp UCWrite
-F29C  A9 00                    lda #0
-F29E  95 87                    sta vol,x
-F2A0  4C B4 F2                 jmp UCWrite
-F2A3  A5 8E                    lda frame
-F2A5  29 03                    and #3
-F2A7  D0 0B                    bne UCWrite
-F2A9  B5 87                    lda vol,x
-F2AB  DD D8 F2                 cmp FloorVol,x
-F2AE  F0 04                    beq UCWrite
-F2B0  90 02                    bcc UCWrite
-F2B2  D6 87                    dec vol,x
-F2B4  B5 87                    lda vol,x
-F2B6  B4 85                    ldy cnt,x
-F2B8  C0 03                    cpy #3
-F2BA  B0 02                    bcs UCOut
-F2BC  A9 00                    lda #0
-F2BE  95 19                    sta AUDV0,x
-F2C0  95 89                    sta outv,x
-F2C2  60                       rts
-F2C3  38                       sec
-F2C4  85 02                    sta WSYNC
-F2C6  E9 0F                    sbc #15
-F2C8  B0 FC                    bcs PosDivide
-F2CA  49 07                    eor #7
-F2CC  0A                       asl
-F2CD  0A                       asl
-F2CE  0A                       asl
-F2CF  0A                       asl
-F2D0  9D 20 00                 sta.wx HMP0,x
-F2D3  95 10                    sta RESP0,x
-F2D5  60                       rts
-F2D6  0C 0B                    StartVol    .byte 12, 11
-F2D8  07 08                    FloorVol    .byte 7, 8
-F2DA  46 1C 86 0E 56 AA 38 DA  LightCol    .byte $46, $1C, $86, $0E, $56, $AA, $38, $DA
-F2E2  01 02 03 04 03 05 06 07  TreeW       .byte 1, 2, 3, 4, 3, 5, 6, 7, 8, 5, 7, 9, 10, 11, 12
-F2F1  00 00 00 00 00 00 00 00  .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $80, $C0, $E0, $F0
-F306  00 00 00 00 00 00 00 00  .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $01, $03, $07, $0F, $1F, $3F, $7F, $FF, $FF, $FF, $FF, $FF
-F31B  00 80 C0 E0 F0 F8 FC FE  .byte $00, $80, $C0, $E0, $F0, $F8, $FC, $FE, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-F330  18                       .byte %00011000
-F331  18                       .byte %00011000
-F332  FF                       .byte %11111111
-F333  7E                       .byte %01111110
-F334  3C                       .byte %00111100
-F335  7E                       .byte %01111110
-F336  E7                       .byte %11100111
-F337  C3                       .byte %11000011
-F338  18 38 18 18 18 18 3C 00  .byte $18, $38, $18, $18, $18, $18, $3C, $00
-F340  3C 66 06 0C 18 30 7E 00  .byte $3C, $66, $06, $0C, $18, $30, $7E, $00
-F348  3C 66 06 1C 06 66 3C 00  .byte $3C, $66, $06, $1C, $06, $66, $3C, $00
-F350  0C 1C 3C 6C 7E 0C 0C 00  .byte $0C, $1C, $3C, $6C, $7E, $0C, $0C, $00
-F358  7E 60 7C 06 06 66 3C 00  .byte $7E, $60, $7C, $06, $06, $66, $3C, $00
-F360  3C 60 7C 66 66 66 3C 00  .byte $3C, $60, $7C, $66, $66, $66, $3C, $00
-F368  7E 06 0C 18 30 30 30 00  .byte $7E, $06, $0C, $18, $30, $30, $30, $00
-F370  3C 66 66 3C 66 66 3C 00  .byte $3C, $66, $66, $3C, $66, $66, $3C, $00
-F378  3C 66 66 3E 06 06 3C 00  .byte $3C, $66, $66, $3E, $06, $06, $3C, $00
-F380  EA 2E D8 A0 4E 0C        .byte <Song0Mel, <Song1Mel, <Song2Mel, <Song3Mel, <Song4Mel, <Song5Mel
-F386  F3 F5 F5 F6 F7 F8        .byte >Song0Mel, >Song1Mel, >Song2Mel, >Song3Mel, >Song4Mel, >Song5Mel
-F38C  AF 97 61 0B AD A5        .byte <Song0Bass, <Song1Bass, <Song2Bass, <Song3Bass, <Song4Bass, <Song5Bass
-F392  F4 F5 F6 F7 F7 F8        .byte >Song0Bass, >Song1Bass, >Song2Bass, >Song3Bass, >Song4Bass, >Song5Bass
-F398  00 04 04 04 04 04 04 04  .byte  0,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  6,  6,  6
-F3A8  06 06 06 06 06 06 0C 0C  .byte  6,  6,  6,  6,  6,  6, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12
-F3B8  0C 0C 0C 0C 0C 0C 0C 0C  .byte 12, 12, 12, 12, 12, 12, 12, 12, 12
-F3C1  00 0F 10 11 12 13 14 15  .byte  0, 15, 16, 17, 18, 19, 20, 21, 23, 24, 27, 28, 31,  6,  7,  8
-F3D1  0A 0B 0C 0D 0E 0F 07 08  .byte 10, 11, 12, 13, 14, 15,  7,  8, 10, 11, 12, 13, 14, 15, 17, 18
-F3E1  13 14 15 17 18 1A 1B 1D  .byte 19, 20, 21, 23, 24, 26, 27, 29, 31
-F3EA  14 1D 14 1F 14 21 14 23  .byte 20,29, 20,31, 20,33, 20,35, 60,40, 10,40, 10,40, 20,29
-F3FA  14 1F 14 21 14 23 50 26  .byte 20,31, 20,33, 20,35, 80,38, 20,38, 20,30, 20,31, 20,33
-F40A  50 24 14 1D 14 1D 14 1E  .byte 80,36, 20,29, 20,29, 20,30, 20,33, 80,31, 20,29, 20,31
-F41A  14 21 14 23 50 28 14 1D  .byte 20,33, 20,35, 80,40, 20,29, 20,31, 20,33, 20,35, 60,38
-F42A  14 26 14 26 14 1E 14 1F  .byte 20,38, 20,38, 20,30, 20,31, 20,33, 20,29, 20,29, 20,29
-F43A  14 1D 14 1B 14 1D 14 1E  .byte 20,29, 20,27, 20,29, 20,30, 20,33, 40,35, 40,0, 20,31
-F44A  14 1F 28 1F 14 1F 14 1F  .byte 20,31, 40,31, 20,31, 20,31, 40,31, 20,31, 20,29, 30,35
-F45A  0A 21 50 1F 14 1E 14 1E  .byte 10,33, 80,31, 20,30, 20,30, 30,30, 10,30, 20,30, 20,31
-F46A  14 1F 0A 1F 0A 1F 14 1F  .byte 20,31, 10,31, 10,31, 20,31, 20,33, 20,33, 20,31, 40,33
-F47A  28 1D 14 1F 14 1F 28 1F  .byte 40,29, 20,31, 20,31, 40,31, 20,31, 20,31, 40,31, 20,31
-F48A  14 1D 1E 23 0A 21 50 1F  .byte 20,29, 30,35, 10,33, 80,31, 20,30, 20,30, 30,30, 10,30
-F49A  14 1E 14 1F 14 1F 0A 1F  .byte 20,30, 20,31, 20,31, 10,31, 10,31, 20,29, 20,29, 20,30
-F4AA  14 21 50 23 00           .byte 20,33, 80,35, 0
-F4AF  28 0F 28 28 28 0F 28 28  .byte 40,15, 40,40, 40,15, 40,40, 40,15, 40,40, 40,19, 40,15
-F4BF  28 0E 28 10 28 11 28 0E  .byte 40,14, 40,16, 40,17, 40,14, 40,17, 40,14, 40,15, 40,40
-F4CF  28 0F 28 28 28 0F 28 28  .byte 40,15, 40,40, 40,15, 40,40, 40,15, 40,40, 40,19, 40,15
-F4DF  28 0E 28 10 28 11 28 0E  .byte 40,14, 40,16, 40,17, 40,14, 40,17, 40,14, 40,15, 40,40
-F4EF  28 0F 28 28 28 0F 28 28  .byte 40,15, 40,40, 40,15, 40,40, 40,15, 40,40, 40,15, 40,40
-F4FF  28 13 28 0F 28 0F 28 28  .byte 40,19, 40,15, 40,15, 40,40, 40,14, 40,16, 40,17, 40,14
-F50F  28 0F 28 28 28 0F 28 28  .byte 40,15, 40,40, 40,15, 40,40, 40,15, 40,40, 40,15, 40,40
-F51F  28 13 28 0F 28 0F 28 28  .byte 40,19, 40,15, 40,15, 40,40, 40,17, 40,14, 80,15, 0
-F52E  18 25 18 20 0C 20 0C 1E  .byte 24,37, 24,32, 12,32, 12,30, 12,32, 12,33, 24,35, 24,35
-F53E  18 23 18 1E 0C 1E 0C 1D  .byte 24,35, 24,30, 12,30, 12,29, 12,30, 12,32, 24,33, 24,37
-F54E  18 25 18 1D 0C 1D 0C 1C  .byte 24,37, 24,29, 12,29, 12,28, 12,29, 12,30, 24,32, 24,35
-F55E  0C 25 0C 25 18 23 18 1E  .byte 12,37, 12,37, 24,35, 24,30, 24,33, 48,32, 24,37, 24,32
-F56E  18 20 18 20 30 21 18 21  .byte 24,32, 24,32, 48,33, 24,33, 24,32, 24,33, 24,35, 48,37
-F57E  18 1E 18 1D 18 1E 18 20  .byte 24,30, 24,29, 24,30, 24,32, 24,26, 24,37, 12,37, 12,37
-F58E  18 23 18 1E 18 21 48 20  .byte 24,35, 24,30, 24,33, 72,32, 0
-F597  18 00 30 0E 18 25 30 27  .byte 24,0, 48,14, 24,37, 48,39, 24,32, 48,13, 24,35, 48,37
-F5A7  18 0D 30 28 18 21 30 23  .byte 24,13, 48,40, 24,33, 48,35, 24,40, 24,39, 48,37, 48,14
-F5B7  18 25 30 0E 18 25 30 25  .byte 24,37, 48,14, 24,37, 48,37, 24,13, 48,13, 24,35, 48,37
-F5C7  18 0D 30 0E 18 25 30 25  .byte 24,13, 48,14, 24,37, 48,37, 24,13, 24,39, 48,37, 72,14
-F5D7  00                       .byte 0
-F5D8  1E 06 0A 16 14 09 14 0A  .byte 30,6, 10,22, 20,9, 20,10, 20,12, 20,10, 20,9, 20,12
-F5E8  0A 0A 0A 09 0A 16 0A 0A  .byte 10,10, 10,9, 10,22, 10,10, 30,9, 10,10, 20,12, 20,24
-F5F8  28 0C 1E 06 0A 16 14 09  .byte 40,12, 30,6, 10,22, 20,9, 20,10, 20,12, 20,10, 20,9
-F608  14 0C 0A 0A 0A 09 0A 16  .byte 20,12, 10,10, 10,9, 10,22, 10,10, 30,9, 10,10, 20,12
-F618  14 18 28 0C 1E 0A 0A 09  .byte 20,24, 40,12, 30,10, 10,9, 20,22, 20,10, 30,9, 10,22
-F628  14 06 14 0A 0A 09 0A 07  .byte 20,6, 20,10, 10,9, 10,7, 20,6, 10,4, 10,2, 20,1
-F638  14 02 14 04 28 06 1E 06  .byte 20,2, 20,4, 40,6, 30,6, 10,22, 20,9, 20,10, 20,12
-F648  14 0A 14 09 14 0C 0A 04  .byte 20,10, 20,9, 20,12, 10,4, 10,4, 10,4, 10,4, 30,6
-F658  0A 16 14 09 14 0A 28 0C  .byte 10,22, 20,9, 20,10, 40,12, 0
-F661  28 15 28 10 28 15 28 10  .byte 40,21, 40,16, 40,21, 40,16, 40,16, 40,13, 40,16, 40,21
-F671  28 15 28 10 28 15 28 10  .byte 40,21, 40,16, 40,21, 40,16, 40,16, 40,13, 40,16, 40,21
-F681  28 10 28 0D 28 15 28 10  .byte 40,16, 40,13, 40,21, 40,16, 40,18, 40,20, 40,16, 40,13
-F691  28 15 28 10 28 15 28 10  .byte 40,21, 40,16, 40,21, 40,16, 40,17, 40,16, 80,21, 0
-F6A0  18 17 18 17 18 17 18 08  .byte 24,23, 24,23, 24,23, 24,8, 24,23, 24,23, 48,25, 24,12
-F6B0  18 19 18 0C 18 0B 30 17  .byte 24,25, 24,12, 24,11, 48,23, 48,23, 24,23, 24,23, 24,23
-F6C0  18 08 18 17 18 17 30 19  .byte 24,8, 24,23, 24,23, 48,25, 24,12, 24,25, 24,12, 24,11
-F6D0  30 17 30 17 18 03 18 05  .byte 48,23, 48,23, 24,3, 24,5, 24,6, 24,8, 24,6, 24,8
-F6E0  30 17 18 0C 18 19 18 0C  .byte 48,23, 24,12, 24,25, 24,12, 24,11, 48,23, 48,23, 24,25
-F6F0  18 19 18 0C 18 0B 18 17  .byte 24,25, 24,12, 24,11, 24,23, 24,23, 48,8, 24,3, 24,5
-F700  18 06 18 08 30 17 30 05  .byte 24,6, 24,8, 48,23, 48,5, 96,23, 0
-F70B  30 0D 30 23 30 0D 30 23  .byte 48,13, 48,35, 48,13, 48,35, 48,37, 48,35, 48,13, 48,35
-F71B  30 0D 30 23 30 0D 30 23  .byte 48,13, 48,35, 48,13, 48,35, 48,37, 48,35, 48,13, 48,35
-F72B  30 0D 30 23 30 0D 30 23  .byte 48,13, 48,35, 48,13, 48,35, 48,37, 48,35, 48,13, 48,35
-F73B  30 23 30 28 30 0D 30 23  .byte 48,35, 48,40, 48,13, 48,35, 48,13, 48,35, 48,13, 48,37
-F74B  60 0D 00                 .byte 96,13, 0
-F74E  30 20 10 1E 20 20 60 23  .byte 48,32, 16,30, 32,32, 96,35, 48,32, 16,30, 32,32, 96,35
-F75E  40 1A 20 1A 60 1D 40 1C  .byte 64,26, 32,26, 96,29, 64,28, 32,28, 96,32, 64,30, 32,30
-F76E  30 1C 10 1D 20 1E 30 20  .byte 48,28, 16,29, 32,30, 48,32, 16,30, 32,32, 96,35, 64,30
-F77E  20 1E 30 1C 10 1D 20 1E  .byte 32,30, 48,28, 16,29, 32,30, 48,32, 16,30, 32,32, 96,35
-F78E  40 1A 20 1A 30 18 10 1A  .byte 64,26, 32,26, 48,24, 16,26, 32,29, 96,28, 96,25, 48,28
-F79E  10 20 20 23 30 20 10 22  .byte 16,32, 32,35, 48,32, 16,34, 32,37, 96,39, 96,39, 0
-F7AD  30 27 30 20 30 27 30 20  .byte 48,39, 48,32, 48,39, 48,32, 48,39, 48,32, 48,39, 48,32
-F7BD  30 0E 30 25 30 0E 30 25  .byte 48,14, 48,37, 48,14, 48,37, 48,39, 48,32, 48,39, 48,32
-F7CD  30 0F 30 27 30 0F 30 27  .byte 48,15, 48,39, 48,15, 48,39, 48,39, 48,32, 48,39, 48,32
-F7DD  30 0F 30 27 30 0F 30 27  .byte 48,15, 48,39, 48,15, 48,39, 48,39, 48,32, 48,39, 48,32
-F7ED  30 0E 30 25 30 0E 30 25  .byte 48,14, 48,37, 48,14, 48,37, 48,39, 48,32, 48,39, 48,32
-F7FD  30 27 30 20 30 0E 30 25  .byte 48,39, 48,32, 48,14, 48,37, 48,39, 48,32, 96,39, 0
-F80C  18 28 18 23 24 23 0C 24  .byte 24,40, 24,35, 36,35, 12,36, 24,35, 24,31, 24,31, 24,33
-F81C  18 1D 18 1D 24 1D 0C 1E  .byte 24,29, 24,29, 36,29, 12,30, 24,31, 24,33, 48,31, 24,40
-F82C  18 23 24 23 0C 24 18 23  .byte 24,35, 36,35, 12,36, 24,35, 24,31, 24,31, 24,33, 24,40
-F83C  18 21 24 21 0C 24 18 24  .byte 24,33, 36,33, 12,36, 24,36, 24,38, 48,40, 24,29, 24,29
-F84C  18 1D 18 23 18 1E 18 1F  .byte 24,29, 24,35, 24,30, 24,31, 24,31, 24,33, 24,29, 24,29
-F85C  18 1D 18 23 18 1E 18 1F  .byte 24,29, 24,35, 24,30, 24,31, 24,31, 24,33, 24,27, 24,27
-F86C  24 1B 0C 1D 18 1E 18 1F  .byte 36,27, 12,29, 24,30, 24,31, 48,30, 24,33, 12,31, 12,30
-F87C  24 1D 0C 23 18 23 18 21  .byte 36,29, 12,35, 24,35, 24,33, 48,31, 24,27, 24,27, 36,27
-F88C  0C 1D 18 1E 18 1F 30 1E  .byte 12,29, 24,30, 24,31, 48,30, 24,33, 12,31, 12,30, 36,29
-F89C  0C 23 18 23 18 21 30 23  .byte 12,35, 24,35, 24,33, 48,35, 0
-F8A5  30 0F 30 28 30 0F 30 28  .byte 48,15, 48,40, 48,15, 48,40, 48,15, 48,13, 48,40, 48,15
-F8B5  30 0F 30 28 30 0F 30 28  .byte 48,15, 48,40, 48,15, 48,40, 48,40, 48,14, 48,14, 48,40
-F8C5  30 0F 30 26 30 0D 30 28  .byte 48,15, 48,38, 48,13, 48,40, 48,15, 48,38, 48,13, 48,40
-F8D5  30 0D 30 23 30 0D 30 23  .byte 48,13, 48,35, 48,13, 48,35, 48,14, 48,40, 48,15, 48,40
-F8E5  30 0D 30 23 30 0D 30 23  .byte 48,13, 48,35, 48,13, 48,35, 48,14, 48,40, 48,40, 48,15
-F8F5  00                       .byte 0
-FFFC  00 F0                    .word Reset
-FFFE  00 F0                    .word Reset
-
-Symbols
-0000  VSYNC
-0001  VBLANK
-0002  WSYNC
-0004  NUSIZ0
-0005  NUSIZ1
-0006  COLUP0
-0006  NUMSONGS
-0007  COLUP1
-0008  COLUPF
-0009  COLUBK
-000A  CTRLPF
-000C  INPT4
-000C  SNOWCOL
-000D  PF0
-000E  PF1
-000E  DIGITCOL
-000F  PF2
-0010  RESP0
-0011  RESP1
-0015  AUDC0
-0016  AUDC1
-0017  AUDF0
-0018  AUDF1
-0019  AUDV0
-001A  AUDV1
-001B  GRP0
-001C  GRP1
-0020  HMP0
-0021  HMP1
-002A  HMOVE
-002B  HMCLR
-0046  MELCOL
-0048  SPRITEX
-005A  SONGGAP
-0080  SKYCOL
-0080  SONG
-0081  PTRLO
-0083  PTRHI
-0085  CNT
-0087  VOL
-0089  OUTV
-008B  TONE
-008D  GAP
-008E  FRAME
-008F  JOYPREV
-0090  BTNPREV
-0091  STARCOL
-0092  TMP
-0094  FONTPTR
-00A6  BASSCOL
-00C4  TREECOL
-00F2  TRUNKCOL
-0280  SWCHA
-0282  SWCHB
-0284  INTIM
-0296  TIM64T
-F000  RESET
-F006  CLEARMEM
-F020  MAINLOOP
-F052  WAITVBLANK
-F05F  SKYLOOP
-F06A  STARLOOP
-F07A  TREEBAND
-F0A0  TREEMID
-F0CF  TRUNKLOOP
-F0F6  DIGITLOOP
-F179  WAITOVERSCAN
-F183  READINPUT
-F19F  NOTRIGHT
-F1A5  BUTTONSIN
-F1CB  NOFIRE
-F1D8  NORESET
-F1E1  NOSELECT
-F1E2  NEXTSONG
-F1F1  PREVSONG
-F1F9  INITSONG
-F232  MUSIC
-F23D  MUSICSILENT
-F248  MUSICPLAY
-F24F  UPDATECHANNEL
-F274  UCNOTE
-F286  UCNOCARRY
-F29C  UCREST
-F2A3  UCSUSTAIN
-F2B4  UCWRITE
-F2BE  UCOUT
-F2C3  POSOBJECT
-F2C6  POSDIVIDE
-F2D6  STARTVOL
-F2D8  FLOORVOL
-F2DA  LIGHTCOL
-F2E2  TREEW
-F2F1  PFTAB0
-F306  PFTAB1
-F31B  PFTAB2
-F330  STARGFX
-F338  FONT
-F380  CH0LO
-F386  CH0HI
-F38C  CH1LO
-F392  CH1HI
-F398  TONEC
-F3C1  TONEF
-F3EA  SONG0MEL
-F4AF  SONG0BASS
-F52E  SONG1MEL
-F597  SONG1BASS
-F5D8  SONG2MEL
-F661  SONG2BASS
-F6A0  SONG3MEL
-F70B  SONG3BASS
-F74E  SONG4MEL
-F7AD  SONG4BASS
-F80C  SONG5MEL
-F8A5  SONG5BASS
+------- FILE src/carols.asm LEVEL 1 PASS 2
+      1  10000 ????						; ---------------------------------------------------------------------------
+      2  10000 ????						; Atari 2600 Christmas Carols
+      3  10000 ????						; Retroverse Studios
+      4  10000 ????						;
+      5  10000 ????						; A 4K cartridge that plays traditional carols on the TIA's two voices:
+      6  10000 ????						;   channel 0 = melody (square wave, AUDC 4 or 12)
+      7  10000 ????						;   channel 1 = bass	(AUDC 6 pulse or AUDC 12 square)
+      8  10000 ????						; while a playfield Christmas tree's lights change with each melody note.
+      9  10000 ????						;
+     10  10000 ????						; Controls
+     11  10000 ????						;   Joystick right / SELECT   next carol
+     12  10000 ????						;   Joystick left	       previous carol
+     13  10000 ????						;   Fire button	       restart the current carol
+     14  10000 ????						;   RESET		       back to carol 1
+     15  10000 ????						; Songs play in order and loop forever.
+     16  10000 ????						;
+     17  10000 ????						; Build:   dasm carols.asm -f3 -ocarols.bin
+     18  10000 ????						; Music:   src/music.inc is generated by tools/carolc.py from songs/carols.txt
+     19  10000 ????						; Timing:  NTSC, 262 lines per frame (3 VSYNC, 37 VBLANK, 192 visible, 30 overscan)
+     20  10000 ????						; ---------------------------------------------------------------------------
+     21  10000 ????
+     22  10000 ????				       processor	6502
+     23  10000 ????
+     24  10000 ????						; ---- TIA write registers --------------------------------------------------
+     25  10000 ????		00 00	    VSYNC      =	$00
+     26  10000 ????		00 01	    VBLANK     =	$01
+     27  10000 ????		00 02	    WSYNC      =	$02
+     28  10000 ????		00 04	    NUSIZ0     =	$04
+     29  10000 ????		00 05	    NUSIZ1     =	$05
+     30  10000 ????		00 06	    COLUP0     =	$06
+     31  10000 ????		00 07	    COLUP1     =	$07
+     32  10000 ????		00 08	    COLUPF     =	$08
+     33  10000 ????		00 09	    COLUBK     =	$09
+     34  10000 ????		00 0a	    CTRLPF     =	$0A
+     35  10000 ????		00 0d	    PF0        =	$0D
+     36  10000 ????		00 0e	    PF1        =	$0E
+     37  10000 ????		00 0f	    PF2        =	$0F
+     38  10000 ????		00 10	    RESP0      =	$10
+     39  10000 ????		00 11	    RESP1      =	$11
+     40  10000 ????		00 15	    AUDC0      =	$15
+     41  10000 ????		00 16	    AUDC1      =	$16
+     42  10000 ????		00 17	    AUDF0      =	$17
+     43  10000 ????		00 18	    AUDF1      =	$18
+     44  10000 ????		00 19	    AUDV0      =	$19
+     45  10000 ????		00 1a	    AUDV1      =	$1A
+     46  10000 ????		00 1b	    GRP0       =	$1B
+     47  10000 ????		00 1c	    GRP1       =	$1C
+     48  10000 ????		00 20	    HMP0       =	$20
+     49  10000 ????		00 21	    HMP1       =	$21
+     50  10000 ????		00 2a	    HMOVE      =	$2A
+     51  10000 ????		00 2b	    HMCLR      =	$2B
+     52  10000 ????
+     53  10000 ????						; ---- TIA read registers ---------------------------------------------------
+     54  10000 ????		00 0c	    INPT4      =	$0C
+     55  10000 ????
+     56  10000 ????						; ---- RIOT -----------------------------------------------------------------
+     57  10000 ????		02 80	    SWCHA      =	$0280
+     58  10000 ????		02 82	    SWCHB      =	$0282
+     59  10000 ????		02 84	    INTIM      =	$0284
+     60  10000 ????		02 96	    TIM64T     =	$0296
+     61  10000 ????
+     62  10000 ????						; ---- Colours (NTSC) -------------------------------------------------------
+     63  10000 ????		00 80	    SKYCOL     =	$80	; night blue
+     64  10000 ????		00 c4	    TREECOL    =	$C4	; pine green
+     65  10000 ????		00 f2	    TRUNKCOL   =	$F2	; brown
+     66  10000 ????		00 0c	    SNOWCOL    =	$0C	; white-ish
+     67  10000 ????		00 0e	    DIGITCOL   =	$0E	; white
+     68  10000 ????		00 46	    MELCOL     =	$46	; melody meter, red
+     69  10000 ????		00 a6	    BASSCOL    =	$A6	; bass meter, teal
+     70  10000 ????
+     71  10000 ????						; ---- Player tuning --------------------------------------------------------
+     72  10000 ????		00 5a	    SONGGAP    =	90	; frames of silence between carols
+     73  10000 ????		00 48	    SPRITEX    =	72	; left edge of the 16-pixel-wide star and digit
+     74  10000 ????
+     75  10000 ????						; ---------------------------------------------------------------------------
+     76 U0096 ????				      seg.u	Variables
+     77 U0080					      org	$80
+     78 U0080
+     79 U0080		       00	   song       ds	1	; current carol, 0-based
+     80 U0081		       00 00	   ptrLo      ds	2	; stream pointer per channel (lo)
+     81 U0083		       00 00	   ptrHi      ds	2	; stream pointer per channel (hi)
+     82 U0085		       00 00	   cnt	      ds	2	; frames left in current event per channel
+     83 U0087		       00 00	   vol	      ds	2	; envelope volume per channel
+     84 U0089		       00 00	   outv       ds	2	; volume actually written this frame (drives meters)
+     85 U008b		       00 00	   tone       ds	2	; current tone index per channel
+     86 U008d		       00	   gap	      ds	1	; frames left in the pause between carols
+     87 U008e		       00	   frame      ds	1	; frame counter
+     88 U008f		       00	   joyPrev    ds	1	; joystick bits last frame (1 = pressed)
+     89 U0090		       00	   btnPrev    ds	1	; fire/reset/select bits last frame (1 = pressed)
+     90 U0091		       00	   starCol    ds	1	; star colour, pulses with the melody
+     91 U0092		       00 00	   tmp	      ds	2	; scratch / indirect pointer
+     92 U0094		       00 00	   fontPtr    ds	2	; pointer to the current song-number digit
+     93 U0096
+     94 U0096							; ---------------------------------------------------------------------------
+     95  10000 ????				       seg	Code
+     96  f000					      org	$F000
+     97  f000
+     98  f000				   Reset
+     99  f000		       78		      sei
+    100  f001		       d8		      cld
+    101  f002		       a2 00		      ldx	#0
+    102  f004		       8a		      txa
+    103  f005		       a8		      tay
+    104  f006				   ClearMem
+    105  f006		       ca		      dex
+    106  f007		       9a		      txs
+    107  f008		       48		      pha
+    108  f009		       d0 fb		      bne	ClearMem	; clears TIA, RAM; leaves SP = $FF
+    109  f00b
+    110  f00b		       a9 01		      lda	#1
+    111  f00d		       85 0a		      sta	CTRLPF	; reflected playfield: symmetric tree
+    112  f00f		       a9 05		      lda	#5
+    113  f011		       85 04		      sta	NUSIZ0	; double-width players
+    114  f013		       85 05		      sta	NUSIZ1
+    115  f015		       a9 80		      lda	#SKYCOL
+    116  f017		       85 09		      sta	COLUBK
+    117  f019		       a9 0e		      lda	#DIGITCOL
+    118  f01b		       85 06		      sta	COLUP0
+    119  f01d		       20 f9 f1 	      jsr	InitSong
+    120  f020
+    121  f020							; ===========================================================================
+    122  f020				   MainLoop
+    123  f020							; ---- vertical sync: 3 lines ----
+    124  f020		       a9 02		      lda	#2
+    125  f022		       85 01		      sta	VBLANK
+    126  f024		       85 00		      sta	VSYNC
+    127  f026		       85 02		      sta	WSYNC
+    128  f028		       85 02		      sta	WSYNC
+    129  f02a		       85 02		      sta	WSYNC
+    130  f02c		       a9 00		      lda	#0
+    131  f02e		       85 00		      sta	VSYNC
+    132  f030
+    133  f030							; ---- vertical blank: 37 lines, timed by the RIOT ----
+    134  f030		       a9 2c		      lda	#44	; the timer drops its first count straight away,
+    135  f032		       8d 96 02 	      sta	TIM64T	; so 44 (not 43) ends the wait in the 37th line
+    136  f035
+    137  f035		       20 32 f2 	      jsr	Music
+    138  f038
+    139  f038							; star colour follows the melody volume
+    140  f038		       a5 89		      lda	outv
+    141  f03a		       29 0e		      and	#$0E
+    142  f03c		       09 10		      ora	#$10
+    143  f03e		       85 91		      sta	starCol
+    144  f040
+    145  f040							; position the star (P1) and the digit (P0)
+    146  f040		       a2 00		      ldx	#0
+    147  f042		       a9 48		      lda	#SPRITEX
+    148  f044		       20 c3 f2 	      jsr	PosObject
+    149  f047		       a2 01		      ldx	#1
+    150  f049		       a9 48		      lda	#SPRITEX
+    151  f04b		       20 c3 f2 	      jsr	PosObject
+    152  f04e		       85 02		      sta	WSYNC
+    153  f050		       85 2a		      sta	HMOVE
+    154  f052
+    155  f052				   WaitVBlank
+    156  f052		       ad 84 02 	      lda	INTIM
+    157  f055		       d0 fb		      bne	WaitVBlank
+    158  f057		       85 02		      sta	WSYNC
+    159  f059		       a9 00		      lda	#0
+    160  f05b		       85 01		      sta	VBLANK
+    161  f05d
+    162  f05d							; ===========================================================================
+    163  f05d							; Kernel: 192 visible lines
+    164  f05d							;   12 sky, 16 star, 120 tree (15 bands of 8), 12 trunk,
+    165  f05d							;   6 snow, 16 song number, 10 volume meters
+    166  f05d							; ===========================================================================
+    167  f05d
+    168  f05d							; ---- sky: 12 lines (this line plus 11 more) ----
+    169  f05d							; Each STA WSYNC below starts a new line, so a section's line count is
+    170  f05d							; the number of WSYNCs in it; the first sky line starts above.
+    171  f05d		       a2 0b		      ldx	#11
+    172  f05f				   SkyLoop
+    173  f05f		       85 02		      sta	WSYNC
+    174  f061		       ca		      dex
+    175  f062		       d0 fb		      bne	SkyLoop
+    176  f064
+    177  f064							; ---- star: 8 rows x 2 lines ----
+    178  f064		       a5 91		      lda	starCol
+    179  f066		       85 07		      sta	COLUP1
+    180  f068		       a0 00		      ldy	#0
+    181  f06a				   StarLoop
+    182  f06a		       b9 30 f3 	      lda	StarGfx,y
+    183  f06d		       85 02		      sta	WSYNC
+    184  f06f		       85 1c		      sta	GRP1
+    185  f071		       85 02		      sta	WSYNC
+    186  f073		       c8		      iny
+    187  f074		       c0 08		      cpy	#8
+    188  f076		       d0 f2		      bne	StarLoop
+    189  f078
+    190  f078							; ---- tree: 15 bands x 8 lines ----
+    191  f078		       a0 00		      ldy	#0
+    192  f07a				   TreeBand
+    193  f07a		       be e2 f2 	      ldx	TreeW,y
+    194  f07d		       bd 06 f3 	      lda	PFTab1,x
+    195  f080		       85 92		      sta	tmp
+    196  f082		       bd 1b f3 	      lda	PFTab2,x
+    197  f085		       85 93		      sta	tmp+1
+    198  f087		       bd f1 f2 	      lda	PFTab0,x
+    199  f08a		       85 02		      sta	WSYNC	; band line 0
+    200  f08c		       85 0d		      sta	PF0
+    201  f08e		       a5 92		      lda	tmp
+    202  f090		       85 0e		      sta	PF1
+    203  f092		       a5 93		      lda	tmp+1
+    204  f094		       85 0f		      sta	PF2
+    205  f096		       a9 c4		      lda	#TREECOL
+    206  f098		       85 08		      sta	COLUPF
+    207  f09a		       a9 00		      lda	#0
+    208  f09c		       85 1c		      sta	GRP1
+    209  f09e		       a2 05		      ldx	#5
+    210  f0a0				   TreeMid
+    211  f0a0		       85 02		      sta	WSYNC	; band lines 1-5
+    212  f0a2		       ca		      dex
+    213  f0a3		       d0 fb		      bne	TreeMid
+    214  f0a5		       98		      tya		; light colour = band + current melody note
+    215  f0a6		       18		      clc
+    216  f0a7		       65 8b		      adc	tone
+    217  f0a9		       29 07		      and	#7
+    218  f0ab		       aa		      tax
+    219  f0ac		       bd da f2 	      lda	LightCol,x
+    220  f0af		       85 02		      sta	WSYNC	; band lines 6-7: string of lights
+    221  f0b1		       85 08		      sta	COLUPF
+    222  f0b3		       85 02		      sta	WSYNC
+    223  f0b5		       c8		      iny
+    224  f0b6		       c0 0f		      cpy	#15
+    225  f0b8		       d0 c0		      bne	TreeBand
+    226  f0ba
+    227  f0ba							; ---- trunk: 12 lines ----
+    228  f0ba		       a9 f2		      lda	#TRUNKCOL
+    229  f0bc		       a2 02		      ldx	#2	; half-width in playfield pixels
+    230  f0be		       bc 1b f3 	      ldy	PFTab2,x
+    231  f0c1		       85 02		      sta	WSYNC
+    232  f0c3		       85 08		      sta	COLUPF
+    233  f0c5		       a9 00		      lda	#0
+    234  f0c7		       85 0d		      sta	PF0
+    235  f0c9		       85 0e		      sta	PF1
+    236  f0cb		       84 0f		      sty	PF2
+    237  f0cd		       a2 0b		      ldx	#11
+    238  f0cf				   TrunkLoop
+    239  f0cf		       85 02		      sta	WSYNC
+    240  f0d1		       ca		      dex
+    241  f0d2		       d0 fb		      bne	TrunkLoop
+    242  f0d4
+    243  f0d4							; ---- snow: 4 lines of ground, 2 clear ----
+    244  f0d4		       a9 ff		      lda	#$FF
+    245  f0d6		       a2 0c		      ldx	#SNOWCOL
+    246  f0d8		       85 02		      sta	WSYNC
+    247  f0da		       85 0d		      sta	PF0
+    248  f0dc		       85 0e		      sta	PF1
+    249  f0de		       85 0f		      sta	PF2
+    250  f0e0		       86 08		      stx	COLUPF
+    251  f0e2		       85 02		      sta	WSYNC
+    252  f0e4		       85 02		      sta	WSYNC
+    253  f0e6		       85 02		      sta	WSYNC
+    254  f0e8		       a9 00		      lda	#0
+    255  f0ea		       85 02		      sta	WSYNC
+    256  f0ec		       85 0d		      sta	PF0
+    257  f0ee		       85 0e		      sta	PF1
+    258  f0f0		       85 0f		      sta	PF2
+    259  f0f2		       85 02		      sta	WSYNC
+    260  f0f4
+    261  f0f4							; ---- song number: 8 rows x 2 lines ----
+    262  f0f4		       a0 00		      ldy	#0
+    263  f0f6				   DigitLoop
+    264  f0f6		       b1 94		      lda	(fontPtr),y
+    265  f0f8		       85 02		      sta	WSYNC
+    266  f0fa		       85 1b		      sta	GRP0
+    267  f0fc		       85 02		      sta	WSYNC
+    268  f0fe		       c8		      iny
+    269  f0ff		       c0 08		      cpy	#8
+    270  f101		       d0 f3		      bne	DigitLoop
+    271  f103
+    272  f103							; ---- melody meter: 4 lines ----
+    273  f103		       a6 89		      ldx	outv
+    274  f105		       bd 06 f3 	      lda	PFTab1,x
+    275  f108		       85 92		      sta	tmp
+    276  f10a		       bd 1b f3 	      lda	PFTab2,x
+    277  f10d		       85 93		      sta	tmp+1
+    278  f10f		       bd f1 f2 	      lda	PFTab0,x
+    279  f112		       85 02		      sta	WSYNC
+    280  f114		       85 0d		      sta	PF0
+    281  f116		       a5 92		      lda	tmp
+    282  f118		       85 0e		      sta	PF1
+    283  f11a		       a5 93		      lda	tmp+1
+    284  f11c		       85 0f		      sta	PF2
+    285  f11e		       a9 46		      lda	#MELCOL
+    286  f120		       85 08		      sta	COLUPF
+    287  f122		       a9 00		      lda	#0
+    288  f124		       85 1b		      sta	GRP0
+    289  f126		       85 02		      sta	WSYNC
+    290  f128		       85 02		      sta	WSYNC
+    291  f12a		       85 02		      sta	WSYNC
+    292  f12c
+    293  f12c							; ---- gap: 2 lines ----
+    294  f12c		       a6 8a		      ldx	outv+1
+    295  f12e		       bd 06 f3 	      lda	PFTab1,x
+    296  f131		       85 92		      sta	tmp
+    297  f133		       bd 1b f3 	      lda	PFTab2,x
+    298  f136		       85 93		      sta	tmp+1
+    299  f138		       a9 00		      lda	#0
+    300  f13a		       85 02		      sta	WSYNC
+    301  f13c		       85 0d		      sta	PF0
+    302  f13e		       85 0e		      sta	PF1
+    303  f140		       85 0f		      sta	PF2
+    304  f142		       bd f1 f2 	      lda	PFTab0,x
+    305  f145		       85 02		      sta	WSYNC
+    306  f147
+    307  f147							; ---- bass meter: 4 lines ----
+    308  f147		       85 02		      sta	WSYNC
+    309  f149		       85 0d		      sta	PF0
+    310  f14b		       a5 92		      lda	tmp
+    311  f14d		       85 0e		      sta	PF1
+    312  f14f		       a5 93		      lda	tmp+1
+    313  f151		       85 0f		      sta	PF2
+    314  f153		       a9 a6		      lda	#BASSCOL
+    315  f155		       85 08		      sta	COLUPF
+    316  f157		       85 02		      sta	WSYNC
+    317  f159		       85 02		      sta	WSYNC
+    318  f15b		       85 02		      sta	WSYNC
+    319  f15d
+    320  f15d							; ===========================================================================
+    321  f15d							; Overscan: 30 lines
+    322  f15d							; ===========================================================================
+    323  f15d		       85 02		      sta	WSYNC
+    324  f15f		       a9 02		      lda	#2
+    325  f161		       85 01		      sta	VBLANK
+    326  f163		       a9 24		      lda	#36	; likewise 36 (not 35) for 30 lines of overscan
+    327  f165		       8d 96 02 	      sta	TIM64T
+    328  f168		       a9 00		      lda	#0
+    329  f16a		       85 0d		      sta	PF0
+    330  f16c		       85 0e		      sta	PF1
+    331  f16e		       85 0f		      sta	PF2
+    332  f170		       85 1b		      sta	GRP0
+    333  f172		       85 1c		      sta	GRP1
+    334  f174
+    335  f174		       e6 8e		      inc	frame
+    336  f176		       20 83 f1 	      jsr	ReadInput
+    337  f179
+    338  f179				   WaitOverscan
+    339  f179		       ad 84 02 	      lda	INTIM
+    340  f17c		       d0 fb		      bne	WaitOverscan
+    341  f17e		       85 02		      sta	WSYNC
+    342  f180		       4c 20 f0 	      jmp	MainLoop
+    343  f183
+    344  f183							; ===========================================================================
+    345  f183							; Input: edge-triggered joystick and console switches
+    346  f183							; ===========================================================================
+    347  f183				   ReadInput
+    348  f183		       ad 80 02 	      lda	SWCHA
+    349  f186		       49 ff		      eor	#$FF
+    350  f188		       29 c0		      and	#$C0	; P0 right = bit 7, left = bit 6
+    351  f18a		       85 92		      sta	tmp
+    352  f18c		       a5 8f		      lda	joyPrev
+    353  f18e		       49 ff		      eor	#$FF
+    354  f190		       25 92		      and	tmp	; newly pressed this frame
+    355  f192		       a6 92		      ldx	tmp
+    356  f194		       86 8f		      stx	joyPrev
+    357  f196		       0a		      asl
+    358  f197		       90 06		      bcc	NotRight
+    359  f199		       20 e2 f1 	      jsr	NextSong
+    360  f19c		       4c a5 f1 	      jmp	ButtonsIn
+    361  f19f				   NotRight
+    362  f19f		       0a		      asl
+    363  f1a0		       90 03		      bcc	ButtonsIn
+    364  f1a2		       20 f1 f1 	      jsr	PrevSong
+    365  f1a5
+    366  f1a5				   ButtonsIn
+    367  f1a5		       ad 82 02 	      lda	SWCHB
+    368  f1a8		       49 ff		      eor	#$FF
+    369  f1aa		       29 03		      and	#$03	; RESET = bit 0, SELECT = bit 1
+    370  f1ac		       85 92		      sta	tmp
+    371  f1ae		       a5 0c		      lda	INPT4
+    372  f1b0		       49 ff		      eor	#$FF
+    373  f1b2		       29 80		      and	#$80	; fire = bit 7
+    374  f1b4		       05 92		      ora	tmp
+    375  f1b6		       85 92		      sta	tmp
+    376  f1b8		       a5 90		      lda	btnPrev
+    377  f1ba		       49 ff		      eor	#$FF
+    378  f1bc		       25 92		      and	tmp
+    379  f1be		       a6 92		      ldx	tmp
+    380  f1c0		       86 90		      stx	btnPrev
+    381  f1c2		       85 93		      sta	tmp+1	; newly pressed
+    382  f1c4
+    383  f1c4		       a5 93		      lda	tmp+1
+    384  f1c6		       10 03		      bpl	NoFire
+    385  f1c8		       20 f9 f1 	      jsr	InitSong	; restart this carol
+    386  f1cb				   NoFire
+    387  f1cb		       a5 93		      lda	tmp+1
+    388  f1cd		       29 01		      and	#$01
+    389  f1cf		       f0 07		      beq	NoReset
+    390  f1d1		       a9 00		      lda	#0
+    391  f1d3		       85 80		      sta	song
+    392  f1d5		       20 f9 f1 	      jsr	InitSong
+    393  f1d8				   NoReset
+    394  f1d8		       a5 93		      lda	tmp+1
+    395  f1da		       29 02		      and	#$02
+    396  f1dc		       f0 03		      beq	NoSelect
+    397  f1de		       20 e2 f1 	      jsr	NextSong
+    398  f1e1				   NoSelect
+    399  f1e1		       60		      rts
+    400  f1e2
+    401  f1e2							; ===========================================================================
+    402  f1e2							; Song control
+    403  f1e2							; ===========================================================================
+    404  f1e2				   NextSong
+    405  f1e2		       e6 80		      inc	song
+    406  f1e4		       a5 80		      lda	song
+    407  f1e6		       c9 06		      cmp	#NUMSONGS
+    408  f1e8		       90 0f		      bcc	InitSong
+    409  f1ea		       a9 00		      lda	#0
+    410  f1ec		       85 80		      sta	song
+    411  f1ee		       4c f9 f1 	      jmp	InitSong
+    412  f1f1
+    413  f1f1				   PrevSong
+    414  f1f1		       c6 80		      dec	song
+    415  f1f3		       10 04		      bpl	InitSong
+    416  f1f5		       a9 05		      lda	#NUMSONGS-1
+    417  f1f7		       85 80		      sta	song
+    418  f1f9							; fall through
+    419  f1f9
+    420  f1f9				   InitSong
+    421  f1f9		       a6 80		      ldx	song
+    422  f1fb		       bd 80 f3 	      lda	Ch0Lo,x
+    423  f1fe		       85 81		      sta	ptrLo
+    424  f200		       bd 86 f3 	      lda	Ch0Hi,x
+    425  f203		       85 83		      sta	ptrHi
+    426  f205		       bd 8c f3 	      lda	Ch1Lo,x
+    427  f208		       85 82		      sta	ptrLo+1
+    428  f20a		       bd 92 f3 	      lda	Ch1Hi,x
+    429  f20d		       85 84		      sta	ptrHi+1
+    430  f20f		       a9 01		      lda	#1
+    431  f211		       85 85		      sta	cnt
+    432  f213		       85 86		      sta	cnt+1
+    433  f215		       a9 00		      lda	#0
+    434  f217		       85 8d		      sta	gap
+    435  f219		       85 87		      sta	vol
+    436  f21b		       85 88		      sta	vol+1
+    437  f21d		       85 19		      sta	AUDV0
+    438  f21f		       85 1a		      sta	AUDV1
+    439  f221		       a5 80		      lda	song	; fontPtr = Font + song * 8
+    440  f223		       0a		      asl
+    441  f224		       0a		      asl
+    442  f225		       0a		      asl
+    443  f226		       18		      clc
+    444  f227		       69 38		      adc	#<Font
+    445  f229		       85 94		      sta	fontPtr
+    446  f22b		       a9 f3		      lda	#>Font
+    447  f22d		       69 00		      adc	#0
+    448  f22f		       85 95		      sta	fontPtr+1
+    449  f231		       60		      rts
+    450  f232
+    451  f232							; ===========================================================================
+    452  f232							; Music: called once per frame
+    453  f232							;   Stream format per channel: pairs of (frames, tone index), 0 = end.
+    454  f232							;   Tone index 0 is a rest. The last 2 frames of every note are silent so
+    455  f232							;   repeated notes are articulated. Volume decays from StartVol to FloorVol.
+    456  f232							; ===========================================================================
+    457  f232				   Music
+    458  f232		       a5 8d		      lda	gap
+    459  f234		       f0 12		      beq	MusicPlay
+    460  f236		       c6 8d		      dec	gap
+    461  f238		       d0 03		      bne	MusicSilent
+    462  f23a		       4c e2 f1 	      jmp	NextSong	; pause over: start the next carol
+    463  f23d				   MusicSilent
+    464  f23d		       a9 00		      lda	#0
+    465  f23f		       85 19		      sta	AUDV0
+    466  f241		       85 1a		      sta	AUDV1
+    467  f243		       85 89		      sta	outv
+    468  f245		       85 8a		      sta	outv+1
+    469  f247		       60		      rts
+    470  f248				   MusicPlay
+    471  f248		       a2 00		      ldx	#0
+    472  f24a		       20 4f f2 	      jsr	UpdateChannel
+    473  f24d		       a2 01		      ldx	#1
+    474  f24f							; fall through
+    475  f24f
+    476  f24f				   UpdateChannel		; X = channel
+    477  f24f		       d6 85		      dec	cnt,x
+    478  f251		       d0 50		      bne	UCSustain
+    479  f253		       b5 81		      lda	ptrLo,x
+    480  f255		       85 92		      sta	tmp
+    481  f257		       b5 83		      lda	ptrHi,x
+    482  f259		       85 93		      sta	tmp+1
+    483  f25b		       a0 00		      ldy	#0
+    484  f25d		       b1 92		      lda	(tmp),y
+    485  f25f		       d0 13		      bne	UCNote
+    486  f261							; end of stream: hold silence; melody channel starts the gap
+    487  f261		       a9 01		      lda	#1
+    488  f263		       95 85		      sta	cnt,x
+    489  f265		       a9 00		      lda	#0
+    490  f267		       95 87		      sta	vol,x
+    491  f269		       e0 00		      cpx	#0
+    492  f26b		       d0 47		      bne	UCWrite
+    493  f26d		       a9 5a		      lda	#SONGGAP
+    494  f26f		       85 8d		      sta	gap
+    495  f271		       4c b4 f2 	      jmp	UCWrite
+    496  f274				   UCNote
+    497  f274		       95 85		      sta	cnt,x
+    498  f276		       c8		      iny
+    499  f277		       b1 92		      lda	(tmp),y
+    500  f279		       95 8b		      sta	tone,x
+    501  f27b		       18		      clc
+    502  f27c		       b5 81		      lda	ptrLo,x
+    503  f27e		       69 02		      adc	#2
+    504  f280		       95 81		      sta	ptrLo,x
+    505  f282		       90 02		      bcc	UCNoCarry
+    506  f284		       f6 83		      inc	ptrHi,x
+    507  f286				   UCNoCarry
+    508  f286		       b4 8b		      ldy	tone,x
+    509  f288		       f0 12		      beq	UCRest
+    510  f28a		       b9 98 f3 	      lda	ToneC,y
+    511  f28d		       95 15		      sta	AUDC0,x
+    512  f28f		       b9 c1 f3 	      lda	ToneF,y
+    513  f292		       95 17		      sta	AUDF0,x
+    514  f294		       bd d6 f2 	      lda	StartVol,x
+    515  f297		       95 87		      sta	vol,x
+    516  f299		       4c b4 f2 	      jmp	UCWrite
+    517  f29c				   UCRest
+    518  f29c		       a9 00		      lda	#0
+    519  f29e		       95 87		      sta	vol,x
+    520  f2a0		       4c b4 f2 	      jmp	UCWrite
+    521  f2a3				   UCSustain
+    522  f2a3		       a5 8e		      lda	frame
+    523  f2a5		       29 03		      and	#3
+    524  f2a7		       d0 0b		      bne	UCWrite
+    525  f2a9		       b5 87		      lda	vol,x
+    526  f2ab		       dd d8 f2 	      cmp	FloorVol,x
+    527  f2ae		       f0 04		      beq	UCWrite
+    528  f2b0		       90 02		      bcc	UCWrite
+    529  f2b2		       d6 87		      dec	vol,x
+    530  f2b4				   UCWrite
+    531  f2b4		       b5 87		      lda	vol,x
+    532  f2b6		       b4 85		      ldy	cnt,x
+    533  f2b8		       c0 03		      cpy	#3
+    534  f2ba		       b0 02		      bcs	UCOut
+    535  f2bc		       a9 00		      lda	#0
+    536  f2be				   UCOut
+    537  f2be		       95 19		      sta	AUDV0,x
+    538  f2c0		       95 89		      sta	outv,x
+    539  f2c2		       60		      rts
+    540  f2c3
+    541  f2c3							; ===========================================================================
+    542  f2c3							; PosObject: A = x position (0-159), X = object (0 = P0, 1 = P1)
+    543  f2c3							; The divide-by-15 loop takes 5 cycles (15 pixels) per pass; the remainder
+    544  f2c3							; becomes the HMOVE fine adjustment. Cycle counts matter here: SEC comes
+    545  f2c3							; before WSYNC and HMP0 is written with a 5-cycle absolute store.
+    546  f2c3							; Caller does STA WSYNC / STA HMOVE afterwards.
+    547  f2c3							; ===========================================================================
+    548  f2c3				   PosObject
+    549  f2c3		       38		      sec
+    550  f2c4		       85 02		      sta	WSYNC
+    551  f2c6				   PosDivide
+    552  f2c6		       e9 0f		      sbc	#15	; 2
+    553  f2c8		       b0 fc		      bcs	PosDivide	; 2/3
+    554  f2ca		       49 07		      eor	#7	; 2  remainder -> fine motion
+    555  f2cc		       0a		      asl		; 2
+    556  f2cd		       0a		      asl		; 2
+    557  f2ce		       0a		      asl		; 2
+    558  f2cf		       0a		      asl		; 2
+    559  f2d0		       9d 20 00 	      sta.wx	HMP0,x	; 5  forced absolute,X for timing
+    560  f2d3		       95 10		      sta	RESP0,x	; 4  coarse position
+    561  f2d5		       60		      rts
+    562  f2d6
+    563  f2d6							; ===========================================================================
+    564  f2d6							; Data
+    565  f2d6							; ===========================================================================
+    566  f2d6		       0c 0b	   StartVol   .byte.b	12, 11	; melody, bass
+    567  f2d8		       07 08	   FloorVol   .byte.b	7, 8
+    568  f2da
+    569  f2da							; Lights on the tree, cycled by band and melody note
+    570  f2da		       46 1c 86 0e*LightCol   .byte.b	$46, $1C, $86, $0E, $56, $AA, $38, $DA
+    571  f2e2
+    572  f2e2							; Tree half-width (playfield pixels) per 8-line band, top to bottom
+    573  f2e2		       01 02 03 04*TreeW      .byte.b	1, 2, 3, 4, 3, 5, 6, 7, 8, 5, 7, 9, 10, 11, 12
+    574  f2f1
+    575  f2f1							; Playfield bytes for a centred bar of half-width 0-20 (reflected mode)
+    576  f2f1				   PFTab0
+    577  f2f1		       00 00 00 00*	      .byte.b	$00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $80, $C0, $E0, $F0
+    578  f306				   PFTab1
+    579  f306		       00 00 00 00*	      .byte.b	$00, $00, $00, $00, $00, $00, $00, $00, $00, $01, $03, $07, $0F, $1F, $3F, $7F, $FF, $FF, $FF, $FF, $FF
+    580  f31b				   PFTab2
+    581  f31b		       00 80 c0 e0*	      .byte.b	$00, $80, $C0, $E0, $F0, $F8, $FC, $FE, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    582  f330
+    583  f330							; Star on top of the tree, top row first
+    584  f330				   StarGfx
+    585  f330		       18		      .byte.b	%00011000
+    586  f331		       18		      .byte.b	%00011000
+    587  f332		       ff		      .byte.b	%11111111
+    588  f333		       7e		      .byte.b	%01111110
+    589  f334		       3c		      .byte.b	%00111100
+    590  f335		       7e		      .byte.b	%01111110
+    591  f336		       e7		      .byte.b	%11100111
+    592  f337		       c3		      .byte.b	%11000011
+    593  f338
+    594  f338							; Song number digits 1-9, top row first, 8 rows each
+    595  f338				   Font
+    596  f338		       18 38 18 18*	      .byte.b	$18, $38, $18, $18, $18, $18, $3C, $00	; 1
+    597  f340		       3c 66 06 0c*	      .byte.b	$3C, $66, $06, $0C, $18, $30, $7E, $00	; 2
+    598  f348		       3c 66 06 1c*	      .byte.b	$3C, $66, $06, $1C, $06, $66, $3C, $00	; 3
+    599  f350		       0c 1c 3c 6c*	      .byte.b	$0C, $1C, $3C, $6C, $7E, $0C, $0C, $00	; 4
+    600  f358		       7e 60 7c 06*	      .byte.b	$7E, $60, $7C, $06, $06, $66, $3C, $00	; 5
+    601  f360		       3c 60 7c 66*	      .byte.b	$3C, $60, $7C, $66, $66, $66, $3C, $00	; 6
+    602  f368		       7e 06 0c 18*	      .byte.b	$7E, $06, $0C, $18, $30, $30, $30, $00	; 7
+    603  f370		       3c 66 66 3c*	      .byte.b	$3C, $66, $66, $3C, $66, $66, $3C, $00	; 8
+    604  f378		       3c 66 66 3e*	      .byte.b	$3C, $66, $66, $3E, $06, $06, $3C, $00	; 9
+    605  f380
+------- FILE music.inc LEVEL 2 PASS 2
+      0  f380					      include	"music.inc"
+      1  f380							; music.inc: generated by tools/carolc.py from songs/carols.txt
+      2  f380							; Do not edit by hand; edit the song file and rebuild.
+      3  f380
+      4  f380		       00 06	   NUMSONGS   =	6
+      5  f380
+      6  f380				   Ch0Lo
+      7  f380		       ea 2e d8 a0*	      .byte.b	<Song0Mel, <Song1Mel, <Song2Mel, <Song3Mel, <Song4Mel, <Song5Mel
+      8  f386				   Ch0Hi
+      9  f386		       f3 f5 f5 f6*	      .byte.b	>Song0Mel, >Song1Mel, >Song2Mel, >Song3Mel, >Song4Mel, >Song5Mel
+     10  f38c				   Ch1Lo
+     11  f38c		       af 97 61 0b*	      .byte.b	<Song0Bass, <Song1Bass, <Song2Bass, <Song3Bass, <Song4Bass, <Song5Bass
+     12  f392				   Ch1Hi
+     13  f392		       f4 f5 f6 f7*	      .byte.b	>Song0Bass, >Song1Bass, >Song2Bass, >Song3Bass, >Song4Bass, >Song5Bass
+     14  f398
+     15  f398							; Tone table: index 0 is a rest. AUDC = waveform, AUDF = divider.
+     16  f398				   ToneC
+     17  f398		       00 04 04 04*	      .byte.b	0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 6
+     18  f3a8		       06 06 06 06*	      .byte.b	6, 6, 6, 6, 6, 6, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12
+     19  f3b8		       0c 0c 0c 0c*	      .byte.b	12, 12, 12, 12, 12, 12, 12, 12, 12
+     20  f3c1				   ToneF
+     21  f3c1		       00 0f 10 11*	      .byte.b	0, 15, 16, 17, 18, 19, 20, 21, 23, 24, 27, 28, 31, 6, 7, 8
+     22  f3d1		       0a 0b 0c 0d*	      .byte.b	10, 11, 12, 13, 14, 15, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18
+     23  f3e1		       13 14 15 17*	      .byte.b	19, 20, 21, 23, 24, 26, 27, 29, 31
+     24  f3ea
+     25  f3ea							; Jingle Bells: melody (98 events)
+     26  f3ea				   Song0Mel
+     27  f3ea		       14 1d 14 1f*	      .byte.b	20,29, 20,31, 20,33, 20,35, 60,40, 10,40, 10,40, 20,29
+     28  f3fa		       14 1f 14 21*	      .byte.b	20,31, 20,33, 20,35, 80,38, 20,38, 20,30, 20,31, 20,33
+     29  f40a		       50 24 14 1d*	      .byte.b	80,36, 20,29, 20,29, 20,30, 20,33, 80,31, 20,29, 20,31
+     30  f41a		       14 21 14 23*	      .byte.b	20,33, 20,35, 80,40, 20,29, 20,31, 20,33, 20,35, 60,38
+     31  f42a		       14 26 14 26*	      .byte.b	20,38, 20,38, 20,30, 20,31, 20,33, 20,29, 20,29, 20,29
+     32  f43a		       14 1d 14 1b*	      .byte.b	20,29, 20,27, 20,29, 20,30, 20,33, 40,35, 40,0, 20,31
+     33  f44a		       14 1f 28 1f*	      .byte.b	20,31, 40,31, 20,31, 20,31, 40,31, 20,31, 20,29, 30,35
+     34  f45a		       0a 21 50 1f*	      .byte.b	10,33, 80,31, 20,30, 20,30, 30,30, 10,30, 20,30, 20,31
+     35  f46a		       14 1f 0a 1f*	      .byte.b	20,31, 10,31, 10,31, 20,31, 20,33, 20,33, 20,31, 40,33
+     36  f47a		       28 1d 14 1f*	      .byte.b	40,29, 20,31, 20,31, 40,31, 20,31, 20,31, 40,31, 20,31
+     37  f48a		       14 1d 1e 23*	      .byte.b	20,29, 30,35, 10,33, 80,31, 20,30, 20,30, 30,30, 10,30
+     38  f49a		       14 1e 14 1f*	      .byte.b	20,30, 20,31, 20,31, 10,31, 10,31, 20,29, 20,29, 20,30
+     39  f4aa		       14 21 50 23*	      .byte.b	20,33, 80,35, 0
+     40  f4af							; Jingle Bells: bass (63 events)
+     41  f4af				   Song0Bass
+     42  f4af		       28 0f 28 28*	      .byte.b	40,15, 40,40, 40,15, 40,40, 40,15, 40,40, 40,19, 40,15
+     43  f4bf		       28 0e 28 10*	      .byte.b	40,14, 40,16, 40,17, 40,14, 40,17, 40,14, 40,15, 40,40
+     44  f4cf		       28 0f 28 28*	      .byte.b	40,15, 40,40, 40,15, 40,40, 40,15, 40,40, 40,19, 40,15
+     45  f4df		       28 0e 28 10*	      .byte.b	40,14, 40,16, 40,17, 40,14, 40,17, 40,14, 40,15, 40,40
+     46  f4ef		       28 0f 28 28*	      .byte.b	40,15, 40,40, 40,15, 40,40, 40,15, 40,40, 40,15, 40,40
+     47  f4ff		       28 13 28 0f*	      .byte.b	40,19, 40,15, 40,15, 40,40, 40,14, 40,16, 40,17, 40,14
+     48  f50f		       28 0f 28 28*	      .byte.b	40,15, 40,40, 40,15, 40,40, 40,15, 40,40, 40,15, 40,40
+     49  f51f		       28 13 28 0f*	      .byte.b	40,19, 40,15, 40,15, 40,40, 40,17, 40,14, 80,15, 0
+     50  f52e
+     51  f52e							; We Wish You a Merry Christmas: melody (52 events)
+     52  f52e				   Song1Mel
+     53  f52e		       18 25 18 20*	      .byte.b	24,37, 24,32, 12,32, 12,30, 12,32, 12,33, 24,35, 24,35
+     54  f53e		       18 23 18 1e*	      .byte.b	24,35, 24,30, 12,30, 12,29, 12,30, 12,32, 24,33, 24,37
+     55  f54e		       18 25 18 1d*	      .byte.b	24,37, 24,29, 12,29, 12,28, 12,29, 12,30, 24,32, 24,35
+     56  f55e		       0c 25 0c 25*	      .byte.b	12,37, 12,37, 24,35, 24,30, 24,33, 48,32, 24,37, 24,32
+     57  f56e		       18 20 18 20*	      .byte.b	24,32, 24,32, 48,33, 24,33, 24,32, 24,33, 24,35, 48,37
+     58  f57e		       18 1e 18 1d*	      .byte.b	24,30, 24,29, 24,30, 24,32, 24,26, 24,37, 12,37, 12,37
+     59  f58e		       18 23 18 1e*	      .byte.b	24,35, 24,30, 24,33, 72,32, 0
+     60  f597							; We Wish You a Merry Christmas: bass (32 events)
+     61  f597				   Song1Bass
+     62  f597		       18 00 30 0e*	      .byte.b	24,0, 48,14, 24,37, 48,39, 24,32, 48,13, 24,35, 48,37
+     63  f5a7		       18 0d 30 28*	      .byte.b	24,13, 48,40, 24,33, 48,35, 24,40, 24,39, 48,37, 48,14
+     64  f5b7		       18 25 30 0e*	      .byte.b	24,37, 48,14, 24,37, 48,37, 24,13, 48,13, 24,35, 48,37
+     65  f5c7		       18 0d 30 0e*	      .byte.b	24,13, 48,14, 24,37, 48,37, 24,13, 24,39, 48,37, 72,14
+     66  f5d7		       00		      .byte.b	0
+     67  f5d8
+     68  f5d8							; Deck the Halls: melody (68 events)
+     69  f5d8				   Song2Mel
+     70  f5d8		       1e 06 0a 16*	      .byte.b	30,6, 10,22, 20,9, 20,10, 20,12, 20,10, 20,9, 20,12
+     71  f5e8		       0a 0a 0a 09*	      .byte.b	10,10, 10,9, 10,22, 10,10, 30,9, 10,10, 20,12, 20,24
+     72  f5f8		       28 0c 1e 06*	      .byte.b	40,12, 30,6, 10,22, 20,9, 20,10, 20,12, 20,10, 20,9
+     73  f608		       14 0c 0a 0a*	      .byte.b	20,12, 10,10, 10,9, 10,22, 10,10, 30,9, 10,10, 20,12
+     74  f618		       14 18 28 0c*	      .byte.b	20,24, 40,12, 30,10, 10,9, 20,22, 20,10, 30,9, 10,22
+     75  f628		       14 06 14 0a*	      .byte.b	20,6, 20,10, 10,9, 10,7, 20,6, 10,4, 10,2, 20,1
+     76  f638		       14 02 14 04*	      .byte.b	20,2, 20,4, 40,6, 30,6, 10,22, 20,9, 20,10, 20,12
+     77  f648		       14 0a 14 09*	      .byte.b	20,10, 20,9, 20,12, 10,4, 10,4, 10,4, 10,4, 30,6
+     78  f658		       0a 16 14 09*	      .byte.b	10,22, 20,9, 20,10, 40,12, 0
+     79  f661							; Deck the Halls: bass (31 events)
+     80  f661				   Song2Bass
+     81  f661		       28 15 28 10*	      .byte.b	40,21, 40,16, 40,21, 40,16, 40,16, 40,13, 40,16, 40,21
+     82  f671		       28 15 28 10*	      .byte.b	40,21, 40,16, 40,21, 40,16, 40,16, 40,13, 40,16, 40,21
+     83  f681		       28 10 28 0d*	      .byte.b	40,16, 40,13, 40,21, 40,16, 40,18, 40,20, 40,16, 40,13
+     84  f691		       28 15 28 10*	      .byte.b	40,21, 40,16, 40,21, 40,16, 40,17, 40,16, 80,21, 0
+     85  f6a0
+     86  f6a0							; Good King Wenceslas: melody (53 events)
+     87  f6a0				   Song3Mel
+     88  f6a0		       18 17 18 17*	      .byte.b	24,23, 24,23, 24,23, 24,8, 24,23, 24,23, 48,25, 24,12
+     89  f6b0		       18 19 18 0c*	      .byte.b	24,25, 24,12, 24,11, 48,23, 48,23, 24,23, 24,23, 24,23
+     90  f6c0		       18 08 18 17*	      .byte.b	24,8, 24,23, 24,23, 48,25, 24,12, 24,25, 24,12, 24,11
+     91  f6d0		       30 17 30 17*	      .byte.b	48,23, 48,23, 24,3, 24,5, 24,6, 24,8, 24,6, 24,8
+     92  f6e0		       30 17 18 0c*	      .byte.b	48,23, 24,12, 24,25, 24,12, 24,11, 48,23, 48,23, 24,25
+     93  f6f0		       18 19 18 0c*	      .byte.b	24,25, 24,12, 24,11, 24,23, 24,23, 48,8, 24,3, 24,5
+     94  f700		       18 06 18 08*	      .byte.b	24,6, 24,8, 48,23, 48,5, 96,23, 0
+     95  f70b							; Good King Wenceslas: bass (33 events)
+     96  f70b				   Song3Bass
+     97  f70b		       30 0d 30 23*	      .byte.b	48,13, 48,35, 48,13, 48,35, 48,37, 48,35, 48,13, 48,35
+     98  f71b		       30 0d 30 23*	      .byte.b	48,13, 48,35, 48,13, 48,35, 48,37, 48,35, 48,13, 48,35
+     99  f72b		       30 0d 30 23*	      .byte.b	48,13, 48,35, 48,13, 48,35, 48,37, 48,35, 48,13, 48,35
+    100  f73b		       30 23 30 28*	      .byte.b	48,35, 48,40, 48,13, 48,35, 48,13, 48,35, 48,13, 48,37
+    101  f74b		       60 0d 00 	      .byte.b	96,13, 0
+    102  f74e
+    103  f74e							; Silent Night: melody (47 events)
+    104  f74e				   Song4Mel
+    105  f74e		       30 20 10 1e*	      .byte.b	48,32, 16,30, 32,32, 96,35, 48,32, 16,30, 32,32, 96,35
+    106  f75e		       40 1a 20 1a*	      .byte.b	64,26, 32,26, 96,29, 64,28, 32,28, 96,32, 64,30, 32,30
+    107  f76e		       30 1c 10 1d*	      .byte.b	48,28, 16,29, 32,30, 48,32, 16,30, 32,32, 96,35, 64,30
+    108  f77e		       20 1e 30 1c*	      .byte.b	32,30, 48,28, 16,29, 32,30, 48,32, 16,30, 32,32, 96,35
+    109  f78e		       40 1a 20 1a*	      .byte.b	64,26, 32,26, 48,24, 16,26, 32,29, 96,28, 96,25, 48,28
+    110  f79e		       10 20 20 23*	      .byte.b	16,32, 32,35, 48,32, 16,34, 32,37, 96,39, 96,39, 0
+    111  f7ad							; Silent Night: bass (47 events)
+    112  f7ad				   Song4Bass
+    113  f7ad		       30 27 30 20*	      .byte.b	48,39, 48,32, 48,39, 48,32, 48,39, 48,32, 48,39, 48,32
+    114  f7bd		       30 0e 30 25*	      .byte.b	48,14, 48,37, 48,14, 48,37, 48,39, 48,32, 48,39, 48,32
+    115  f7cd		       30 0f 30 27*	      .byte.b	48,15, 48,39, 48,15, 48,39, 48,39, 48,32, 48,39, 48,32
+    116  f7dd		       30 0f 30 27*	      .byte.b	48,15, 48,39, 48,15, 48,39, 48,39, 48,32, 48,39, 48,32
+    117  f7ed		       30 0e 30 25*	      .byte.b	48,14, 48,37, 48,14, 48,37, 48,39, 48,32, 48,39, 48,32
+    118  f7fd		       30 27 30 20*	      .byte.b	48,39, 48,32, 48,14, 48,37, 48,39, 48,32, 96,39, 0
+    119  f80c
+    120  f80c							; Hark! The Herald Angels Sing: melody (76 events)
+    121  f80c				   Song5Mel
+    122  f80c		       18 28 18 23*	      .byte.b	24,40, 24,35, 36,35, 12,36, 24,35, 24,31, 24,31, 24,33
+    123  f81c		       18 1d 18 1d*	      .byte.b	24,29, 24,29, 36,29, 12,30, 24,31, 24,33, 48,31, 24,40
+    124  f82c		       18 23 24 23*	      .byte.b	24,35, 36,35, 12,36, 24,35, 24,31, 24,31, 24,33, 24,40
+    125  f83c		       18 21 24 21*	      .byte.b	24,33, 36,33, 12,36, 24,36, 24,38, 48,40, 24,29, 24,29
+    126  f84c		       18 1d 18 23*	      .byte.b	24,29, 24,35, 24,30, 24,31, 24,31, 24,33, 24,29, 24,29
+    127  f85c		       18 1d 18 23*	      .byte.b	24,29, 24,35, 24,30, 24,31, 24,31, 24,33, 24,27, 24,27
+    128  f86c		       24 1b 0c 1d*	      .byte.b	36,27, 12,29, 24,30, 24,31, 48,30, 24,33, 12,31, 12,30
+    129  f87c		       24 1d 0c 23*	      .byte.b	36,29, 12,35, 24,35, 24,33, 48,31, 24,27, 24,27, 36,27
+    130  f88c		       0c 1d 18 1e*	      .byte.b	12,29, 24,30, 24,31, 48,30, 24,33, 12,31, 12,30, 36,29
+    131  f89c		       0c 23 18 23*	      .byte.b	12,35, 24,35, 24,33, 48,35, 0
+    132  f8a5							; Hark! The Herald Angels Sing: bass (40 events)
+    133  f8a5				   Song5Bass
+    134  f8a5		       30 0f 30 28*	      .byte.b	48,15, 48,40, 48,15, 48,40, 48,15, 48,13, 48,40, 48,15
+    135  f8b5		       30 0f 30 28*	      .byte.b	48,15, 48,40, 48,15, 48,40, 48,40, 48,14, 48,14, 48,40
+    136  f8c5		       30 0f 30 26*	      .byte.b	48,15, 48,38, 48,13, 48,40, 48,15, 48,38, 48,13, 48,40
+    137  f8d5		       30 0d 30 23*	      .byte.b	48,13, 48,35, 48,13, 48,35, 48,14, 48,40, 48,15, 48,40
+    138  f8e5		       30 0d 30 23*	      .byte.b	48,13, 48,35, 48,13, 48,35, 48,14, 48,40, 48,40, 48,15
+    139  f8f5		       00		      .byte.b	0
+    140  f8f6
+------- FILE src/carols.asm
+    607  f8f6
+    608  f8f6							; ---------------------------------------------------------------------------
+    609  fffc					      org	$FFFC
+    610  fffc		       00 f0		      .word.w	Reset	; reset vector
+    611  fffe		       00 f0		      .word.w	Reset	; IRQ / BRK vector

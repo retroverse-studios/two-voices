@@ -9,7 +9,11 @@ a WAV of the whole cartridge and one WAV per carol.
 """
 import argparse
 import os
+import re
+import shutil
+import subprocess
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vcsemu  # noqa: E402
@@ -27,6 +31,40 @@ def check(cond, msg):
 check.failed = False
 
 
+CHECKER = os.path.expanduser("~/.claude/skills/atari-2600/scripts/check.mjs")
+
+
+def riot_timer_check():
+    """The 6532 timer drops its first count on the cycle after the write.
+
+    Version 1's emulation dropped it one interval late, so it measured 262
+    lines a frame where the hardware (and the studio's checker) gave 260.
+    """
+    v = vcsemu.VCS(bytes(4096))
+    v.timer = (1000, 10, 64)
+    reads = {}
+    for t in (1, 64, 65, 1 + 64 * 9, 64 * 10, 1 + 64 * 10, 2 + 64 * 10):
+        v.cyc = 1000 + t
+        reads[t] = v.intim()
+    want = {1: 9, 64: 9, 65: 8, 1 + 64 * 9: 0, 64 * 10: 0, 1 + 64 * 10: 0xFF, 2 + 64 * 10: 0xFE}
+    check(reads == want, f"RIOT timer counts as the hardware does ({reads})")
+
+
+def independent_check(rom_path, args, label):
+    """Run the studio's 2600 checker (6502.ts, independent of vcsemu)."""
+    if not (shutil.which("node") and os.path.exists(CHECKER)):
+        print(f"SKIP {label}: node or the studio checker is not installed")
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        rom = os.path.join(tmp, "rom.bin")
+        shutil.copy(rom_path, rom)
+        out = subprocess.run(["node", CHECKER, rom] + args, capture_output=True, text=True).stdout
+    m = re.search(r"TIMING OK: every frame was exactly 262 lines", out)
+    seen = re.search(r"TIMING.*", out)
+    check(bool(m), f"{label}: independent checker, {seen.group(0) if seen else out.strip()[:200]}")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("rom")
@@ -34,6 +72,10 @@ def main():
     ap.add_argument("--titles", nargs="*", default=[])
     args = ap.parse_args()
     rom = open(args.rom, "rb").read()
+
+    riot_timer_check()
+    independent_check(args.rom, ["--frames", "1200", "--tap", "right@300", "--tap", "left@600",
+                                 "--tap", "fire@800", "--reset", "1000"], "all screens and controls")
 
     # ---------------------------------------------------- run A: full playthrough
     vcs = vcsemu.VCS(rom)

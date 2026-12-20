@@ -65,13 +65,23 @@ class VCS:
         return self.read(addr) | (self.read(addr + 1) << 8)
 
     def intim(self):
+        """RIOT timer, as the 6532 counts it.
+
+        The count drops by one on the first cycle after the write, then once
+        per interval. It reads 0 for one interval, then wraps to $FF and
+        counts down once per cycle. (Version 1 of this emulation dropped the
+        first count one interval late, so it measured 262 lines where real
+        hardware and the studio's checker measured 260.)
+        """
         start, val, k = self.timer
-        el = self.cyc - start
-        t = val - el // k
-        if t >= 0:
-            return t
-        under = start + (val + 1) * k
-        return (0xFF - (self.cyc - under)) & 0xFF
+        t = self.cyc - start            # cycles since the write
+        if t < 1:
+            return val
+        v = val - 1 - (t - 1) // k
+        if v >= 0:
+            return v
+        under = 1 + k * val             # cycle at which it wraps to $FF
+        return (0xFF - (t - under)) & 0xFF
 
     def write(self, addr, v):
         addr &= 0x1FFF
@@ -97,7 +107,7 @@ class VCS:
             return
         r = addr & 0x297
         if r in (0x294, 0x295, 0x296, 0x297):
-            self.timer = (self.wtime + 1, v, {0x294: 1, 0x295: 8, 0x296: 64, 0x297: 1024}[r])
+            self.timer = (self.wtime, v, {0x294: 1, 0x295: 8, 0x296: 64, 0x297: 1024}[r])
 
     # ---------------------------------------------------------------- cpu
     def setnz(self, v):

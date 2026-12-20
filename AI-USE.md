@@ -25,7 +25,7 @@ The tools it is built and checked with were written by people: the [dasm](https:
 
 - Michael Borck checks every cartridge by playing it in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, early in the build and again when it is finished. He will test on an UnoCart and a Wi-Fi cartridge next. I check the work by playing it. I do not review the code line by line; the automated checks below do that job.
 - `make test` runs the cartridge in the project's own test emulation and checks that every frame is 262 lines with 192 visible, that the display writes land in the horizontal blank, that the carols play in order and loop, and that each control does what the README says.
-- A second, independent 2600 emulator counted 260 lines a frame, not 262, so the frame timing is being fixed.
+- `make test` also runs the cartridge in the studio's 2600 checker, a second emulator written by other people, and checks that it too counts 262 lines a frame.
 - Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/two-voices/issues) or send a pull request.
 
 ## The project history
