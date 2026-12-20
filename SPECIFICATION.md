@@ -1,4 +1,113 @@
-# Two Voices: Christmas, specification
+# Two Voices, specification
+
+Two Voices is a series of singalong cartridges for the Atari 2600: songs everyone knows, played on the console's two sound channels, with the words on screen and a bouncing ball to follow. Each cartridge is a volume, built from the same engine and its own song file. The first is *Two Voices: Christmas*.
+
+Part A is the design for version 2, the singalong series, agreed on 20 December 2026. Part B is version 1, the 4K carol player, as built; its music engine, song format and tuning search carry over into version 2 unless Part A says otherwise. When version 2 is built, this document is rewritten as built.
+
+---
+
+# Part A: version 2, the singalong series (design)
+
+## A1. Decisions
+
+| Decision | Choice |
+| --- | --- |
+| Series | One engine, one song file per volume (`songs/<volume>.txt`), one ROM per volume (`build/two-voices-<volume>.bin`) |
+| First volume | Christmas: the six carols of version 1, plus *Deck the Den*, new words to Deck the Halls from Third Voice |
+| Second volume | Sea Shanties, to prove the series (see A9) |
+| Cartridge | 8K, F8 bank switching. 16K F6 if a volume needs it. No ARM chip, no extra RAM |
+| TV | NTSC, exactly 262 lines a frame, checked by an independent emulator as well as the project's own |
+| Songs | Public domain only: words and tune. Our own words (Deck the Den) are CC BY-NC-SA 4.0 |
+| Modes | SING (words and bouncing ball) and PLAY (press on the beat, like Guitar Hero) |
+| Words | Two lines of up to 12 characters each, in a narrow font |
+
+## A2. Screens
+
+1. **Title.** The series name and the volume name (TWO VOICES / CHRISTMAS), the volume's picture (the Christmas tree for Christmas), and a short tune. Fire or Game Reset goes to the menu.
+2. **Menu.** One song at a time: its number ("3 OF 7"), its title on two lines, and the mode, SING or PLAY. Joystick up and down choose the song, left and right choose the mode, fire starts. The menu plays the first bar or two of the chosen song, quietly.
+3. **Sing.** The volume's picture, smaller, above the words. The words of the current line on two text lines; the ball arcs from syllable to syllable, landing on each as its note starts. The next line appears as the last syllable of the current one is sung.
+4. **Play.** Notes fall towards a hit line (A6). The score and streak show at the top.
+5. **End of song.** In SING, back to the menu with the next song chosen. In PLAY, the result: notes hit out of total, as a percentage, and the longest streak, until fire is pressed.
+
+Game Reset returns to the menu from anywhere. Game Select moves to the next song in the menu.
+
+## A3. Text
+
+- Two text lines, each up to 12 characters, centred. Upper-case letters, digits and `' , . ! ? -`.
+- The font is 3 or 4 pixels wide with a gap, so 12 characters fit the 48-pixel area the 2600 can draw with its two players at three copies each (the standard 48-pixel routine).
+- The song compiler renders every line of text, titles and words alike, to 48-pixel bitmaps in ROM. The cartridge only copies bitmaps to the screen; it never builds text at run time. The compiler also records the horizontal centre of each syllable on its line, for the ball.
+- If 12 narrow characters are not clearly readable in Stella, fall back to 6 wide characters a line and split long words over the two lines by syllable. Screenshots of both go in the journal.
+
+## A4. Words in the song file
+
+```
+song: Jingle Bells
+time: 4/4
+tempo: 20
+melody:
+  ...
+chords:
+  ...
+words:
+  Dash-ing through the snow / in a one horse o-pen sleigh / ...
+verse:
+  A day or two a-go / ...
+end
+```
+
+- One syllable for each melody note, in order; rests take none. `-` joins the syllables of one word; `_` holds the previous syllable over another note.
+- `/` ends a text line. A line longer than 12 characters is an error, as is a syllable count that does not match the notes.
+- `verse:` adds another verse: the song plays its melody once more with these words. As many verses as fit.
+- The compiler reports any mismatch with the bar and note where it happened.
+
+## A5. The ball
+
+- The 2600's ball object, in a band above the active text line.
+- Each syllable's note start sets a target: the syllable's centre. The ball flies from the last target to the next in an arc whose height follows a table, landing as the note starts.
+- Held syllables (`_`) keep the ball on the syllable, bouncing small.
+- Its colour is fixed per volume.
+
+## A6. PLAY mode
+
+- The melody's notes fall in three lanes, low, middle and high, by where each note's pitch sits in the song's range. Each note appears about two seconds before it is due.
+- Hold the joystick left for the low lane, centre for the middle, right for the high lane, and press fire as the note reaches the hit line. Within about 6 frames (a tenth of a second) either side is a hit.
+- A hit plays the melody note. A miss silences the melody for that note; the bass keeps playing.
+- The left difficulty switch at B uses one lane (fire only, for beginners); at A, three lanes.
+- Score: hits, streak and the longest streak.
+
+## A7. Sound
+
+As version 1: channel 0 melody, channel 1 bass, the same envelopes, articulation and tuning search (Part B, sections 6 and 10). The tuning report gains each song's words count.
+
+## A8. Checks (`make test`)
+
+Everything in Part B section 12 that still applies, and:
+
+- Every frame on every screen is 262 lines with 192 visible, in the project's emulation **and** in the studio's 2600 checker (`~/.claude/skills/atari-2600/scripts/check.mjs`), which is independent of it.
+- The menu changes song and mode as A2 says; SING and PLAY start and end as A2 says.
+- In SING, the ball lands on each syllable's centre within a frame of its note starting.
+- In PLAY, a perfectly timed fire at each note scores 100%; no input scores 0%; the one-lane switch setting works.
+- Every song's words match its notes, and every text line fits.
+- Screenshots of every screen, and an MP3 of each song rendered from the cartridge's own sound-register writes.
+
+## A9. Volumes
+
+| Volume | Songs | Picture |
+| --- | --- | --- |
+| Christmas | Jingle Bells, We Wish You a Merry Christmas, Deck the Halls, Good King Wenceslas, Silent Night, Hark! The Herald Angels Sing, Deck the Den | The tree and star |
+| Sea Shanties | Drunken Sailor, The Wellerman, Blow the Man Down, Leave Her Johnny, Shenandoah | A ship on the waves |
+| Later | Western and campfire (Home on the Range, Red River Valley, Clementine, Streets of Laredo); party (Auld Lang Syne, For He's a Jolly Good Fellow, When the Saints Go Marching In); classics with words (Ode to Joy); instrumental classics and ragtime (In the Hall of the Mountain King, The Entertainer) | |
+
+A song goes in only when both its tune and its words are in the public domain, with the source noted in the song file.
+
+## A10. Instrumentals for the radio
+
+Each song is rendered from the cartridge's own sound-register writes to an MP3, and the Christmas ones go to Third Voice's Seasons album as instrumentals, so Switchbox Radio plays them in December.
+
+---
+
+# Part B: version 1, the 4K carol player (as built)
+
 
 Version 1.0, December 2026. RetroVerse Studios.
 
