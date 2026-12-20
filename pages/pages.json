@@ -1,0 +1,9 @@
+{
+  "repo": "https://github.com/retroverse-studios/two-voices",
+  "pages": [
+    { "from": "AI-USE.md", "to": "ai-use.html" },
+    { "from": "SPECIFICATION.md", "to": "spec.html", "toc": 2 },
+    { "from": "JOURNAL.md", "to": "journal.html", "toc": 2 },
+    { "from": "README.md", "to": "readme.html" }
+  ]
+}

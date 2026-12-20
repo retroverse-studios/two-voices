@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Voices: Christmas · carols on the Atari 2600</title>
+<meta name="description" content="Six Christmas carols on the Atari 2600's two sound channels, the melody on one and the bass on the other, with a Christmas tree whose lights change with the tune. Play it in your browser or download the ROM.">
+<meta property="og:title" content="Two Voices: Christmas">
+<meta property="og:description" content="Christmas carols on the Atari 2600's two sound channels. The first of the Two Voices singalong cartridges.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://two-voices.retroverse.studio/img/screen.png">
+<meta name="theme-color" content="#070b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bungee&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar"><div class="in">
+  <a class="mark" href="./"><span class="voices" aria-hidden="true"><i></i><i></i></span>TWO VOICES</a>
+  <nav aria-label="The site"><a href="#play">Play</a><a href="#listen">Listen</a><a href="#next">Coming next</a><a href="ai-use.html">How it is made</a><a href="https://github.com/retroverse-studios/two-voices">GitHub</a></nav>
+</div></div>
+
+<header class="hero"><div class="in">
+  <div>
+    <p class="over">An Atari 2600 cartridge</p>
+    <h1>Two Voices<span>Christmas</span></h1>
+    <p class="lede">Six carols on the console's two sound channels: the melody on one, the bass on the other. A Christmas tree on the screen changes its lights with every note.</p>
+    <p class="sub">The first of a series of singalong cartridges. The singalong version, with the words on screen and a bouncing ball, is being built now.</p>
+    <div class="buttons">
+      <a class="btn go" href="#play">Play it in your browser</a>
+      <a class="btn" href="#listen">Listen</a>
+      <a class="btn" href="two-voices-christmas.bin" download>Download the ROM&nbsp;<small>4K</small></a>
+    </div>
+  </div>
+  <div class="tv"><img src="img/screen.png" width="640" height="384" alt="The cartridge on screen: a green Christmas tree in tiers with strings of coloured lights, a gold star on top, snow, the carol number 1 and a red volume bar, on a night-blue sky."></div>
+</div></header>
+
+<main>
+<section id="play"><div class="in two">
+  <div>
+    <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Play</h2>
+    <div class="screen" id="screen" tabindex="0" aria-label="The Atari 2600 screen. Click it, then use the arrow keys and Space.">
+      <canvas id="tv"></canvas>
+      <div class="cover" id="cover">
+        <img src="img/screen.png" alt="">
+        <button class="btn go" id="power" type="button">Switch on</button>
+        <p class="status" id="status">Runs the cartridge's own ROM in your browser.</p>
+      </div>
+    </div>
+    <div class="switches">
+      <button class="btn" id="select" type="button" disabled>SELECT</button>
+      <button class="btn" id="reset" type="button" disabled>RESET</button>
+      <button class="btn" id="sound" type="button">Sound on</button>
+    </div>
+    <p class="keys">Click the screen, then <kbd>←</kbd> <kbd>→</kbd> to change carol and <kbd>Space</kbd> to start it again. <kbd>M</kbd> turns the sound off and on. A gamepad works too.</p>
+  </div>
+  <div class="prose">
+    <p>The cartridge plays the six carols in order, with a short pause between them, and starts again from the first.</p>
+    <table>
+      <tr><th>Joystick or switch</th><th>What it does</th></tr>
+      <tr><td>Right, or SELECT</td><td>The next carol</td></tr>
+      <tr><td>Left</td><td>The carol before</td></tr>
+      <tr><td>Fire</td><td>Start this carol again</td></tr>
+      <tr><td>RESET</td><td>Back to the first carol</td></tr>
+    </table>
+    <p>The tree is drawn with the console's playfield, the coarse background blocks it uses for walls and fields. Each tier carries a string of lights whose colours move on with each note of the melody. The star brightens with every note and fades as it dies away, and the two bars under the snow show the two voices: red for the melody, teal for the bass.</p>
+    <p>The 2600 can't play every note exactly. Each sound channel divides a fixed clock by a whole number, so most notes fall between two pitches it can make. The cartridge's song compiler tries every key, nudges the whole carol a little sharp or flat, and picks the closest pitches it can, so each carol is in tune with itself. A few notes still land off. That is part of how 2600 music sounds.</p>
+  </div>
+</div></section>
+
+<section id="listen"><div class="in two">
+  <div class="prose">
+    <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Listen</h2>
+    <p>These recordings are made from the cartridge itself: every note is a value the ROM writes to the console's sound chip, turned into sound. Nothing is added.</p>
+    <p><a class="btn" href="audio/all-carols.mp3" download>All six, one file&nbsp;<small>MP3</small></a></p>
+    <p class="sub">All six carols are traditional or long in the public domain, words and tunes.</p>
+  </div>
+  <ol class="songs">
+    <li><b>Jingle Bells</b><span>James Lord Pierpont, 1857</span><audio controls preload="none" src="audio/carol-1.mp3"></audio></li>
+    <li><b>We Wish You a Merry Christmas</b><span>Traditional English</span><audio controls preload="none" src="audio/carol-2.mp3"></audio></li>
+    <li><b>Deck the Halls</b><span>Traditional Welsh tune</span><audio controls preload="none" src="audio/carol-3.mp3"></audio></li>
+    <li><b>Good King Wenceslas</b><span>Tune from <i>Piae Cantiones</i>, 1582; words by John Mason Neale</span><audio controls preload="none" src="audio/carol-4.mp3"></audio></li>
+    <li><b>Silent Night</b><span>Franz Xaver Gruber and Joseph Mohr</span><audio controls preload="none" src="audio/carol-5.mp3"></audio></li>
+    <li><b>Hark! The Herald Angels Sing</b><span>Felix Mendelssohn; words by Charles Wesley</span><audio controls preload="none" src="audio/carol-6.mp3"></audio></li>
+  </ol>
+</div></section>
+
+<section id="next"><div class="in">
+  <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Coming next</h2>
+  <div class="prose">
+    <p>Version 2 turns the cartridge into a singalong, and the start of a series. Each cartridge is a volume of songs everyone knows, in the public domain, words and tunes.</p>
+  </div>
+  <div class="cards">
+    <div class="card"><span class="tag soon">BEING BUILT</span><h3>Sing</h3><p>A title screen and a menu to choose the song. Then the words on screen, two lines at a time, with a ball that bounces from syllable to syllable in time with the tune.</p></div>
+    <div class="card"><span class="tag soon">BEING BUILT</span><h3>Play</h3><p>The melody's notes fall towards a line. Hold the joystick for the lane and press fire on the beat. Miss one and the tune drops out until you catch it again.</p></div>
+    <div class="card"><span class="tag soon">BEING BUILT</span><h3>The volumes</h3><p>Christmas first, with a seventh song: <a href="https://third-voice.retroverse.studio/seasons.html">Deck the Den</a>, sung to the real tune. Then sea shanties, and later western and campfire songs.</p></div>
+  </div>
+</div></section>
+
+<section id="made"><div class="in prose">
+  <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Who made this, and how</h2>
+  <p>Two Voices is made with the help of generative AI models, under the direction of Michael Borck: the carol transcriptions, the song compiler, the 6507 code and these pages. <a href="ai-use.html">How AI was used</a> says which parts, what the models did not make, and how the work is checked. The carols themselves belong to everyone.</p>
+  <p>The songs with words about the console, made the same way, are on <a href="https://third-voice.retroverse.studio/">Third Voice</a>: the 2600's two voices, and then a third. More of the studio's 2600 work is at <a href="https://2600.retroverse.studio/">2600.retroverse.studio</a>.</p>
+  <p><a href="spec.html">The specification</a> · <a href="journal.html">The journal</a> · <a href="https://github.com/retroverse-studios/two-voices">The code on GitHub</a></p>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <p>RetroVerse Studios · Michael Borck · 2026. Code and ROM under MIT; documents under CC BY-NC-SA 4.0. Browser emulator: <a href="https://github.com/6502ts/6502.ts">6502.ts</a> (MIT).</p>
+  <p>Atari and Atari 2600 are trademarks of their owner. This is a fan project, not made or endorsed by them.</p>
+</div></footer>
+
+<script src="player/player.js"></script>
+<script>
+// The cartridge in the page: 6502.ts's Stellerator, with the console's switches as buttons.
+(() => {
+  const screen = document.getElementById("screen");
+  const cover = document.getElementById("cover");
+  const power = document.getElementById("power");
+  const status = document.getElementById("status");
+  const reset = document.getElementById("reset");
+  const select = document.getElementById("select");
+  const sound = document.getElementById("sound");
+  if (!window.TwoVoicesPlayer) {
+    power.disabled = true;
+    status.textContent = "The emulator did not load. Reload the page to try again.";
+    return;
+  }
+  const player = window.TwoVoicesPlayer.mount({
+    canvas: document.getElementById("tv"),
+    rom: "two-voices-christmas.bin",
+    worker: "player/worker.js",
+    keys: screen
+  });
+  power.addEventListener("click", () => {
+    power.disabled = true;
+    status.textContent = "Loading the cartridge...";
+    player.start().then(() => {
+      cover.hidden = true;
+      reset.disabled = select.disabled = false;
+      screen.focus();
+    }).catch((e) => {
+      power.disabled = false;
+      status.textContent = "The emulator could not start: " + e.message;
+    });
+  });
+  // RESET and SELECT are held while the button is down, for at least a tenth of a second.
+  function hold(button, set) {
+    let since = 0, isDown = false;
+    function down(e) { e.preventDefault(); if (!isDown) { isDown = true; since = Date.now(); set(true); } }
+    function up() {
+      if (!isDown) return;
+      isDown = false;
+      setTimeout(() => { set(false); }, Math.max(0, 100 - (Date.now() - since)));
+      screen.focus();
+    }
+    button.addEventListener("pointerdown", down);
+    button.addEventListener("pointerup", up);
+    button.addEventListener("pointerleave", up);
+    button.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") down(e); });
+    button.addEventListener("keyup", (e) => { if (e.key === " " || e.key === "Enter") up(); });
+  }
+  hold(reset, player.reset);
+  hold(select, player.select);
+  let soundOn = true;
+  try { soundOn = localStorage.getItem("two-voices-sound") !== "off"; } catch (e) {}
+  function setSound(on) {
+    soundOn = on;
+    player.sound(on);
+    sound.textContent = on ? "Sound on" : "Sound off";
+    try { localStorage.setItem("two-voices-sound", on ? "on" : "off"); } catch (e) {}
+  }
+  setSound(soundOn);
+  sound.addEventListener("click", () => { setSound(!soundOn); if (cover.hidden) screen.focus(); });
+  screen.addEventListener("keydown", (e) => {
+    if ((e.key === "m" || e.key === "M") && !e.repeat) setSound(!soundOn);
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key)) e.preventDefault();
+  });
+  screen.addEventListener("click", () => { screen.focus(); });
+  window.addEventListener("resize", () => { player.resize(); });
+})();
+</script>
+</body>
+</html>

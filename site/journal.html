@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal · Two Voices</title>
+<meta name="description" content="Raw notes for a later account of how this was made.">
+<meta property="og:title" content="Journal · Two Voices">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#070b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bungee&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-journal">
+<div class="bar"><div class="in">
+  <a class="mark" href="./"><span class="voices" aria-hidden="true"><i></i><i></i></span>TWO VOICES</a>
+  <nav aria-label="The site"><a href="./#play">Play</a><a href="./#listen">Listen</a><a href="ai-use.html">How it is made</a><a href="journal.html">Journal</a><a href="https://github.com/retroverse-studios/two-voices">GitHub</a></nav>
+</div></div>
+
+<header class="doc-head"><div class="in">
+  <h1>Journal</h1>
+  <p>From the making of <a href="./">Two Voices</a>, singalong cartridges for the Atari 2600.</p>
+  
+</div></header>
+
+<main class="in doc-wrap has-toc">
+  <nav class="toc" aria-label="Contents"><ol><li class="l2"><a href="#2026-12-20-under-git-and-a-name">2026-12-20: Under git, and a name</a></li></ol></nav>
+  <article class="doc">
+<p>Raw notes for a later account of how this was made.</p>
+<h2 id="2026-12-20-under-git-and-a-name">2026-12-20: Under git, and a name</h2>
+<p>Michael had built a 4K cartridge that plays six public-domain carols on the 2600's two sound channels, with a Christmas tree whose lights change with the tune, in a folder called atari-carols. He asked for a name, git and GitHub, an audit, a title page to choose a carol, the words on screen in place of the carol number, and a bouncing ball, so the cart becomes a karaoke cart.</p>
+<p><strong>The audit.</strong> It built, and its own 11 tests passed. A fresh dasm build matched the ROM apart from the unused space (zeros from the fallback assembler, $FF from dasm). A second, independent emulator, the one in the studio's 2600 checker, counted 260 lines a frame, not 262; the cart's own test emulation is homemade and counted 262. 1.8K of the 4K was free, not enough for titles and the words of six carols.</p>
+<p><strong>Ideas talked through.</strong> Public-domain songs only: the rock, jazz and country songs people know are nearly all under copyright. Volumes that fit: Christmas, sea shanties (Wake Diver), western and campfire songs (Last Spur), party songs, classical pieces, ragtime. A second mode like Guitar Hero: notes fall and you press fire on the beat.</p>
+<p><strong>What he decided.</strong></p>
+<ul>
+<li>The name <strong>Two Voices</strong>, after the TIA's two sound channels and as a sister to Third Voice. Each cartridge is a volume: <em>Two Voices: Christmas</em> first.</li>
+<li>Build the series engine and the play mode now, not only the Christmas cart.</li>
+<li>Words two lines of six letters at a time, with the ball hopping from syllable to syllable.</li>
+<li>The cart's instrumental carols go to Third Voice's Seasons album for Switchbox Radio's Christmas playlist.</li>
+<li>How it was made, for <code>AI-USE.md</code>: generative AI models under his direction, like the other carts.</li>
+</ul>
+
+  </article>
+</main>
+
+<footer><div class="in">
+  <p>This page is made from <code>JOURNAL.md</code> in the <a href="https://github.com/retroverse-studios/two-voices">repository</a>. Made with the help of generative AI models: <a href="ai-use.html">how</a>. RetroVerse Studios · Michael Borck.</p>
+</div></footer>
+</body>
+</html>

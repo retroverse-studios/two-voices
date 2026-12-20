@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How AI was used to make Two Voices · Two Voices</title>
+<meta name="description" content="Some people in the Atari 2600 scene would rather not play or support games made with AI. This page is here so they can decide with the facts in front of them. It will be updated as the cartridges…">
+<meta property="og:title" content="How AI was used to make Two Voices · Two Voices">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#070b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bungee&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-ai-use">
+<div class="bar"><div class="in">
+  <a class="mark" href="./"><span class="voices" aria-hidden="true"><i></i><i></i></span>TWO VOICES</a>
+  <nav aria-label="The site"><a href="./#play">Play</a><a href="./#listen">Listen</a><a href="ai-use.html">How it is made</a><a href="journal.html">Journal</a><a href="https://github.com/retroverse-studios/two-voices">GitHub</a></nav>
+</div></div>
+
+<header class="doc-head"><div class="in">
+  <h1>How AI was used to make Two Voices</h1>
+  <p>From the making of <a href="./">Two Voices</a>, singalong cartridges for the Atari 2600.</p>
+  
+</div></header>
+
+<main class="in doc-wrap">
+  
+  <article class="doc">
+<p>Some people in the Atari 2600 scene would rather not play or support games made with AI. This page is here so they can decide with the facts in front of them. It will be updated as the cartridges are built.</p>
+<h2 id="what-generative-ai-models-did">What generative AI models did</h2>
+<ul>
+<li><strong>Music:</strong> transcribed the six carols' melodies and chords from common published versions into <code>songs/carols.txt</code>.</li>
+<li><strong>Tools:</strong> wrote the song compiler and its tuning search (<code>tools/carolc.py</code>), which fits each carol to the pitches the 2600 can play; a small fallback assembler; and a test emulation that runs the cartridge, checks its timing and controls, and renders its picture and sound (<code>tools/</code>).</li>
+<li><strong>Code:</strong> wrote the 6507 assembly for the player and the display: the Christmas tree, its lights, the star and the volume meters (<code>src/carols.asm</code>).</li>
+<li><strong>Text:</strong> wrote the README and the specification.</li>
+</ul>
+<p>More than one model was used.</p>
+<h2 id="what-michael-did">What Michael did</h2>
+<p>Michael Borck had the idea of a cartridge of public-domain carols, then of turning it into a series of singalong cartridges with the words on screen and a bouncing ball. He chose the name Two Voices, after the 2600's two sound channels, and decided what each cartridge should do. He is a long-time watcher of the 2600 scene who makes things with AI, not a 2600 expert.</p>
+<h2 id="what-ai-did-not-make">What AI did not make</h2>
+<p>The carols are traditional or by their composers and writers, long in the public domain: <em>Jingle Bells</em> by James Lord Pierpont; <em>We Wish You a Merry Christmas</em>, a traditional English carol; <em>Deck the Halls</em>, a Welsh tune with English words from the 1860s; <em>Good King Wenceslas</em>, words by John Mason Neale to a tune from the 1582 collection <em>Piae Cantiones</em>; <em>Silent Night</em> by Franz Xaver Gruber and Joseph Mohr; <em>Hark! The Herald Angels Sing</em>, words by Charles Wesley to a tune by Felix Mendelssohn.</p>
+<p>The tools it is built and checked with were written by people: the <a href="https://dasm-assembler.github.io/">dasm</a> assembler, the <a href="https://stella-emu.github.io/">Stella</a> emulator, Python and FFmpeg. What is known about the 2600's sound and display comes from the scene's documentation, starting with the Stella Programmer's Guide.</p>
+<h2 id="how-the-work-is-checked">How the work is checked</h2>
+<ul>
+<li>Michael Borck checks every cartridge by playing it in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, early in the build and again when it is finished. He will test on an UnoCart and a Wi-Fi cartridge next. I check the work by playing it. I do not review the code line by line; the automated checks below do that job.</li>
+<li><code>make test</code> runs the cartridge in the project's own test emulation and checks that every frame is 262 lines with 192 visible, that the display writes land in the horizontal blank, that the carols play in order and loop, and that each control does what the README says.</li>
+<li>A second, independent 2600 emulator counted 260 lines a frame, not 262, so the frame timing is being fixed.</li>
+<li>Mistakes may remain. If you find one, please <a href="https://github.com/retroverse-studios/two-voices/issues">open an issue</a> or send a pull request.</li>
+</ul>
+<h2 id="the-project-history">The project history</h2>
+<p>The cartridge was built before the repository existed, so its first commit holds the work as it stood on 20 December 2026. Commits from then on that were made with a model's help carry a co-author line. Treat the whole of Two Voices as made with AI help.</p>
+
+  </article>
+</main>
+
+<footer><div class="in">
+  <p>This page is made from <code>AI-USE.md</code> in the <a href="https://github.com/retroverse-studios/two-voices">repository</a>. Made with the help of generative AI models: <a href="ai-use.html">how</a>. RetroVerse Studios · Michael Borck.</p>
+</div></footer>
+</body>
+</html>

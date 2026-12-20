@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Voices: Christmas · Two Voices</title>
+<meta name="description" content="The first of the Two Voices cartridges: songs everyone knows, played on the Atari 2600's two sound channels. This one is a 4K cartridge that plays six traditional carols in two parts, melody and…">
+<meta property="og:title" content="Two Voices: Christmas · Two Voices">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#070b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bungee&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-readme">
+<div class="bar"><div class="in">
+  <a class="mark" href="./"><span class="voices" aria-hidden="true"><i></i><i></i></span>TWO VOICES</a>
+  <nav aria-label="The site"><a href="./#play">Play</a><a href="./#listen">Listen</a><a href="ai-use.html">How it is made</a><a href="journal.html">Journal</a><a href="https://github.com/retroverse-studios/two-voices">GitHub</a></nav>
+</div></div>
+
+<header class="doc-head"><div class="in">
+  <h1>Two Voices: Christmas</h1>
+  <p>From the making of <a href="./">Two Voices</a>, singalong cartridges for the Atari 2600.</p>
+  
+</div></header>
+
+<main class="in doc-wrap">
+  
+  <article class="doc">
+<p>The first of the Two Voices cartridges: songs everyone knows, played on the Atari 2600's two sound channels. This one is a 4K cartridge that plays six traditional carols in two parts, melody and bass, with a playfield Christmas tree whose lights change on every melody note.</p>
+<p><img src="assets/pages/preview-screenshot.png" alt="Screenshot" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Carol</th>
+<th>Starts at (in <code>all-carols.mp3</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Jingle Bells (verse and chorus)</td>
+<td>0:00</td>
+</tr>
+<tr>
+<td>2</td>
+<td>We Wish You a Merry Christmas</td>
+<td>0:44</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Deck the Halls</td>
+<td>1:05</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Good King Wenceslas</td>
+<td>1:28</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Silent Night</td>
+<td>1:56</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Hark! The Herald Angels Sing</td>
+<td>2:36</td>
+</tr>
+</tbody>
+</table>
+<p>All six tunes are public domain. The cart plays them in order, pauses 1.5 seconds between carols, and loops forever.</p>
+<p>For the full technical reference (frame and kernel layout, music engine, stream format, memory map, compiler algorithm, acceptance tests), see <a href="spec.html">SPECIFICATION.md</a>.</p>
+<h2 id="controls">Controls</h2>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Joystick right, or SELECT</td>
+<td>Next carol</td>
+</tr>
+<tr>
+<td>Joystick left</td>
+<td>Previous carol</td>
+</tr>
+<tr>
+<td>Fire</td>
+<td>Restart the current carol</td>
+</tr>
+<tr>
+<td>RESET</td>
+<td>Back to carol 1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-is-on-screen">What is on screen</h2>
+<ul>
+<li>A mirrored-playfield pine tree in three tiers. Each band carries a two-line string of lights; the colours rotate with the current melody note.</li>
+<li>A star (player 1, double width) that brightens and fades with the melody's volume envelope.</li>
+<li>The carol number (player 0) under the snow line.</li>
+<li>Two volume meters at the bottom: red for the melody, teal for the bass.</li>
+</ul>
+<h2 id="how-the-music-works">How the music works</h2>
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Role</th>
+<th>Waveforms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Melody</td>
+<td>AUDC 4 and 12 (both clean square waves, divide by 2 and by 6)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Bass</td>
+<td>AUDC 6 (18/13 pulse, divide by 31) and AUDC 12</td>
+</tr>
+</tbody>
+</table>
+<p>The TIA only has 32 dividers per waveform, so most real notes fall between two available pitches. <code>tools/carolc.py</code> handles that per carol by searching:</p>
+<ul>
+<li>transposition (any key, within a sensible range),</li>
+<li>a global detune of up to 50 cents (the whole song in its own "Atari tuning"),</li>
+<li>the bass octave,</li>
+</ul>
+<p>and picking each note's closest (AUDC, AUDF) pair from both melody waveforms. Because AUDC 4 and 12 sound the same, mixing them gives roughly three times as many usable melody pitches. The result is in <code>build/tuning.md</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Carol</th>
+<th>Melody avg / worst</th>
+<th>Bass avg / worst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jingle Bells</td>
+<td>8 / 28 cents</td>
+<td>33 / 53 cents</td>
+</tr>
+<tr>
+<td>We Wish You a Merry Christmas</td>
+<td>11 / 60 cents</td>
+<td>14 / 43 cents</td>
+</tr>
+<tr>
+<td>Deck the Halls</td>
+<td>14 / 28 cents</td>
+<td>30 / 63 cents</td>
+</tr>
+<tr>
+<td>Good King Wenceslas</td>
+<td>6 / 34 cents</td>
+<td>4 / 9 cents</td>
+</tr>
+<tr>
+<td>Silent Night</td>
+<td>14 / 48 cents</td>
+<td>13 / 58 cents</td>
+</tr>
+<tr>
+<td>Hark! The Herald Angels Sing</td>
+<td>10 / 28 cents</td>
+<td>23 / 53 cents</td>
+</tr>
+</tbody>
+</table>
+<p>Below about 25 cents sounds in tune. A few notes land worse than that; that is the TIA, and it is part of why 2600 music sounds the way it does.</p>
+<p>The player articulates every note (the last 2 frames are silent, so repeated notes are heard as separate notes) and decays the volume from 12 to 7 (melody) or 11 to 8 (bass) every 4 frames.</p>
+<h3 id="stream-format">Stream format</h3>
+<p>Each channel is a list of <code>frames, tone</code> byte pairs ending in <code>0</code>. <code>tone</code> is an index into <code>ToneC</code> / <code>ToneF</code>; index 0 is a rest. 40 distinct tones cover all six carols, and the music data is about 1.4K. The ROM uses 2294 of 4096 bytes, so there is room for three or four more carols in 4K.</p>
+<h2 id="building">Building</h2>
+<pre><code>make            # builds build/carols.bin
+make test       # emulation checks, screenshot, WAVs in build/
+make preview    # MP3s from the WAVs (needs ffmpeg)
+make stella     # build and run in Stella</code></pre>
+<p><code>make</code> uses dasm if it is on your PATH:</p>
+<pre><code>dasm src/carols.asm -Isrc -f3 -obuild/carols.bin</code></pre>
+<p>If dasm is not installed it falls back to <code>tools/asm2600.py</code>, a small assembler for the dasm subset the source uses (including <code>.wx</code>).</p>
+<h2 id="adding-or-changing-carols">Adding or changing carols</h2>
+<p>Edit <code>songs/carols.txt</code> and run <code>make</code>. The format is documented at the top of the file. In short:</p>
+<pre><code>song: Silent Night
+time: 6/8
+tempo: 32                     # frames per quarter note at 60 Hz
+melody:
+  G4q. A4e G4q | E4h. | ...   # pitch, octave, w/h/q/e/s, &quot;.&quot; for dotted
+chords:
+  C | C | ...                 # one entry per bar; &quot;C:1 D7:2&quot; sets beats
+end</code></pre>
+<p>The compiler checks every bar's length against the time signature, builds the bass line from the chord roots (root then fifth in each bar), and refuses notes longer than 255 frames. The display shows one digit, so the limit is 9 carols.</p>
+<h2 id="testing">Testing</h2>
+<p><code>tools/test_rom.py</code> runs the ROM in <code>tools/vcsemu.py</code>, a minimal 6502 + TIA + RIOT emulation written for this project, and checks:</p>
+<ul>
+<li>every frame is exactly 262 lines with 192 visible,</li>
+<li>every playfield and playfield-colour write lands in horizontal blank,</li>
+<li>the carols play in order and loop back to carol 1,</li>
+<li>the star and digit are positioned at x = 72 (centred on the tree),</li>
+<li>right, left, SELECT, RESET and fire all do what the table above says.</li>
+</ul>
+<p>It also renders the screenshot and synthesises the audio from the ROM's own AUDC/AUDF/AUDV writes, so the MP3 previews are what the cartridge plays, not a separate rendering of the song data.</p>
+<p>A second, independent 2600 emulator counts 260 lines a frame, not 262, so the frame timing is being fixed.</p>
+<h2 id="who-made-this-and-how">Who made this, and how</h2>
+<p>Two Voices is made with the help of generative AI models, under the direction of Michael Borck. <a href="ai-use.html"><code>AI-USE.md</code></a> says which parts, what the models did not make, and how the work is checked. More of the studio's 2600 work is at <a href="https://2600.retroverse.studio/">2600.retroverse.studio</a>.</p>
+<h2 id="files">Files</h2>
+<pre><code>README.md            this file
+AI-USE.md            how AI was used, and how the work is checked
+JOURNAL.md           notes as the work goes
+SPECIFICATION.md     technical specification
+songs/carols.txt     the carols (edit this)
+src/carols.asm       player and display, dasm syntax
+src/music.inc        generated by carolc.py
+tools/carolc.py      song compiler and TIA tuning optimiser
+tools/asm2600.py     fallback assembler
+tools/m6502.py       opcode table shared by the assembler and emulator
+tools/vcsemu.py      test emulation, renderer, audio synthesis
+tools/test_rom.py    test runner
+build/carols.bin     the 4K ROM
+build/tuning.md      tuning report
+preview/             screenshot and MP3s rendered from the ROM</code></pre>
+
+  </article>
+</main>
+
+<footer><div class="in">
+  <p>This page is made from <code>README.md</code> in the <a href="https://github.com/retroverse-studios/two-voices">repository</a>. Made with the help of generative AI models: <a href="ai-use.html">how</a>. RetroVerse Studios · Michael Borck.</p>
+</div></footer>
+</body>
+</html>

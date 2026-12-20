@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{plainTitle}} · Two Voices</title>
+<meta name="description" content="{{description}}">
+<meta property="og:title" content="{{plainTitle}} · Two Voices">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#070b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bungee&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-{{name}}">
+<div class="bar"><div class="in">
+  <a class="mark" href="./"><span class="voices" aria-hidden="true"><i></i><i></i></span>TWO VOICES</a>
+  <nav aria-label="The site"><a href="./#play">Play</a><a href="./#listen">Listen</a><a href="ai-use.html">How it is made</a><a href="journal.html">Journal</a><a href="{{repo}}">GitHub</a></nav>
+</div></div>
+
+<header class="doc-head"><div class="in">
+  <h1>{{title}}</h1>
+  <p>From the making of <a href="./">Two Voices</a>, singalong cartridges for the Atari 2600.</p>
+  {{pdf}}
+</div></header>
+
+<main class="in doc-wrap{{tocClass}}">
+  {{toc}}
+  <article class="doc">
+{{content}}
+  </article>
+</main>
+
+<footer><div class="in">
+  <p>This page is made from <code>{{from}}</code> in the <a href="{{repo}}">repository</a>. Made with the help of generative AI models: <a href="ai-use.html">how</a>. RetroVerse Studios · Michael Borck.</p>
+</div></footer>
+</body>
+</html>
