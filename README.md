@@ -1,141 +1,107 @@
-# Two Voices: Christmas
+# Two Voices
 
-The first of the Two Voices cartridges: songs everyone knows, played on the Atari 2600's two sound channels. This one is a 4K cartridge that plays six traditional carols in two parts, melody
-and bass, with a playfield Christmas tree whose lights change on every
-melody note.
+Singalong cartridges for the Atari 2600. Each one holds songs everyone knows, played on the console's two sound channels: the tune on one, a bass line on the other. Pick a song and SING along with the words on screen and a ball that bounces from syllable to syllable, or PLAY it: press fire as each note falls into place, and the tune only sounds when you hit it.
 
-![Screenshot](preview/screenshot.png)
+Each cartridge is a volume, built from the same engine and its own song file.
 
-| # | Carol | Starts at (in `all-carols.mp3`) |
-|---|-------|------|
-| 1 | Jingle Bells (verse and chorus) | 0:00 |
-| 2 | We Wish You a Merry Christmas | 0:44 |
-| 3 | Deck the Halls | 1:05 |
-| 4 | Good King Wenceslas | 1:28 |
-| 5 | Silent Night | 1:56 |
-| 6 | Hark! The Herald Angels Sing | 2:36 |
+| Volume | Songs | Cartridge |
+| --- | --- | --- |
+| **Christmas** | Jingle Bells, We Wish You a Merry Christmas, Deck the Halls, Good King Wenceslas, Silent Night, Hark! The Herald Angels Sing, Deck the Den | 16K |
+| **Sea Shanties** | Drunken Sailor, Spanish Ladies, Blow the Man Down, Leave Her Johnny, Shenandoah | 8K |
 
-All six tunes are public domain. The cart plays them in order, pauses 1.5
-seconds between carols, and loops forever.
+![The Christmas title screen](preview/christmas/title.png) ![SING: Jingle Bells, with the ball over the words](preview/christmas/sing.png)
 
-For the full technical reference (frame and kernel layout, music engine,
-stream format, memory map, compiler algorithm, acceptance tests), see
-[SPECIFICATION.md](SPECIFICATION.md).
+![The Sea Shanties title screen](preview/sea-shanties/title.png) ![The Sea Shanties menu](preview/sea-shanties/menu.png)
+
+Every tune and every word is in the public domain, except *Deck the Den*: new words to Deck the Halls, written for the studio's Third Voice albums and shared under CC BY-NC-SA 4.0. Each song file says where its tunes and words come from.
+
+The ROMs are `build/two-voices-christmas.bin` and `build/two-voices-sea-shanties.bin`. They run in [Stella](https://stella-emu.github.io/) or on a 2600 from a flash cartridge. They are NTSC.
 
 ## Controls
 
-| Input | Action |
-|-------|--------|
-| Joystick right, or SELECT | Next carol |
-| Joystick left | Previous carol |
-| Fire | Restart the current carol |
-| RESET | Back to carol 1 |
+| Input | What it does |
+| --- | --- |
+| Fire | On the title: go to the menu. On the menu: start. In PLAY: hit the note. On the result: back to the menu |
+| Joystick up and down | Choose the song (menu) |
+| Joystick left and right | Choose SING or PLAY (menu). In PLAY: left for the low lane, centre for the middle, right for the high lane |
+| Game Select | Next song, from anywhere |
+| Game Reset | Back to the menu, from anywhere |
+| Left difficulty switch | A: three lanes in PLAY. B: one lane, press fire only |
 
-## What is on screen
+In Stella the keys are: arrow keys for the joystick, space for fire, F1 for Game Select, F2 for Game Reset, F5 and F6 for the left difficulty switch. On a Mac laptop hold Fn with the F keys.
 
-- A mirrored-playfield pine tree in three tiers. Each band carries a two-line
-  string of lights; the colours rotate with the current melody note.
-- A star (player 1, double width) that brightens and fades with the melody's
-  volume envelope.
-- The carol number (player 0) under the snow line.
-- Two volume meters at the bottom: red for the melody, teal for the bass.
+## Screens
+
+- **Title.** The volume's picture (a Christmas tree, a ship on the waves), the names, and the start of the first song.
+- **Menu.** The song's number and title and the mode, SING or PLAY. The first two bars of the chosen song play quietly.
+- **SING.** The picture, smaller, then the words two lines at a time. The line being sung is bright and the next one is grey. The ball hops along the words and lands on each syllable as it is sung. Every verse on the cartridge is sung, then the menu comes back with the next song chosen.
+- **PLAY.** Notes fall in three lanes, low, middle and high, by their pitch. Point the joystick at the lane and press fire as a note reaches the line at the bottom. Hits, and the current streak, show at the top. A missed note is silent; the bass plays on.
+- **Result.** Notes hit, out of how many, the percentage and the longest streak. Fire goes back to the menu.
+
+## Listening
+
+`preview/<volume>/` has an MP3 of every song, made from the sound the cartridge itself sends to the 2600's sound chip in emulation, and the screenshots.
 
 ## How the music works
 
-| Channel | Role | Waveforms |
-|---------|------|-----------|
-| 0 | Melody | AUDC 4 and 12 (both clean square waves, divide by 2 and by 6) |
-| 1 | Bass | AUDC 6 (18/13 pulse, divide by 31) and AUDC 12 |
+The 2600 has two sound channels. Each can play only 32 pitches per waveform, so most real notes fall between two the chip can play. The song compiler, `tools/songc.py`, tries every key, a small detune of the whole song and the octave of the bass, and keeps the version that sounds most in tune. It mixes two waveforms that sound the same, which gives about three times as many pitches for the tune. `build/two-voices-<volume>.md` reports, per song, how far the notes are from true. Under about 25 cents (a quarter of a semitone) sounds in tune. A few notes land further out than that; that is part of why the 2600 sounds the way it does.
 
-The TIA only has 32 dividers per waveform, so most real notes fall between
-two available pitches. `tools/carolc.py` handles that per carol by searching:
+## How the words work
 
-- transposition (any key, within a sensible range),
-- a global detune of up to 50 cents (the whole song in its own "Atari tuning"),
-- the bass octave,
+The compiler draws every line of words as a picture, 48 pixels wide, before the cartridge is built. The cartridge copies the pictures to the screen; it never draws letters itself. The font is narrow, 3 pixels for most letters, so a line holds about 12 letters. `preview/christmas/font-compare.png` shows it next to a wider font that holds 6.
 
-and picking each note's closest (AUDC, AUDF) pair from both melody waveforms.
-Because AUDC 4 and 12 sound the same, mixing them gives roughly three times as
-many usable melody pitches. The result is in `build/tuning.md`:
-
-| Carol | Melody avg / worst | Bass avg / worst |
-|-------|--------------------|------------------|
-| Jingle Bells | 8 / 28 cents | 33 / 53 cents |
-| We Wish You a Merry Christmas | 11 / 60 cents | 14 / 43 cents |
-| Deck the Halls | 14 / 28 cents | 30 / 63 cents |
-| Good King Wenceslas | 6 / 34 cents | 4 / 9 cents |
-| Silent Night | 14 / 48 cents | 13 / 58 cents |
-| Hark! The Herald Angels Sing | 10 / 28 cents | 23 / 53 cents |
-
-Below about 25 cents sounds in tune. A few notes land worse than that; that is
-the TIA, and it is part of why 2600 music sounds the way it does.
-
-The player articulates every note (the last 2 frames are silent, so repeated
-notes are heard as separate notes) and decays the volume from 12 to 7
-(melody) or 11 to 8 (bass) every 4 frames.
-
-### Stream format
-
-Each channel is a list of `frames, tone` byte pairs ending in `0`. `tone` is
-an index into `ToneC` / `ToneF`; index 0 is a rest. 40 distinct tones cover
-all six carols, and the music data is about 1.4K. The ROM uses 2294 of 4096
-bytes, so there is room for three or four more carols in 4K.
+The compiler also matches each syllable to its note and records where its middle is, so the ball knows where to land. If the words and the notes do not match, it stops and says which bar.
 
 ## Building
 
-```
-make            # builds build/carols.bin
-make test       # emulation checks, screenshot, WAVs in build/
-make preview    # MP3s from the WAVs (needs ffmpeg)
-make stella     # build and run in Stella
-```
-
-`make` uses dasm if it is on your PATH:
+You need Python 3. [dasm](https://dasm-assembler.github.io/) is used if it is installed; if not, `tools/asm2600.py` assembles the same source.
 
 ```
-dasm src/carols.asm -Isrc -f3 -obuild/carols.bin
+make                          # build every volume into build/
+make VOLUMES=sea-shanties     # build one volume
+make test                     # run the checks on every volume
+make preview                  # MP3s and screenshots in preview/ (needs ffmpeg)
+make stella                   # build and open Christmas in Stella
+make stella VOL=sea-shanties  # or another volume
 ```
 
-If dasm is not installed it falls back to `tools/asm2600.py`, a small
-assembler for the dasm subset the source uses (including `.wx`).
+One volume by hand: `python3 tools/build.py sea-shanties`.
 
-## Adding or changing carols
+The build puts the program in an 8K cartridge (F8 bank switching) if the words fit, otherwise 16K (F6). Christmas needs 16K; Sea Shanties fits in 8K.
 
-Edit `songs/carols.txt` and run `make`. The format is documented at the top
-of the file. In short:
+## Making a volume
+
+Copy `songs/christmas.txt` to `songs/<name>.txt` and change it. The format is explained at the top of the file and in [SPECIFICATION.md](SPECIFICATION.md). A song looks like this:
 
 ```
 song: Silent Night
+title: SILENT / NIGHT
+source: Franz Xaver Gruber (tune) and Joseph Mohr (words), public domain
 time: 6/8
-tempo: 32                     # frames per quarter note at 60 Hz
+tempo: 32                       # frames per quarter note
 melody:
-  G4q. A4e G4q | E4h. | ...   # pitch, octave, w/h/q/e/s, "." for dotted
+  G4q. A4e G4q | E4h. | ...     # pitch, octave, w/h/q/e/s, "." for dotted
 chords:
-  C | C | ...                 # one entry per bar; "C:1 D7:2" sets beats
+  C | C | G7 | ...              # one a bar; "C:1 G:2" sets beats
+words:
+  Si-_-lent night, / ho-ly night, / ...
+verse:
+  ...
 end
 ```
 
-The compiler checks every bar's length against the time signature, builds
-the bass line from the chord roots (root then fifth in each bar), and
-refuses notes longer than 255 frames. The display shows one digit, so the
-limit is 9 carols.
+In the words, `-` joins syllables, `_` stretches the syllable before over one more note, `/` starts a new line, and `|` marks a bar line (optional, but it makes mistakes easy to find). Then `python3 tools/build.py <name>`.
 
 ## Testing
 
-`tools/test_rom.py` runs the ROM in `tools/vcsemu.py`, a minimal 6502 + TIA +
-RIOT emulation written for this project, and checks:
+`make test` runs each cartridge in two emulators. It checks:
 
-- every frame is exactly 262 lines with 192 visible,
-- every playfield and playfield-colour write lands in horizontal blank,
-- the carols play in order and loop back to carol 1,
-- the star and digit are positioned at x = 72 (centred on the tree),
-- right, left, SELECT, RESET and fire all do what the table above says.
+- every frame of every screen is exactly 262 lines (the NTSC TV's count), in the project's own emulation and in the studio's 2600 checker, a separate emulator written by other people;
+- the menu, Select and Reset do what the table above says;
+- in SING, every note of every verse of every song is reached, and at the start of each note the ball is on the middle of its syllable, over the right line of words;
+- in PLAY, pressing fire on every note scores 100%, a little early or late still hits, much too late misses, no input scores 0% with the tune silent, the lanes work, and the one-lane setting works.
 
-It also renders the screenshot and synthesises the audio from the ROM's own
-AUDC/AUDF/AUDV writes, so the MP3 previews are what the cartridge plays, not
-a separate rendering of the song data.
-
-`make test` also runs the studio's 2600 checker, an independent emulator, when it is installed. It once counted 260 lines a frame where this project's emulation counted 262. The project's emulation was wrong: it started the console's timer one step late. Both now count 262.
+It saves screenshots of every screen and a WAV of every song in `build/<volume>/`.
 
 ## Who made this, and how
 
@@ -144,19 +110,29 @@ Two Voices is made with the help of generative AI models, under the direction of
 ## Files
 
 ```
-README.md            this file
-AI-USE.md            how AI was used, and how the work is checked
-JOURNAL.md           notes as the work goes
-SPECIFICATION.md     technical specification
-songs/carols.txt     the carols (edit this)
-src/carols.asm       player and display, dasm syntax
-src/music.inc        generated by carolc.py
-tools/carolc.py      song compiler and TIA tuning optimiser
-tools/asm2600.py     fallback assembler
-tools/m6502.py       opcode table shared by the assembler and emulator
-tools/vcsemu.py      test emulation, renderer, audio synthesis
-tools/test_rom.py    test runner
-build/carols.bin     the 4K ROM
-build/tuning.md      tuning report
-preview/             screenshot and MP3s rendered from the ROM
+README.md               this file
+AI-USE.md               how AI was used, and how the work is checked
+JOURNAL.md              notes as the work goes
+SPECIFICATION.md        technical specification, as built
+Makefile                make, make test, make preview, make stella
+songs/christmas.txt     the Christmas volume (edit this)
+songs/sea-shanties.txt  the Sea Shanties volume
+src/logic.asm           the program: screens, controls, music, SING, PLAY
+src/display.asm         the screen-drawing code (bank 0)
+src/common.inc          the code every bank shares, including drawing a line of words
+src/stubs.inc           start-up and bank-switching stubs
+src/layout.inc          fixed addresses and sizes
+src/ram.inc             the 128 bytes of RAM
+src/hw.inc              2600 register names
+tools/songc.py          song compiler: tuning, bass, words, text, layout
+tools/build.py          builds one volume
+tools/asm2600.py        fallback assembler
+tools/m6502.py          opcode table shared by the assembler and emulator
+tools/vcsemu.py         the project's test emulation
+tools/test_rom.py       the checks
+tools/check6502.mjs     runs a ROM in the studio's 2600 checker
+tools/font_compare.py   draws the narrow and wide fonts side by side
+build/two-voices-*.bin  the cartridges
+build/two-voices-*.md   build reports: tuning, space used
+preview/<volume>/       screenshots and MP3s rendered from the cartridges
 ```

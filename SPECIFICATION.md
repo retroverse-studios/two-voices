@@ -1,574 +1,420 @@
 # Two Voices, specification
 
-Two Voices is a series of singalong cartridges for the Atari 2600: songs everyone knows, played on the console's two sound channels, with the words on screen and a bouncing ball to follow. Each cartridge is a volume, built from the same engine and its own song file. The first is *Two Voices: Christmas*.
+Two Voices is a series of singalong cartridges for the Atari 2600: songs everyone knows, played on the console's two sound channels, with the words on screen and a bouncing ball to follow. Each cartridge is a volume, built from one engine and its own song file. There are two volumes: *Two Voices: Christmas* and *Two Voices: Sea Shanties*.
 
-Part A is the design for version 2, the singalong series, agreed on 20 December 2026. Part B is version 1, the 4K carol player, as built; its music engine, song format and tuning search carry over into version 2 unless Part A says otherwise. When version 2 is built, this document is rewritten as built.
+This document describes version 2 as built, 20 December 2026. It is the reference for changing or extending the project. `README.md` covers playing and building it. Version 1 was a 4K cartridge that played six carols with a Christmas tree on screen; its music engine, song format and tuning search carried over into version 2 and are described here as they now stand.
 
 ---
 
-# Part A: version 2, the singalong series (design)
-
-## A1. Decisions
+## 1. Decisions
 
 | Decision | Choice |
 | --- | --- |
 | Series | One engine, one song file per volume (`songs/<volume>.txt`), one ROM per volume (`build/two-voices-<volume>.bin`) |
-| First volume | Christmas: the six carols of version 1, plus *Deck the Den*, new words to Deck the Halls from Third Voice |
-| Second volume | Sea Shanties, to prove the series (see A9) |
-| Cartridge | 8K, F8 bank switching. 16K F6 if a volume needs it. No ARM chip, no extra RAM |
-| TV | NTSC, exactly 262 lines a frame, checked by an independent emulator as well as the project's own |
-| Songs | Public domain only: words and tune. Our own words (Deck the Den) are CC BY-NC-SA 4.0 |
-| Modes | SING (words and bouncing ball) and PLAY (press on the beat, like Guitar Hero) |
-| Words | Two lines of up to 12 characters each, in a narrow font |
+| Volumes | Christmas (seven songs, 16K) and Sea Shanties (five songs, 8K) |
+| Cartridge | 8K with F8 bank switching. 16K with F6 when a volume's words do not fit in 8K. No ARM chip, no extra RAM |
+| TV | NTSC, exactly 262 lines a frame, checked in two emulators |
+| Songs | Public domain only, words and tune. Our own words (Deck the Den) are CC BY-NC-SA 4.0 |
+| Modes | SING (words and a bouncing ball) and PLAY (press fire on the beat) |
+| Words | Lines up to 48 pixels wide, about 12 letters, in a narrow font |
 
-## A2. Screens
-
-1. **Title.** The series name and the volume name (TWO VOICES / CHRISTMAS), the volume's picture (the Christmas tree for Christmas), and a short tune. Fire or Game Reset goes to the menu.
-2. **Menu.** One song at a time: its number ("3 OF 7"), its title on two lines, and the mode, SING or PLAY. Joystick up and down choose the song, left and right choose the mode, fire starts. The menu plays the first bar or two of the chosen song, quietly.
-3. **Sing.** The volume's picture, smaller, above the words. The words of the current line on two text lines; the ball arcs from syllable to syllable, landing on each as its note starts. The next line appears as the last syllable of the current one is sung.
-4. **Play.** Notes fall towards a hit line (A6). The score and streak show at the top.
-5. **End of song.** In SING, back to the menu with the next song chosen. In PLAY, the result: notes hit out of total, as a percentage, and the longest streak, until fire is pressed.
-
-Game Reset returns to the menu from anywhere. Game Select moves to the next song in the menu.
-
-## A3. Text
-
-- Two text lines, each up to 12 characters, centred. Upper-case letters, digits and `' , . ! ? -`.
-- The font is 3 or 4 pixels wide with a gap, so 12 characters fit the 48-pixel area the 2600 can draw with its two players at three copies each (the standard 48-pixel routine).
-- The song compiler renders every line of text, titles and words alike, to 48-pixel bitmaps in ROM. The cartridge only copies bitmaps to the screen; it never builds text at run time. The compiler also records the horizontal centre of each syllable on its line, for the ball.
-- If 12 narrow characters are not clearly readable in Stella, fall back to 6 wide characters a line and split long words over the two lines by syllable. Screenshots of both go in the journal.
-
-## A4. Words in the song file
-
-```
-song: Jingle Bells
-time: 4/4
-tempo: 20
-melody:
-  ...
-chords:
-  ...
-words:
-  Dash-ing through the snow / in a one horse o-pen sleigh / ...
-verse:
-  A day or two a-go / ...
-end
-```
-
-- One syllable for each melody note, in order; rests take none. `-` joins the syllables of one word; `_` holds the previous syllable over another note.
-- `/` ends a text line. A line longer than 12 characters is an error, as is a syllable count that does not match the notes.
-- `verse:` adds another verse: the song plays its melody once more with these words. As many verses as fit.
-- The compiler reports any mismatch with the bar and note where it happened.
-
-## A5. The ball
-
-- The 2600's ball object, in a band above the active text line.
-- Each syllable's note start sets a target: the syllable's centre. The ball flies from the last target to the next in an arc whose height follows a table, landing as the note starts.
-- Held syllables (`_`) keep the ball on the syllable, bouncing small.
-- Its colour is fixed per volume.
-
-## A6. PLAY mode
-
-- The melody's notes fall in three lanes, low, middle and high, by where each note's pitch sits in the song's range. Each note appears about two seconds before it is due.
-- Hold the joystick left for the low lane, centre for the middle, right for the high lane, and press fire as the note reaches the hit line. Within about 6 frames (a tenth of a second) either side is a hit.
-- A hit plays the melody note. A miss silences the melody for that note; the bass keeps playing.
-- The left difficulty switch at B uses one lane (fire only, for beginners); at A, three lanes.
-- Score: hits, streak and the longest streak.
-
-## A7. Sound
-
-As version 1: channel 0 melody, channel 1 bass, the same envelopes, articulation and tuning search (Part B, sections 6 and 10). The tuning report gains each song's words count.
-
-## A8. Checks (`make test`)
-
-Everything in Part B section 12 that still applies, and:
-
-- Every frame on every screen is 262 lines with 192 visible, in the project's emulation **and** in the studio's 2600 checker (`~/.claude/skills/atari-2600/scripts/check.mjs`), which is independent of it.
-- The menu changes song and mode as A2 says; SING and PLAY start and end as A2 says.
-- In SING, the ball lands on each syllable's centre within a frame of its note starting.
-- In PLAY, a perfectly timed fire at each note scores 100%; no input scores 0%; the one-lane switch setting works.
-- Every song's words match its notes, and every text line fits.
-- Screenshots of every screen, and an MP3 of each song rendered from the cartridge's own sound-register writes.
-
-## A9. Volumes
-
-| Volume | Songs | Picture |
-| --- | --- | --- |
-| Christmas | Jingle Bells, We Wish You a Merry Christmas, Deck the Halls, Good King Wenceslas, Silent Night, Hark! The Herald Angels Sing, Deck the Den | The tree and star |
-| Sea Shanties | Drunken Sailor, Spanish Ladies, Blow the Man Down, Leave Her Johnny, Shenandoah | A ship on the waves |
-| Later | Western and campfire (Home on the Range, Red River Valley, Clementine, Streets of Laredo); party (Auld Lang Syne, For He's a Jolly Good Fellow, When the Saints Go Marching In); classics with words (Ode to Joy); instrumental classics and ragtime (In the Hall of the Mountain King, The Entertainer) | |
-
-A song goes in only when both its tune and its words are in the public domain, with the source noted in the song file.
-
-## A10. Instrumentals for the radio
-
-Each song is rendered from the cartridge's own sound-register writes to an MP3, and the Christmas ones go to Third Voice's Seasons album as instrumentals, so Switchbox Radio plays them in December.
-
----
-
-# Part B: version 1, the 4K carol player (as built)
-
-
-Version 1.0, December 2026. RetroVerse Studios.
-
-This document specifies the cartridge, its music engine, display kernel, data
-formats and toolchain, as built. It is the reference for changing or extending
-the project. `README.md` covers using and building it.
-
----
-
-## 1. Purpose and scope
-
-### 1.1 Purpose
-
-A 4K Atari 2600 cartridge that plays traditional Christmas carols in two-part
-harmony (melody and bass) on the TIA, with a simple festive display that reacts
-to the music.
-
-### 1.2 In scope
-
-- Six public-domain carols, played in sequence and looped.
-- Two-voice playback using TIA channels 0 and 1.
-- Joystick and console-switch control of carol selection.
-- A playfield Christmas tree, a star and a carol number display.
-- A text song format and a compiler that fits songs to TIA pitches.
-- A test harness that verifies timing, controls and audio in emulation.
-
-### 1.3 Out of scope (v1.0)
-
-- PAL or SECAM timing and palettes.
-- Bank switching (the cart is a plain 4K image).
-- Song titles rendered on screen (titles are in the README only).
-- Drums or noise percussion.
-- Paddle, keypad or AtariVox input.
-
----
-
-## 2. Platform constraints
+## 2. Platform
 
 | Item | Value |
-|------|-------|
+| --- | --- |
 | CPU | 6507 (6502 core), 1.19 MHz NTSC |
 | RAM | 128 bytes ($80 to $FF), shared with the stack |
-| ROM | 4096 bytes at $F000 to $FFFF, no bank switching |
-| Video | NTSC, 262 lines per frame, 60 Hz |
-| Audio | TIA, 2 channels, each with AUDC (4-bit waveform), AUDF (5-bit divider), AUDV (4-bit volume) |
-| Audio clock | 3,579,545 / 114 = 31,399.5 Hz (two audio clocks per scanline) |
+| ROM | 8K as two 4K banks (F8) or 16K as four (F6), each bank at $F000 to $FFFF |
+| Bank switching | Reading or writing $1FF8 or $1FF9 (F8), or $1FF6 to $1FF9 (F6), selects bank 0 to the last |
+| Video | NTSC, 262 lines a frame, 60 frames a second |
+| Audio | TIA, 2 channels, each with AUDC (waveform), AUDF (5-bit divider), AUDV (volume) |
+| Audio clock | 3,579,545 / 114 = 31,399.5 Hz |
 
-TIA pitch for a pure-tone waveform is:
-
-```
-frequency = 31399.5 / (divisor * (AUDF + 1))
-```
+TIA pitch for a pure-tone waveform is `31399.5 / (divisor x (AUDF + 1))`.
 
 | AUDC | Waveform | Divisor | Range (AUDF 31 to 0) | Used for |
-|------|----------|---------|----------------------|----------|
+| --- | --- | --- | --- | --- |
 | 4 | Square | 2 | 490.6 Hz to 15.7 kHz | Melody |
 | 12 | Square | 6 | 163.5 Hz to 5.23 kHz | Melody and bass |
 | 6 | Pulse, 18 high / 13 low | 31 | 31.7 Hz to 1013 Hz | Bass |
 
-AUDC 4 and 12 have identical timbre, so the compiler mixes them freely within
-the melody to gain extra pitch choices.
+AUDC 4 and 12 sound the same, so the compiler mixes them in the melody to get more pitches to choose from.
 
 ---
 
-## 3. Functional requirements
+## 3. Screens and controls
 
-| ID | Requirement |
-|----|-------------|
-| F1 | On power-up or RESET the cart starts carol 1 immediately. |
-| F2 | Carols play in order 1 to N, with 90 frames (1.5 s) of silence between them, then repeat from carol 1. |
-| F3 | Channel 0 plays the melody; channel 1 plays the bass. |
-| F4 | Every note is articulated: its last 2 frames are silent so repeated notes are distinct. |
-| F5 | Volume decays from a start level to a floor level, one step every 4 frames. Melody 12 to 7, bass 11 to 8. |
-| F6 | Joystick right or SELECT moves to the next carol, wrapping from N to 1. |
-| F7 | Joystick left moves to the previous carol, wrapping from 1 to N. |
-| F8 | Fire restarts the current carol from its first note. |
-| F9 | RESET returns to carol 1. |
-| F10 | All controls are edge triggered: holding an input acts once. |
-| F11 | Changing carol silences both channels and restarts both streams together. |
-| F12 | The display shows a tree, a star, the current carol number and two volume meters, every frame. |
-| F13 | The tree's light strings change colour with each new melody note. |
-| F14 | The star's brightness follows the melody's current volume. |
+| Screen | What it shows | Sound |
+| --- | --- | --- |
+| Title | The volume's picture, TWO VOICES, the volume's name, PRESS FIRE | The pickup and first four bars of song 1, once |
+| Menu | Small picture, SONG 3 OF 7, the title on two lines, SING or PLAY, a hint | The pickup and first two bars of the chosen song, at half volume |
+| SING | Small picture; two lines of words, each with a band above it for the ball; the first line of the song's title, dim, below | The song, verse after verse, 45 frames apart |
+| PLAY | The score line (hits and streak in big digits), three lanes of falling notes, the catcher | One verse of the song; a missed note's melody is silent |
+| Result | The song's title, then hits, notes, percentage and longest streak in big digits | None |
 
----
+| Input | Title | Menu | SING | PLAY | Result |
+| --- | --- | --- | --- | --- | --- |
+| Joystick up / down | | Previous / next song (wraps) | | | |
+| Joystick left / right | | SING / PLAY | | Choose lane | |
+| Fire | Menu | Start | | Hit the note | Menu |
+| Game Select | Menu, next song | Next song | Menu, next song | Menu, next song | Menu, next song |
+| Game Reset | Menu | Menu | Menu | Menu | Menu |
+| Left difficulty | | | | A: three lanes. B: one lane, fire only | |
 
-## 4. Frame structure
-
-Every frame is exactly 262 scanlines.
-
-| Phase | Lines | Timed by | Work done |
-|-------|-------|----------|-----------|
-| VSYNC | 3 | 3 x `STA WSYNC` | none |
-| VBLANK | 37 | RIOT `TIM64T` = 43 (2752 cycles) | music update, star colour, sprite positioning (3 lines) |
-| Visible kernel | 192 | `STA WSYNC` per line | display only |
-| Overscan | 30 | RIOT `TIM64T` = 35 (2240 cycles) | frame counter, input handling |
-
-Music runs once per frame, so all durations are in frames (1/60 s).
+Inputs act once per press. After the last verse in SING the menu returns with the next song chosen. After PLAY the result stays until fire is pressed.
 
 ---
 
-## 5. Display specification
+## 4. Text
 
-### 5.1 Kernel layout (192 visible lines)
+- Every line of text, titles and words alike, is drawn by the compiler as a 48 x 5 pixel picture and stored in ROM. The cartridge never builds text while it runs; it copies a picture to the screen.
+- On screen a line is the usual 48-pixel display: both players set to three copies close together, with vertical delay, rewritten in a 76-cycle loop. Each of the five rows is two lines tall, so a line of words is 10 lines plus 2 to set up.
+- The font is proportional: most letters 3 pixels wide, M and W 5, N 4, I and punctuation 1, with a 1-pixel gap and a 3-pixel gap between words. A line holds 48 pixels, about 12 letters. Characters: A to Z, 0 to 9 and `' , . ! ? - &`.
+- A word too long for a line can break at a syllable: it carries on at the start of the next line and the first part ends with a hyphen.
+- A fallback font of six wide letters a line was drawn up and compared (`preview/christmas/font-compare.png`, made by `tools/font_compare.py`). The narrow font was chosen: it was readable in the emulators' pictures, and the wide font would need about twice as many lines and twice the ROM.
+- Big digits (the score, the result) use a separate font of 8-pixel cells, six to a line.
 
-| Section | Lines | Objects | Notes |
-|---------|-------|---------|-------|
-| Sky | 12 | background only | COLUBK = $80 |
-| Star | 16 | P1, double width | 8 rows x 2 lines, x = 72 |
-| Tree | 120 | reflected playfield | 15 bands x 8 lines |
-| Trunk | 12 | playfield | half-width 2 |
-| Snow | 6 | playfield | 4 lines full width, 2 clear |
-| Carol number | 16 | P0, double width | 8 rows x 2 lines, x = 72 |
-| Melody meter | 4 | playfield | half-width = channel 0 volume |
-| Gap | 2 | none | |
-| Bass meter | 4 | playfield | half-width = channel 1 volume |
-
-### 5.2 Tree band (8 lines)
-
-| Band line | Content |
-|-----------|---------|
-| 0 | Set PF0/PF1/PF2 from the band's width, COLUPF = tree green, clear GRP1 |
-| 1 to 5 | Tree green |
-| 6 to 7 | Light string: COLUPF = `LightCol[(band + melodyTone) & 7]` |
-
-Band half-widths, top to bottom: `1 2 3 4 | 3 5 6 7 8 | 5 7 9 10 11 12`
-(three tiers).
-
-### 5.3 Playfield width tables
-
-`CTRLPF` = 1 (reflected), so one set of PF0/PF1/PF2 values draws a bar
-centred on the screen. `PFTab0/1/2[w]` give a bar of half-width `w`
-playfield pixels (4 colour clocks each), for `w` = 0 to 20. The same tables
-draw the tree, trunk, snow and volume meters.
-
-### 5.4 Timing rules
-
-- All PF0, PF1, PF2 and COLUPF writes in the kernel complete before colour
-  clock 68 (inside horizontal blank). Values are preloaded into registers or
-  zero-page temporaries before `STA WSYNC` so the stores happen in the first
-  20 cycles of the line.
-- Sprites are positioned once per frame in VBLANK by `PosObject`
-  (divide-by-15 coarse position plus HMOVE fine adjust). The routine's cycle
-  counts are load-bearing: `SEC` precedes `STA WSYNC`, and HMP0 is written
-  with `sta.wx` (5-cycle absolute,X).
-
-### 5.5 Colours (NTSC)
-
-| Element | Value |
-|---------|-------|
-| Sky | $80 |
-| Tree | $C4 |
-| Trunk | $F2 |
-| Snow | $0C |
-| Digit | $0E |
-| Star | $10 OR (melody volume AND $0E) |
-| Melody meter | $46 |
-| Bass meter | $A6 |
-| Lights | $46 $1C $86 $0E $56 $AA $38 $DA |
+The 48-pixel block's left edge is at x = 58 (`TEXTX`). The studio's checker draws the block correctly with its left edge anywhere from 55 to 61, so 58 is the middle of that range.
 
 ---
 
-## 6. Music engine specification
+## 5. Song file format (`songs/<volume>.txt`)
 
-### 6.1 Per-channel state (RAM)
-
-| Variable | Meaning |
-|----------|---------|
-| `ptrLo,x` / `ptrHi,x` | Address of the next event in the channel's stream |
-| `cnt,x` | Frames remaining in the current event |
-| `vol,x` | Envelope volume |
-| `outv,x` | Volume actually written to AUDV this frame |
-| `tone,x` | Current tone index |
-
-### 6.2 Per-frame update (`Music`, then `UpdateChannel` for X = 0, 1)
-
-1. If `gap` is non-zero: decrement it; while still non-zero, write volume 0
-   to both channels and return. When it reaches 0, call `NextSong`.
-2. For each channel, decrement `cnt`. If it reaches 0, read the next event:
-   - Duration 0: end of stream. Hold `cnt` = 1 and volume 0. On channel 0
-     only, set `gap` = 90.
-   - Otherwise: store the duration in `cnt`, read the tone index, advance the
-     pointer by 2. Tone 0 sets volume 0 (rest). Any other tone writes
-     `AUDC = ToneC[i]`, `AUDF = ToneF[i]` and sets `vol` to `StartVol`.
-3. If no new event: on frames where `frame AND 3 = 0`, decrement `vol` while
-   it is above `FloorVol`.
-4. Write `AUDV` = `vol`, or 0 if `cnt` < 3 (articulation gap). Copy the value
-   to `outv` for the meters and star.
-
-### 6.3 Stream format
-
-Each channel of each carol is a byte stream:
+### 5.1 Volume header
 
 ```
-duration, tone, duration, tone, ..., 0
+volume: CHRISTMAS
+sky: $80          background colour
+ball: $1E         ball and band colour
+words: $0E        the line being sung
+next: $06         the line coming next
+dim: $86          hints and labels
+picture:
+  ......#.......  yellow      20 or fewer rows of 20 or fewer cells, each
+  .....###......  green       with a colour name or $xx; "lights" rows
+  ...                         change colour with the melody
 ```
 
-| Field | Range | Meaning |
-|-------|-------|---------|
-| duration | 1 to 255 | Frames the event lasts; 0 ends the stream |
-| tone | 0 to 255 | Index into `ToneC` / `ToneF`; 0 is a rest |
-
-Both channels of a carol must have the same total length. The compiler
-guarantees this.
-
-### 6.4 Tables (generated in `music.inc`)
-
-| Label | Contents |
-|-------|----------|
-| `NUMSONGS` | Number of carols (1 to 9) |
-| `Ch0Lo`, `Ch0Hi` | Melody stream address per carol |
-| `Ch1Lo`, `Ch1Hi` | Bass stream address per carol |
-| `ToneC`, `ToneF` | AUDC and AUDF per tone index; index 0 is unused |
-| `SongNMel`, `SongNBass` | The streams |
-
----
-
-## 7. Input specification
-
-Read once per frame in overscan.
-
-| Source | Bits | Pressed when |
-|--------|------|--------------|
-| `SWCHA` | bit 7 = P0 right, bit 6 = P0 left | bit is 0 |
-| `SWCHB` | bit 0 = RESET, bit 1 = SELECT | bit is 0 |
-| `INPT4` | bit 7 = P0 fire | bit is 0 |
-
-Inputs are inverted to "1 = pressed", ANDed with the inverse of the previous
-frame's state to get newly pressed bits, then stored as the new previous
-state (`joyPrev`, `btnPrev`). Order of handling: right, else left; then fire,
-RESET, SELECT.
-
----
-
-## 8. Memory map
-
-### 8.1 RAM
-
-| Address | Name | Size | Use |
-|---------|------|------|-----|
-| $80 | `song` | 1 | Current carol, 0-based |
-| $81 | `ptrLo` | 2 | Stream pointer low byte, per channel |
-| $83 | `ptrHi` | 2 | Stream pointer high byte, per channel |
-| $85 | `cnt` | 2 | Frames left in event, per channel |
-| $87 | `vol` | 2 | Envelope volume, per channel |
-| $89 | `outv` | 2 | Volume written this frame, per channel |
-| $8B | `tone` | 2 | Current tone index, per channel |
-| $8D | `gap` | 1 | Frames left in the pause between carols |
-| $8E | `frame` | 1 | Frame counter |
-| $8F | `joyPrev` | 1 | Joystick state last frame |
-| $90 | `btnPrev` | 1 | Fire / RESET / SELECT state last frame |
-| $91 | `starCol` | 1 | Star colour this frame |
-| $92 | `tmp` | 2 | Scratch and indirect pointer |
-| $94 | `fontPtr` | 2 | Address of current carol's digit graphic |
-
-22 bytes used. The stack starts at $FF and uses at most 4 bytes (two nested
-`JSR`s).
-
-### 8.2 ROM
-
-| Address | Contents |
-|---------|----------|
-| $F000 | Reset, memory clear, one-time TIA setup |
-| $F020 | Main loop: VSYNC, VBLANK, kernel, overscan |
-| $F183 | `ReadInput` |
-| $F1E2 | `NextSong`, `PrevSong`, `InitSong` |
-| $F232 | `Music`, `UpdateChannel` |
-| $F2C3 | `PosObject` |
-| $F2D6 | Player constants, light colours, tree widths |
-| $F2F1 | Playfield width tables |
-| $F330 | Star graphic |
-| $F338 | Digit font 1 to 9 |
-| $F380 | Music tables and streams (`music.inc`) |
-| $F8F6 to $FFFB | Free (1798 bytes) |
-| $FFFC | Reset vector |
-| $FFFE | IRQ/BRK vector |
-
-Addresses are from the current build and move if the code changes;
-`build/carols.lst` is authoritative.
-
----
-
-## 9. Song file format (`songs/carols.txt`)
-
-### 9.1 Structure
+### 5.2 Songs
 
 ```
-song: <title>
-time: <beats>/<unit>          4/4, 3/4 or 6/8
-tempo: <frames per quarter>
+song: Silent Night
+title: SILENT / NIGHT              two lines for the menu
+source: where the tune and words come from (can carry on on
+  indented lines)
+time: 6/8
+tempo: 32                          frames per quarter note
 melody:
-  <bar> | <bar> | ...
+  G4q. A4e G4q | E4h. | ...
 chords:
-  <bar> | <bar> | ...
+  C | C | G7 | ...
+words:
+  Si-_-lent night, / ho-ly night, / ...
+verse:
+  ...
 end
 ```
 
-Lines starting with `#` (or `#` after a space) are comments. `#` inside a
-token such as `F#4` is part of the note.
+A song can copy another's melody and chords with `tune: <title>` in place of `time`, `tempo`, `melody` and `chords` (Deck the Den uses Deck the Halls').
 
-### 9.2 Melody tokens
+Lines starting with `#`, or `#` after a space, are comments. `#` inside a token such as `F#4` is part of the note.
+
+### 5.3 Melody
 
 ```
-note  := pitch octave duration
-pitch := A-G, optionally followed by # or b
-octave:= integer (C4 = middle C)
-rest  := R duration
+note     := pitch octave duration ["~" duration ...]
+pitch    := A-G, optionally # or b
+octave   := integer (C4 = middle C)
+rest     := R duration
 duration := w | h | q | e | s, optionally followed by "."
 ```
 
-| Token | Length in sixteenths |
-|-------|---------------------|
-| w | 16 |
-| h | 8 |
-| q | 4 |
-| e | 2 |
-| s | 1 |
-| dotted | x 1.5 (dotted sixteenth not allowed) |
+| Token | Sixteenths |
+| --- | --- |
+| w, h, q, e, s | 16, 8, 4, 2, 1 |
+| dotted | x 1.5 (not a dotted sixteenth) |
+| `~` | ties lengths into one note: `A5h~e` is 10 |
 
-Every bar must fill the time signature, except that the first bar may be a
-pickup and the last may be short.
+Every bar must fill the time signature, except that the first bar may be a pickup and the last may be short.
 
-### 9.3 Chord tokens
+### 5.4 Chords and the bass
 
-- One chord per bar, or several split evenly.
-- `Name:beats` sets a chord's length in beats (quarters in x/4, eighths in
-  x/8).
-- `-` is a rest bar, used under a pickup.
-- Only the root letter and accidental are used; quality suffixes (`m`, `7`,
-  `dim`) are accepted and ignored.
+One chord per bar, or several with `Name:beats`. `-` is a rest bar (under a pickup). Only the root is used; `m`, `7`, `dim` and the like are accepted and ignored.
 
-### 9.4 Bass generation
-
-| Case | Bass pattern |
-|------|--------------|
+| Case | Bass |
+| --- | --- |
 | One chord, full bar, 4/4 | Root (half), fifth (half) |
 | One chord, full bar, 3/4 | Root (half), fifth (quarter) |
 | One chord, full bar, 6/8 | Root (dotted quarter), fifth (dotted quarter) |
-| Several chords | Each root held for its length |
-| Final bar | Root held for the whole bar |
-| `-` | Rest |
+| One chord, full bar, 2/4 | Root (quarter), fifth (quarter) |
+| Several chords | Each root for its length |
+| Final bar | Root for the whole bar |
 
-Roots are placed in MIDI 41 to 52 (F2 to E3). The fifth is root + 7 if that
-is at most G3, otherwise root - 5.
+Roots sit in MIDI 41 to 52 (F2 to E3). The fifth is root + 7 if that is at most G3, otherwise root - 5.
+
+### 5.5 Words
+
+| Mark | Meaning |
+| --- | --- |
+| space | between words |
+| `-` | between syllables of one word |
+| `_` | holds the syllable before over one more note (`Si-_-lent`, `say _`) |
+| `/` | ends a line of words |
+| `\|` | a bar line. Optional; if a song uses any, it must mark every bar. It can sit inside a word (`to-\|night`) |
+| word ending in `-` | the word carries on at the start of the next line, shown with a hyphen |
+
+`words:` is the first verse; each `verse:` adds one more, sung to the melody again. The compiler stops with a message naming the song, verse, bar and note when:
+
+- the syllables and the melody's notes differ in number (rests take no syllable);
+- with bar marks, a bar's syllables and notes differ;
+- a line is wider than 48 pixels.
 
 ---
 
-## 10. Compiler specification (`tools/carolc.py`)
+## 6. Compiler (`tools/songc.py`)
 
-### 10.1 Pipeline
+1. Parse the song file; check every bar.
+2. Build the bass from the chords (5.4).
+3. Fit each song to TIA pitches (6.1).
+4. Lengths to frames: `frames = sixteenths x tempo / 4`. Merge rests next to each other; split rests over 255 frames; refuse notes over 255 frames.
+5. One shared tone table of the distinct (AUDC, AUDF) pairs.
+6. Match the words to the notes (5.5); draw each distinct line of text once and record the centre of each syllable.
+7. Sort each song's melody notes into three PLAY lanes by pitch: the lowest third of the song's range, the middle third, the top third.
+8. Lay out the data in the banks (section 7) and write `config.inc`, `shared.inc`, `music.inc`, `bank<N>.inc`, `meta.json` (for the tests) and `report.md`.
 
-1. Parse the song file and validate every bar.
-2. Generate the bass line from the chords.
-3. Fit each carol to TIA pitches (10.2).
-4. Convert lengths to frames: `frames = sixteenths x tempo / 4`. Merge
-   adjacent rests. Split rests over 255 frames; reject notes over 255 frames.
-5. Build one shared tone table of distinct (AUDC, AUDF) pairs, sorted.
-6. Emit `music.inc` and the tuning report.
+### 6.1 Tuning search
 
-### 10.2 Tuning search
-
-For each carol, try every combination of:
+For each song, try every combination of:
 
 | Parameter | Range |
-|-----------|-------|
+| --- | --- |
 | Transposition | -12 to +12 semitones |
-| Bass octave | -12, 0, +12 semitones relative to the melody |
-| Global detune | -50 to +50 cents in 2-cent steps |
+| Bass octave | -12, 0, +12 semitones from the melody |
+| Detune of the whole song | -50 to +50 cents in 2-cent steps |
 
-Reject combinations where any melody note falls outside 150 to 1200 Hz or any
-bass note outside 50 to 270 Hz. For the rest, map each note to the nearest
-available tone (melody from AUDC 4 and 12, bass from AUDC 6 and 12) and
-compute errors in cents against the detuned target. Choose the lowest:
+Combinations with a melody note outside 150 to 1200 Hz, or a bass note outside 50 to 270 Hz, are skipped. For the rest, each note goes to the nearest tone (melody from AUDC 4 and 12, bass from AUDC 6 and 12) and the error in cents is measured from the detuned pitch, which is what a listener judges. The lowest cost wins:
 
 ```
 cost = 2 x mean|melody error| + mean|bass error|
      + 0.6 x max|melody error| + 0.2 x max|bass error|
+     + 10 x (max|melody error| - 50), when that is above 0
 ```
 
-Errors are relative to the carol's own detuned pitch, which is what a
-listener judges.
+The last term was added in version 2. A melody note more than 50 cents out sounds like a wrong note, and without it the search could accept one for a better average (We Wish You a Merry Christmas had a note 60 cents out in version 1; it is now 34 at worst).
 
-### 10.3 Limits enforced
+### 6.2 Limits
 
 | Limit | Reason |
-|-------|--------|
-| 1 to 9 carols | Single-digit display |
-| 255 tones | Tone index is one byte |
-| 255 frames per note | Duration is one byte |
-| Tempo must divide note lengths evenly | Durations are whole frames |
+| --- | --- |
+| 1 to 9 songs a volume | One digit on the menu |
+| 255 tones | A tone is one byte |
+| 255 frames a note | A duration is one byte |
+| 255 melody notes a song | PLAY counts in one byte |
+| Melody notes at least 4 frames apart | PLAY's 4-frame slots (section 11) |
+| Tempo divides every note length | Durations are whole frames |
+| 48 pixels a line | The text display |
 
 ---
 
-## 11. Toolchain
+## 7. Cartridge layout
+
+Each bank is 4K and appears at $F000 to $FFFF. Bank 0 holds the screen-drawing code; the last bank (the logic bank) holds the program and the music; words fill every gap.
+
+| Address | Every bank | Bank 0 | Middle banks (16K) | Logic bank |
+| --- | --- | --- | --- | --- |
+| $F000 | Start-up stubs, `FetchByte`, `CallKernel` | | | |
+| $F020 to $F065 | The text core (`TextGo`), then a switch back to bank 0 | | | |
+| $F080 | | Kernels, then the big-digit font, picture and tables | Words | Program, music engine, PLAY, the music data |
+| after that | | Words | Words | Words |
+| $FFF6 to $FFFF | Hotspots and vectors | | | |
+
+- `src/common.inc` is the same in every bank, at the same addresses. Code there can switch bank in the middle and carry on at the next instruction in the other bank. The kernel in bank 0 calls `TextGo`, which switches to the bank holding the line's picture, draws the line, and switches back to bank 0 before it returns.
+- A line of words is 30 bytes (six 8-pixel columns of 5 rows, bottom row first) and never crosses a page, so the drawing loop takes the same time on every line.
+- A song's words stream (one byte a note), its line list and its lanes are packed into the space left at the ends of pages.
+
+### 7.1 The build (`tools/build.py`)
+
+1. A dry run assembles the program with the data in a dummy place, to measure how long the kernels, the shared tables, the common code and the program are.
+2. The compiler places the data into the free ranges of an 8K layout. If it does not fit, it tries 16K.
+3. The real build assembles one source per bank (`build/<volume>/bank<N>_main.asm`) with dasm, or `tools/asm2600.py` if dasm is missing.
+4. Checks: no text line crosses a page; the common code is identical in every bank and ends before $F080; the cartridge has the bank-switching signature Stella uses to recognise F8 or F6.
+5. Output: `build/two-voices-<volume>.bin`, `build/two-voices-<volume>.md` (the report), and `build/<volume>/` (generated sources, symbols, `meta.json`).
+
+---
+
+## 8. Frame
+
+Every frame is exactly 262 lines.
+
+| Part | Lines | Timed by | Work |
+| --- | --- | --- | --- |
+| Vertical sync | 3 | `STA WSYNC` x 3 | |
+| Vertical blank | 37 | RIOT `TIM64T` = 44 | Music, PLAY's lead reader, the ball, placing the players and the ball |
+| Picture | 192 | The kernel | Display only |
+| Overscan | 30 | RIOT `TIM64T` = 35 | Controls, judging PLAY, the score |
+
+The RIOT timer drops its first count straight after it is set, so a wait of N counts of 64 cycles ends after (N - 1) x 64 cycles. 44 and 35 were measured: 262 lines in both emulators.
+
+---
+
+## 9. Display (`src/display.asm`)
+
+The kernel for each screen is a list of sections. Each section is called early in a line, uses a fixed number of lines, and returns early in a later line. A screen's sections add up to exactly 192 lines.
+
+| Section | Lines | What it draws |
+| --- | --- | --- |
+| `Blank` | Y | Background only |
+| `Picture` | 1 + rows x lines a row | The volume's picture in the playfield, mirrored; rows marked as lights take the melody's note colour |
+| `Text`, `TextC` | 12 | One line of text in a colour |
+| `Wide` | 12 | Six big digits |
+| `Band` | 17 | The band above a line of words, with the ball in it if it is there |
+| `Field` | LEAD + 1 | PLAY's falling notes |
+| `Lanes` | Y + 1 | Lane markers |
+| `Catcher` | 7 | The lane the joystick points at; bright for a moment after a hit |
+
+Players are placed once a frame in vertical blank by `PosObject` (divide by 15 for the coarse position, the remainder for HMOVE). Its cycle counts matter: `SEC` comes before `STA WSYNC`, and HMP0 is written with a 5-cycle store.
+
+---
+
+## 10. Music engine
+
+### 10.1 State (RAM)
+
+| Variable | Meaning |
+| --- | --- |
+| `ptrLo,x` / `ptrHi,x` | Next event in channel X's stream |
+| `cnt,x` | Frames left in the current event |
+| `vol,x` | Envelope volume |
+| `outv,x` | Volume written to AUDV this frame |
+| `tone,x` | Current tone (the picture's lights follow the melody's) |
+| `gap` | Frames of silence left after a verse |
+| `musicOn` | 0 = silent |
+| `quiet` | 1 = half volume (the menu) |
+| `prevLo/Hi` | Frames left of a preview; 0 = play to the end |
+| `mute` | PLAY: the melody's current note was not hit |
+
+### 10.2 Each frame
+
+1. If a preview is running, count it down; at 0, stop.
+2. If `gap` is running, count it down with both channels silent. At 0 the next verse starts (SING), the result shows (PLAY), or the music stops.
+3. For each channel, count down `cnt`. At 0, read the next event: duration 0 ends the stream and starts the gap of 45 frames; otherwise set AUDC and AUDF from the tone table and the volume to its start (melody 12, bass 11). Tone 0 is a rest.
+4. Every 4 frames the volume falls by one, down to 7 (melody) or 8 (bass).
+5. The last 2 frames of every note are silent, so repeated notes sound separate.
+6. AUDV gets the volume, halved when `quiet` is set, 0 for the melody when `mute` is set.
+
+When a melody note starts, the SING code moves the ball and words on (section 12) and PLAY decides whether to mute it (section 11).
+
+### 10.3 Stream format
+
+Each channel of each song is `duration, tone, duration, tone, ..., 0`. Duration is 1 to 255 frames; tone indexes `ToneC` and `ToneF`; 0 is a rest. Both channels of a song have the same length.
+
+---
+
+## 11. PLAY
+
+- The compiler gives each melody note a lane, 2 bits a note, four to a byte.
+- Time is counted in 4-frame slots. `rows[s]` (32 slots, a ring) holds the lane bits of the notes due in slot s.
+- A second reader of the melody (the lead) runs 112 frames (`LEAD`) ahead of the music and puts each note into its slot. The music starts after a count-in of 112 frames, so the first notes fall from the top.
+- The field is 112 lines tall. The line d lines above the hit line shows the notes due d frames from now, so a note falls one line a frame.
+- Fire looks for a note in the joystick's lane (left = low, centre = middle, right = high) in the four slots from 6 frames ago onwards. That is a window of about 6 to 9 frames either side of the note. A hit clears the note, adds to hits and streak, and flashes the catcher.
+- A note still there 10 frames after its slot started is a miss: the streak goes to 0. If a melody note starts and its slot was not hit, `mute` silences the melody for that note; the bass plays on.
+- Left difficulty at B puts every note in the middle lane and fire alone hits.
+- The result: hits, total notes, `hits x 100 / notes` as a percentage, and the longest streak.
+
+---
+
+## 12. SING: the words and the ball
+
+### 12.1 Data
+
+| Data | Format |
+| --- | --- |
+| Words stream, one per verse | One byte a melody note: bits 0-5 the syllable's centre on its line (0 to 47), bit 6 holds the syllable before, bit 7 starts a new line. $FF ends the verse |
+| Line list, one per verse | Two bytes a line: bank x 16 + the low 4 bits of the page, then the low byte of the address. $FF ends |
+| Text line | 30 bytes: six columns of 5 rows, bottom row first |
+
+### 12.2 Screen
+
+Two places for words, with the first line of the song's title, dim, under them. The line being sung is bright (`words` colour); the next line is dim (`next`). When the first syllable of a new line is sung, that place becomes the bright one and the other place loads the line after.
+
+### 12.3 The ball
+
+- The 2600's ball object, 4 pixels wide and 4 lines tall, in the 16-line band above the line being sung, in the volume's `ball` colour.
+- It sits on the syllable being sung. In the last frames before the next syllable (up to 16) it hops to it along an arc 10 lines high, landing as that note starts. A hop to the next line arcs from one band to the other.
+- A held syllable (`_`) makes a small hop in place.
+- The ball's x for a syllable centre c is `TEXTX - 1 + c`: the ball shows one pixel left of a player given the same x, measured in both emulators.
+
+---
+
+## 13. RAM
+
+The 128 bytes hold the music engine (17 bytes), control (15), the kernel's pointers and scratch (16), and a 55-byte area shared by the screens, because SING, PLAY and the result never run at once. Variables end at $EA, leaving 22 bytes for the stack. `src/ram.inc` lists every byte.
+
+---
+
+## 14. Toolchain
 
 | Tool | Role |
-|------|------|
-| dasm | Reference assembler: `dasm src/carols.asm -Isrc -f3 -obuild/carols.bin` |
-| `tools/asm2600.py` | Fallback assembler for the dasm subset used (labels, `=`, `org`, `seg`, `seg.u`, `ds`, `.byte`, `.word`, `align`, `include`, `.w/.wx/.wy` suffixes, `<` `>` operators, `[ ]` grouping) |
-| `tools/m6502.py` | Shared opcode and cycle table (151 official opcodes) |
-| `tools/vcsemu.py` | Test emulation: 6502 with cycle counts, WSYNC, VSYNC/VBLANK, RIOT timer, inputs, TIA write log, renderer, audio synthesis |
-| `tools/test_rom.py` | Acceptance tests and preview rendering |
-| `Makefile` | `make`, `make test`, `make preview`, `make stella`, `make clean` |
+| --- | --- |
+| dasm | The assembler |
+| `tools/asm2600.py` | Fallback assembler for the dasm subset used. Its ROM matches dasm's except for unused bytes ($FF from dasm) |
+| `tools/songc.py` | Song compiler: parsing, bass, tuning, text, words, lanes, layout |
+| `tools/build.py` | Two-pass build of one volume: `python3 tools/build.py <volume>` |
+| `tools/m6502.py` | Opcode and cycle table shared by the assembler and the emulator |
+| `tools/vcsemu.py` | The project's test emulation: 6502 with cycle counts, RIOT timer, F8 and F6 banks, inputs, a TIA picture of the players, ball and playfield, and sound |
+| `tools/test_rom.py` | The checks (section 15), screenshots and sound |
+| `tools/check6502.mjs` | Runs a ROM in the studio's 2600 checker (the 6502.ts emulator) with scripted buttons and difficulty switch, for screenshots and line counts |
+| `tools/font_compare.py` | The narrow and wide font compared, as a picture |
+| `Makefile` | `make`, `make test`, `make preview`, `make stella`; `VOLUMES=` and `VOL=` choose volumes |
 
-Source code uses only unique global labels (no dasm `SUBROUTINE` scoping) so
-it assembles identically with both assemblers.
-
----
-
-## 12. Acceptance criteria
-
-`make test` must report PASS for all of:
-
-| ID | Check |
-|----|-------|
-| T1 | Every frame from frame 2 onward is 262 lines |
-| T2 | Every frame has exactly one visible span of 192 lines |
-| T3 | Every PF0/PF1/PF2/COLUPF write in the visible span completes by colour clock 68 |
-| T4 | With no input, carols play 1 to N then return to 1 |
-| T5 | Star and digit are positioned at x = 72 |
-| T6 | Right moves to the next carol |
-| T7 | Left moves to the previous carol |
-| T8 | Left from carol 1 wraps to carol N |
-| T9 | SELECT wraps from carol N to carol 1 |
-| T10 | RESET returns to carol 1 |
-| T11 | Fire restarts the current carol (stream pointer moves back) |
-
-Additionally, before release:
-
-| ID | Check | Status |
-|----|-------|--------|
-| T12 | Runs in Stella with no frame-rate or scanline warnings | To check |
-| T13 | Runs on hardware (Harmony or UnoCart) with a stable picture | To check |
-| T14 | Each carol is recognisable by ear | To check |
+Source code uses only unique global labels, so it assembles the same with both assemblers.
 
 ---
 
-## 13. Known limitations and risks
+## 15. Checks (`make test`)
 
-- **Emulation fidelity.** The test emulator's RESPx/HMOVE model and palette
-  are approximations. Sprite position and colours are the most likely things
-  to differ in Stella or on hardware (T12, T13).
-- **Tuning.** A few notes are 50 to 60 cents off (melody worst cases in
-  We Wish You a Merry Christmas and Silent Night; bass in Deck the Halls and
-  Silent Night). This is inherent to the TIA's divider table.
-- **Transcription.** Melodies were transcribed from common published
-  versions. The Jingle Bells verse ending and the Hark! The Herald Angels
-  Sing rhythms are the least certain and worth checking by ear.
-- **Audio preview.** The WAV/MP3 renderer samples register state once per
-  frame and does not model the TIA's polynomial counters beyond the pure-tone
-  modes used here.
-- **NTSC only.** On a PAL console the picture rolls and pitches shift.
+`tools/test_rom.py <volume>` checks, in `tools/vcsemu.py`:
+
+| Check | What passes |
+| --- | --- |
+| Timer | The RIOT timer counts as the real chip does |
+| Lines | Every frame on every screen is 262 lines with 192 visible |
+| Menu | Up and down change song and wrap; left and right change mode; Select moves on; the menu shows the chosen song's title; fire starts SING or PLAY; Reset returns to the menu from SING and PLAY |
+| SING | For every song and every verse, every note is reached; at each note's start the ball is on that syllable's centre, in the right band, and the right line is showing; the picture shows the ball and the words there |
+| Next song | After the last verse, the menu has the next song chosen |
+| PLAY, perfect | Fire at every note in the right lane scores 100% |
+| PLAY, timing | Fire 4 frames early and 5 frames late still hits every note; 12 frames late hits none (tested on notes far enough from their neighbours) |
+| PLAY, lanes | With the joystick centred only the middle-lane notes are hit |
+| PLAY, one lane | Difficulty B: fire alone scores 100% |
+| PLAY, nothing | No input scores 0%; the melody is silent and the bass plays |
+| Result | Stays on screen until fire |
+
+It also runs the ROM in the studio's 2600 checker, a separate emulator by other people, ending on each screen (title, menu, SING, PLAY, result), and checks every frame there is 262 lines. With `tools/check6502.mjs` it checks Select during SING, that the ball is on the first syllable in that emulator's picture, and that PLAY shows three lanes at difficulty A and one at B.
+
+It writes the screenshots to `build/<volume>/screens/`, one WAV a song to `build/<volume>/audio/` (made from the cartridge's own sound-register writes), and `timing.json`. `make preview` turns the WAVs into MP3s in `preview/<volume>/` and copies the screenshots there.
 
 ---
 
-## 14. Possible extensions
+## 16. Volumes
 
-| Extension | Cost |
-|-----------|------|
-| Three or four more carols | Fits in the remaining 1.8K |
-| Song titles on screen (48-pixel text kernel) | Moderate; needs a new kernel section and font |
-| Percussion on channel 1 between bass notes (AUDC 8 noise) | Small engine change and a third stream type |
-| PAL build | Different line counts, colours and tone table |
-| 8K F8 bank switching for a larger songbook | Moderate |
-| Falling snow using missiles or the ball | Moderate kernel work |
+| Volume | Songs | Picture | Cartridge |
+| --- | --- | --- | --- |
+| Christmas | Jingle Bells, We Wish You a Merry Christmas, Deck the Halls, Good King Wenceslas, Silent Night, Hark! The Herald Angels Sing, Deck the Den | A tree and star | 16K F6 |
+| Sea Shanties | Drunken Sailor, Spanish Ladies, Blow the Man Down, Leave Her Johnny, Shenandoah | A ship on the waves | 8K F8 |
+| Later | Western and campfire (Home on the Range, Red River Valley, Clementine, Streets of Laredo); party (Auld Lang Syne, For He's a Jolly Good Fellow, When the Saints Go Marching In); classics with words (Ode to Joy); instrumental classics and ragtime | | |
+
+A song goes in only when both its tune and its words are in the public domain, with the source noted in the song file. In Sea Shanties, the verses that do not fit stay in the song file as comments.
+
+Each song's MP3, rendered from the cartridge's own sound, can go to Third Voice as an instrumental (the Christmas ones to its Seasons album, for Switchbox Radio in December).
+
+---
+
+## 17. Known limits
+
+- **Space.** Christmas fills 16K with about 120 bytes to spare; Good King Wenceslas's third verse and Jingle Bells' second are left out. Sea Shanties fills 8K with about 90 bytes to spare; three verses wait in the song file. More words need a larger cartridge or fewer songs.
+- **Tuning.** A few notes sit 25 to 50 cents off, and some bass notes more than 50. That is the TIA's divider table.
+- **Transcription.** Tunes and the fitting of words to notes were done from published versions and may not match the way a listener learned a song. Holds (`_`) choose which syllable is stretched over a run of notes; another singer might stretch a different one.
+- **Readability.** The 12-letter lines were judged from emulator pictures. A real TV is blurrier.
+- **Emulation.** `tools/vcsemu.py` is a simplified TIA. The second emulator, run by every `make test`, is the check on it.
+- **Sound preview.** The WAV renderer reads the sound registers once a frame and models only the pure-tone waveforms used here.
+- **NTSC only.** On a PAL console the picture rolls and the pitches shift.
