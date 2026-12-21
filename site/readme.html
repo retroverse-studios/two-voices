@@ -16,7 +16,7 @@
 <body class="page-readme">
 <div class="bar"><div class="in">
   <a class="mark" href="./"><span class="voices" aria-hidden="true"><i></i><i></i></span>TWO VOICES</a>
-  <nav aria-label="The site"><a href="./#play">Play</a><a href="./#listen">Listen</a><a href="volumes.html">Volumes</a><a href="sources.html">Sources</a><a href="ai-use.html">How it is made</a><a href="https://github.com/retroverse-studios/two-voices">GitHub</a></nav>
+  <nav aria-label="The site"><a href="./#play">Play</a><a href="./#listen">Listen</a><a href="manual.html">Manual</a><a href="volumes.html">Volumes</a><a href="sources.html">Sources</a><a href="ai-use.html">How it is made</a><a href="https://github.com/retroverse-studios/two-voices">GitHub</a></nav>
 </div></div>
 
 <header class="doc-head"><div class="in">
@@ -93,6 +93,7 @@
 </table>
 <p>Most songs are whole: every traditional verse is on the cartridge, apart from verses that do not suit a family singalong (about drink or fighting, for example; <a href="sources.html">SOURCES.md</a> lists each one) and two verses of We Wish You a Merry Christmas whose source is being checked (<a href="spec.html">SPECIFICATION.md</a>, section 17). On World Songs, Campfire and Hymns some long songs lose verses for room; SOURCES.md says which.</p>
 <p>The religious songs are on a cartridge of their own, Hymns, so that no other cartridge carries them and people choose whether to download it. Its four spirituals were made by enslaved African Americans; SOURCES.md names the collections that first printed them.</p>
+<p>The <a href="manual.html">manual</a> covers every cartridge. Each cartridge also has a songbook, an A5 booklet with every word it sings and where each song comes from, made by <code>make songbooks</code> and on the <a href="https://two-voices.retroverse.studio/#songbooks">site</a> to read or to print.</p>
 <p><img src="assets/pages/preview-christmas-title.png" alt="The Christmas title screen" /> <img src="assets/pages/preview-christmas-sing.png" alt="SING: Jingle Bells, with the ball over the words" /></p>
 <p><img src="assets/pages/preview-sea-shanties-title.png" alt="The Sea Shanties title screen" /> <img src="assets/pages/preview-sea-shanties-menu.png" alt="The Sea Shanties menu" /></p>
 <p><img src="assets/pages/preview-birthday-party-title.png" alt="The Party Songs title screen, with the birthday cake" /> <img src="assets/pages/preview-birthday-party-sing.png" alt="SING: Happy Birthday to You" /></p>
@@ -177,6 +178,7 @@
 make VOLUMES=sea-shanties     # build one volume
 make test                     # run the checks on every volume
 make preview                  # MP3s and screenshots in preview/ (needs ffmpeg)
+make songbooks                # the songbooks, in site/songbooks/ (needs Google Chrome and pypdf)
 make stella                   # build and open Christmas in Stella
 make stella VOL=sea-shanties  # or another volume</code></pre>
 <p>One volume by hand: <code>python3 tools/build.py sea-shanties</code>.</p>
@@ -219,7 +221,8 @@ AI-USE.md               how AI was used, and how the work is checked
 JOURNAL.md              notes as the work goes
 SPECIFICATION.md        technical specification, as built
 SOURCES.md              where the songs and sprites come from
-Makefile                make, make test, make preview, make sheet, make stella
+MANUAL.md               the manual for every cartridge (site/manual.html, site/manual.pdf)
+Makefile                make, make test, make preview, make sheet, make songbooks, make stella
 songs/christmas.txt     the Christmas volume (edit this)
 songs/sea-shanties.txt  the Sea Shanties volume
 songs/birthday-party.txt  the Birthday and Party volume (Party Songs)
@@ -248,6 +251,7 @@ tools/vcsemu.py         the project&#39;s test emulation
 tools/test_rom.py       the checks
 tools/check6502.mjs     runs a ROM in the studio&#39;s 2600 checker
 tools/font_compare.py   draws the narrow and wide fonts side by side
+tools/songbook.py       the songbooks: an A5 booklet of words per volume, in site/songbooks/
 build/two-voices-*.bin  the cartridges
 build/two-voices-*.md   build reports: tuning, space used
 preview/&lt;volume&gt;/       screenshots and MP3s rendered from the cartridges

@@ -20,7 +20,7 @@
 <body>
 <div class="bar"><div class="in">
   <a class="mark" href="./"><span class="voices" aria-hidden="true"><i></i><i></i></span>TWO VOICES</a>
-  <nav aria-label="The site"><a href="#play">Play</a><a href="#screens">Screens</a><a href="#pictures">Pictures</a><a href="#listen">Listen</a><a href="volumes.html">Volumes</a><a href="ai-use.html">How it is made</a><a href="https://github.com/retroverse-studios/two-voices">GitHub</a></nav>
+  <nav aria-label="The site"><a href="#play">Play</a><a href="#screens">Screens</a><a href="#pictures">Pictures</a><a href="#listen">Listen</a><a href="manual.html">Manual</a><a href="volumes.html">Volumes</a><a href="ai-use.html">How it is made</a><a href="https://github.com/retroverse-studios/two-voices">GitHub</a></nav>
 </div></div>
 
 <header class="hero"><div class="in">
@@ -194,6 +194,25 @@
     <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Listen</h2>
     <p>These recordings are the cartridges themselves: every note is a value the ROM writes to the console's sound chip, turned into sound, through every verse. Nothing is added.</p>
     <p class="sub">They are going on <a href="https://third-voice.retroverse.studio/">Third Voice</a> too, beside the studio's songs about the 2600, to play on its radio station between the songs.</p>
+    <div id="songbooks">
+      <h3 class="vol-head">Manual and songbooks</h3>
+      <p><a class="btn" href="manual.pdf" download>The manual&nbsp;<small>PDF</small></a> <a href="manual.html">Read it as a page</a>. One manual for every cartridge: how to play, the menu, SING, PLAY, LISTEN, the options, the switches and the pictures.</p>
+      <p>A songbook for each cartridge has every word it sings, so everyone can sing along, and says where each song comes from and how it was fitted into the 2600. They are A5 booklets.</p>
+      <ol class="songs">
+        <li><b>Christmas</b><span>16 pages · <a href="songbooks/christmas.pdf">to read</a> · <a href="songbooks/christmas-print.pdf">to print</a></span></li>
+        <li><b>Sea Shanties</b><span>12 pages · <a href="songbooks/sea-shanties.pdf">to read</a> · <a href="songbooks/sea-shanties-print.pdf">to print</a></span></li>
+        <li><b>Party Songs</b><span>12 pages · <a href="songbooks/birthday-party.pdf">to read</a> · <a href="songbooks/birthday-party-print.pdf">to print</a></span></li>
+        <li><b>Nursery</b><span>16 pages · <a href="songbooks/nursery-rhymes.pdf">to read</a> · <a href="songbooks/nursery-rhymes-print.pdf">to print</a></span></li>
+        <li><b>Marching</b><span>16 pages · <a href="songbooks/marching.pdf">to read</a> · <a href="songbooks/marching-print.pdf">to print</a></span></li>
+        <li><b>Music Hall</b><span>12 pages · <a href="songbooks/music-hall.pdf">to read</a> · <a href="songbooks/music-hall-print.pdf">to print</a></span></li>
+        <li><b>Around the World</b><span>16 pages · <a href="songbooks/around-the-world.pdf">to read</a> · <a href="songbooks/around-the-world-print.pdf">to print</a></span></li>
+        <li><b>Campfire</b><span>16 pages · <a href="songbooks/campfire.pdf">to read</a> · <a href="songbooks/campfire-print.pdf">to print</a></span></li>
+        <li><b>Hymns and Spirituals</b><span>16 pages · <a href="songbooks/hymns.pdf">to read</a> · <a href="songbooks/hymns-print.pdf">to print</a></span></li>
+        <li><b>Originals</b><span>12 pages · <a href="songbooks/originals.pdf">to read</a> · <a href="songbooks/originals-print.pdf">to print</a></span></li>
+        <li><b>Every song</b><span>100 pages, all ten volumes in one · <a href="songbooks/all-songs.pdf">to read</a></span></li>
+      </ol>
+      <p class="sub">To make a booklet, print the "to print" file on A4, double-sided, flipping on the short edge, at actual size. Fold the sheets in half together and staple twice along the fold.</p>
+    </div>
     <div id="download">
       <h3 class="vol-head">Download the ROMs</h3>
       <p><a class="btn" href="two-voices-christmas.bin" download>Christmas&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-sea-shanties.bin" download>Sea Shanties&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-birthday-party.bin" download>Party Songs&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-nursery-rhymes.bin" download>Nursery&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-marching.bin" download>Marching&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-music-hall.bin" download>Music Hall&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-around-the-world.bin" download>Around the World&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-campfire.bin" download>Campfire&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-originals.bin" download>Originals&nbsp;<small>32K</small></a></p>
@@ -350,7 +369,7 @@
   <p>Two Voices is made with the help of generative AI models, under the direction of Michael Borck: the song files, the song compiler, the 6507 code, the pictures, the words and tunes of the Originals, and these pages. <a href="ai-use.html">How AI was used</a> says which parts, what the models did not make, and how the work is checked.</p>
   <p>It is built clean room: none of its code comes from other cartridges. The code, ROMs and song files are open source under the MIT licence, and the songs come from the public domain, apart from Deck the Den's words, which are the studio's own. <a href="sources.html">Sources</a> says where each song comes from, which songs were left out and why, and which other 2600 cartridges have played songs before.</p>
   <p>The studio's songs with words about the console are on <a href="https://third-voice.retroverse.studio/">Third Voice</a>. More of its 2600 work is at <a href="https://2600.retroverse.studio/">2600.retroverse.studio</a>.</p>
-  <p><a href="volumes.html">The volumes</a> · <a href="sources.html">Sources</a> · <a href="spec.html">The specification</a> · <a href="journal.html">The journal</a> · <a href="https://github.com/retroverse-studios/two-voices">The code on GitHub</a></p>
+  <p><a href="manual.html">The manual</a> · <a href="#songbooks">The songbooks</a> · <a href="volumes.html">The volumes</a> · <a href="sources.html">Sources</a> · <a href="spec.html">The specification</a> · <a href="journal.html">The journal</a> · <a href="https://github.com/retroverse-studios/two-voices">The code on GitHub</a></p>
 </div></section>
 </main>
 

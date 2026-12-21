@@ -21,6 +21,8 @@ Most songs are whole: every traditional verse is on the cartridge, apart from ve
 
 The religious songs are on a cartridge of their own, Hymns, so that no other cartridge carries them and people choose whether to download it. Its four spirituals were made by enslaved African Americans; SOURCES.md names the collections that first printed them.
 
+The [manual](MANUAL.md) covers every cartridge. Each cartridge also has a songbook, an A5 booklet with every word it sings and where each song comes from, made by `make songbooks` and on the [site](https://two-voices.retroverse.studio/#songbooks) to read or to print.
+
 ![The Christmas title screen](preview/christmas/title.png) ![SING: Jingle Bells, with the ball over the words](preview/christmas/sing.png)
 
 ![The Sea Shanties title screen](preview/sea-shanties/title.png) ![The Sea Shanties menu](preview/sea-shanties/menu.png)
@@ -107,6 +109,7 @@ make                          # build every volume into build/
 make VOLUMES=sea-shanties     # build one volume
 make test                     # run the checks on every volume
 make preview                  # MP3s and screenshots in preview/ (needs ffmpeg)
+make songbooks                # the songbooks, in site/songbooks/ (needs Google Chrome and pypdf)
 make stella                   # build and open Christmas in Stella
 make stella VOL=sea-shanties  # or another volume
 ```
@@ -165,7 +168,8 @@ AI-USE.md               how AI was used, and how the work is checked
 JOURNAL.md              notes as the work goes
 SPECIFICATION.md        technical specification, as built
 SOURCES.md              where the songs and sprites come from
-Makefile                make, make test, make preview, make sheet, make stella
+MANUAL.md               the manual for every cartridge (site/manual.html, site/manual.pdf)
+Makefile                make, make test, make preview, make sheet, make songbooks, make stella
 songs/christmas.txt     the Christmas volume (edit this)
 songs/sea-shanties.txt  the Sea Shanties volume
 songs/birthday-party.txt  the Birthday and Party volume (Party Songs)
@@ -194,6 +198,7 @@ tools/vcsemu.py         the project's test emulation
 tools/test_rom.py       the checks
 tools/check6502.mjs     runs a ROM in the studio's 2600 checker
 tools/font_compare.py   draws the narrow and wide fonts side by side
+tools/songbook.py       the songbooks: an A5 booklet of words per volume, in site/songbooks/
 build/two-voices-*.bin  the cartridges
 build/two-voices-*.md   build reports: tuning, space used
 preview/<volume>/       screenshots and MP3s rendered from the cartridges
