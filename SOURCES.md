@@ -102,6 +102,81 @@ The tunes were transcribed for this cartridge, by note, from the plain melody sc
 | O Sole Mio | 1898. An Italian court named a third writer, Alfredo Mazzucchi (died 1972), in 2002, which keeps it in copyright in the EU |
 | Scotland the Brave: the words | The tune is traditional, but the words are Cliff Hanley's of 1950, still in copyright. The tune could go on a Play-only volume |
 
+### For the next volumes
+
+Checked in December 2026 for the Marching, Music Hall, Around the World and Campfire and Folk cartridges, before they were built. A song or verse is left out when it is still in copyright somewhere, when its source could not be found, when it comes from the minstrel stage, when its words are openly religious, or when it does not suit a family singalong.
+
+**Marching**
+
+| Song | Why |
+| --- | --- |
+| The Ants Go Marching | No printed source before the 1990 Barney special was found, and that version is credited to Robert D. Singleton. One unverifiable claim of an 1897 print exists. The tune itself (Johnny) is free. |
+| Battle Hymn of the Republic: the words | Openly religious. The tune is kept as a play-along piece; the words could go on a Hymns and Spirituals cartridge. |
+| John Brown's Body: the words | Same tune. The words are about a dead man "a-mouldering in the grave", with a "Glory, hallelujah" refrain. |
+| Marching Through Georgia | Henry Clay Work, 1865. It celebrates Sherman's march and is still resented in the American South. |
+| Men of Harlech: the words | Every English text (Oliphant 1862, Baker 1862) is about battle and the dying. The tune could be Play only. |
+| Hinky Dinky Parlez-vous (Mademoiselle from Armentières) | The traditional verses are bawdy. |
+| Pack Up Your Troubles, verses 2 and 3; Over There, verse 2 | "Bosches" and "the Hun", both wartime slurs for Germans. |
+| Colonel Bogey: the WWII words | Rude. |
+| Scotland the Brave: the words | Cliff Hanley, about 1950; still in copyright (already in SOURCES.md). |
+| Anchors Aweigh: the words | 1906 lyricist Alfred Miles died in 1972, so the words are still in copyright outside the US. |
+| There's a Long, Long Trail | Composer Zo Elliott died in 1964. |
+| Bless 'Em All | Published 1940 with later claimed writers. |
+
+**Music Hall**
+
+| Song | Why |
+| --- | --- |
+| Ta-ra-ra Boom-de-ay | First published for George Thatcher's Minstrels' 1891 show *Tuxedo* (a "minstrel farce"). Authorship is tangled. |
+| Any Old Iron | 1911. No death years were found for Fred E. Terry or E. A. Sheppard. Its title is also old slang used as an insult. |
+| Two Lovely Black Eyes | Charles Coborn (died 1945) to William J. Scanlan's tune (Scanlan died 1898). Free, but the joke is being punched for one's politics. |
+| Lily of Laguna | 1898, Leslie Stuart. A "coon song" in fake dialect, sung in blackface. |
+| Burlington Bertie from Bow | 1915. William Hargreaves died in 1961, so it is still in copyright outside the US. |
+| Knees Up Mother Brown | Published 1938, credited to Bert Lee, Harris Weston and I. Taylor. Not all their death years were found, and the US 1938 date is too late. |
+| Has Anybody Here Seen Kelly? | 1908–09. Will Letters' death year was not found. |
+| Where Did You Get That Hat? | 1888. Joseph J. Sullivan's and James Rolmaz's death years were not found. |
+| I Love a Lassie | 1905. Harry Lauder died in 1950, but co-writer Gerald Grafton's dates were not confirmed. |
+| Who Were You With Last Night? | 1912. The writers are free (Mark Sheridan died 1918, Fred Godfrey died 1953), but the song is suggestive. |
+| The Man Who Broke the Bank at Monte Carlo | Free (Fred Gilbert died 1903), but it is about a gambler and fraudster. |
+| Take Me Out to the Ball Game | Already left out (Norworth died 1959). |
+
+**Around the World**
+
+| Song | Why |
+| --- | --- |
+| O Sole Mio | Already left out: Mazzucchi (died 1972) was named a co-writer by an Italian court in 2002. |
+| Cielito Lindo | Quirino Mendoza y Cortés died in 1957, so it is in copyright in the UK and EU until the end of 2027, and much longer in Mexico. |
+| Tumbalalaika | Written by Abraham Ellstein in 1940 (Ellstein died 1963). Not the old folk song it sounds like. |
+| Katyusha | Matvey Blanter, 1938; Blanter died 1990. |
+| Mo Li Hua (the familiar version) | He Fang's 1942/1957 version is in copyright. Only Barrow's 1804 or Bantock's 1911 tune is free. |
+| La Cucaracha: the marijuana, revolutionary and "Moor" verses | Drugs, war politics, an ethnic slur. |
+| Korobeiniki: the words | A seduction metaphor. The tune could be Play only. |
+| Au clair de la lune, verses 3–4 | Innuendo. |
+| Hava Nagila, Las Mañanitas | Still being checked (SOURCES.md). |
+| Bella Ciao | Origin unclear, first recorded after 1945, and politically charged. |
+| Guantanamera | Joseíto Fernández died 1979. |
+| Waltzing Matilda | Belongs on the Australian Bush Songs volume, not here. |
+
+**Campfire and Folk**
+
+| Song | Why |
+| --- | --- |
+| Polly Wolly Doodle | Minstrel song (Virginia Minstrels, 1843). |
+| Oh! Susanna | Minstrel song in dialect. Verse 2 has a racial slur, and verse 4 (to be checked against the 1848 print) another. Verses 1 and 3 alone would make a short song, but the minstrel rule applies. |
+| I've Been Working on the Railroad | First printed as "Levee Song", Princeton, 1894, in minstrel dialect; "Someone's in the kitchen with Dinah" is from the minstrel stage. |
+| Michael, Row the Boat Ashore | Openly religious (a spiritual); kept for a Hymns and Spirituals cartridge. |
+| Kumbaya | A prayer ("Come by here, my Lord"); kept for a Hymns and Spirituals cartridge. |
+| The Ants Go Marching | No source before 1990 found (see Marching). |
+| Clementine: the churchyard and father verses | Corpse and suicide jokes. |
+| Home on the Range: "The red man was pressed…" | Celebrates removal of Native people. |
+| Red River Valley: the "dark maiden's prayer" and "half breed" verses | Religious and racial framing. |
+| On Top of Old Smoky: the 1951 Weavers text, and "On Top of Spaghetti" | In copyright (Seeger; Glazer 1963). |
+| Down in the Valley: the "Birmingham Jail" verses | From Darby and Tarlton's 1927 song (Tarlton died 1979). |
+| Streets of Laredo | Free (printed 1910), but it is a dying cowboy's funeral. |
+| Goober Peas | A Confederate soldiers' song. |
+| Swing Low, Sweet Chariot | Openly religious; kept for a Hymns and Spirituals cartridge. |
+| Buffalo Gals, Shoo Fly, Old Dan Tucker | Minstrel songs. |
+
 ### Still being checked
 
 | Song | What is being checked |
