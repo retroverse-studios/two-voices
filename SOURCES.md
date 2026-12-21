@@ -24,7 +24,7 @@ Where the songs come from, what was looked at before building, and how Two Voice
 
 We Wish You a Merry Christmas is the one carol here not clearly in the public domain everywhere. The tune as sung today is known only from Warrell's 1935 arrangement ([Wikipedia](https://en.wikipedia.org/wiki/We_Wish_You_a_Merry_Christmas), [University of Bristol](https://bristol.ac.uk/news/2017/december/we-wish-merry-christmas.html)). It is free where copyright lasts 70 years after the author's death, as in the UK, the EU and Australia, since 2010. In the United States a 1935 publication can stay protected until the end of 2030. Whether it stays on the cartridge is being decided.
 
-Deck the Den's words are the studio's own. They are published on Third Voice under CC BY-NC-SA 4.0; their licence for the cartridge is being settled so that it matches the cartridge's open licence.
+Deck the Den's words are the studio's own, written with generative AI models under Michael Borck's direction. They are under the Creative Commons Attribution licence (CC BY 4.0): anyone may use them for anything, with credit.
 
 ### Sea Shanties
 
@@ -77,6 +77,37 @@ Frere Jacques: the English words are first found in Rodeheaver's book of 1928. W
 
 The tunes were transcribed for this cartridge, by note, from the plain melody scores on each song's Wikipedia page, and from the usual tune where the page has none (Mary Had a Little Lamb, Old MacDonald, Frere Jacques). Sources used for the words: Wikipedia's page for each song; Gomme, 1894 ([Project Gutenberg](https://www.gutenberg.org/ebooks/41727)); Newell, 1883 ([Project Gutenberg](https://www.gutenberg.org/ebooks/45762)); Nettleingham's *Tommy's Tunes*, 1917 ([Google Books](https://books.google.com/books?id=spNQAAAAYAAJ)); Elliott's book ([Internet Archive](https://archive.org/details/mothergoosesnurs00elli)).
 
+### Marching
+
+| Song | Tune | Words |
+| --- | --- | --- |
+| When Johnny Comes Marching Home | "Louis Lambert" (Patrick S. Gilmore, died 1892), Boston, 1863 | Gilmore: all four verses, as printed in the War Department's *Army Song Book*, 1918 |
+| The Grand Old Duke of York | "A-Hunting We Will Go", an old English tune, as printed in Hollis Dann's *First Year Music*, 1914 | Anonymous; first printed in this form in Arthur Rackham's *Mother Goose*, 1913. The whole rhyme |
+| The British Grenadiers | Anonymous; printed by Playford, 1728 | Anonymous, 18th century: the first verse and the siege verse ("And when the siege is over"), from Stanford's *National Song Book*, 1906, and William Chappell's *Popular Music of the Olden Time*, 1859 |
+| Yankee Doodle | Anonymous; known by about 1756 | "Yankee Doodle came to town, riding on a pony", given by O. G. Sonneck in 1909 as "the only words current"; six verses of the "Father and I went down to camp" ballad and its chorus, as printed in *Heart Songs*, 1909 |
+| It's a Long Way to Tipperary | Jack Judge (died 1938) and Harry Williams (died 1924), B. Feldman, London, 1912 | The same writers: all three verses and the chorus |
+| Over There | George M. Cohan (died 1942), Leo Feist, New York, 1917 | Cohan: the first verse and the chorus |
+| Pack Up Your Troubles | Felix Powell (died 1942), Chappell, London, 1915. A play-along piece: the refrain, twice | None (see Songs left out) |
+| The Stars and Stripes Forever | John Philip Sousa (died 1932), John Church Company, 1897. A play-along piece: the trio | None |
+| Colonel Bogey | Kenneth J. Alford (F. J. Ricketts, died 1945), composed 1914, Hawkes & Son, London, 1916. A play-along piece: the first strain | None |
+
+The tunes were transcribed for this cartridge, note by note, from scans of old prints on the Internet Archive:
+
+- *Heart Songs Dear to the American People* (Chapple, Boston, 1909): When Johnny Comes Marching Home, p. 484 ([scan](https://archive.org/details/heartsongsdearto00chap)); Yankee Doodle, pp. 382-383 ([scan](https://archive.org/details/heartsongsdeart00chapgoog)).
+- *Army Song Book* (War Department, Washington, 1918): When Johnny Comes Marching Home, pp. 40-41; the chorus of Over There, p. 39; the trio of The Stars and Stripes Forever, p. 42; the refrain of Pack Up Your Troubles, p. 43 ([scan](https://archive.org/details/armysongbook00statgoog)).
+- Hollis Dann, *First Year Music* (American Book Company, 1914): "A-Hunting We Will Go", p. 88 ([scan](https://archive.org/details/firstyearmusicro00dann)).
+- C. V. Stanford, *The National Song Book* (Boosey, 1906): The British Grenadiers, p. 11 ([scan](https://archive.org/details/nationalsongbook00stan)).
+- "It's a Long Way to Tipperary", B. Feldman, 1912, song sheet with the tune in tonic sol-fa ([scan](https://archive.org/details/itslonglongwayto00judg)).
+- "Over There", Leo Feist, 1917, sheet music: the verse ([scan](https://archive.org/details/overthere00coha)).
+- "Colonel Bogey", Hawkes & Son, 1916, piano solo: the top line of the right hand ([scan](https://archive.org/details/SM002654)).
+- Pack Up Your Troubles was checked against the 1915 Chappell sheet ([scan](https://archive.org/details/b10147688)).
+
+Words were checked against the same prints, and against Chappell's *Popular Music of the Olden Time* (1859) for the Grenadiers' siege verse ([scan](https://archive.org/details/popularmusicofol00chap)) and O. G. Sonneck's *Report on "The Star-Spangled Banner", "Hail Columbia", "America", "Yankee Doodle"* (Library of Congress, 1909) for Yankee Doodle ([scan](https://archive.org/details/cu31924029540550)).
+
+All nine are free everywhere: every writer named here died before 1955, and every piece was published before 1930. The prints used are old editions, not modern arrangements.
+
+The last three are play-along pieces: tunes with no words, for PLAY and LISTEN. SING shows a row of note signs, one for each note, with the ball hopping along.
+
 ## Songs left out, and why
 
 | Song | Why |
@@ -101,27 +132,23 @@ The tunes were transcribed for this cartridge, by note, from the plain melody sc
 | Take Me Out to the Ball Game | 1908. Free in the US, but Jack Norworth died in 1959, so it is in copyright in the UK, the EU and Australia until the end of 2029 |
 | O Sole Mio | 1898. An Italian court named a third writer, Alfredo Mazzucchi (died 1972), in 2002, which keeps it in copyright in the EU |
 | Scotland the Brave: the words | The tune is traditional, but the words are Cliff Hanley's of 1950, still in copyright. The tune could go on a Play-only volume |
+| The Ants Go Marching | Marching. No printed source before the 1990 Barney special was found, and that version is credited to Robert D. Singleton. One claim of an 1897 print could not be checked. The tune (When Johnny Comes Marching Home) is free |
+| Battle Hymn of the Republic, John Brown's Body | Marching. The words are openly religious ("Glory, hallelujah"), and John Brown's Body is about a dead man "a-mouldering in the grave". They could go on the Hymns and Spirituals cartridge |
+| Marching Through Georgia | Marching. Henry Clay Work, 1865. It celebrates Sherman's march and is still resented in the American South |
+| Men of Harlech: the words | Marching. Every English text (Oliphant 1862, Baker 1862) is about battle and the dying |
+| Hinky Dinky Parlez-vous (Mademoiselle from Armentières) | Marching. The traditional verses are bawdy |
+| Pack Up Your Troubles: all its words | Marching. The refrain has "while you've a lucifer to light your fag": a match to light a cigarette, and *fag* is an anti-gay slur in American English today. Michael Borck chose to play it with no words. Verses 2 and 3 also use "Bosche", a wartime slur for Germans |
+| Over There: verse 2 | Marching. "Johnny, show the Hun": "the Hun" is a wartime slur for Germans |
+| Colonel Bogey: the Second World War words | Marching. Rude. Alford's 1914 tune is played with no words |
+| The British Grenadiers: "Those heroes of antiquity", "Whene'er we are commanded", "Then let us fill a bumper" | Marching. Cannon balls to slay foes, hand grenades thrown about the enemies' ears, and a drinking toast. The first verse and the siege verse are sung |
+| Yankee Doodle: the other verses of the camp ballad | Marching. The swamping gun and its "deuced little cart", the gun "only a nation louder" and "the deuce was in him" (mild oaths, and the gun), the troopers firing in our faces, "it scared me so, I ran the streets", the graves being dug, Cousin Simon, the stabbing iron, and Uncle Sam's "'lasses cakes" (hard to follow today). Seven verses are sung |
+| Anchors Aweigh: the words | Marching. The 1906 lyricist Alfred Miles died in 1972, so the words are still in copyright outside the US |
+| There's a Long, Long Trail | Marching. Composer Zo Elliott died in 1964 |
+| Bless 'Em All | Marching. Published 1940, with later claimed writers |
 
 ### For the next volumes
 
-Checked in December 2026 for the Marching, Music Hall, Around the World and Campfire and Folk cartridges, before they were built. A song or verse is left out when it is still in copyright somewhere, when its source could not be found, when it comes from the minstrel stage, when its words are openly religious, or when it does not suit a family singalong.
-
-**Marching**
-
-| Song | Why |
-| --- | --- |
-| The Ants Go Marching | No printed source before the 1990 Barney special was found, and that version is credited to Robert D. Singleton. One unverifiable claim of an 1897 print exists. The tune itself (Johnny) is free. |
-| Battle Hymn of the Republic: the words | Openly religious. The tune is kept as a play-along piece; the words could go on a Hymns and Spirituals cartridge. |
-| John Brown's Body: the words | Same tune. The words are about a dead man "a-mouldering in the grave", with a "Glory, hallelujah" refrain. |
-| Marching Through Georgia | Henry Clay Work, 1865. It celebrates Sherman's march and is still resented in the American South. |
-| Men of Harlech: the words | Every English text (Oliphant 1862, Baker 1862) is about battle and the dying. The tune could be Play only. |
-| Hinky Dinky Parlez-vous (Mademoiselle from Armentières) | The traditional verses are bawdy. |
-| Pack Up Your Troubles, verses 2 and 3; Over There, verse 2 | "Bosches" and "the Hun", both wartime slurs for Germans. |
-| Colonel Bogey: the WWII words | Rude. |
-| Scotland the Brave: the words | Cliff Hanley, about 1950; still in copyright (already in SOURCES.md). |
-| Anchors Aweigh: the words | 1906 lyricist Alfred Miles died in 1972, so the words are still in copyright outside the US. |
-| There's a Long, Long Trail | Composer Zo Elliott died in 1964. |
-| Bless 'Em All | Published 1940 with later claimed writers. |
+Checked in December 2026 for the Music Hall, Around the World and Campfire and Folk cartridges, before they were built. A song or verse is left out when it is still in copyright somewhere, when its source could not be found, when it comes from the minstrel stage, when its words are openly religious, or when it does not suit a family singalong.
 
 **Music Hall**
 

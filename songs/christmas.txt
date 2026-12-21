@@ -1,7 +1,7 @@
 # Two Voices: Christmas
 #
 # Every tune and every set of words here is in the public domain, except
-# Deck the Den, whose words are RetroVerse Studios' own (CC BY-NC-SA 4.0).
+# Deck the Den, whose words are RetroVerse Studios' own (CC BY 4.0).
 # Each song says where it comes from on its source: line.
 #
 # tools/songc.py transposes and detunes each song to fit the TIA's coarse
@@ -351,7 +351,7 @@ end
 
 song: Deck the Den
 title: DECK THE / DEN
-source: Words by RetroVerse Studios, 2026, CC BY-NC-SA 4.0, written for
+source: Words by RetroVerse Studios, 2026, CC BY 4.0, written for
   Third Voice. Tune: Deck the Halls (traditional Welsh, public domain).
 tune: Deck the Halls
 words:

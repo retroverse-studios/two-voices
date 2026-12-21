@@ -344,3 +344,64 @@ frame:
   ...XX...  gold
   ..XXXX..  gold
 end
+
+sprite: icon-parade-scene
+name: PARADE
+tags: icon
+from: drawn for Two Voices
+colour: red
+frame:
+  X.X.X.X.  yellow
+  .X.X.X.X  red
+  X......X  silver
+  XX.XX.XX  black
+  XX.XX.XX  red
+  XX.XX.XX  red
+  X..X..X.  blue
+  XXXXXXXX  grey
+end
+
+sprite: icon-hill-scene
+name: HILL
+tags: icon
+from: drawn for Two Voices
+colour: green
+frame:
+  ...XXX..  red
+  ...X....  wood
+  ...X....  wood
+  ..XXX...  green
+  .XXXXX..  green
+  XXXXXXX.  green
+  XXXXXXXX  darkgreen
+end
+
+sprite: icon-band-scene
+name: BANDSTAND
+tags: icon
+from: drawn for Two Voices
+colour: red
+frame:
+  ...XX...  red
+  .XXXXXX.  red
+  XXXXXXXX  white
+  X.X..X.X  white
+  X.X..X.X  white
+  XXXXXXXX  wood
+  XXXXXXXX  green
+end
+
+sprite: icon-flags-scene
+name: FLAGS
+tags: icon
+from: drawn for Two Voices
+colour: red
+frame:
+  X...X...  gold
+  XXX.XXX.  red
+  XXX.XXX.  white
+  XXX.XXX.  blue
+  X...X...  wood
+  X...X...  wood
+  XXXXXXXX  green
+end

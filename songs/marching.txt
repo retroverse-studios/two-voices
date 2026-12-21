@@ -1,0 +1,523 @@
+# Two Voices: Marching
+#
+# Every tune and every set of words here is in the public domain in the
+# United States, the United Kingdom and the EU, and Australia. Each song
+# says on its source: line which old print its tune was read from. The
+# format is described at the top of songs/christmas.txt.
+#
+# The last three are play-along pieces: tunes with no words. "words: none"
+# gives each one a line of note signs on the SING screen, one sign for
+# each note, so the ball still hops along with the tune. PLAY and LISTEN
+# work as for any song.
+#
+# A note token can join lengths with ~ for a tied note: F4q.~q is a dotted
+# quarter tied to a quarter. "~q" at the start of a bar ties the note
+# before it over the bar line; it takes no syllable.
+
+volume: MARCHING
+sky: $80
+ball: $1E
+words: $0E
+next: $06
+dim: $86
+
+
+song: When Johnny Comes Marching Home
+title: WHEN JOHNNY / COMES / MARCHING
+source: Words and music by Louis Lambert (Patrick S. Gilmore, died 1892),
+  Boston, 1863. Tune read from Heart Songs (Chapple, Boston, 1909), p. 484,
+  and the United States War Department's Army Song Book (1918), pp. 40-41.
+  All four of Gilmore's verses, as printed in the Army Song Book.
+time: 6/8
+tempo: 24
+melody:
+  G4e |
+  D4e G4e G4e G4q A4e | Bb4q A4e Bb4q G4e | F4q.~q D4e | F4q.~q G4e |
+  D4e G4e G4e G4q A4e | Bb4q A4e Bb4q D5e | D5q.~q Bb4e | D5q.~q Bb4s C5s |
+  D5q D5e D5e C5e Bb4e | C5q C5e C5q A4e | Bb4q Bb4e Bb4e A4e G4e | A4q A4e A4e Bb4e C5e |
+  D5q. C5q. | Bb4q. A4q. | D4e G4e G4e G4q F#4e | G4q.~q.
+chords:
+  - |
+  Gm | Gm | Bb | Bb |
+  Gm | Gm | Bb | F |
+  Bb | F | Gm | D |
+  Bb:3 F:3 | Gm:3 D:3 | Gm:3 D:3 | Gm
+words:
+  When | John-ny / comes / march-ing | /
+  home a-gain, / Hur-|rah! / Hur-|rah! We'll | /
+  give him a / heart-y | / wel-come /
+  then, Hur-|rah! / Hur-|rah! The _ | / men will /
+  cheer _ the | / boys will / shout, The | /
+  la-dies they _ / will | all turn / out, And /
+  we'll | all / feel | gay / when | John-ny /
+  comes / march-ing | / home.
+verse:
+  The | old / church _ bell / will | peal /
+  with joy, / Hur-|rah! / Hur-|rah! To | /
+  wel-come _ / home our | / dar-ling boy, /
+  Hur-|rah! / Hur-|rah! The _ | / vil-lage lads _ /
+  and | lass-ies / say, With | / ro-ses they _ /
+  will | strew / the way, / And we'll | all /
+  feel | gay / when | John-ny / comes /
+  march-ing | / home.
+verse:
+  Get | read-y for / the Ju-|bi-lee, _ / Hur-|rah! /
+  Hur-|rah! We'll | / give _ the he-ro | / three times /
+  three, / Hur-|rah! / Hur-|rah! The _ | /
+  lau-rel / wreath _ is | / read-y now, /
+  To | place up-on _ / his | loy-al / brow, And /
+  we'll | all / feel | gay / when | John-ny /
+  comes / march-ing | / home.
+verse:
+  Let | love _ and / friend-ship | on / that day, /
+  Hur-|rah! / Hur-|rah! Their | / choic-_-est /
+  trea-sures | / then dis-play, / Hur-|rah! /
+  Hur-|rah! And _ | / let each one _ / per-|form /
+  some part, / To | fill with / joy _ the | /
+  war-rior's / heart, And / we'll | all /
+  feel | gay / when | John-ny / comes /
+  march-ing | / home.
+end
+
+
+song: The Grand Old Duke of York
+title: THE GRAND / OLD DUKE / OF YORK
+source: Tune "A-Hunting We Will Go" ("Old English") read from Hollis Dann,
+  First Year Music (American Book Company, 1914), p. 88. Words anonymous,
+  first printed in this form in Arthur Rackham's Mother Goose (1913). The
+  whole rhyme is sung to the tune twice; a few notes are split to fit the
+  words, as singers do.
+time: 2/4
+tempo: 28
+melody:
+  D5e. C5s |
+  Bb4e F4e D4e F4e | Bb4q. Bb4e | C5e C5e C5e C5e | C5q. C5e |
+  D5e D5e D5e D5e | Eb5s Eb5s Eb5s Eb5s Eb5e Eb5s Eb5s | D5e D5e C5e C5e | Bb4e Re D5e. C5s |
+  Bb4e F4e D4e F4e | Bb4e Bb4q Bb4e | C5e C5e C5e C5e | C5s C5s C5q C5e |
+  D5e D5e D5e D5e | Eb5s Eb5s Eb5s Eb5s Eb5e Eb5e | D5e D5e C5e C5e | Bb4q
+chords:
+  - |
+  Bb | Bb | F | F |
+  Bb | Eb | Bb:1 F:1 | Bb |
+  Bb | Bb | F | F |
+  Bb | Eb | Bb:1 F:1 | Bb
+words:
+  Oh, the | grand / old Duke of | / York, He | had /
+  ten thou-sand | / men, He | / marched /
+  them up to | / the top of / the hill, /
+  and he | / marched / them down /
+  a-|gain. And / when | they / were up, /
+  they | were up, / and | when / they were /
+  down, | they / were down, / and | when /
+  they were / on-|ly half-way / up, they were | /
+  nei-ther up / nor | down.
+end
+
+
+song: The British Grenadiers
+title: THE BRITISH / GRENADIERS
+source: Anonymous, 18th century; the tune printed by Playford, 1728. Tune
+  read from Stanford's National Song Book (Boosey, 1906), p. 11. Words:
+  verse 1 from the National Song Book; the siege verse from Chappell,
+  Popular Music of the Olden Time (1859).
+time: 2/4
+tempo: 32
+melody:
+  D4e |
+  G4e D4e G4e A4e | B4q A4e B4s C5s | D5e G4e B4s A4s G4s F#4s | G4q Re D4e |
+  G4e D4e G4e A4e | B4q A4e B4s C5s | D5e G4e B4s A4s G4s F#4s | G4q Re B4s C5s |
+  D5e. E5s D5e C5e | B4e. C5s D5e G4e | E5e. E5s D5s C5s B4s A4s | G4q F#4e D4s D4s |
+  G4e D4e G4e A4e | B4q A4e B4s C5s | D5e G4e B4s A4s G4s F#4s | G4q.
+chords:
+  - |
+  G | G | G:1 D:1 | G |
+  G | G | G:1 D:1 | G |
+  G | G | C:1 D:1 | D |
+  G | G | G:1 D:1 | G
+words:
+  Some | talk of / Al-ex-|an-der, / And _ | some of /
+  Her-_-cu-_ | les, / Of | Hec-tor and / Ly-|san-der, /
+  And _ | such / great names _ / as _ | these, /
+  But of | all / the world's / brave | he-_-roes /
+  There's | none / that can _ com-_ | / pare, _ With a | /
+  tow, row, / row, row, | / row, row, /
+  To the | Brit-ish / Gren-_-a-_ | dier!
+verse:
+  And | when the / siege is | o-ver, / we _ | to the /
+  town _ re-_ | pair, / The | / towns-men /
+  cry, Hur-|rah, / boys, here _ | / comes a /
+  Gren-_-a-_ | dier! / Here come | / the /
+  Gren-a-diers, | / my _ boys, / who | know no /
+  doubts _ or _ | / fears, _ Then / sing | tow, /
+  row, row, / row, | row, / row, the _ | /
+  Brit-ish Gren-_-a-_ | / diers!
+end
+
+
+song: Yankee Doodle
+title: YANKEE / DOODLE
+source: Anonymous; known by about 1756. Tune read from Heart Songs
+  (Chapple, Boston, 1909), pp. 382-383. The first verse as given by
+  O. G. Sonneck, Report on "Yankee Doodle" (Library of Congress, 1909),
+  p. 125, as "the only words current"; the others and the chorus from the
+  "Father and I went down to camp" ballad as printed in Heart Songs.
+  Verses that start on "And" or "But" have the tune's pickup note; the
+  last verse splits one note to fit "moth-er".
+time: 2/4
+tempo: 24
+melody:
+  Bb4e Bb4e C5e D5e | Bb4e D5e C5e A4e | Bb4e Bb4s Bb4s C5e D5e | Bb4q A4e F4e |
+  Bb4e Bb4e C5e D5e | Eb5e D5e C5e Bb4e | A4e F4e G4e A4e | Bb4q Bb4q |
+  G4e. Ab4s G4e Eb4e | G4e A4e Bb4q | F4e. G4s F4e Eb4e | D4e Eb4e F4q |
+  G4e. Ab4s G4e Eb4e | G4e A4e Bb4e G4e | F4e Bb4e A4e C5e | Bb4q Bb4e Re
+chords:
+  Bb | Bb F | Bb | Bb F |
+  Bb | Eb Bb | F | Bb |
+  Eb | Eb Bb | Bb | Bb |
+  Eb | Eb Bb | Bb F | Bb
+words:
+  Yan-kee / Doo-dle | came / to town, _ | /
+  Rid-ing _ on a | / po-ny, _ | stuck a / fea-ther | in his /
+  hat and | / called it / Mac-a-|ro-ni. | /
+  Yan-kee / doo-dle | keep / it up, | Yan-kee /
+  doo-dle | dan-_-dy, | / mind the / mu-sic | and the /
+  step, and | / with the / girls be | /
+  hand-y.
+verse:
+  Fath'r and I / went | down / to camp, /
+  a-|long with _ / Cap-tain | / Good-win, /
+  and | there we / saw the | men / and boys, /
+  as | thick as / has-ty | / pud-ding. | /
+  Yan-kee / doo-dle | keep / it up, | Yan-kee /
+  doo-dle | dan-_-dy, | / mind the / mu-sic | and the /
+  step, and | / with the / girls be | /
+  hand-y.
+melody:
+  Bb4e Bb4e C5e D5e | Bb4e D5e C5e A4e | Bb4e Bb4s Bb4s C5e D5e | Bb4q A4e F4e |
+  Bb4e Bb4e C5e D5e | Eb5e D5e C5e Bb4e | A4e F4e G4e A4e | Bb4q Bb4q |
+  G4e. Ab4s G4e Eb4e | G4e A4e Bb4q | F4e. G4s F4e Eb4e | D4e Eb4e F4q |
+  G4e. Ab4s G4e Eb4e | G4e A4e Bb4e G4e | F4e Bb4e A4e C5e | Bb4q Bb4e
+verse:
+  And | there / was Cap-tain | / Wash-ing-ton, /
+  up-|on a _ / slap-ping | / stal-lion, /
+  a-|giv-ing / or-ders | to his / men, I | guess /
+  there was a | / mil-lion. | / Yan-kee /
+  doo-dle | keep / it up, | Yan-kee / doo-dle | dan-_-dy, | /
+  mind the / mu-sic | and the / step, and | /
+  with the / girls be | / hand-y.
+melody:
+  F4e |
+  Bb4e Bb4e C5e D5e | Bb4e D5e C5e A4e | Bb4e Bb4s Bb4s C5e D5e | Bb4q A4e F4e |
+  Bb4e Bb4e C5e D5e | Eb5e D5e C5e Bb4e | A4e F4e G4e A4e | Bb4q Bb4q |
+  G4e. Ab4s G4e Eb4e | G4e A4e Bb4q | F4e. G4s F4e Eb4e | D4e Eb4e F4q |
+  G4e. Ab4s G4e Eb4e | G4e A4e Bb4e G4e | F4e Bb4e A4e C5e | Bb4q Bb4e
+chords:
+  - |
+  Bb | Bb F | Bb | Bb F |
+  Bb | Eb Bb | F | Bb |
+  Eb | Eb Bb | Bb | Bb |
+  Eb | Eb Bb | Bb F | Bb
+verse:
+  And | then the / feath-ers | on / his hat, they | /
+  look'd so _ / tar-nal | fin-ey, / I | want-ed /
+  pes-ki-|ly to / get, to | give / to my /
+  Je-|mi-ma. | / Yan-kee / doo-dle | keep /
+  it up, | Yan-kee / doo-dle | dan-_-dy, | / mind the /
+  mu-sic | and the / step, and | / with the /
+  girls be | / hand-y.
+melody:
+  F4e |
+  Bb4e Bb4e C5e D5e | Bb4e D5e C5e A4e | Bb4e Bb4s Bb4s C5e D5e | Bb4q A4e F4e |
+  Bb4e Bb4e C5e D5e | Eb5e D5e C5e Bb4e | A4e F4e G4e A4e | Bb4q Bb4q |
+  G4e. Ab4s G4e Eb4e | G4e A4e Bb4q | F4e. G4s F4e Eb4e | D4e Eb4e F4q |
+  G4e. Ab4s G4e Eb4e | G4e A4e Bb4e G4e | F4e Bb4e A4e C5e | Bb4q Bb4e
+chords:
+  - |
+  Bb | Bb F | Bb | Bb F |
+  Bb | Eb Bb | F | Bb |
+  Eb | Eb Bb | Bb | Bb |
+  Eb | Eb Bb | Bb F | Bb
+verse:
+  And | there I / see a | lit-tle / keg, its | heads /
+  were _ made of | / leath-er, / they | knocked /
+  up-on't with | / lit-tle sticks, / to | call the /
+  folks / to-|geth-er. | / Yan-kee /
+  doo-dle | keep / it up, | Yan-kee / doo-dle | dan-_-dy, | /
+  mind the / mu-sic | and the / step, and | /
+  with the / girls be | / hand-y.
+melody:
+  F4e |
+  Bb4e Bb4e C5e D5e | Bb4e D5e C5e A4e | Bb4e Bb4s Bb4s C5e D5e | Bb4q A4e F4e |
+  Bb4e Bb4e C5e D5e | Eb5e D5e C5e Bb4e | A4e F4e G4e A4e | Bb4q Bb4q |
+  G4e. Ab4s G4e Eb4e | G4e A4e Bb4q | F4e. G4s F4e Eb4e | D4e Eb4e F4q |
+  G4e. Ab4s G4e Eb4e | G4e A4e Bb4e G4e | F4e Bb4e A4e C5e | Bb4q Bb4e
+chords:
+  - |
+  Bb | Bb F | Bb | Bb F |
+  Bb | Eb Bb | F | Bb |
+  Eb | Eb Bb | Bb | Bb |
+  Eb | Eb Bb | Bb F | Bb
+verse:
+  And | there / they'd fife / a-|way like /
+  fun, and | play / on _ corn-stalk | / fid-dles, and | /
+  some had / rib-bons | red / as blood, /
+  all | bound / a-round their | / mid-dles. | /
+  Yan-kee / doo-dle | keep / it up, | Yan-kee /
+  doo-dle | dan-_-dy, | / mind the / mu-sic | and the /
+  step, and | / with the / girls be | /
+  hand-y.
+melody:
+  F4e |
+  Bb4e Bb4e C5e D5e | Bb4e D5e C5e A4e | Bb4e Bb4s Bb4s C5e D5e | Bb4q A4e F4e |
+  Bb4e Bb4e C5e D5e | Eb5e D5e C5e Bb4e | A4e F4e G4e A4e | Bb4q Bb4q |
+  G4e. Ab4s G4e Eb4e | G4e A4e Bb4q | F4e. G4s F4e Eb4e | D4e Eb4e F4q |
+  G4e. Ab4s G4e Eb4e | G4e A4e Bb4e G4e | F4e Bb4e A4e C5e | Bb4q Bb4e
+chords:
+  - |
+  Bb | Bb F | Bb | Bb F |
+  Bb | Eb Bb | F | Bb |
+  Eb | Eb Bb | Bb | Bb |
+  Eb | Eb Bb | Bb F | Bb
+verse:
+  But | I can't / tell you | half / I see, they | /
+  kept up _ such / a | smoth-er, / so | I took my /
+  hat | off, made / a bow, | and / scam-pered /
+  home | to / moth-er. | / Yan-kee /
+  doo-dle | keep / it up, | Yan-kee / doo-dle | dan-_-dy, | /
+  mind the / mu-sic | and the / step, and | /
+  with the / girls be | / hand-y!
+melody:
+  F4e |
+  Bb4e Bb4e C5e D5e | Bb4e D5e C5e A4e | Bb4e Bb4s Bb4s C5e D5e | Bb4q A4e F4e |
+  Bb4e Bb4e C5e D5e | Eb5e D5e C5e Bb4e | A4e F4e G4e A4e | Bb4q Bb4e Bb4e |
+  G4e. Ab4s G4e Eb4e | G4e A4e Bb4q | F4e. G4s F4e Eb4e | D4e Eb4e F4q |
+  G4e. Ab4s G4e Eb4e | G4e A4e Bb4e G4e | F4e Bb4e A4e C5e | Bb4q Bb4q
+chords:
+  - |
+  Bb | Bb F | Bb | Bb F |
+  Bb | Eb Bb | F | Bb |
+  Eb | Eb Bb | Bb | Bb |
+  Eb | Eb Bb | Bb F | Bb
+end
+
+
+song: It's a Long Way to Tipperary
+title: IT'S A LONG / WAY TO / TIPPERARY
+source: Words and music by Jack Judge (died 1938) and Harry Williams (died
+  1924); B. Feldman, London, 1912. Tune and all three verses read from the
+  1912 Feldman song sheet, which prints the tune in tonic sol-fa.
+time: 2/4
+tempo: 28
+melody:
+  Bb4e D5e C5e Bb4e | G4e F4e D4e Eb4e | F4e G4e F4e D4e | F4q. Re |
+  Bb4e D5e C5e Bb4e | G4e F4e D4e F4e | A4e Bb4e A4e E4e | A4q. Re |
+  Bb4e D5e C5e Bb4e | G4e F4e D4e F4e | A4e Bb4e A4e E4e | A4q. C5e |
+  D5e C5e Bb4e A4e | C5e Bb4e C5e D5e | A4e G4e A4e Bb4e | C5q D4e Eb4e |
+  F4q F4q | ~e F4e G4e A4e | Bb4q D5q | ~q D5e C5e |
+  Bb4q G4q | ~q Bb4q | F4h | ~e Re Bb4e D4e |
+  F4q F4q | ~e F4e G4e A4e | Bb4q D5q | ~q Bb4e B4e |
+  C5q G4q | A4q Bb4q | C5h | ~q Rq |
+  F4q F4q | ~q G4e A4e | Bb4q D5q | ~q Rq |
+  Eb5q G4q | Bb4q C5q | D5h | ~e Re Bb4e C5e |
+  D5q D5q | D5e Bb4e C5e Bb4e | G4h | F4q Bb4q |
+  D5q Bb4q | ~q C5q | Bb4h | ~e Re Rq
+chords:
+  Bb | Eb | Bb | F | Bb | Eb | C | F |
+  Bb | Eb | C | F | Bb | F | F | F |
+  Bb | Bb | Bb | Bb | Eb | Eb | Bb | Bb |
+  Bb | Bb | Bb | Bb:1 G:1 | C | F | F | F |
+  Bb | Bb | Bb | Bb | Eb | Eb | Bb | Bb |
+  Bb | Bb | C | F | Bb | F | Bb | Bb
+words:
+  Up to migh-ty | / Lon-don came / an | Ir-ish-man /
+  one | day, | / as the / streets are | /
+  paved with / gold, sure | / ev-'ry-one was | /
+  gay, | sing-ing / songs of | / Pic-ca-dil-ly, | /
+  Strand and / Leices-ter | / Square, till | /
+  Pad-dy got / ex-|cit-ed, then / he | shout-ed to /
+  them | there, / It's a | long / way | to /
+  Tip-per-|ar-y, | / It's a | long / way | to | go. | /
+  It's a | long / way | to / Tip-per-|ar-y, | /
+  to the | / sweet-est | / girl I | know! | | /
+  Good-bye | / Pic-ca-|dil-ly, | | / Fare-well | /
+  Leices-ter | / Square! | It's a | / long, long | /
+  way to / Tip-per-|ar-|y, / but | my /
+  heart's | right | / there! |
+verse:
+  Pad-dy wrote / a | let-ter to / his | Ir-ish /
+  Mol-ly | O, | / say-ing, / Should you | /
+  not re-ceive / it, | write and / let me | know! | /
+  If I make / mis-|takes in / spell-ing, | /
+  Mol-ly dear, / said | he, / Re-|mem-ber /
+  it's the | pen / that's bad, / don't | lay the /
+  blame on | me! / It's a | long / way | to /
+  Tip-per-|ar-y, | / It's a | long / way | to | go. | /
+  It's a | long / way | to / Tip-per-|ar-y, | /
+  to the | / sweet-est | / girl I | know! | | /
+  Good-bye | / Pic-ca-|dil-ly, | | / Fare-well | /
+  Leices-ter | / Square! | It's a | / long, long | /
+  way to / Tip-per-|ar-|y, / but | my /
+  heart's | right | / there! |
+verse:
+  Mol-ly wrote / a | neat re-ply / to | Ir-ish Pad-dy | /
+  O, | say-ing, / Mike Ma-|lo-ney / wants to | /
+  mar-ry me, / and | so | leave / the Strand /
+  and | / Pic-ca-dil-ly, | / or you'll be /
+  to | blame, / for | love has / fair-ly | drove /
+  me sil-ly, | / hop-ing you're / the | same! /
+  It's a | long / way | to / Tip-per-|ar-y, | /
+  It's a | long / way | to | go. | / It's a | long /
+  way | to / Tip-per-|ar-y, | / to the | /
+  sweet-est | / girl I | know! | | / Good-bye | /
+  Pic-ca-|dil-ly, | | / Fare-well | / Leices-ter | /
+  Square! | It's a | / long, long | / way to /
+  Tip-per-|ar-|y, / but | my / heart's | right | /
+  there! |
+end
+
+
+song: Over There
+title: OVER / THERE
+source: Words and music by George M. Cohan (died 1942); Leo Feist, New
+  York, 1917. The verse read from the 1917 Feist sheet music; the chorus
+  from the War Department's Army Song Book (1918), p. 39. Verse 1 and the
+  chorus only.
+time: 2/4
+tempo: 28
+melody:
+  Bb4e C5e D5e Bb4e | G4q G4e F4e | G4q G4e F4e | G4h |
+  C5e D5e Eb5e C5e | G4q G4e F#4e | G4q G4e F#4e | G4h |
+  G#4q A4q | D5q C5q | A4q Bb4q | D5h |
+  C5q A4q | C5q D5q | A4q G4q | C5h |
+  Bb4e C5e D5e Bb4e | G4q G4e F4e | G4q G4e F4e | G4h |
+  C5e D5e Eb5e C5e | G4q G4e F#4e | G4q G4e F#4e | G4h |
+  G#4q A4q | D5q C5q | A4q Bb4q | D5q A4e Bb4e |
+  C5q C5q | C5q C5q | C5h | ~e Re D5e F4e |
+  Bb4h | ~q D5e F4e | Bb4h | ~q D5e F4e |
+  Bb4q D5e F4e | Bb4q D5e F4e | Bb4h | ~q C5e D5e |
+  Eb5q D5q | C5e F5q Eb5e | D5q C5q | Bb4e D5q Bb4e |
+  A4q C5q | Bb4e A4e Bb4e G4e | C5h | ~e Re D5e F4e |
+  Bb4h | ~q D5e F4e | Bb4h | ~q D5e F4e |
+  Bb4q D5e F4e | Bb4q D5e F4e | Bb4h | ~q D5e C5e |
+  Bb4h | F4e D5e C5e Bb4e | C5h | F4q G4e A4e |
+  Bb4q Bb4q | Bb4q Bb4e Bb4e | Bb4e A4e G4e A4e | Bb4q. Re
+chords:
+  Bb | Eb | Eb | Eb | Cm | D | D | Gm |
+  D | D | F | Bb | F | F | F | F |
+  Bb | Eb | Eb | Eb | Cm | D | D | Gm |
+  D | D | F | F | F | F | F | F |
+  Bb | Bb | Bb | Bb | Bb | Bb | Bb | F |
+  Eb | F | Bb | Bb | F | Gm | C | F |
+  Bb | Bb | Bb | Bb | Bb | Bb | Bb | F |
+  Bb | Bb | F | F | Bb | Bb | F | Bb
+words:
+  John-nie get / your | gun, / get your | gun, /
+  get your | gun, | / take it on the | / run, on the | /
+  run, on the | / run, | hear / them | call-ing | /
+  you and | me, | / ev-'ry | son of | / lib-er-|ty. | /
+  Hur-ry right / a-|way, no / de-|lay, go /
+  to-|day, | make / your dad-dy | / glad to have | /
+  had such a | / lad. | Tell / your | /
+  sweet-heart | / not to | pine, / to be | proud /
+  her | boy's in | / line. | O-ver | / there, | o-ver | /
+  there, | send / the | word, / send the | /
+  word o-ver | / there, | that / the | Yanks are | /
+  com-ing, the | / Yanks are | / com-ing, the | /
+  drums / rum-|tum-ming / ev-'ry-|where. | /
+  So pre-|pare, | / say a | pray'r, | / send the | /
+  word, send / the | word to / be-|ware, | /
+  we'll be | / o-|ver, we're / com-ing | o-|ver, /
+  and we | won't / come | back / till it's | o-ver, /
+  o-ver | there!
+end
+
+
+song: Pack Up Your Troubles
+title: PACK UP YOUR / TROUBLES
+source: Music by Felix Powell (died 1942); Chappell, London, 1915. Played
+  with no words (see SOURCES.md). The refrain read from the War
+  Department's Army Song Book (1918), p. 43, and checked against the 1915
+  Chappell sheet; played twice.
+time: 2/4
+tempo: 28
+melody:
+  D4q D4e E4e | D4e C4e B3e C4e | D4q B4q | B4q A4q | G4h | E4h | D4h | ~h |
+  D4q D4e E4e | D4e C4e B3e C4e | D4q B4q | G4h | A4q E4q | F#4q G4q | A4h | ~h |
+  G4q. A4e | B4q G4q | F#4e G4e A4q | ~q B4q | C5q A4q | B4q G4q | A4h | D5h |
+  D4q D4e E4e | D4e C4e B3e C4e | D4q D5q | D5q C5q | B4h | A4h | G4h | ~q Rq |
+  D4q D4e E4e | D4e C4e B3e C4e | D4q B4q | B4q A4q | G4h | E4h | D4h | ~h |
+  D4q D4e E4e | D4e C4e B3e C4e | D4q B4q | G4h | A4q E4q | F#4q G4q | A4h | ~h |
+  G4q. A4e | B4q G4q | F#4e G4e A4q | ~q B4q | C5q A4q | B4q G4q | A4h | D5h |
+  D4q D4e E4e | D4e C4e B3e C4e | D4q D5q | D5q C5q | B4h | A4h | G4h | ~q Rq
+chords:
+  G | D | G | G:1 D:1 | C | A | G | G |
+  G | D | G | G | A | D | D | D |
+  D | G | D | D | A | G | D | D |
+  G | D | G | G:1 D:1 | C | A | G | G |
+  G | D | G | G:1 D:1 | C | A | G | G |
+  G | D | G | G | A | D | D | D |
+  D | G | D | D | A | G | D | D |
+  G | D | G | G:1 D:1 | C | A | G | G
+words: none
+end
+
+
+song: The Stars and Stripes Forever
+title: STARS AND / STRIPES / FOREVER
+source: Music by John Philip Sousa (died 1932); John Church Company,
+  Cincinnati, 1897. The trio's tune, read from the War Department's Army
+  Song Book (1918), p. 42. Played with no words.
+time: 4/4
+tempo: 16
+melody:
+  Eb4h |
+  Eb5h Db5q C5q | C5h B4q C5q | C5w | ~h B4q C5q |
+  C5h B4q C5q | Eb5h C5q Eb5q | Db5w | Bb4h Bb4h |
+  Bb4h A4q Bb4q | Bb4h A4q Bb4q | Db5w | ~h C5q Bb4q |
+  C5q Eb5h. | F5h. F5q | Bb4w | ~q Rq Eb5h |
+  Eb5h Db5q C5q | C5h B4q C5q | C5w | ~h B4q C5q |
+  C5h B4q C5q | Db5q C5q Bb4q. G4e | Bb4w | Ab4h Ab4h |
+  Ab4h G4q Ab4q | Cb5h Bb4q Ab4q | Ab4w | ~q Ab4q Bb4q C5q |
+  Eb5q Ab4q Bb4q C5q | Eb5q Eb4q F4q C5q | Bb4w | Ab4h
+chords:
+  - |
+  Ab | Ab | Ab | Ab |
+  Ab | Ab | Eb | Eb |
+  Eb | Eb | Eb | Eb |
+  Ab | Bb | Eb | Eb |
+  Ab | Ab | Ab | Ab |
+  Ab | Db | Db | Db |
+  Db | Db | Ab | Ab |
+  Ab | Eb | Eb | Ab
+words: none
+end
+
+
+song: Colonel Bogey
+title: COLONEL / BOGEY
+source: Music by Kenneth J. Alford (F. J. Ricketts, died 1945), 1914;
+  Hawkes & Son, London, 1916. The first strain, read from the 1916 Hawkes
+  & Son piano solo (the top line of the right hand); its second half is
+  played an octave lower, as the first. Played with no words.
+time: 4/4
+tempo: 28
+melody:
+  A4q F#4e Re Rh | Rq F#4q G4q A4q | F#5q Rq F#5q Rq | D5w |
+  A4q F#4e Re Rh | Rq F#4q G4q F#4q | A4q Rq A4q Rq | G4w |
+  G4q E4e Re Rh | Rq E4q F#4q G4q | A4q F#4e Re Rh | Rq F#4q G#4q. F#4e |
+  E4q A4q Rq E4q | G#4q E4q Rq B4q | A4w | A4q A4e A4e A4q A4q |
+  A4q F#4e Re Rh | Rq F#4q G4q A4q | F#5q Rq F#5q Rq | D5w |
+  A4q F#4e Re Rh | Rq F#4q G4q F#4q | A4q Rq A4q Rq | G4w |
+  G4q E4e Re Rh | Rq B4q C#5q B4q | D5q B4q Rh | Rq A4q G4q F#4q |
+  E4q B4e Re Rq C#4q | D4w | D4q Rq Rh
+chords:
+  D | D | D | D |
+  D | A | A | A |
+  A | A | D | E |
+  A | E | A | A |
+  D | D | D | D |
+  D | A | A | A |
+  A | A | D | D |
+  A | D | D
+words: none
+end

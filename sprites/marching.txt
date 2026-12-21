@@ -1,0 +1,312 @@
+# Marching sprites, drawn for Two Voices: the Marching volume.
+
+sprite: soldier
+name: SOLDIER
+tags: marching
+from: drawn for Two Voices
+colour: red
+frame:
+  ..XXX...  black
+  .XXXXX..  black
+  .XXXXX..  black
+  .XXXXX..  black
+  ..XXX...  skin
+  ..XXX...  skin
+  .XXXXX..  red
+  X.XXX.X.  red
+  X.XXX.X.  red
+  X.XXX.X.  skin
+  ..XXX...  white
+  ..XXX...  red
+  ..X.X...  blue
+  ..X.X...  blue
+  .XX.XX..  black
+frame:
+  ..XXX...
+  .XXXXX..
+  .XXXXX..
+  .XXXXX..
+  ..XXX...
+  ..XXX...
+  .XXXXX..
+  XXXXX.X.
+  ..XXX.X.
+  ..XXX.X.
+  ..XXX...
+  ..XXX...
+  .X...X..
+  .X...X..
+  XX...XX.
+end
+
+sprite: drummer
+name: DRUMMER
+tags: marching
+from: drawn for Two Voices
+colour: red
+frame:
+  ..XXX...  black
+  .XXXXX..  black
+  .XXXXX..  black
+  .XXXXX..  black
+  ..XXX...  skin
+  X.XXX...  skin
+  .XXXXX.X  red
+  .XXXXXX.  red
+  XXXXXXX.  white
+  X.X.X.X.  gold
+  XX.X.XX.  gold
+  XXXXXXX.  white
+  ..X.X...  blue
+  ..X.X...  blue
+  .XX.XX..  black
+frame:
+  ..XXX...
+  .XXXXX..
+  .XXXXX..
+  .XXXXX..
+  ..XXX..X
+  ..XXX.X.
+  XXXXXX..
+  .XXXXXX.
+  XXXXXXX.
+  X.X.X.X.
+  XX.X.XX.
+  XXXXXXX.
+  .X...X..
+  .X...X..
+  XX...XX.
+end
+
+sprite: bugler
+name: BUGLER
+tags: marching
+from: drawn for Two Voices
+colour: red
+frame:
+  ..XXX...  black
+  .XXXXX..  black
+  .XXXXX..  black
+  .XXXXX..  black
+  ..XXX...  skin
+  ..XXXXXX  gold
+  .XXXX.XX  red
+  X.XXX...  red
+  X.XXX...  red
+  X.XXX...  skin
+  ..XXX...  white
+  ..XXX...  red
+  ..X.X...  blue
+  ..X.X...  blue
+  .XX.XX..  black
+frame:
+  ..XXX...
+  .XXXXX..
+  .XXXXX..
+  .XXXXX..
+  ..XXX...
+  ..XXXXXX
+  .XXXX.XX
+  ..XXX...
+  X.XXX...
+  X.XXX...
+  ..XXX...
+  ..XXX...
+  .X...X..
+  .X...X..
+  XX...XX.
+end
+
+sprite: drum-major
+name: DRUM MAJOR
+tags: marching
+from: drawn for Two Voices
+colour: red
+frame:
+  ......X.  gold
+  ..XXX.X.  black
+  .XXXXXX.  black
+  .XXXXXX.  black
+  .XXXXXX.  black
+  ..XXX.X.  skin
+  ..XXX.X.  skin
+  .XXXXXX.  gold
+  X.XXX.X.  red
+  X.XXX.X.  red
+  X.XXX.X.  skin
+  ..XXX...  gold
+  ..XXX...  red
+  ..X.X...  blue
+  ..X.X...  blue
+  .XX.XX..  black
+frame:
+  X.......
+  .XXXX...
+  .XXXXX..
+  .XXXXX..
+  .XXXXX..
+  ..XXX...
+  ..XXX...
+  .XXXXX..
+  X.XXX.X.
+  X.XXX.X.
+  ..XXX.X.
+  ..XXX...
+  ..XXX...
+  .X...X..
+  .X...X..
+  XX...XX.
+end
+
+sprite: duke
+name: DUKE
+tags: marching
+from: drawn for Two Voices
+colour: red
+frame:
+  .XXXXXX.  black
+  ..XXXX..  black
+  ..XXX...  skin
+  ..XXX...  skin
+  XXXXXXX.  gold
+  .XXXXX..  red
+  X.XXX.X.  red
+  X.XXX.X.  white
+  X.XXX.X.  red
+  ..XXX...  white
+  ..X.X...  white
+  ..X.X...  white
+  ..X.X...  black
+  .XX.XX..  black
+frame:
+  .XXXXXX.
+  ..XXXX.X
+  ..XXX.X.
+  ..XXXX..
+  XXXXXX..
+  .XXXXX..
+  X.XXX...
+  X.XXX...
+  X.XXX...
+  ..XXX...
+  .X...X..
+  .X...X..
+  .X...X..
+  XX...XX.
+end
+
+sprite: flag
+name: FLAG
+tags: marching
+from: drawn for Two Voices
+colour: red
+frame:
+  X.......  gold
+  XXXXXX..  red
+  XXXXXXXX  red
+  XXXXXXX.  white
+  XXXXXXXX  white
+  XXXXXX..  blue
+  XXXXXXXX  blue
+  X.......  wood
+  X.......  wood
+  X.......  wood
+  X.......  wood
+  X.......  wood
+frame:
+  X.......
+  XXXXXXXX
+  XXXXXX..
+  XXXXXXXX
+  XXXXXXX.
+  XXXXXXXX
+  XXXXXX..
+  X.......
+  X.......
+  X.......
+  X.......
+  X.......
+end
+
+sprite: bugle
+name: BUGLE
+tags: marching
+from: drawn for Two Voices
+colour: gold
+frame:
+  ......X.  gold
+  .....XX.  gold
+  XXXXXXX.  gold
+  X....XX.  gold
+  X...XXXX  gold
+  XXXXXXXX  gold
+  .....XX.  gold
+  ......X.  gold
+  ...X....  red
+  ..XXX...  red
+end
+
+sprite: pony
+name: PONY
+tags: marching
+from: drawn for Two Voices
+colour: brown
+frame:
+  ......XX  wood
+  .....XXX  wood
+  .....XX.  wood
+  XXXXXXX.  wood
+  XXXXXXX.  wood
+  .XXXXX..  wood
+  .X.X.X.X  wood
+  .X.X.X.X  wood
+  XX.XXX.X  black
+frame:
+  ......XX
+  .....XXX
+  .....XX.
+  XXXXXXX.
+  XXXXXXX.
+  .XXXXX..
+  ..XX.XX.
+  .X..X..X
+  XX.XX..X
+end
+
+sprite: kit-bag
+name: KIT BAG
+tags: marching
+from: drawn for Two Voices
+colour: olive
+frame:
+  ...XX...  wood
+  ..X..X..  wood
+  ..XXXX..  olive
+  .XXXXXX.  olive
+  XXXXXXXX  olive
+  XX.XX.XX  olive
+  XXXXXXXX  olive
+  X.XXXX.X  olive
+  XX....XX  olive
+  XXXXXXXX  olive
+  .XXXXXX.  olive
+end
+
+sprite: medal
+name: MEDAL
+tags: marching
+from: drawn for Two Voices
+colour: gold
+frame:
+  .XXXXXX.  red
+  .XXXXXX.  white
+  .XXXXXX.  blue
+  ..XXXX..  red
+  ...XX...  gold
+  ..XXXX..  gold
+  .XXXXXX.  gold
+  XXXXXXXX  yellow
+  .XXXXXX.  gold
+  ..XXXX..  gold
+  ...XX...  gold
+end

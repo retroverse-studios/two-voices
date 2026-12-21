@@ -873,7 +873,7 @@ def test_pictures(ctx):
             if where in ("sing", "listen-full"):
                 for name, sv in shots.items():
                     if sv == v:
-                        out = name if where == "sing" else name.replace("band", "listen")
+                        out = name if where == "sing" else name.replace("band", "listen", 1)
                         vcsemu.render(cart.vcs.frames, cart.frame() - 1,
                                       os.path.join(ctx.screens_dir, f"{out}.png"))
         tally(ctx, cart, f"every picture ({len(sel)}, sprites as tiles and BIG) on the {where} screen")

@@ -10,6 +10,7 @@ Each cartridge is a volume, built from the same engine and its own song file.
 | **Sea Shanties** | Drunken Sailor, Spanish Ladies, Blow the Man Down, Leave Her Johnny, Shenandoah | 32K |
 | **Party Songs** (Birthday and Party) | Happy Birthday to You, For He's a Jolly Good Fellow, Auld Lang Syne, Pop Goes the Weasel, Here We Go Round the Mulberry Bush, When the Saints Go Marching In | 32K |
 | **Nursery** (Nursery Rhymes) | Twinkle Twinkle Little Star, Mary Had a Little Lamb, Row Row Row Your Boat, Hickory Dickory Dock, Frère Jacques, Old MacDonald Had a Farm, London Bridge Is Falling Down, Humpty Dumpty, Baa Baa Black Sheep | 32K |
+| **Marching** | When Johnny Comes Marching Home, The Grand Old Duke of York, The British Grenadiers, Yankee Doodle, It's a Long Way to Tipperary, Over There; to play along with, no words: Pack Up Your Troubles, The Stars and Stripes Forever, Colonel Bogey | 32K |
 
 The songs are whole: every traditional verse is on the cartridge, apart from two verses of We Wish You a Merry Christmas whose source is being checked ([SPECIFICATION.md](SPECIFICATION.md), section 17).
 
@@ -21,9 +22,13 @@ The songs are whole: every traditional verse is on the cartridge, apart from two
 
 ![The Nursery title screen, with the starry night](preview/nursery-rhymes/title.png) ![SING: Twinkle, Twinkle, Little Star](preview/nursery-rhymes/sing.png)
 
-Every tune and every word is in the public domain, except *Deck the Den*: new words to Deck the Halls, written for the studio's Third Voice albums and shared under CC BY-NC-SA 4.0. Each song file says where its tunes and words come from.
+![The Marching title screen, with the parade](preview/marching/title.png) ![SING: When Johnny Comes Marching Home](preview/marching/sing.png)
 
-The ROMs are `build/two-voices-christmas.bin`, `build/two-voices-sea-shanties.bin`, `build/two-voices-birthday-party.bin` and `build/two-voices-nursery-rhymes.bin`. They run in [Stella](https://stella-emu.github.io/) or on a 2600 from a flash cartridge. They are NTSC.
+Every tune and every word is in the public domain, except *Deck the Den*: new words to Deck the Halls, written for the studio's Third Voice albums. Its words are under the Creative Commons Attribution licence (CC BY 4.0): anyone may use them for anything, with credit. Each song file says where its tunes and words come from.
+
+A few pieces are tunes to play along with and have no words: on Marching, Pack Up Your Troubles, The Stars and Stripes Forever and Colonel Bogey. PLAY and LISTEN work as for any song; SING shows a row of note signs, one for each note, and the ball hops along them.
+
+The ROMs are `build/two-voices-christmas.bin`, `build/two-voices-sea-shanties.bin`, `build/two-voices-birthday-party.bin`, `build/two-voices-nursery-rhymes.bin` and `build/two-voices-marching.bin`. They run in [Stella](https://stella-emu.github.io/) or on a 2600 from a flash cartridge. They are NTSC.
 
 ## Controls
 
@@ -51,7 +56,7 @@ In Stella the keys are: arrow keys for the joystick, space for fire, F1 for Game
   - BACK: back to the menu.
 
   The settings hold until the console is switched off.
-- **Picture chooser.** Pages of pictures, six to a row, with a cursor and the name of the one under it. The first page has AUTO, the volume's scenes (Christmas: tree, log fire, snowman, house in snow, Santa; Sea Shanties: ship, lighthouse; Party Songs: cake, party, fireworks; Nursery: night, farm, river, clock) and six patterns (rainbow, circle out, circle in, pulse, flash, maze). The other pages are sprites, shown as a row of six tiles or one big sprite. Fire chooses and goes back to the options.
+- **Picture chooser.** Pages of pictures, six to a row, with a cursor and the name of the one under it. The first page has AUTO, the volume's scenes (Christmas: tree, log fire, snowman, house in snow, Santa; Sea Shanties: ship, lighthouse; Party Songs: cake, party, fireworks; Nursery: night, farm, river, clock; Marching: parade, hill, bandstand, flags) and six patterns (rainbow, circle out, circle in, pulse, flash, maze). The other pages are sprites, shown as a row of six tiles or one big sprite. Fire chooses and goes back to the options.
 - **SING.** The picture over most of the screen, then the words two lines at a time. The line being sung is bright and the next one is grey. The ball hops along the words and lands on each syllable as it is sung. Every verse on the cartridge is sung, then the menu comes back with the next song chosen.
 - **LISTEN.** The picture over the whole screen and the song, every verse. For the first few seconds the song's title shows at the bottom, a line at a time, then it goes. At the end of the song, AFTER decides what comes next.
 - **PLAY.** Notes fall in three lanes, low, middle and high, by their pitch. Point the joystick at the lane and press fire as a note reaches the line at the bottom. Hits, and the current streak, show at the top. A missed note is silent; the bass plays on. The notes change colour as the streak grows: white, then yellow at 10, orange at 20, red at 30 and purple at 40. A miss turns them white again. When the song is three misses from stopping, the notes flash red.

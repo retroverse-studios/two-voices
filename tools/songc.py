@@ -36,6 +36,7 @@ DATA_END = 0xFFF4            # $FFF4-$FFFB switch banks in 32K (F4), $FFF6-$FFF9
                              # $FFF8-$FFF9 in 8K; $FFFC-$FFFF the start vectors
 DRY_ADDR = 0xF800            # a dry run's stand-in address for every piece of data
 DRY_SHARED = 0xFC00          # and for the shared data
+DRY_MUSIC = 0xF000           # and for the music, which can fill most of a bank
 LINE_BYTES = 30              # 6 columns x 5 rows
 # Bank-switching schemes, smallest first: the build takes the first that fits.
 SCHEMES = ("F4",)                            # 32K: the pictures need its banks
@@ -54,6 +55,7 @@ DUR = {"w": 16, "h": 8, "q": 4, "e": 2, "s": 1}
 NOTE_PC = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 TOKEN = re.compile(r"^(?:(R)|([A-G])([#b]?)(-?\d))([whqes])(\.?)((?:~[whqes]\.?)*)$")
 TIE = re.compile(r"~([whqes])(\.?)")
+BARTIE = re.compile(r"^~([whqes])(\.?)$")
 CHORD = re.compile(r"^([A-G])([#b]?)[^:]*(?::(\d+))?$")
 
 # --------------------------------------------------------------------- fonts
@@ -103,6 +105,7 @@ NARROW = {
     "?": ["##.", "..#", ".#.", "...", ".#."],
     "-": ["...", "...", "###", "...", "..."],
     "<": ["..#", ".#.", "#..", ".#.", "..#"],
+    "*": [".##", ".#.", ".#.", "##.", "##."],     # a note: tunes without words
     ">": ["#..", ".#.", "..#", ".#.", "#.."],
     " ": ["."] * 5,
 }
@@ -259,6 +262,17 @@ def parse_melody(song):
     for i, bar in enumerate(bars):
         total = 0
         for j, tok in enumerate(bar):
+            # "~q" at the start of a bar ties the note before over the bar
+            # line: it carries on, with no new note and no syllable.
+            m = BARTIE.match(tok)
+            if m and j == 0 and notes:
+                d, dot = m.groups()
+                if dot and DUR[d] == 1:
+                    fail(f"{song['title']}: dotted sixteenth not supported")
+                units = DUR[d] * 3 // 2 if dot else DUR[d]
+                notes[-1]["units"] += units
+                total += units
+                continue
             m = TOKEN.match(tok)
             if not m:
                 fail(f"{song['title']}: bad note '{tok}' in bar {i + 1}")
@@ -530,6 +544,31 @@ def wide_bytes(ch):
 
 # --------------------------------------------------------------------- words
 
+def tune_words(notes, per_line=8):
+    """'words: none' (a piece to play along to, with no words): a note sign
+    for each note of the tune, eight to a line, a new line at a bar line
+    where one falls near the end, so the ball hops from note to note."""
+    bars = {}
+    for n in notes:
+        if n["midi"] is not None:
+            bars[n["bar"]] = bars.get(n["bar"], 0) + 1
+    out, on_line = [], 0
+    for b in range(1, max(n["bar"] for n in notes) + 1):
+        k = bars.get(b, 0)
+        if b > 1:
+            out.append("|")
+        if on_line and on_line + k > per_line:
+            out.append("/")
+            on_line = 0
+        for _ in range(k):
+            if on_line == per_line:
+                out.append("/")
+                on_line = 0
+            out.append("*")
+            on_line += 1
+    return " ".join(out)
+
+
 def parse_words(song, vnum, text, notes, bar_lens):
     """Match syllables to the melody's notes.
 
@@ -739,7 +778,10 @@ def compile_volume(vol, outdir, layout=None, pics=None):
         tune_of = {t["verse"]: t for t in tunes}
         for vi, v in enumerate(s["verses"]):
             t = tune_of.get(vi + 1, base)
-            lines, per_note = parse_words(s, vi + 1, v["text"], t["notes"], t["bar_lens"])
+            text = v["text"]
+            if text.strip().lower() == "none":
+                text = tune_words(t["notes"])
+            lines, per_note = parse_words(s, vi + 1, text, t["notes"], t["bar_lens"])
             res["verses"].append({"lines": lines, "notes": per_note, "tune": t})
         compiled.append(res)
 
@@ -940,7 +982,7 @@ def compile_volume(vol, outdir, layout=None, pics=None):
         where = {blob["name"]: (0, DRY_ADDR) for blob in blobs}
         banks = [{"cursor": 0, "end": 0, "gaps": [], "items": []} for _ in range(nbanks)]
         shared_org = DRY_SHARED
-        music_addr = DRY_ADDR
+        music_addr = DRY_MUSIC
     else:
         shared_org = layout["shared_org"]
         choice = None

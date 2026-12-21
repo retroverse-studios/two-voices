@@ -254,3 +254,42 @@ Michael played the Christmas cartridge in Stella and reported:
 - The tests' timing checks for PLAY picked notes with no other note within 24 frames. Most songs' notes are exactly 24 apart, so in the song tested there were none, and the "much too late misses" checks had been passing with no presses at all. They now use notes with no other within 20 frames, and play the rest on time so HARD does not stop the song.
 
 **Checks.** `make test` ran on all four volumes with no failures: Christmas 250 checks, Sea Shanties 229, Party Songs 238, Nursery 266. Every screen, the options and LISTEN included, and every picture in SING and in LISTEN, with the title and without, kept every frame at 262 lines in the project's emulation and in the studio's checker. The stack's deepest byte was $F3 on every volume.
+
+## 2026-12-21: the next volumes, and the licence for our own words
+
+Michael's decisions for the series:
+
+- **The order.** Marching, then Music Hall, then Around the World, then Campfire and Folk. After those, a separate Hymns and Spirituals cartridge. Religious songs go only on that cartridge, so people choose whether to download them.
+- **Originals.** After Hymns, a cartridge of new songs written for Two Voices. The words and the tune are written straight into the song file. The words then go on to Third Voice as full songs; that way round, because the song tools return audio, not notes.
+- **Pack Up Your Troubles is played with no words.** Its best-known line is "while you've a lucifer to light your fag": a match to light a cigarette. *Fag* is an anti-gay slur in American English today, and there is no other line of the time to use in its place. The tune stays, as a piece to play along with.
+- **Our own words are CC BY 4.0.** Deck the Den's words, and the Originals' when they come, are under the Creative Commons Attribution licence: anyone may use them for anything, with credit. README.md, SOURCES.md, the specification and the Christmas song file said CC BY-NC-SA 4.0 for Deck the Den; they now say CC BY 4.0. The Christmas ROM did not change: the licence is only in a comment and the source line.
+
+## 2026-12-21: Marching built
+
+The fifth volume: When Johnny Comes Marching Home, The Grand Old Duke of York, The British Grenadiers, Yankee Doodle, It's a Long Way to Tipperary and Over There, and three pieces to play along with, with no words: Pack Up Your Troubles, The Stars and Stripes Forever and Colonel Bogey. 32K F4, about 1,950 bytes free.
+
+**Where the tunes came from.** Every tune was read by eye from a scan of an old print on the Internet Archive, not from a modern arrangement: *Heart Songs* (1909) for Johnny and Yankee Doodle, the War Department's *Army Song Book* (1918) for Johnny, the chorus of Over There, the trio of The Stars and Stripes Forever and the refrain of Pack Up Your Troubles, Hollis Dann's *First Year Music* (1914) for the Duke of York's tune ("A-Hunting We Will Go"), Stanford's *National Song Book* (1906) for the Grenadiers, the 1912 Feldman song sheet of Tipperary (its tune printed in tonic sol-fa), the 1917 Feist sheet of Over There for its verse, and the 1916 Hawkes & Son piano solo of Colonel Bogey. SOURCES.md lists them with links. IMSLP and the Library of Congress could not be reached from here, so nothing came from them.
+
+**Choices.**
+
+- **Play-along pieces.** A song file can now say `words: none`. The compiler gives the piece one note sign (`*`, a new character in the font) for each note, eight to a line, and the ball hops along them in SING. PLAY and LISTEN work as for any song. This needed no change to the cartridge's code: the note signs are lines of words like any other. It was the cleanest of the ways looked at; the others (leaving SING out for these pieces, or a SING screen with no words) needed new code in the logic bank, which is the fullest.
+- **Ties over a bar line.** `~q` at the start of a bar now ties the note before over the bar line. Tipperary and Over There hold many notes across a bar, and writing them this way keeps the bars as printed.
+- **Verses.** Johnny has Gilmore's four verses. The Duke of York is the whole rhyme, sung to the tune twice. The Grenadiers have the first verse and the siege verse; the verses about cannon balls, hand grenades and drinking a toast are left out. Yankee Doodle has "Yankee Doodle came to town, riding on a pony" (the words Sonneck in 1909 called the only ones still current) and six verses of the camp ballad as *Heart Songs* prints it, each with the chorus; the verses with oaths, guns, graves and the soldiers firing are left out. Tipperary has all three verses. Over There has its first verse; the second ("show the Hun") is left out. SOURCES.md has each one and why.
+- **Pack Up Your Troubles** is the refrain, twice. **The Stars and Stripes Forever** is the trio, the tune everyone knows. **Colonel Bogey** is the first strain of Alford's 1914 march; the print plays its second half an octave higher, and here it is an octave lower, like the first half, to stay in the chip's range.
+- **Pictures.** Four scenes: a parade (a street under bunting that changes colour with the tune, a drum major leading guardsmen past), a hill (a flag on top, soldiers marching along the bottom; the Grand Old Duke's hill), a bandstand (its roof's stripes change with the tune, a bugler and a drummer inside) and flags (four flags waving, a drum major marking time, a pony trotting past for Yankee Doodle). Ten new sprites in `sprites/marching.txt` (guardsman, drummer, bugler, drum major, the Duke, flag, bugle, pony, kit bag, medal) and four icons. Four parades: a drum major and guardsmen, a bugler and drummers, a flag and guardsmen, the Duke and his men.
+
+**Word fits that are guesses.** The prints set only their first verse under the notes, so the later verses are fitted by ear:
+
+- Johnny, verses 2 to 4: "old church _ bell", "wel-come _ home", "give _ the he-ro", "choic-_-est trea-sures" each hold a syllable over a note to keep the stress on the long note.
+- The Duke of York: the second half splits notes ("they were down, and" on four notes where the print has two; "the top of the hill, and he" on seven).
+- Yankee Doodle: "Rid-ing _ on a", "po-ny, _"; the verses starting on "And" or "But" sing the tune's pickup note, which the first two verses do not have; the last verse splits a note for "to moth-er".
+- Over There and Tipperary follow the prints' own words closely.
+
+**Problems.**
+
+- The first build stopped with "value must be < $100". The compiler's trial run puts every piece of data at one stand-in address, $F800, to measure the program; Marching's music is 3,348 bytes, twice any other volume's, and ran past the end of memory from there. The trial run now puts the music at $F000. The four built ROMs came out byte for byte the same.
+- The first word lines were too wide: many lines over 48 pixels, and quotes, colons and semicolons are not in the font. Commas take their place.
+- The Colonel Bogey print is a piano score with chords in the right hand; the tune is the top note. Bars 26 to 31 were the hardest to read and are the bars most worth checking by ear.
+- The test's file names for LISTEN pictures turned "bandstand" into "listenstand". Fixed.
+
+**Checks.** `make preview` (which runs `make test`) on all five volumes: Christmas 250 checks, Sea Shanties 229, Party Songs 238, Nursery Rhymes 266, Marching 256, and 0 failures. Every Marching screen and picture keeps every frame at 262 lines in the project's emulation and in the studio's checker, and a run of the checker by hand through the title, the menu and SING (Johnny, then the bandstand with a play-along piece's note signs) kept 262 lines for 900 frames. The stack's deepest byte is $F3, as on the other volumes. The four volumes built before Marching came out byte for byte the same.
