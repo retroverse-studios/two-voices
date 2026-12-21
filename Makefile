@@ -7,7 +7,7 @@
 #   make VOLUMES=sea-shanties test     work on one volume
 # Builds with dasm if it is installed, else tools/asm2600.py.
 
-VOLUMES ?= christmas sea-shanties
+VOLUMES ?= christmas sea-shanties birthday-party
 VOL     ?= christmas
 PYTHON  ?= python3
 SOURCES := $(wildcard src/*.asm src/*.inc sprites/*.txt) tools/songc.py tools/build.py \

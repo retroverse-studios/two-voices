@@ -1,0 +1,263 @@
+# Birthday sprites, drawn for Two Voices: the Birthday and Party volume.
+
+sprite: weasel
+name: WEASEL
+tags: birthday
+from: drawn for Two Voices
+colour: tan
+frame:
+  ......X.  brown
+  .....XXX  tan
+  X...XXXX  tan
+  .XXXXXX.  tan
+  ..XXXXX.  white
+  ..X...X.  brown
+  .X...X..  brown
+frame:
+  ......X.
+  .....XXX
+  X...XXXX
+  .XXXXXX.
+  ..XXXXX.
+  ..X...X.
+  ..X...X.
+end
+
+sprite: monkey
+name: MONKEY
+tags: birthday
+from: drawn for Two Voices
+colour: brown
+frame:
+  ....XX..  brown
+  ...XXXX.  brown
+  ..XX.X.X  tan
+  ...XXXX.  tan
+  ....XX..  brown
+  ..XXXXX.  brown
+  .X.XXX.X  brown
+  X..XXX..  brown
+  X..XXX..  tan
+  .X.X.X..  brown
+  .X.X..X.  brown
+  ..XX..XX  brown
+frame:
+  ....XX..
+  ...XXXX.
+  ..XX.X.X
+  ...XXXX.
+  ....XX..
+  ..XXXXX.
+  .XXXXXX.
+  X..XXX.X
+  X..XXX..
+  .X..XX..
+  .X..XX..
+  ...XX.X.
+end
+
+sprite: teddy
+name: TEDDY
+tags: birthday
+from: drawn for Two Voices
+colour: wood
+frame:
+  .XX..XX.  wood
+  XXXXXXXX  wood
+  XX.XX.XX  wood
+  XXXXXXXX  wood
+  ..XXXX..  tan
+  ...XX...  wood
+  .XXXXXX.  wood
+  XXXXXXXX  wood
+  X.XXXX.X  wood
+  ..XXXX..  tan
+  .XX..XX.  wood
+  XXX..XXX  wood
+end
+
+sprite: jack-in-box
+name: JACK IN BOX
+tags: birthday
+from: drawn for Two Voices
+colour: blue
+frame:
+  ..XXXX..  red
+  .XXXXXX.  skin
+  .X.XX.X.  skin
+  ..XXXX..  skin
+  ...XX...  silver
+  ..XX....  silver
+  ....XX..  silver
+  XXXXXXXX  yellow
+  X.XXXX.X  blue
+  XX.XX.XX  blue
+  X.XXXX.X  blue
+  XXXXXXXX  yellow
+frame:
+  ........
+  ........
+  ........
+  ........
+  ........
+  ........
+  XXXXXXXX
+  XXXXXXXX
+  X.XXXX.X
+  XX.XX.XX
+  X.XXXX.X
+  XXXXXXXX
+end
+
+sprite: lollipop
+name: LOLLIPOP
+tags: birthday
+from: drawn for Two Voices
+colour: magenta
+frame:
+  ..XXXX..  magenta
+  .XXXXXX.  white
+  XXXXXXXX  magenta
+  XXXXXXXX  white
+  XXXXXXXX  magenta
+  .XXXXXX.  white
+  ..XXXX..  magenta
+  ...XX...  white
+  ...XX...  white
+  ...XX...  white
+  ...XX...  white
+end
+
+sprite: jelly
+name: JELLY
+tags: birthday
+from: drawn for Two Voices
+colour: lime
+frame:
+  ...XX...  red
+  ..XXXX..  lime
+  .XXXXXX.  lime
+  .XXXXXX.  green
+  XXXXXXXX  lime
+  XXXXXXXX  green
+  XXXXXXXX  lime
+  XXXXXXXX  white
+frame:
+  ....XX..
+  ...XXXX.
+  ..XXXXXX
+  .XXXXXX.
+  XXXXXXX.
+  .XXXXXXX
+  XXXXXXXX
+  XXXXXXXX
+end
+
+sprite: confetti
+name: CONFETTI
+tags: birthday
+from: drawn for Two Voices
+colour: yellow
+frame:
+  X.......  yellow
+  ....X...  magenta
+  .......X  cyan
+  ..X.....  lime
+  .....X..  orange
+  X.......  pink
+  ...X....  yellow
+  ......X.  cyan
+  .X......  magenta
+  ....X...  lime
+  X......X  yellow
+  ..X.....  orange
+  .....X..  cyan
+  .X......  pink
+  ......X.  lime
+  ...X....  magenta
+end
+
+sprite: firework
+name: FIREWORK
+tags: birthday
+from: drawn for Two Voices
+colour: yellow
+frame:
+  ........  yellow
+  ........  orange
+  ...X....  magenta
+  .X.X.X..  yellow
+  ..XXX...  white
+  XXX.XXX.  white
+  ..XXX...  white
+  .X.X.X..  yellow
+  ...X....  magenta
+  ........  orange
+  ........  yellow
+frame:
+  X..X..X.
+  ........
+  ..X.X...
+  .X...X..
+  ........
+  X.....X.
+  ........
+  .X...X..
+  ..X.X...
+  ........
+  X..X..X.
+end
+
+sprite: cup
+name: CUP
+tags: birthday
+from: drawn for Two Voices
+colour: gold
+frame:
+  XXXXXX..  white
+  XXXXXXX.  gold
+  XXXXXX.X  gold
+  XXXXXX.X  gold
+  XXXXXX.X  gold
+  XXXXXXX.  gold
+  XXXXXX..  gold
+  .XXXX...  darkorange
+end
+
+sprite: thistle
+name: THISTLE
+tags: birthday
+from: drawn for Two Voices
+colour: green
+frame:
+  .X.X.X..  violet
+  ..XXX...  violet
+  .XXXXX..  purple
+  .XXXXX..  green
+  ..XXX...  green
+  X..X..X.  green
+  .X.X.X..  green
+  ..XXX...  green
+  ...X....  green
+  .X.X.X..  green
+  ..XXX...  green
+  ...X....  green
+end
+
+sprite: mulberry-bush
+name: MULBERRY
+tags: birthday
+from: drawn for Two Voices
+colour: green
+frame:
+  ..XXXX..  green
+  .XXXXXX.  lightgreen
+  X.X.X.X.  violet
+  XXXXXXXX  green
+  .X.X.X.X  violet
+  XXXXXXXX  green
+  .XXXXXX.  lightgreen
+  ...XX...  brown
+  ...XX...  brown
+  .XXXXXX.  olive
+end

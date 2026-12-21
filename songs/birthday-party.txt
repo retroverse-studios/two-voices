@@ -1,0 +1,271 @@
+# Two Voices: Birthday and Party
+#
+# Every tune and every set of words here is in the public domain. Each
+# song says where it comes from on its source: line, and SOURCES.md has
+# the table. The format is described at the top of songs/christmas.txt.
+#
+# Happy Birthday to You shows <NAME> where the birthday person's name is
+# sung: sing the name there.
+
+volume: PARTY SONGS
+sky: $80
+ball: $1E
+words: $0E
+next: $06
+dim: $86
+
+
+song: Happy Birthday to You
+title: HAPPY / BIRTHDAY
+source: Tune: Mildred J. Hill (died 1916) and Patty Smith Hill (died
+  1946), "Good-Morning to All", Song Stories for the Kindergarten, 1893.
+  Words: first printed in 1901, in Edith Goodyear Alger's "Roy's Birthday"
+  (A Primer of Work and Play); sung to the tune in print by 1911. Public
+  domain: a US court's judgment of 2016, and in the UK and EU since 2017.
+time: 3/4
+tempo: 32
+melody:
+  G3e. G3s |
+  A3q G3q C4q | B3h G3e. G3s | A3q G3q D4q | C4h G3e. G3s |
+  G4q E4q C4q | B3q A3q F4e. F4s | E4q C4q D4q | C4h.
+chords:
+  - |
+  C | G | G | C |
+  C | F | C:2 G:1 | C
+words:
+  Hap-py | birth- / day to | you, / Hap-py | birth- / day to | you, /
+  Hap-py / | birth-day dear / | <NAME> _ / Hap-py | birth- / day to | you!
+end
+
+song: For He's a Jolly Good Fellow
+title: FOR HE'S A / JOLLY GOOD / FELLOW
+source: Tune: "Malbrough s'en va-t-en guerre", an anonymous French air of
+  the 18th century, known in London as "Malbrook" by 1826. Words:
+  anonymous, sung by 1846; "which nobody can deny" in Dickens's Household
+  Words, 1857. Verse 1 is the British form, verse 2 the American, each with
+  its middle part, whose tune is Malbrough's "ne sait quand reviendra".
+time: 6/8
+tempo: 24
+melody:
+  F4e |
+  A4q A4e A4e G4e A4e | Bb4q. A4q A4e | G4q G4e G4e F4e G4e | A4q. F4q F4e |
+  A4q A4e A4e G4e A4e | Bb4q. D5q D5e | C5q C5e Bb4q G4e | F4q.~q C5e |
+  C5q A4e D5q D5e | C5q. C5q. | C5q A4e D5q D5e | C5q.~q F4e |
+  A4q A4e A4e G4e A4e | Bb4q. A4q A4e | G4q G4e G4e F4e G4e | A4q. F4q F4e |
+  A4q A4e A4e G4e A4e | Bb4q. D5q D5e | C5q C5e Bb4q G4e | F4h.
+chords:
+  - |
+  F | F | C | F |
+  F | Bb | C | F |
+  F:3 Bb:3 | F | F:3 Bb:3 | C |
+  F | F | C | F |
+  F | Bb | C | F
+words:
+  For | he's a / jol-ly good / | fel-low, / for | he's a / jol-ly good / | fel-low, /
+  for | he's a / jol-ly good / | fel-low, / and | so say / all of | us! /
+  And | so say / all of | us, / and | so say / all of | us! /
+  For | he's a / jol-ly good / | fel-low, / for | he's a / jol-ly good / | fel-low, /
+  for | he's a / jol-ly good / | fel-low, / and | so say / all of | us!
+verse:
+  For | she's a / jol-ly good / | fel-low, / for | she's a / jol-ly good / | fel-low, /
+  for | she's a / jol-ly good / | fel-low, / which | no-bo-dy / can de-|ny! /
+  Which | no-bo-dy / can de-|ny, / which | no-bo-dy / can de-|ny! /
+  For | she's a / jol-ly good / | fel-low, / for | she's a / jol-ly good / | fel-low, /
+  for | she's a / jol-ly good / | fel-low, / which | no-bo-dy / can de-|ny!
+melody:
+  F4e |
+  A4q A4e A4e G4e A4e | Bb4q. A4q A4e | G4q G4e G4e F4e G4e | A4q. F4q F4e |
+  A4q A4e A4e G4e A4e | Bb4q. D5q D5e | C5e C5e C5e Bb4q G4e | F4q.~q C5e |
+  C5e C5e A4e D5q D5e | C5q. C5q. | C5e C5e A4e D5q D5e | C5q.~q F4e |
+  A4q A4e A4e G4e A4e | Bb4q. A4q A4e | G4q G4e G4e F4e G4e | A4q. F4q F4e |
+  A4q A4e A4e G4e A4e | Bb4q. D5q D5e | C5e C5e C5e Bb4q G4e | F4h.
+end
+
+song: Auld Lang Syne
+title: AULD LANG / SYNE
+source: Words: Robert Burns (died 1796), The Scots Musical Museum, vol. 5,
+  1796: all five verses in his Scots and in its order, each followed by the
+  chorus. Tune: as first printed in George Thomson's Select Scottish Airs,
+  vol. 2, 1799. Verses 2, 3 and 5 split a note or two to fit their words.
+time: 4/4
+tempo: 36
+melody:
+  C4q |
+  F4q. F4e F4q A4q | G4q. F4e G4q A4q | F4q. F4e A4q C5q | D5h. D5q |
+  C5q. A4e A4q F4q | G4q. F4e G4q A4q | F4q. D4e D4q C4q | F4h. D5q |
+  C5q. A4e A4q F4q | G4q. F4e G4q D5q | C5q. A4e A4q C5q | D5h. D5q |
+  C5q. A4e A4q F4q | G4q. F4e G4q A4q | F4q. D4e D4q C4q | F4h.
+chords:
+  - |
+  F | C | F | Bb |
+  F | C | Bb:2 C:2 | F |
+  F | C | F | Bb |
+  F | C | Bb:2 C:2 | F
+words:
+  Should | auld / ac-quain-tance / | be for-got, / and | nev-er / brought to / | mind? /
+  Should | auld / ac-quain-tance / | be for-got, / and | auld _ / lang _ | syne? /
+  For | auld _ lang _ / | syne, my jo, / for | auld _ lang _ / | syne, we'll / |
+  tak' a cup o' / | kind-ness yet, / for | auld _ lang _ / | syne.
+verse:
+  And | sure-ly / ye'll be / | your / pint-stoup! / and | sure-ly / I'll be / | mine! /
+  And we'll / | tak' a cup o' / | kind-ness yet, / for | auld _ lang _ / | syne. /
+  For | auld _ lang _ / | syne, my jo, / for | auld _ lang _ / | syne, we'll / |
+  tak' a cup o' / | kind-ness yet, / for | auld _ lang _ / | syne.
+melody:
+  C4q |
+  F4q. F4e F4q A4q | G4q. F4e G4q A4q | F4q. F4e A4q C5q | D5h. D5e D5e |
+  C5q. A4e A4q F4q | G4q. F4e G4q A4q | F4q. D4e D4q C4q | F4h. D5q |
+  C5q. A4e A4q F4q | G4q. F4e G4q D5q | C5q. A4e A4q C5q | D5h. D5q |
+  C5q. A4e A4q F4q | G4q. F4e G4q A4q | F4q. D4e D4q C4q | F4h.
+verse:
+  We | twa hae / run a-|bout / the braes, / and | pou'd the / gow-ans | fine, /
+  But we've / | wan-der'd / mo-ny a / | wea-ry fit, / sin' | auld _ / lang _ | syne. /
+  For | auld _ lang _ / | syne, my jo, / for | auld _ lang _ / | syne, we'll / |
+  tak' a cup o' / | kind-ness yet, / for | auld _ lang _ / | syne.
+melody:
+  C4q |
+  F4q. F4e F4q A4q | G4q. F4e G4q A4q | F4q. F4e A4q C5q | D5h. D5e D5e |
+  C5q. A4e A4q F4e F4e | G4q. F4e G4q A4q | F4q. D4e D4q C4q | F4h. D5q |
+  C5q. A4e A4q F4q | G4q. F4e G4q D5q | C5q. A4e A4q C5q | D5h. D5q |
+  C5q. A4e A4q F4q | G4q. F4e G4q A4q | F4q. D4e D4q C4q | F4h.
+verse:
+  We | twa hae / paid-l'd | in / the burn, / frae | morn-ing / sun till | dine, /
+  But | seas / be-tween us / | braid hae / roar'd / sin' | auld _ / lang _ | syne. /
+  For | auld _ lang _ / | syne, my jo, / for | auld _ lang _ / | syne, we'll / |
+  tak' a cup o' / | kind-ness yet, / for | auld _ lang _ / | syne.
+verse:
+  And | there's a / hand, my / | trust-y / fiere! / and | gie's a / hand o' | thine! /
+  And we'll / | tak' a right / gude-|wil-lie / waught, / for | auld _ lang _ / | syne. /
+  For | auld _ lang _ / | syne, my jo, / for | auld _ lang _ / | syne, we'll / |
+  tak' a cup o' / | kind-ness yet, / for | auld _ lang _ / | syne.
+melody:
+  C4q |
+  F4q. F4e F4q A4q | G4q. F4e G4q A4q | F4q. F4e A4q C5q | D5h. D5e D5e |
+  C5q. A4e A4q F4q | G4q. F4e G4q A4q | F4q. D4e D4q C4q | F4h. D5q |
+  C5q. A4e A4q F4q | G4q. F4e G4q D5q | C5q. A4e A4q C5q | D5h. D5q |
+  C5q. A4e A4q F4q | G4q. F4e G4q A4q | F4q. D4e D4q C4q | F4h.
+end
+
+song: Pop Goes the Weasel
+title: POP GOES / THE WEASEL
+source: Tune: the dance published in London by Jullien & Co., 1852, and in
+  Philadelphia, 1853. Words: anonymous street verses of the 1850s: the
+  three London verses (tuppenny rice, City Road, every night), a penny for
+  a spool of thread (Boston, 1858) and all around the cobbler's bench (the
+  Boston 1858 verse as sung by 1873). Verses 3 to 5 split a note to fit.
+time: 6/8
+tempo: 24
+melody:
+  C4q C4e D4q D4e | E4e G4e E4e C4q. | C4q C4e D4q D4e | E4q. C4e Re Re |
+  C4q C4e D4q D4e | E4e G4e E4e C4q. | A4e Re Re D4q F4e | E4q. C4e Re Re
+chords:
+  C | C | C:3 G:3 | C |
+  C:3 G:3 | C | F:3 G:3 | C
+words:
+  Half a / pound of / | tup-pen-ny / rice, | half a / pound of / | trea-cle. / |
+  That's the / way the / | mo-_-ney goes, / | Pop! goes the / | wea-sel.
+verse:
+  Up and / down the / | Ci-_-ty Road, / | in and / out the / | Ea-gle. / |
+  That's the / way the / | mo-_-ney goes, / | Pop! goes the / | wea-sel.
+verse:
+  Ev-'ry / night when / | I go _ out, / the | mon-key's / on the / | ta-ble. / |
+  Take a / stick and / | knock it off, _ / | Pop! goes the / | wea-sel.
+melody:
+  C4q C4e D4q D4e | E4e G4e E4e C4q C4e | C4q C4e D4q D4e | E4q. C4e Re Re |
+  C4q C4e D4q D4e | E4e G4e E4e C4q. | A4e Re Re D4q F4e | E4q. C4e Re Re
+verse:
+  A pen-ny / for a / | spool of / thread, _ / a | pen-ny / for a / | nee-dle. / |
+  That's the / way the / | mo-_-ney goes, / | Pop! goes the / | wea-sel.
+melody:
+  C4e C4e C4e D4q D4e | E4e G4e E4e C4q C4e | C4q C4e D4q D4e | E4q. C4e Re Re |
+  C4q C4e D4q D4e | E4e G4e E4e C4q. | A4e Re Re D4q F4e | E4q. C4e Re Re
+verse:
+  All a-round / the | cob-_-bler's / bench, / the | mon-key / chased the / | wea-sel. / The |
+  mon-key / thought / 'twas | all in / fun, _ / | Pop! goes the / | wea-sel.
+melody:
+  C4q C4e D4q D4e | E4e G4e E4e C4q C4e | C4q C4e D4q D4e | E4q. C4e Re C4e |
+  C4q C4e D4q D4e | E4e G4e E4e C4q. | A4e Re Re D4q F4e | E4q. C4e Re Re
+end
+
+song: Here We Go Round the Mulberry Bush
+title: THE / MULBERRY / BUSH
+source: Words: J. O. Halliwell, Popular Rhymes and Nursery Tales, 1849,
+  with his verses (wash our clothes, dry our clothes, mend our shoes, the
+  gentlemen, the ladies); "on a cold and frosty morning" as in Alice B.
+  Gomme, The Traditional Games of England, Scotland and Ireland, 1894. Tune:
+  the 18th-century "Nancy Dawson" air, printed with the rhyme in Walter
+  Crane's The Baby's Opera, 1877. The gentlemen verse splits notes to fit.
+time: 6/8
+tempo: 24
+melody:
+  G4e G4e G4e G4q B4e | D5q B4e G4q G4e | A4q A4e A4q G4e | F#4q E4e D4q. |
+  G4e G4e G4e G4q B4e | D5q B4e G4q G4s G4s | A4q A4e D4q D4e | G4q. G4q.
+chords:
+  G | G | D | D |
+  G | G | D | G
+words:
+  Here we go / round the / | mul-b'ry bush, / the | mul-b'ry / bush, the / | mul-b'ry bush. / |
+  Here we go / round the / | mul-b'ry bush / on a | cold and / frost-y / | mor-ning.
+verse:
+  This is the / way we / | wash our / clothes, _ / | wash our / clothes, _ / | wash our / clothes. / |
+  This is the / way we / | wash our / clothes / on a | cold and / frost-y / | mor-ning.
+verse:
+  This is the / way we / | dry our / clothes, _ / | dry our / clothes, _ / | dry our / clothes. / |
+  This is the / way we / | dry our / clothes / on a | cold and / frost-y / | mor-ning.
+verse:
+  This is the / way we / | mend our / shoes, _ / | mend our / shoes, _ / | mend our / shoes. / |
+  This is the / way we / | mend our / shoes / on a | cold and / frost-y / | mor-ning.
+verse:
+  This is the / way the / | gen-tle-men / walk, the / | gen-tle-men / walk, the / | gen-tle-men / walk. / |
+  This is the / way the / | gen-tle-men / walk / on a | cold and / frost-y / | mor-ning.
+melody:
+  G4e G4e G4e G4q B4e | D5e D5e B4e G4q G4e | A4e A4e A4e A4q G4e | F#4e F#4e E4e D4q. |
+  G4e G4e G4e G4q B4e | D5e D5e B4e G4q G4s G4s | A4q A4e D4q D4e | G4q. G4q.
+verse:
+  This is the / way the / | la-dies / walk, the / | la-dies / walk, the / | la-dies / walk. / |
+  This is the / way the / | la-dies / walk / on a | cold and / frost-y / | mor-ning.
+end
+
+song: When the Saints Go Marching In
+title: WHEN THE / SAINTS GO / MARCHING IN
+source: Traditional African-American spiritual. Tune and refrain as on its
+  first recording, by the Paramount Jubilee Singers, 1923. The four verses
+  from R. E. Winsett, Soul Inspiring Songs, 1929 (Winsett died 1952). The
+  sun verse splits two notes to fit its words. Left out: "when the moon
+  turns into blood" (see JOURNAL.md) and later verses still in copyright.
+time: 2/4
+tempo: 28
+melody:
+  Re C4e E4e F4e | G4h | Re C4e E4e F4e | G4h |
+  Re C4e E4e F4e | G4q E4q | C4q E4q | D4h |
+  E4e E4e E4e D4e | C4h | E4q G4q | G4e F4q. |
+  Rq E4e F4e | G4q E4q | C4q D4q | C4h
+chords:
+  C | C | C | C |
+  C | C | C | G |
+  C | C | F | F |
+  C | C | G | C
+words:
+  Oh when the / | saints | go / march-ing | in, / | oh when the / | saints go / | march-ing | in, / |
+  Lord, I / want to / | be | in that / | num-ber, / | when the / | saints go / | march-ing | in.
+verse:
+  Oh when the / | sun | re-fus-es / to | shine, / | oh when the / | sun re- / | fus-es to / | shine, / |
+  Lord, I / want to / | be | in that / | num-ber, / | when the / | sun re- / | fus-es to / | shine.
+melody:
+  Re C4e E4e F4e | G4h | C4e C4e E4e F4e | G4h |
+  Re C4e E4e F4e | G4q E4q | C4q E4e E4e | D4h |
+  E4e E4e E4e D4e | C4h | E4q G4q | G4e F4q. |
+  Rq E4e F4e | G4q E4q | C4q D4e D4e | C4h
+verse:
+  Oh when we / | crown | Him / King of | kings, / | oh when we / | crown Him / | King of | kings, / |
+  Lord, I / want to / | be | in that / | num-ber, / | when we / | crown Him / | King of | kings.
+verse:
+  Oh when they / | gath-|er 'round / the | throne, / | oh when they / | gath-er / | 'round the / | throne, / |
+  Lord, I / want to / | be | in that / | num-ber, / | when they / | gath-er / | 'round the / | throne.
+verse:
+  Oh while the / | hap-|py / a-ges / | roll, / | oh while the / | hap-py / | a-ges / | roll, / |
+  Lord, I / want to / | be | in that / | num-ber, / | while the / | hap-py / | a-ges / | roll.
+verse:
+  Oh when the / | saints | go / march-ing | in, / | oh when the / | saints go / | march-ing | in, / |
+  Lord, I / want to / | be | in that / | num-ber, / | when the / | saints go / | march-ing | in.
+end

@@ -8,9 +8,9 @@ Status: **Built** is on a cartridge, **Next** is being made, **Planned** is chos
 
 | Volume | Status | Songs | Modes | Picture |
 | --- | --- | --- | --- | --- |
-| Christmas | Built | Jingle Bells, We Wish You a Merry Christmas, Deck the Halls, Good King Wenceslas, Silent Night, Hark! The Herald Angels Sing, Deck the Den | Sing, Play | A Christmas tree whose lights follow the tune |
-| Sea Shanties | Built | Drunken Sailor, Spanish Ladies, Blow the Man Down, Leave Her Johnny, Shenandoah | Sing, Play | A ship on the waves |
-| Birthday and Party | Next | Happy Birthday to You, For He's a Jolly Good Fellow, Auld Lang Syne, Pop Goes the Weasel; more to choose | Sing, Play | A cake whose candles flicker with the tune |
+| Christmas | Built (32K, about 1,700 bytes free) | Jingle Bells, We Wish You a Merry Christmas, Deck the Halls, Good King Wenceslas, Silent Night, Hark! The Herald Angels Sing, Deck the Den | Sing, Play | A Christmas tree whose lights follow the tune |
+| Sea Shanties | Built (32K, about 5,600 bytes free) | Drunken Sailor, Spanish Ladies, Blow the Man Down, Leave Her Johnny, Shenandoah | Sing, Play | A ship on the waves |
+| Birthday and Party | Built (Party Songs, 32K, about 9,700 bytes free) | Happy Birthday to You, For He's a Jolly Good Fellow, Auld Lang Syne, Pop Goes the Weasel, Here We Go Round the Mulberry Bush, When the Saints Go Marching In | Sing, Play | A birthday cake whose candles flicker with the tune, under balloons and falling confetti; a party table under bunting; fireworks over a town |
 | Nursery Rhymes | Planned | Twinkle Twinkle Little Star, Mary Had a Little Lamb, Baa Baa Black Sheep, Old MacDonald Had a Farm, Row Row Row Your Boat, London Bridge Is Falling Down, Humpty Dumpty, Hickory Dickory Dock, Itsy Bitsy Spider, Frère Jacques | Sing, Play | To choose. Rounds (Frère Jacques, Row Row Row Your Boat) could be sung by the two voices as a round |
 | Lullabies | Planned | Brahms' Lullaby, Rock-a-bye Baby, Hush Little Baby, All Through the Night, Golden Slumbers (the traditional song) | Sing | A night sky and a moon, dim and slow. Could share a cartridge with Nursery Rhymes, as its night side |
 | Popular Classics | Planned | Ode to Joy, Für Elise, In the Hall of the Mountain King, William Tell Overture (finale), the Can-can, Eine kleine Nachtmusik, The Entertainer, The Blue Danube, Morning Mood | Play only (no words) | To choose |

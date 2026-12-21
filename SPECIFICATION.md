@@ -1,6 +1,6 @@
 # Two Voices, specification
 
-Two Voices is a series of singalong cartridges for the Atari 2600: songs everyone knows, played on the console's two sound channels, with the words on screen and a bouncing ball to follow. Each cartridge is a volume, built from one engine and its own song file. There are two volumes: *Two Voices: Christmas* and *Two Voices: Sea Shanties*.
+Two Voices is a series of singalong cartridges for the Atari 2600: songs everyone knows, played on the console's two sound channels, with the words on screen and a bouncing ball to follow. Each cartridge is a volume, built from one engine and its own song file. There are three volumes: *Two Voices: Christmas*, *Two Voices: Sea Shanties* and *Two Voices: Party Songs* (the Birthday and Party volume, added 21 December 2026).
 
 This document describes version 2 as built, 20 December 2026, with the full songs added the same day (every traditional verse, 32K cartridges), and the pictures added on 21 December 2026 (scenes, patterns, a sprite library, the chooser and the title's parade; section 18). It is the reference for changing or extending the project. `README.md` covers playing and building it. Version 1 was a 4K cartridge that played six carols with a Christmas tree on screen; its music engine, song format and tuning search carried over into version 2 and are described here as they now stand.
 
@@ -11,7 +11,7 @@ This document describes version 2 as built, 20 December 2026, with the full song
 | Decision | Choice |
 | --- | --- |
 | Series | One engine, one song file per volume (`songs/<volume>.txt`), one ROM per volume (`build/two-voices-<volume>.bin`) |
-| Volumes | Christmas (seven songs) and Sea Shanties (five songs), both 32K |
+| Volumes | Christmas (seven songs), Sea Shanties (five songs) and Birthday and Party (six songs), all 32K |
 | Cartridge | 32K (F4), eight banks of 4K. No ARM chip, no extra RAM. (Before the pictures a volume took the smallest of 8K, 16K and 32K that held it; the pictures need three banks of their own) |
 | Verses | Every traditional verse of every song. A verse whose words do not fit the tune can have a tune of its own: the same notes, split or joined |
 | TV | NTSC, exactly 262 lines a frame, checked in two emulators |
@@ -425,9 +425,10 @@ It writes the screenshots to `build/<volume>/screens/`, one WAV a song to `build
 
 | Volume | Songs | Scenes | Cartridge |
 | --- | --- | --- | --- |
-| Christmas | Jingle Bells, We Wish You a Merry Christmas, Deck the Halls, Good King Wenceslas, Silent Night, Hark! The Herald Angels Sing, Deck the Den | Tree, log fire, snowman, house, Santa | 32K F4, see the build report |
-| Sea Shanties | Drunken Sailor, Spanish Ladies, Blow the Man Down, Leave Her Johnny, Shenandoah | Ship, lighthouse | 32K F4, see the build report |
-| Later | Western and campfire (Home on the Range, Red River Valley, Clementine, Streets of Laredo); party (Auld Lang Syne, For He's a Jolly Good Fellow, When the Saints Go Marching In); classics with words (Ode to Joy); instrumental classics and ragtime | | |
+| Christmas | Jingle Bells, We Wish You a Merry Christmas, Deck the Halls, Good King Wenceslas, Silent Night, Hark! The Herald Angels Sing, Deck the Den | Tree, log fire, snowman, house, Santa | 32K F4, about 1,700 bytes free (see the build report) |
+| Sea Shanties | Drunken Sailor, Spanish Ladies, Blow the Man Down, Leave Her Johnny, Shenandoah | Ship, lighthouse | 32K F4, about 5,600 bytes free (see the build report) |
+| Birthday and Party (Party Songs) | Happy Birthday to You, For He's a Jolly Good Fellow, Auld Lang Syne, Pop Goes the Weasel, Here We Go Round the Mulberry Bush, When the Saints Go Marching In | Cake, party, fireworks | 32K F4, about 9,700 bytes free (see the build report) |
+| Later | Western and campfire (Home on the Range, Red River Valley, Clementine, Streets of Laredo); nursery rhymes; classics with words (Ode to Joy); instrumental classics and ragtime | | |
 
 A song goes in only when both its tune and its words are in the public domain, with the source noted in the song file. Every traditional verse goes in.
 
@@ -447,6 +448,12 @@ Verses on the cartridges:
 | Blow the Man Down | 8 couplets, with the chorus after the first and the last (10 in SING) | Couplets 2 and 5 share a tune of their own |
 | Leave Her Johnny | 4 | The four given with the *Singing Together* tune |
 | Shenandoah | 4 | Verse 4 from Whall, 1910 |
+| Happy Birthday to You | 1 | The name is shown as <NAME>, held over two notes |
+| For He's a Jolly Good Fellow | 2 | The British form ("and so say all of us"), then the American ("which nobody can deny", a tune of its own) |
+| Auld Lang Syne | 5, each with the chorus | Burns's five verses; verses 2 and 5 share a tune of their own, verse 3 has another |
+| Pop Goes the Weasel | 5 | Tuppenny rice, City Road, every night, spool of thread, cobbler's bench; verses 3 to 5 each have a tune of their own |
+| Here We Go Round the Mulberry Bush | 6 | The bush, then Halliwell's five (wash, dry, mend, the gentlemen, the ladies); the gentlemen have a tune of their own |
+| When the Saints Go Marching In | 6 | The refrain, four Winsett verses (the sun verse has a tune of its own), the refrain again |
 
 
 Each song's MP3, rendered from the cartridge's own sound, is kept here with its cartridge: the cartridge is the music, so this repository holds the masters. Third Voice publishes copies in a Two Voices album, one section per volume, so Switchbox Radio can play them between songs: the Christmas ones only in season, the rest all year.
@@ -455,9 +462,9 @@ Each song's MP3, rendered from the cartridge's own sound, is kept here with its 
 
 ## 17. Known limits
 
-- **Space.** Both volumes are 32K F4. The pictures took most of Christmas's spare room; the build report gives what is left. The music engine reads tunes from another bank through `FetchMusic`, which costs about 20 cycles a byte; the checks show every frame still 262 lines. A volume larger than 32K would need a larger plain scheme, and a line list can only name 16 banks.
+- **Space.** All three volumes are 32K F4. The pictures took most of Christmas's spare room; the build report gives what is left. The music engine reads tunes from another bank through `FetchMusic`, which costs about 20 cycles a byte; the checks show every frame still 262 lines. A volume larger than 32K would need a larger plain scheme, and a line list can only name 16 banks.
 - **We Wish You a Merry Christmas.** The cartridge has the first verse and "Oh, bring us some figgy pudding". The other verses usually sung ("We won't go until we get some", "We all like our figgy pudding") were left out: the earliest known printing of the figgy-pudding verses is Arthur Warrell's arrangement of 1935, so their public-domain status is not certain everywhere. The second verse already on the cartridge has the same question.
-- **Fitting new verses.** Verses 2 to 4 of Jingle Bells, the scuppers verse of Drunken Sailor, verse 4 of Spanish Ladies and two couplets of Blow the Man Down split or join notes of the tune to fit their words. Holds (`_`) are used where a verse has fewer syllables. Other singers may fit them differently.
+- **Fitting new verses.** Verses 2 to 4 of Jingle Bells, the scuppers verse of Drunken Sailor, verse 4 of Spanish Ladies, two couplets of Blow the Man Down, and the verses with tunes of their own on Party Songs (section 16) split or join notes of the tune to fit their words. Holds (`_`) are used where a verse has fewer syllables. Other singers may fit them differently.
 - **Tuning.** A few notes sit 25 to 50 cents off, and some bass notes more than 50. That is the TIA's divider table.
 - **Transcription.** Tunes and the fitting of words to notes were done from published versions and may not match the way a listener learned a song. Holds (`_`) choose which syllable is stretched over a run of notes; another singer might stretch a different one.
 - **Readability.** The 12-letter lines were judged from emulator pictures. A real TV is blurrier.
@@ -473,12 +480,12 @@ Added 21 December 2026. The band at the top of the title, the menu and SING show
 
 ### 18.1 The sprite library (`sprites/*.txt`)
 
-The library holds 168 sprites in 16 files; `make sheet` draws them all in `preview/sprites.png`. A volume's cartridge holds the ones its scene file names (section 18.2): Christmas 53, Sea Shanties 70. The whole library does not fit in one bank.
+The library holds 182 sprites in 17 files; `make sheet` draws them all in `preview/sprites.png`. A volume's cartridge holds the ones its scene file names (section 18.2): Christmas 53, Sea Shanties 70, Party Songs 62. The whole library does not fit in one bank.
 
 ```
 sprite: reindeer      an id, unique in the library
 name: REINDEER        its name on the chooser: A to Z, 0 to 9, space and ' . ! ? - &; 48 pixels at most
-tags: christmas       one or more of christmas halloween sea party general arcade games icon scene
+tags: christmas       one or more of christmas halloween sea party birthday nursery general arcade games icon scene
 from: drawn for Two Voices      or the game it came from (SOURCES.md, Pictures)
 colour: brown         a colour name or $xx, for rows that name none
 frame:                up to 16 rows of 8 characters, X or ., each with a colour if it differs
@@ -492,12 +499,13 @@ On the cartridge a frame is a 16-byte slot (bottom row first, padded with zeros,
 
 ### 18.2 A volume's pictures (`scenes/<volume>.txt`)
 
-The comments at the top of `scenes/christmas.txt` give the format. It names the sprites (by tag or id), the title's parades and the scenes. A scene is 20 rows of 20 playfield cells (mirrored), drawn two lines a row in the big band and one in the menu's, with up to four frames, up to four colour lists, a background colour and up to two sprites over it ("props"). Frames and colour lists take turns by a rule: still, with the melody's note, every 8, 16 or 32 frames, or flicker (both note and time). A prop can drift right, fall and repeat (snow) and swap its two frames.
+The comments at the top of `scenes/christmas.txt` give the format. It names the sprites (by tag or id), the title's parades and the scenes. A scene is 20 rows of 20 playfield cells (mirrored), drawn two lines a row in the big band and one in the menu's, with up to eight frames, up to four colour lists, a background colour and up to two sprites over it ("props"). Frames and colour lists take turns by a rule: still, with the melody's note, every 8, 16 or 32 frames, or flicker (both note and time). A prop can drift right, fall and repeat (snow) and swap its two frames.
 
 | Volume | Scenes |
 | --- | --- |
 | Christmas | Tree (lights follow the melody, snow), log fire (flames and colours flicker with the music, a stocking), snowman in falling snow, house in snow (lit window, chimney smoke), Santa (snow) |
 | Sea Shanties | Ship (rocks on the waves, gulls fly past), lighthouse (waves roll, the lamp follows the melody, a ship sails past) |
+| Party Songs | Cake (the candle flames flicker with the music, balloons drift, confetti falls), party (a table with presents under swaying bunting, party hats, balloons), fireworks (bursts over a town at night, their colours follow the melody) |
 
 ### 18.3 Picture modes
 
@@ -518,7 +526,7 @@ Patterns are drawn in the playfield, mirrored, from tables: 17 disc profiles (on
 
 ### 18.4 The chooser
 
-Fire on PICTURE opens it. Each page has a heading, up to 18 pictures in three rows of six, a cursor under the one chosen, its name, and for a sprite TILE or BIG. Page 1 is PICTURES: AUTO, the scenes and the patterns, each with an icon sprite. The next pages are the volume's sprites, by tag (CHRISTMAS, PARTY, ARCADE; AT SEA, OUR GAMES, ARCADE), numbered when a tag needs two pages. Christmas has 65 items on 5 pages, Sea Shanties 79 on 6.
+Fire on PICTURE opens it. Each page has a heading, up to 18 pictures in three rows of six, a cursor under the one chosen, its name, and for a sprite TILE or BIG. Page 1 is PICTURES: AUTO, the scenes and the patterns, each with an icon sprite. The next pages are the volume's sprites, by tag (CHRISTMAS, PARTY, ARCADE; AT SEA, OUR GAMES, ARCADE; PARTY, BIRTHDAY, EVERYDAY, ARCADE), numbered when a tag needs two pages. Christmas has 65 items on 5 pages, Sea Shanties 79 on 6, Party Songs 72 on 6.
 
 - The grid is the six-sprite display: both players at three copies 16 pixels apart, rewritten in a 76-cycle loop, so each row is six different sprites. Each row is 16 sprite rows of two lines plus the cursor: 39 lines.
 - The name is drawn into 30 bytes of RAM, two letters a frame in overscan, from a copy of the words' font with `&` added. It is the same picture the compiler would store: the tests compare them.
@@ -532,6 +540,7 @@ Two sprites (one to three copies each, either turned round) walk right across th
 | --- | --- |
 | Christmas | three reindeer pulling a sleigh; three penguins and a snowman; the dog in a Santa cap and Santa; gingerbread men and presents |
 | Sea Shanties | a ship and a gull; fish and a whale; crabs and an octopus; a diver and a jellyfish |
+| Party Songs | a monkey chasing a weasel; a teddy and three balloons; cupcakes and ice creams; a jack-in-the-box and presents |
 
 ### 18.6 Code and RAM
 

@@ -222,3 +222,59 @@ frame:
   .XXXXXX.  white
   ..XXXX..  white
 end
+
+sprite: icon-cake-scene
+name: CAKE
+tags: icon
+from: drawn for Two Voices
+colour: pink
+frame:
+  ..X..X..  yellow
+  ..X..X..  orange
+  ..X..X..  cyan
+  .XXXXXX.  white
+  .XXXXXX.  pink
+  XXXXXXXX  white
+  XXXXXXXX  magenta
+  XXXXXXXX  pink
+  XXXXXXXX  silver
+end
+
+sprite: icon-party-scene
+name: PARTY
+tags: icon
+from: drawn for Two Voices
+colour: red
+frame:
+  XXXXXXXX  white
+  XXX.XXX.  red
+  .X...X..  yellow
+  ........  black
+  ..XX....  magenta
+  .XXXX...  magenta
+  ..XX..X.  magenta
+  ...X.XXX  cyan
+  ...X..X.  cyan
+  XXXXXXXX  wood
+  .X....X.  wood
+  .X....X.  wood
+end
+
+sprite: icon-fireworks-scene
+name: FIREWORKS
+tags: icon
+from: drawn for Two Voices
+colour: yellow
+frame:
+  X..X..X.  yellow
+  .X.X.X..  orange
+  ..XXX...  white
+  XXX.XXX.  magenta
+  ..XXX...  white
+  .X.X.X..  cyan
+  X..X..X.  yellow
+  ........  black
+  X.X..X.X  darkgrey
+  XXX.XXXX  darkgrey
+  XXXXXXXX  darkgrey
+end

@@ -8,6 +8,7 @@ Each cartridge is a volume, built from the same engine and its own song file.
 | --- | --- | --- |
 | **Christmas** | Jingle Bells, We Wish You a Merry Christmas, Deck the Halls, Good King Wenceslas, Silent Night, Hark! The Herald Angels Sing, Deck the Den | 32K |
 | **Sea Shanties** | Drunken Sailor, Spanish Ladies, Blow the Man Down, Leave Her Johnny, Shenandoah | 32K |
+| **Party Songs** (Birthday and Party) | Happy Birthday to You, For He's a Jolly Good Fellow, Auld Lang Syne, Pop Goes the Weasel, Here We Go Round the Mulberry Bush, When the Saints Go Marching In | 32K |
 
 The songs are whole: every traditional verse is on the cartridge, apart from two verses of We Wish You a Merry Christmas whose source is being checked ([SPECIFICATION.md](SPECIFICATION.md), section 17).
 
@@ -15,9 +16,11 @@ The songs are whole: every traditional verse is on the cartridge, apart from two
 
 ![The Sea Shanties title screen](preview/sea-shanties/title.png) ![The Sea Shanties menu](preview/sea-shanties/menu.png)
 
+![The Party Songs title screen, with the birthday cake](preview/birthday-party/title.png) ![SING: Happy Birthday to You](preview/birthday-party/sing.png)
+
 Every tune and every word is in the public domain, except *Deck the Den*: new words to Deck the Halls, written for the studio's Third Voice albums and shared under CC BY-NC-SA 4.0. Each song file says where its tunes and words come from.
 
-The ROMs are `build/two-voices-christmas.bin` and `build/two-voices-sea-shanties.bin`. They run in [Stella](https://stella-emu.github.io/) or on a 2600 from a flash cartridge. They are NTSC.
+The ROMs are `build/two-voices-christmas.bin`, `build/two-voices-sea-shanties.bin` and `build/two-voices-birthday-party.bin`. They run in [Stella](https://stella-emu.github.io/) or on a 2600 from a flash cartridge. They are NTSC.
 
 ## Controls
 
@@ -36,7 +39,7 @@ In Stella the keys are: arrow keys for the joystick, space for fire, F1 for Game
 
 - **Title.** The picture, the names, a parade of sprites walking across (a few parades take turns), and the start of the first song.
 - **Menu.** The picture, smaller, the song's number and title and the mode, SING, PLAY or PICTURE. The first two bars of the chosen song play quietly.
-- **Picture chooser.** Pages of pictures, six to a row, with a cursor and the name of the one under it. The first page has AUTO, the volume's scenes (Christmas: tree, log fire, snowman, house in snow, Santa; Sea Shanties: ship, lighthouse) and six patterns (rainbow, circle out, circle in, pulse, flash, maze). The other pages are sprites, shown as a row of six tiles or one big sprite. Fire chooses; the choice stays until the console is switched off.
+- **Picture chooser.** Pages of pictures, six to a row, with a cursor and the name of the one under it. The first page has AUTO, the volume's scenes (Christmas: tree, log fire, snowman, house in snow, Santa; Sea Shanties: ship, lighthouse; Party Songs: cake, party, fireworks) and six patterns (rainbow, circle out, circle in, pulse, flash, maze). The other pages are sprites, shown as a row of six tiles or one big sprite. Fire chooses; the choice stays until the console is switched off.
 - **SING.** The picture, then the words two lines at a time. The line being sung is bright and the next one is grey. The ball hops along the words and lands on each syllable as it is sung. Every verse on the cartridge is sung, then the menu comes back with the next song chosen.
 - **PLAY.** Notes fall in three lanes, low, middle and high, by their pitch. Point the joystick at the lane and press fire as a note reaches the line at the bottom. Hits, and the current streak, show at the top. A missed note is silent; the bass plays on.
 - **Result.** Notes hit, out of how many, the percentage and the longest streak. Fire goes back to the menu.
@@ -70,7 +73,7 @@ make stella VOL=sea-shanties  # or another volume
 
 One volume by hand: `python3 tools/build.py sea-shanties`.
 
-The build picks the smallest cartridge that holds the volume: 8K (F8 bank switching), 16K (F6) or 32K (F4). With every verse in, both volumes are 32K. None uses an ARM chip or extra RAM.
+The build picks the smallest cartridge that holds the volume: 8K (F8 bank switching), 16K (F6) or 32K (F4). With every verse in, all three volumes are 32K. None uses an ARM chip or extra RAM.
 
 ## Making a volume
 
@@ -123,6 +126,7 @@ SOURCES.md              where the songs and sprites come from
 Makefile                make, make test, make preview, make sheet, make stella
 songs/christmas.txt     the Christmas volume (edit this)
 songs/sea-shanties.txt  the Sea Shanties volume
+songs/birthday-party.txt  the Birthday and Party volume (Party Songs)
 scenes/<volume>.txt     a volume's pictures: sprites, parades, scenes
 sprites/*.txt           the sprite library
 src/logic.asm           the program: screens, controls, music, SING, PLAY

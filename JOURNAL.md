@@ -113,3 +113,53 @@ Michael asked for pictures to choose, like screen savers: Christmas scenes (a tr
 ## 2026-12-21: a series of cartridges
 
 Michael played the carts in Stella and decided each volume stays a cartridge of its own: Two Voices is a series, not one big cartridge. The plan to combine the volumes is dropped. The aim now is a full set of singalong songs, volume by volume, starting with Birthday and Party.
+
+## 2026-12-21: Birthday and Party built
+
+The third volume, `songs/birthday-party.txt` and `scenes/birthday-party.txt`. On the cartridge it is called PARTY SONGS. It is 32K F4 like the others, with about 9,700 bytes free.
+
+**The songs.** Six, every verse that suits a family singalong:
+
+| Song | Verses | Notes |
+| --- | --- | --- |
+| Happy Birthday to You | 1 | The name is shown as `<NAME>`, for the singers to fill in |
+| For He's a Jolly Good Fellow | 2 | The British form ("and so say all of us") and the American ("which nobody can deny"), each with its middle part |
+| Auld Lang Syne | 5, each with the chorus | Burns's five verses, in his Scots |
+| Pop Goes the Weasel | 5 | Three London verses, then the spool of thread and the cobbler's bench |
+| Here We Go Round the Mulberry Bush | 6 | The bush, then Halliwell's five actions of 1849 |
+| When the Saints Go Marching In | 6 | The refrain, four of Winsett's 1929 verses, the refrain again |
+
+Each tune was transcribed note by note from the plain melody score on its Wikipedia page; SOURCES.md gives the earliest printing found for each tune and each set of words.
+
+**Choices.**
+
+- Happy Birthday has one verse. The added verses ("How old are you now?") have no early source.
+- For He's a Jolly Good Fellow is often sung as the first eight bars only. The cartridge has the whole song, with the middle part ("and so say all of us" three times), whose tune is the "ne sait quand reviendra" lines of the French air.
+- Auld Lang Syne keeps Burns's words ("cup o' kindness", "pint-stoup", "fiere") rather than an English version. The screen font has no semicolon, so Burns's semicolons are commas.
+- Pop Goes the Weasel has many verses. The cartridge has the five most often sung in Britain and America.
+- The Mulberry Bush ends every verse "on a cold and frosty morning", as Gomme gave it in 1894, not "so early in the morning". Later verses such as "brush our teeth" have no early source and were left out. The days-of-the-week set (Newell, 1883) would make the song twice as long, so it was left for another time.
+- When the Saints Go Marching In: Winsett has five verses. "When the moon turns into blood" was left out as not suited to a children's party. The 1937 verses by Luther G. Presley are still in copyright outside the US, and the lines about drums and falling stars have no early source.
+- Skip to My Lou and Oh Dear, What Can the Matter Be? are free to use, but no plain score of either tune could be fetched to work from (two tune sites refused automated reading). They are candidates for later.
+
+**Pictures.** Three scenes:
+
+- **Cake.** A two-tier cake with three candles. The flames change height with each note of the tune and their colours flicker. Balloons drift across the sky and confetti falls.
+- **Party.** A table with presents under a line of bunting that sways. Party hats stand on the table and balloons drift past.
+- **Fireworks.** Two bursts take turns over a town at night: a rocket rises, opens into a ring and fades. Their colours change with the tune.
+
+The parades on the title: a monkey chasing a weasel ("round and round the cobbler's bench"); a teddy with three balloons; cupcakes and ice creams; a jack-in-the-box and presents.
+
+New sprites, in `sprites/birthday.txt` with a new tag, `birthday`: weasel, monkey, teddy, jack-in-the-box (closed and popped), lollipop, jelly, confetti, firework, cup (for Auld Lang Syne), thistle and a mulberry bush. Three icons for the chooser are in `sprites/icons.txt`. The library now has 182 sprites. The cartridge carries the party, birthday, everyday and arcade sprites: 62 in all. The first weasel was drawn tall and looked like a dog; it was redrawn lower and longer.
+
+**Fits of words to notes that are a guess.**
+
+- Happy Birthday: `<NAME>` is held over two notes. A two-syllable name sung by the room will not match the ball exactly.
+- For He's a Jolly Good Fellow, verse 2: "which nobody can deny" splits four dotted notes into eighths.
+- Auld Lang Syne: "And we'll" (verses 2 and 5) and "mo-ny a" (verse 3) split notes. "Auld _ lang _ syne" holds the first two words over two notes each.
+- Pop Goes the Weasel: verses 3 to 5 each split a note somewhere to fit an extra syllable ("A penny for a spool of thread" most of all).
+- Mulberry Bush: "on a" shares one eighth note, split into two sixteenths. The action verses hold "clothes" and "shoes" over two notes.
+- When the Saints: "Lord, I want to" fills the rest before "I want to" with "Lord". The sun verse splits two notes for "re-fus-es".
+
+**Checks.** `make test` ran on all three volumes: every screen and every picture at 262 lines in both emulators, every verse sung, every note reached, the ball on each syllable, PLAY scoring as it should. The studio's checker, run by hand on the new cartridge for 1,500 frames through the title, menu and SING, also counted 262 lines in every frame. The Christmas and Sea Shanties ROMs rebuilt byte for byte the same after the library and tool changes.
+
+**Not done.** The second voice singing a round was not tried here; it is a Nursery Rhymes idea (Row, Row, Row Your Boat; Frère Jacques).

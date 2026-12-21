@@ -8,8 +8,9 @@ The library format, one or more sprites a file:
 
   sprite: santa                  an id: lower case, digits and "-"
   name: SANTA                    the name on the chooser (up to 11 letters)
-  tags: christmas                christmas, halloween, sea, party, general,
-                                 arcade, games, icon, scene (icons and
+  tags: christmas                christmas, halloween, sea, party, birthday,
+                                 nursery, general, arcade, games, icon,
+                                 scene (icons and
                                  scene sprites are not in the chooser's
                                  sprite pages: icons stand for scenes and
                                  patterns, scene sprites move over scenes)
@@ -39,7 +40,8 @@ ROOT = os.path.dirname(HERE)
 SPRITE_DIR = os.path.join(ROOT, "sprites")
 MAX_ROWS = 16
 NAME_CHARS = re.compile(r"^[A-Z0-9 '\-!?.&]{1,11}$")
-TAGS = ("christmas", "halloween", "sea", "party", "general", "arcade", "games", "icon", "scene")
+TAGS = ("christmas", "halloween", "sea", "party", "birthday", "nursery", "general", "arcade", "games", "icon",
+        "scene")
 
 # NTSC colour values by name. Sprites, scenes and song files share these.
 PALETTE = {
