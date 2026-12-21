@@ -26,6 +26,10 @@
     {
       "from": "SOURCES.md",
       "to": "sources.html"
+    },
+    {
+      "from": "originals/LYRICS.md",
+      "to": "lyrics.html"
     }
   ]
 }

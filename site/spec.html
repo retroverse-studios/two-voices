@@ -46,7 +46,7 @@
 </tr>
 <tr>
 <td>Volumes</td>
-<td>Christmas (seven songs), Sea Shanties (five songs), Birthday and Party (six songs), Nursery Rhymes (nine songs), Marching (six songs and three play-along pieces), Music Hall (four songs), Around the World (nine songs, WORLD SONGS on the title) and Campfire and Folk (eight songs, CAMPFIRE on the title), all 32K</td>
+<td>Christmas (seven songs), Sea Shanties (five songs), Birthday and Party (six songs), Nursery Rhymes (nine songs), Marching (six songs and three play-along pieces), Music Hall (four songs), Around the World (nine songs, WORLD SONGS on the title), Campfire and Folk (eight songs, CAMPFIRE on the title), Hymns and Spirituals (eight songs, HYMNS on the title) and Originals (six new songs, ORIGINALS on the title), all 32K</td>
 </tr>
 <tr>
 <td>Cartridge</td>
@@ -1240,6 +1240,18 @@ duration := w | h | q | e | s, optionally followed by &quot;.&quot;</code></pre>
 <td>32K F4, about 230 bytes free (see the build report)</td>
 </tr>
 <tr>
+<td>Hymns and Spirituals (Hymns)</td>
+<td>Amazing Grace, All Things Bright and Beautiful, Michael Row the Boat Ashore, Swing Low Sweet Chariot, Abide with Me, Go Tell It on the Mountain, Down by the Riverside, The Battle Hymn of the Republic</td>
+<td>Window, sunrise, riverside, chariot</td>
+<td>32K F4, about 250 bytes free (see the build report)</td>
+</tr>
+<tr>
+<td>Originals</td>
+<td>The Odd Sock, Rain on the Roof (a round), Pass It On, Toast It Slow, Sleepy House, The Tidy-Up March: words and tunes by RetroVerse Studios, CC BY 4.0</td>
+<td>Home, rain, party, campfire, bedtime</td>
+<td>32K F4, about 8,500 bytes free (see the build report)</td>
+</tr>
+<tr>
 <td>Later</td>
 <td>Western and campfire (Streets of Laredo, The Fox); classics with words (Ode to Joy); instrumental classics and ragtime</td>
 <td></td>
@@ -1478,10 +1490,10 @@ duration := w | h | q | e | s, optionally followed by &quot;.&quot;</code></pre>
 <h2 id="18-pictures">18. Pictures</h2>
 <p>Added 21 December 2026. The band at the top of the title and the menu, most of the screen in SING and the whole screen in LISTEN shows a picture the player chooses. The title also has a parade of sprites under its name.</p>
 <h3 id="181-the-sprite-library-spritestxt">18.1 The sprite library (<code>sprites/*.txt</code>)</h3>
-<p>The library holds 253 sprites in 22 files; <code>make sheet</code> draws them all in <code>preview/sprites.png</code>. A volume's cartridge holds the ones its scene file names (section 18.2): Christmas 53, Sea Shanties 70, Party Songs 62, Nursery 36, Marching 34, Music Hall 30, World Songs 32, Campfire 32. The whole library does not fit in one bank.</p>
+<p>The library holds 272 sprites in 24 files; <code>make sheet</code> draws them all in <code>preview/sprites.png</code>. A volume's cartridge holds the ones its scene file names (section 18.2): Christmas 53, Sea Shanties 70, Party Songs 62, Nursery 36, Marching 34, Music Hall 30, World Songs 32, Campfire 32, Hymns 32, Originals 31. The whole library does not fit in one bank.</p>
 <pre><code>sprite: reindeer      an id, unique in the library
 name: REINDEER        its name on the chooser: A to Z, 0 to 9, space and &#39; . ! ? - &amp;; 48 pixels at most
-tags: christmas       one or more of christmas halloween sea party birthday nursery marching music-hall world folk general arcade games icon scene
+tags: christmas       one or more of christmas halloween sea party birthday nursery marching music-hall world folk hymns home general arcade games icon scene
 from: drawn for Two Voices      or the game it came from (SOURCES.md, Pictures)
 colour: brown         a colour name or $xx, for rows that name none
 frame:                up to 16 rows of 8 characters, X or ., each with a colour if it differs
@@ -1531,6 +1543,14 @@ end</code></pre>
 <tr>
 <td>Campfire</td>
 <td>Campfire (a fire under the stars, its glow changing with each note of the tune and the flames flickering, two cowboys beside it; the stars twinkle with the tune), prairie (the prairie at night under a moon, purple hills, two buffalo and a covered wagon drifting by), canal (a canal under a low stone bridge; a mule walks the towpath and a canal boat drifts under the bridge; the water ripples), mountain (a snow-capped mountain over green hills; a train runs along the line with its smoke)</td>
+</tr>
+<tr>
+<td>Hymns</td>
+<td>Window (a stained-glass window in a dark church, its panes changing colour with each note of the tune, a candle on each side), sunrise (the sun rising over green hills under a sky of clouds, its rays above it; lambs graze and a bird flies past), riverside (trees on the far bank, a river whose ripples move, a rowing boat and a dove), chariot (an evening sky whose stars twinkle with the tune, a glowing horizon over dark hills; a white horse draws a golden chariot across the sky)</td>
+</tr>
+<tr>
+<td>Originals</td>
+<td>Home (a house under a red roof, a washing line with three socks, a cat walking by), rain (the house in the rain, its windows lit, rain falling and puddles on the path), party (Party Songs' party table, copied), campfire (Campfire's campfire, copied), bedtime (the house at night, a window lit, the moon and stars that twinkle with the tune, a cat on the lawn)</td>
 </tr>
 </tbody>
 </table>
@@ -1598,7 +1618,7 @@ end</code></pre>
 </table>
 <p>Patterns are drawn in the playfield, mirrored, from tables: 17 disc profiles (one byte a row: the half-width) and a 72-entry rainbow. The mazes are made by the compiler (a depth-first maze on a 9 by 9 grid, from fixed seeds) in 8 steps each.</p>
 <h3 id="184-the-chooser">18.4 The chooser</h3>
-<p>Fire on the options screen's PICTURE line opens it; choosing goes back there. Each page has a heading, up to 18 pictures in three rows of six, a cursor under the one chosen, its name, and for a sprite TILE or BIG. Page 1 is PICTURES: AUTO, the scenes and the patterns, each with an icon sprite. The next pages are the volume's sprites, by tag (CHRISTMAS, PARTY, ARCADE; AT SEA, OUR GAMES, ARCADE; PARTY, BIRTHDAY, EVERYDAY, ARCADE; NURSERY, EVERYDAY; MARCHING, PARTY, EVERYDAY; MUSIC HALL, EVERYDAY; WORLD, EVERYDAY; FOLK, EVERYDAY, OUR GAMES), numbered when a tag needs two pages. Christmas has 65 items on 5 pages, Sea Shanties 79 on 6, Party Songs 72 on 6, Nursery 47 on 4, Marching 45 on 5, Music Hall 40 on 4, World Songs 44 on 4, Campfire 43 on 5.</p>
+<p>Fire on the options screen's PICTURE line opens it; choosing goes back there. Each page has a heading, up to 18 pictures in three rows of six, a cursor under the one chosen, its name, and for a sprite TILE or BIG. Page 1 is PICTURES: AUTO, the scenes and the patterns, each with an icon sprite. The next pages are the volume's sprites, by tag (CHRISTMAS, PARTY, ARCADE; AT SEA, OUR GAMES, ARCADE; PARTY, BIRTHDAY, EVERYDAY, ARCADE; NURSERY, EVERYDAY; MARCHING, PARTY, EVERYDAY; MUSIC HALL, EVERYDAY; WORLD, EVERYDAY; FOLK, EVERYDAY, OUR GAMES; HYMNS, EVERYDAY, NURSERY, CHRISTMAS, OUR GAMES; AT HOME, EVERYDAY, PARTY, OUR GAMES), numbered when a tag needs two pages. Christmas has 65 items on 5 pages, Sea Shanties 79 on 6, Party Songs 72 on 6, Nursery 47 on 4, Marching 45 on 5, Music Hall 40 on 4, World Songs 44 on 4, Campfire 43 on 5, Hymns 43 on 7, Originals 43 on 6.</p>
 <ul>
 <li>The grid is the six-sprite display: both players at three copies 16 pixels apart, rewritten in a 76-cycle loop, so each row is six different sprites. Each row is 16 sprite rows of two lines plus the cursor: 39 lines.</li>
 <li>The name is drawn into 30 bytes of RAM, two letters a frame in overscan, from a copy of the words' font with <code>&amp;</code> added. It is the same picture the compiler would store: the tests compare them.</li>
@@ -1645,6 +1665,14 @@ end</code></pre>
 <tr>
 <td>Campfire</td>
 <td>a cowboy and his horse; a mule and a canal boat; three geese and a fox; a wagon and two buffalo</td>
+</tr>
+<tr>
+<td>Hymns</td>
+<td>a horse drawing a chariot; three lambs and a dove; a rowing boat and two doves; three birds and a dove</td>
+</tr>
+<tr>
+<td>Originals</td>
+<td>three socks and two wellies; a cat and a dog; a broom and three kettles; three marshmallows and a campfire</td>
 </tr>
 </tbody>
 </table>

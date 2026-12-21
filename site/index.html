@@ -28,7 +28,7 @@
     <p class="over">Singalong cartridges for the Atari 2600</p>
     <h1>Two Voices<span>Sing along</span></h1>
     <p class="lede">Songs everyone knows, on the console's two sound channels: the tune on one, the bass on the other. Sing along with the words on screen and a ball that bounces from syllable to syllable, or play the tune yourself as the notes fall.</p>
-    <p class="sub">Eight cartridges so far: Christmas, Sea Shanties, Party Songs, Nursery, Marching, Music Hall, Around the World and Campfire, every song complete with all its verses. Open source, with songs from the public domain.</p>
+    <p class="sub">Ten cartridges so far: Christmas, Sea Shanties, Party Songs, Nursery, Marching, Music Hall, Around the World, Campfire, Hymns and Spirituals, and Originals, songs written for Two Voices, every song complete with all its verses. Open source, with songs from the public domain.</p>
     <div class="buttons">
       <a class="btn go" href="#play">Play it in your browser</a>
       <a class="btn" href="#listen">Listen</a>
@@ -51,6 +51,8 @@
       <button class="btn" type="button" data-vol="music-hall" aria-pressed="false">Music Hall</button>
       <button class="btn" type="button" data-vol="around-the-world" aria-pressed="false">Around the World</button>
       <button class="btn" type="button" data-vol="campfire" aria-pressed="false">Campfire</button>
+      <button class="btn" type="button" data-vol="hymns" aria-pressed="false">Hymns</button>
+      <button class="btn" type="button" data-vol="originals" aria-pressed="false">Originals</button>
     </div>
     <div class="screen" id="screen" tabindex="0" aria-label="The Atari 2600 screen. Click it, then use the arrow keys and Space.">
       <canvas id="tv"></canvas>
@@ -142,6 +144,18 @@
     <figure><img src="img/campfire/sing.png" width="640" height="424" loading="lazy" alt="SING: the campfire above the words of Clementine."><figcaption>SING</figcaption></figure>
     <figure><img src="img/campfire/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the campfire under the stars, filling the screen."><figcaption>LISTEN</figcaption></figure>
   </div>
+  <h3 class="vol-head">Hymns and Spirituals <small>· a stained-glass window, a sunrise, a riverside, a chariot in the evening sky</small></h3>
+  <div class="shots">
+    <figure><img src="img/hymns/title.png" width="640" height="424" loading="lazy" alt="The Hymns title: a stained-glass window between two candles, TWO VOICES HYMNS, a horse and chariot crossing, PRESS FIRE."><figcaption>Title</figcaption></figure>
+    <figure><img src="img/hymns/sing.png" width="640" height="424" loading="lazy" alt="SING: the stained-glass window above the words of Amazing Grace."><figcaption>SING</figcaption></figure>
+    <figure><img src="img/hymns/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the stained-glass window and candles, filling the screen."><figcaption>LISTEN</figcaption></figure>
+  </div>
+  <h3 class="vol-head">Originals <small>· a house with washing on the line, rain, bedtime</small></h3>
+  <div class="shots">
+    <figure><img src="img/originals/title.png" width="640" height="424" loading="lazy" alt="The Originals title: a house with socks on the washing line and a cat, TWO VOICES ORIGINALS, a parade of socks and wellies, PRESS FIRE."><figcaption>Title</figcaption></figure>
+    <figure><img src="img/originals/sing.png" width="640" height="424" loading="lazy" alt="SING: the house and washing line above the words of The Odd Sock."><figcaption>SING</figcaption></figure>
+    <figure><img src="img/originals/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the house and washing line, filling the screen."><figcaption>LISTEN</figcaption></figure>
+  </div>
   <h3 class="vol-head">PLAY <small>· the same on every cartridge</small></h3>
   <div class="shots">
     <figure><img src="img/christmas/play-difficulty-a.png" width="640" height="424" loading="lazy" alt="PLAY at NORMAL: hits and streak at the top, notes falling in three lanes towards the line."><figcaption>Three lanes</figcaption></figure>
@@ -172,7 +186,7 @@
     <figure><img src="img/sea-shanties/sing-sprite-big.png" width="640" height="424" loading="lazy" alt="Sea Shanties with one big sprite: a treasure chest above the words."><figcaption>One big sprite</figcaption></figure>
     <figure><img src="img/sea-shanties/pick.png" width="640" height="424" loading="lazy" alt="The Sea Shanties chooser: icons for AUTO, the ship, the lighthouse and the patterns."><figcaption>The chooser</figcaption></figure>
   </div>
-  <p class="keys">The whole sprite library, 253 drawings with their names: <a href="img/sprites.png">the contact sheet</a>. Each cartridge carries the ones that suit its volume.</p>
+  <p class="keys">The whole sprite library, 272 drawings with their names: <a href="img/sprites.png">the contact sheet</a>. Each cartridge carries the ones that suit its volume.</p>
 </div></section>
 
 <section id="listen"><div class="in two">
@@ -182,7 +196,8 @@
     <p class="sub">They are going on <a href="https://third-voice.retroverse.studio/">Third Voice</a> too, beside the studio's songs about the 2600, to play on its radio station between the songs.</p>
     <div id="download">
       <h3 class="vol-head">Download the ROMs</h3>
-      <p><a class="btn" href="two-voices-christmas.bin" download>Christmas&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-sea-shanties.bin" download>Sea Shanties&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-birthday-party.bin" download>Party Songs&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-nursery-rhymes.bin" download>Nursery&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-marching.bin" download>Marching&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-music-hall.bin" download>Music Hall&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-around-the-world.bin" download>Around the World&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-campfire.bin" download>Campfire&nbsp;<small>32K</small></a></p>
+      <p><a class="btn" href="two-voices-christmas.bin" download>Christmas&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-sea-shanties.bin" download>Sea Shanties&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-birthday-party.bin" download>Party Songs&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-nursery-rhymes.bin" download>Nursery&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-marching.bin" download>Marching&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-music-hall.bin" download>Music Hall&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-around-the-world.bin" download>Around the World&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-campfire.bin" download>Campfire&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-originals.bin" download>Originals&nbsp;<small>32K</small></a></p>
+      <p>Hymns and spirituals have a cartridge of their own, so no other cartridge carries religious songs: <a class="btn" href="two-voices-hymns.bin" download>Hymns and Spirituals&nbsp;<small>32K</small></a></p>
       <p class="sub">NTSC, F4 bank switching, no extra chips. They run in <a href="https://stella-emu.github.io/">Stella</a> or on a 2600 from a flash cartridge. In Stella: arrow keys and Space, F1 for SELECT, F2 for RESET, F5 and F6 for the left difficulty switch, which is also LEVEL on the OPTIONS screen.</p>
     </div>
   </div>
@@ -268,6 +283,28 @@
       <li><b>This Old Man</b><span>Traditional, printed 1906 · ten verses</span><audio controls preload="none" src="audio/campfire/07-this-old-man.mp3"></audio></li>
       <li><b>She'll Be Coming Round the Mountain</b><span>Traditional, sung in the 1890s · three verses</span><audio controls preload="none" src="audio/campfire/08-she-ll-be-coming-round-the-mountain.mp3"></audio></li>
     </ol>
+    <h3 class="vol-head">Hymns and Spirituals</h3>
+    <p>The four spirituals were made by enslaved African Americans. The cartridge takes each from the collection that first printed it.</p>
+    <ol class="songs">
+      <li><b>Amazing Grace</b><span>John Newton, 1779; tune New Britain, anonymous American</span><audio controls preload="none" src="audio/hymns/01-amazing-grace.mp3"></audio></li>
+      <li><b>All Things Bright and Beautiful</b><span>Cecil Frances Alexander, 1848; tune by W. H. Monk</span><audio controls preload="none" src="audio/hymns/02-all-things-bright-and-beautiful.mp3"></audio></li>
+      <li><b>Michael, Row the Boat Ashore</b><span>Spiritual, from <i>Slave Songs of the United States</i>, 1867</span><audio controls preload="none" src="audio/hymns/03-michael-row-the-boat-ashore.mp3"></audio></li>
+      <li><b>Swing Low, Sweet Chariot</b><span>Spiritual, as sung by the Fisk Jubilee Singers, 1872</span><audio controls preload="none" src="audio/hymns/04-swing-low-sweet-chariot.mp3"></audio></li>
+      <li><b>Abide with Me</b><span>Henry Francis Lyte, 1847; tune Eventide by W. H. Monk, 1861</span><audio controls preload="none" src="audio/hymns/05-abide-with-me.mp3"></audio></li>
+      <li><b>Go Tell It on the Mountain</b><span>Christmas spiritual, printed 1909</span><audio controls preload="none" src="audio/hymns/06-go-tell-it-on-the-mountain.mp3"></audio></li>
+      <li><b>Down by the Riverside</b><span>Spiritual, printed 1918</span><audio controls preload="none" src="audio/hymns/07-down-by-the-riverside.mp3"></audio></li>
+      <li><b>The Battle Hymn of the Republic</b><span>Julia Ward Howe, 1862; tune John Brown's Body</span><audio controls preload="none" src="audio/hymns/08-the-battle-hymn-of-the-republic.mp3"></audio></li>
+    </ol>
+    <h3 class="vol-head">Originals</h3>
+    <p>Words and tunes by RetroVerse Studios, written for Two Voices with generative AI models, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: use them as you like, and say where they came from. <a href="lyrics.html">All the words</a>.</p>
+    <ol class="songs">
+      <li><b>The Odd Sock</b><span>A nursery rhyme · three verses</span><audio controls preload="none" src="audio/originals/01-the-odd-sock.mp3"></audio></li>
+      <li><b>Rain on the Roof</b><span>A round for two voices</span><audio controls preload="none" src="audio/originals/02-rain-on-the-roof.mp3"></audio></li>
+      <li><b>Pass It On</b><span>A party song, for pass the parcel · three verses</span><audio controls preload="none" src="audio/originals/03-pass-it-on.mp3"></audio></li>
+      <li><b>Toast It Slow</b><span>A campfire song about marshmallows · three verses</span><audio controls preload="none" src="audio/originals/04-toast-it-slow.mp3"></audio></li>
+      <li><b>Sleepy House</b><span>A lullaby · three verses</span><audio controls preload="none" src="audio/originals/05-sleepy-house.mp3"></audio></li>
+      <li><b>The Tidy-Up March</b><span>A march · three verses</span><audio controls preload="none" src="audio/originals/06-the-tidy-up-march.mp3"></audio></li>
+    </ol>
   </div>
 </div></section>
 
@@ -286,6 +323,9 @@
       <tr><td>The Lion Sleeps Tonight</td><td>From Solomon Linda's "Mbube", 1939: still in copyright</td></tr>
       <tr><td>Take Me Out to the Ball Game</td><td>Free in the US, but in copyright elsewhere until the end of 2029</td></tr>
       <tr><td>O Sole Mio</td><td>An Italian court named a third writer, who died in 1972</td></tr>
+      <tr><td>Kumbaya</td><td>Sung by 1926, but its tune was not printed until 1931, and a writer claimed it in 1939</td></tr>
+      <tr><td>He's Got the Whole World in His Hands</td><td>The only early print is an arrangement of 1927 by Edward Boatner, who died in 1981</td></tr>
+      <tr><td>Morning Has Broken</td><td>Eleanor Farjeon's words, 1931: in copyright until the end of 2035</td></tr>
       <tr><td>Camptown Races, Jimmy Crack Corn, Turkey in the Straw, Dixie</td><td>Free, but they come from minstrel shows and their words mock Black people</td></tr>
     </table>
     <p>Still being checked: We Wish You a Merry Christmas (its tune as sung dates from 1935), Waltzing Matilda (the 1903 version is free, a 1941 arrangement is not), Hava Nagila, Mexico's Las Mañanitas and Cielito Lindo, and Kalinka and Arirang (no print of their tunes old enough to be sure of has been found yet). Happy Birthday to You was on this list until a US court and the end of its European term set it free in 2016 and 2017.</p>
@@ -299,14 +339,15 @@
     <p>Each volume is a cartridge of its own, a series that grows to a full set of singalong songs. Plain bank switching, no extra chips. <a href="volumes.html">The volumes</a> lists them all.</p>
   </div>
   <div class="cards">
-    <div class="card"><span class="tag soon">NEXT</span><h3>Hymns and Spirituals</h3><p>Amazing Grace, Swing Low and other hymns and spirituals on a cartridge of their own, for those who want it.</p></div>
-    <div class="card"><span class="tag soon">PLANNED</span><h3>Originals</h3><p>New songs written for Two Voices: a nursery rhyme, a march, a round, a lullaby, a campfire song and a party song.</p></div>
+    <div class="card"><span class="tag soon">PLANNED</span><h3>Lullabies</h3><p>Brahms' Lullaby, Rock-a-bye Baby, Hush Little Baby and All Through the Night, under a dim night sky.</p></div>
+    <div class="card"><span class="tag soon">PLANNED</span><h3>Australian Bush Songs</h3><p>Waltzing Matilda, Click Go the Shears and Botany Bay.</p></div>
+    <div class="card"><span class="tag soon">PLANNED</span><h3>Popular Classics</h3><p>Ode to Joy, Für Elise, the Can-can and more, to play along with.</p></div>
   </div>
 </div></section>
 
 <section id="made"><div class="in prose">
   <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Who made this, and how</h2>
-  <p>Two Voices is made with the help of generative AI models, under the direction of Michael Borck: the song files, the song compiler, the 6507 code and these pages. <a href="ai-use.html">How AI was used</a> says which parts, what the models did not make, and how the work is checked.</p>
+  <p>Two Voices is made with the help of generative AI models, under the direction of Michael Borck: the song files, the song compiler, the 6507 code, the pictures, the words and tunes of the Originals, and these pages. <a href="ai-use.html">How AI was used</a> says which parts, what the models did not make, and how the work is checked.</p>
   <p>It is built clean room: none of its code comes from other cartridges. The code, ROMs and song files are open source under the MIT licence, and the songs come from the public domain, apart from Deck the Den's words, which are the studio's own. <a href="sources.html">Sources</a> says where each song comes from, which songs were left out and why, and which other 2600 cartridges have played songs before.</p>
   <p>The studio's songs with words about the console are on <a href="https://third-voice.retroverse.studio/">Third Voice</a>. More of its 2600 work is at <a href="https://2600.retroverse.studio/">2600.retroverse.studio</a>.</p>
   <p><a href="volumes.html">The volumes</a> · <a href="sources.html">Sources</a> · <a href="spec.html">The specification</a> · <a href="journal.html">The journal</a> · <a href="https://github.com/retroverse-studios/two-voices">The code on GitHub</a></p>
