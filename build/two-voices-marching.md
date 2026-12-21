@@ -6,7 +6,7 @@ Cartridge: 32K (F4), 8 banks of 4K. Bank 7 holds the program, bank 6 the music (
 |---|------|-----|--------|------------------------|----------------------|--------|-------|--------|-------|-------|
 | 1 | When Johnny Comes Marching Home | shifted +7 st | -18 cents | 10 / 23 cents | 12 / 39 cents | 1:19 | 57 | 4 | 1 | 91 |
 | 2 | The Grand Old Duke of York | shifted +7 st | -16 cents | 11 / 24 cents | 19 / 41 cents | 0:14 | 62 | 1 | 1 | 26 |
-| 3 | The British Grenadiers | shifted +7 st | -16 cents | 10 / 34 cents | 5 / 9 cents | 0:34 | 67 | 2 | 1 | 43 |
+| 3 | The British Grenadiers | shifted +7 st | -16 cents | 10 / 34 cents | 5 / 9 cents | 0:34 | 67 | 2 | 1 | 44 |
 | 4 | Yankee Doodle | shifted -6 st | -14 cents | 12 / 40 cents | 15 / 57 cents | 1:34 | 58 | 7 | 4 | 146 |
 | 5 | It's a Long Way to Tipperary | shifted -10 st | -14 cents | 9 / 30 cents | 28 / 71 cents | 2:15 | 110 | 3 | 1 | 122 |
 | 6 | Over There | shifted -9 st | -18 cents | 15 / 36 cents | 27 / 42 cents | 0:59 | 142 | 1 | 1 | 52 |
@@ -18,14 +18,14 @@ Length is the whole song in SING, every verse. Notes are the first verse's (PLAY
 Tunes: a verse can have a tune of its own, the same notes split or joined to fit its words.
 
 Distinct TIA tones: 42. Music data: 3348 bytes.
-Distinct text lines: 387 (11610 bytes).
+Distinct text lines: 388 (11640 bytes).
 
 Bank 0: 2379 of the 2383 bytes left after the code used; 4 free.
 Bank 1: 1248 of the 1268 bytes left after the code used; 20 free.
 Bank 2: 399 of the 417 bytes left after the code used; 18 free.
 Bank 3: 2805 of the 2809 bytes left after the code used; 4 free.
 Bank 4: 3946 of the 3946 bytes left after the code used; 0 free.
-Bank 5: 3664 of the 3946 bytes left after the code used; 282 free.
+Bank 5: 3696 of the 3946 bytes left after the code used; 250 free.
 Bank 6: 3348 of the 3946 bytes left after the code used; 598 free.
 Bank 7: 0 of the 729 bytes left after the code used; 729 free.
 
@@ -38,4 +38,4 @@ Bank 0: kernels end at $F5C0; digits, picture and tables $F600-$F6A4; words from
 Logic bank: program and tables end at $FD1B; words from there. Music: bank 6, $F08A, 3348 bytes.
 Pictures: 34 sprites (58 frames), 4 scenes, 45 items on 5 chooser pages. bank 1: code $F0A0-$F3ED, data to $FAFF; bank 2: code $F0A0-$F4B1, data to $FE52; bank 3: code $F0A0-$F268, data to $F4FA.
 RAM: variables end at $00F0; 16 bytes left for the stack.
-ROM: build/two-voices-marching.bin, 32768 bytes (F4); about 1655 bytes free in all.
+ROM: build/two-voices-marching.bin, 32768 bytes (F4); about 1623 bytes free in all.

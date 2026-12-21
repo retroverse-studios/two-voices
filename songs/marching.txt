@@ -136,21 +136,21 @@ chords:
   G | G | G:1 D:1 | G
 words:
   Some | talk of / Al-ex-|an-der, / And _ | some of /
-  Her-_-cu-_ | les, / Of | Hec-tor and / Ly-|san-der, /
+  Her-_-cu-_-|les, / Of | Hec-tor and / Ly-|san-der, /
   And _ | such / great names _ / as _ | these, /
   But of | all / the world's / brave | he-_-roes /
-  There's | none / that can _ com-_ | / pare, _ With a | /
+  There's | none / that can _ / com-_-|pare, _ / With a | /
   tow, row, / row, row, | / row, row, /
-  To the | Brit-ish / Gren-_-a-_ | dier!
+  To the | Brit-ish / Gren-_-a-_-|dier!
 verse:
   And | when the / siege is | o-ver, / we _ | to the /
-  town _ re-_ | pair, / The | / towns-men /
+  town _ re-_-|pair, / The | / towns-men /
   cry, Hur-|rah, / boys, here _ | / comes a /
-  Gren-_-a-_ | dier! / Here come | / the /
+  Gren-_-a-_-|dier! / Here come | / the /
   Gren-a-diers, | / my _ boys, / who | know no /
   doubts _ or _ | / fears, _ Then / sing | tow, /
   row, row, / row, | row, / row, the _ | /
-  Brit-ish Gren-_-a-_ | / diers!
+  Brit-ish / Gren-_-a-_-|diers!
 end
 
 
