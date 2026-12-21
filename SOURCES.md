@@ -93,6 +93,23 @@ The tunes were transcribed for this cartridge, by note, from the plain melody sc
 | Hickory Dickory Dock: the verses for two o'clock, three o'clock and so on | Nursery Rhymes. Later additions with no early source |
 | London Bridge Is Falling Down: "get a man to watch all night", "perhaps that man might fall asleep" | Nursery Rhymes. From a longer Belfast version (Gomme, 1894) whose story goes on with a dog and a bone; the cartridge ends with Halliwell's "stone so strong" instead. "How shall we build it up again?" is left out to keep the verses in one pattern |
 | Old MacDonald Had a Farm: the 1917 verse about an ass | Nursery Rhymes. Left out of a children's cartridge for the word |
+| The Hokey Cokey (Hokey Pokey) | A song of the 1940s with several claimed writers; still in copyright |
+| If You're Happy and You Know It | First known in the 1950s, with more than one claimed writer; not safe to call free |
+| The Lion Sleeps Tonight | From Solomon Linda's "Mbube", 1939; still in copyright |
+| Camptown Races, Jimmy Crack Corn, Turkey in the Straw, Dixie, Ten Little Indians | Old enough to be free, but they come from minstrel shows, and their words mock Black people or Native Americans |
+| Oh! Susanna | Free, but one of Stephen Foster's verses uses a racial slur. Left out for now; it could come back without that verse |
+| Take Me Out to the Ball Game | 1908. Free in the US, but Jack Norworth died in 1959, so it is in copyright in the UK, the EU and Australia until the end of 2029 |
+| O Sole Mio | 1898. An Italian court named a third writer, Alfredo Mazzucchi (died 1972), in 2002, which keeps it in copyright in the EU |
+| Scotland the Brave: the words | The tune is traditional, but the words are Cliff Hanley's of 1950, still in copyright. The tune could go on a Play-only volume |
+
+### Still being checked
+
+| Song | What is being checked |
+| --- | --- |
+| We Wish You a Merry Christmas | On the Christmas cartridge. The familiar tune is first found in Arthur Warrell's arrangement of 1935 (Warrell died 1939): free in the UK, the EU and Australia, but perhaps protected in the US until the end of 2030 |
+| Waltzing Matilda | Banjo Paterson's words (1895) and Christina Macpherson's tune as arranged by Marie Cowan (1903) are free. A later American arrangement of 1941 is not; the cartridge would use the 1903 version |
+| Hava Nagila | The tune is a traditional Hasidic melody, but who wrote the words (1918) is disputed, and one claimed writer died in 1981 |
+| Las Mañanitas, Cielito Lindo | Much-loved Mexican songs. Mexico protects songs for 100 years after the writer's death, so each needs its own check |
 
 Happy Birthday to You was once on this list. It is now in the public domain: a US court declared so in 2016 ([WIPO Magazine](https://www.wipo.int/en/web/wipo-magazine/articles/in-the-courts-court-confirms-legal-status-of-happy-birthday-to-you-55581), [IPWatchdog](https://ipwatchdog.com/2016/07/28/happy-birthday-to-you-settlement/)), and in the European Union its term ended at the start of 2017, 70 years after Patty Hill's death in 1946.
 

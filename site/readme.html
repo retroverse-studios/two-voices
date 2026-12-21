@@ -49,13 +49,25 @@
 <td>Drunken Sailor, Spanish Ladies, Blow the Man Down, Leave Her Johnny, Shenandoah</td>
 <td>32K</td>
 </tr>
+<tr>
+<td><strong>Party Songs</strong> (Birthday and Party)</td>
+<td>Happy Birthday to You, For He's a Jolly Good Fellow, Auld Lang Syne, Pop Goes the Weasel, Here We Go Round the Mulberry Bush, When the Saints Go Marching In</td>
+<td>32K</td>
+</tr>
+<tr>
+<td><strong>Nursery</strong> (Nursery Rhymes)</td>
+<td>Twinkle Twinkle Little Star, Mary Had a Little Lamb, Row Row Row Your Boat, Hickory Dickory Dock, Frère Jacques, Old MacDonald Had a Farm, London Bridge Is Falling Down, Humpty Dumpty, Baa Baa Black Sheep</td>
+<td>32K</td>
+</tr>
 </tbody>
 </table>
 <p>The songs are whole: every traditional verse is on the cartridge, apart from two verses of We Wish You a Merry Christmas whose source is being checked (<a href="spec.html">SPECIFICATION.md</a>, section 17).</p>
 <p><img src="assets/pages/preview-christmas-title.png" alt="The Christmas title screen" /> <img src="assets/pages/preview-christmas-sing.png" alt="SING: Jingle Bells, with the ball over the words" /></p>
 <p><img src="assets/pages/preview-sea-shanties-title.png" alt="The Sea Shanties title screen" /> <img src="assets/pages/preview-sea-shanties-menu.png" alt="The Sea Shanties menu" /></p>
+<p><img src="assets/pages/preview-birthday-party-title.png" alt="The Party Songs title screen, with the birthday cake" /> <img src="assets/pages/preview-birthday-party-sing.png" alt="SING: Happy Birthday to You" /></p>
+<p><img src="assets/pages/preview-nursery-rhymes-title.png" alt="The Nursery title screen, with the starry night" /> <img src="assets/pages/preview-nursery-rhymes-sing.png" alt="SING: Twinkle, Twinkle, Little Star" /></p>
 <p>Every tune and every word is in the public domain, except <em>Deck the Den</em>: new words to Deck the Halls, written for the studio's Third Voice albums and shared under CC BY-NC-SA 4.0. Each song file says where its tunes and words come from.</p>
-<p>The ROMs are <code>build/two-voices-christmas.bin</code> and <code>build/two-voices-sea-shanties.bin</code>. They run in <a href="https://stella-emu.github.io/">Stella</a> or on a 2600 from a flash cartridge. They are NTSC.</p>
+<p>The ROMs are <code>build/two-voices-christmas.bin</code>, <code>build/two-voices-sea-shanties.bin</code>, <code>build/two-voices-birthday-party.bin</code> and <code>build/two-voices-nursery-rhymes.bin</code>. They run in <a href="https://stella-emu.github.io/">Stella</a> or on a 2600 from a flash cartridge. They are NTSC.</p>
 <h2 id="controls">Controls</h2>
 <table>
 <thead>
@@ -96,7 +108,7 @@
 <ul>
 <li><strong>Title.</strong> The picture, the names, a parade of sprites walking across (a few parades take turns), and the start of the first song.</li>
 <li><strong>Menu.</strong> The picture, smaller, the song's number and title and the mode, SING, PLAY or PICTURE. The first two bars of the chosen song play quietly.</li>
-<li><strong>Picture chooser.</strong> Pages of pictures, six to a row, with a cursor and the name of the one under it. The first page has AUTO, the volume's scenes (Christmas: tree, log fire, snowman, house in snow, Santa; Sea Shanties: ship, lighthouse) and six patterns (rainbow, circle out, circle in, pulse, flash, maze). The other pages are sprites, shown as a row of six tiles or one big sprite. Fire chooses; the choice stays until the console is switched off.</li>
+<li><strong>Picture chooser.</strong> Pages of pictures, six to a row, with a cursor and the name of the one under it. The first page has AUTO, the volume's scenes (Christmas: tree, log fire, snowman, house in snow, Santa; Sea Shanties: ship, lighthouse; Party Songs: cake, party, fireworks; Nursery: night, farm, river, clock) and six patterns (rainbow, circle out, circle in, pulse, flash, maze). The other pages are sprites, shown as a row of six tiles or one big sprite. Fire chooses; the choice stays until the console is switched off.</li>
 <li><strong>SING.</strong> The picture, then the words two lines at a time. The line being sung is bright and the next one is grey. The ball hops along the words and lands on each syllable as it is sung. Every verse on the cartridge is sung, then the menu comes back with the next song chosen.</li>
 <li><strong>PLAY.</strong> Notes fall in three lanes, low, middle and high, by their pitch. Point the joystick at the lane and press fire as a note reaches the line at the bottom. Hits, and the current streak, show at the top. A missed note is silent; the bass plays on.</li>
 <li><strong>Result.</strong> Notes hit, out of how many, the percentage and the longest streak. Fire goes back to the menu.</li>
@@ -117,7 +129,7 @@ make preview                  # MP3s and screenshots in preview/ (needs ffmpeg)
 make stella                   # build and open Christmas in Stella
 make stella VOL=sea-shanties  # or another volume</code></pre>
 <p>One volume by hand: <code>python3 tools/build.py sea-shanties</code>.</p>
-<p>The build picks the smallest cartridge that holds the volume: 8K (F8 bank switching), 16K (F6) or 32K (F4). With every verse in, both volumes are 32K. None uses an ARM chip or extra RAM.</p>
+<p>The build picks the smallest cartridge that holds the volume: 8K (F8 bank switching), 16K (F6) or 32K (F4). With every verse in, all four volumes are 32K. None uses an ARM chip or extra RAM.</p>
 <h2 id="making-a-volume">Making a volume</h2>
 <p>Copy <code>songs/christmas.txt</code> to <code>songs/&lt;name&gt;.txt</code> and change it. The format is explained at the top of the file and in <a href="spec.html">SPECIFICATION.md</a>. A song looks like this:</p>
 <pre><code>song: Silent Night
@@ -134,7 +146,7 @@ words:
 verse:
   ...
 end</code></pre>
-<p>In the words, <code>-</code> joins syllables, <code>_</code> stretches the syllable before over one more note, <code>/</code> starts a new line, and <code>|</code> marks a bar line (optional, but it makes mistakes easy to find). A verse with more syllables than the tune has notes can carry a <code>melody:</code> of its own after its words: the same notes, split to fit. Then <code>python3 tools/build.py &lt;name&gt;</code>.</p>
+<p>In the words, <code>-</code> joins syllables, <code>_</code> stretches the syllable before over one more note, <code>/</code> starts a new line, and <code>|</code> marks a bar line (optional, but it makes mistakes easy to find). A verse with more syllables than the tune has notes can carry a <code>melody:</code> of its own after its words: the same notes, split to fit. A song with <code>round: 2</code> is sung as a round: instead of the bass, the second voice plays the tune two bars behind the first. Then <code>python3 tools/build.py &lt;name&gt;</code>.</p>
 <h2 id="testing">Testing</h2>
 <p><code>make test</code> runs each cartridge in two emulators. It checks:</p>
 <ul>
@@ -157,6 +169,8 @@ SOURCES.md              where the songs and sprites come from
 Makefile                make, make test, make preview, make sheet, make stella
 songs/christmas.txt     the Christmas volume (edit this)
 songs/sea-shanties.txt  the Sea Shanties volume
+songs/birthday-party.txt  the Birthday and Party volume (Party Songs)
+songs/nursery-rhymes.txt  the Nursery Rhymes volume (Nursery)
 scenes/&lt;volume&gt;.txt     a volume&#39;s pictures: sprites, parades, scenes
 sprites/*.txt           the sprite library
 src/logic.asm           the program: screens, controls, music, SING, PLAY
