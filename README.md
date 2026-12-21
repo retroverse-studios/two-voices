@@ -23,9 +23,9 @@ The ROMs are `build/two-voices-christmas.bin` and `build/two-voices-sea-shanties
 
 | Input | What it does |
 | --- | --- |
-| Fire | On the title: go to the menu. On the menu: start. In PLAY: hit the note. On the result: back to the menu |
-| Joystick up and down | Choose the song (menu) |
-| Joystick left and right | Choose SING or PLAY (menu). In PLAY: left for the low lane, centre for the middle, right for the high lane |
+| Fire | On the title: go to the menu. On the menu: start, or on PICTURE open the picture chooser. On the chooser: choose the picture. In PLAY: hit the note. On the result: back to the menu |
+| Joystick up and down | Choose the song (menu). On the chooser: a row up or down, and down to TILE / BIG for a sprite |
+| Joystick left and right | Choose SING, PLAY or PICTURE (menu). On the chooser: the previous or next picture, page after page; on the TILE / BIG line, tiles or one big sprite. In PLAY: left for the low lane, centre for the middle, right for the high lane |
 | Game Select | Next song, from anywhere |
 | Game Reset | Back to the menu, from anywhere |
 | Left difficulty switch | A: three lanes in PLAY. B: one lane, press fire only |
@@ -34,9 +34,10 @@ In Stella the keys are: arrow keys for the joystick, space for fire, F1 for Game
 
 ## Screens
 
-- **Title.** The volume's picture (a Christmas tree, a ship on the waves), the names, and the start of the first song.
-- **Menu.** The song's number and title and the mode, SING or PLAY. The first two bars of the chosen song play quietly.
-- **SING.** The picture, smaller, then the words two lines at a time. The line being sung is bright and the next one is grey. The ball hops along the words and lands on each syllable as it is sung. Every verse on the cartridge is sung, then the menu comes back with the next song chosen.
+- **Title.** The picture, the names, a parade of sprites walking across (a few parades take turns), and the start of the first song.
+- **Menu.** The picture, smaller, the song's number and title and the mode, SING, PLAY or PICTURE. The first two bars of the chosen song play quietly.
+- **Picture chooser.** Pages of pictures, six to a row, with a cursor and the name of the one under it. The first page has AUTO, the volume's scenes (Christmas: tree, log fire, snowman, house in snow, Santa; Sea Shanties: ship, lighthouse) and six patterns (rainbow, circle out, circle in, pulse, flash, maze). The other pages are sprites, shown as a row of six tiles or one big sprite. Fire chooses; the choice stays until the console is switched off.
+- **SING.** The picture, then the words two lines at a time. The line being sung is bright and the next one is grey. The ball hops along the words and lands on each syllable as it is sung. Every verse on the cartridge is sung, then the menu comes back with the next song chosen.
 - **PLAY.** Notes fall in three lanes, low, middle and high, by their pitch. Point the joystick at the lane and press fire as a note reaches the line at the bottom. Hits, and the current streak, show at the top. A missed note is silent; the bass plays on.
 - **Result.** Notes hit, out of how many, the percentage and the longest streak. Fire goes back to the menu.
 
@@ -103,6 +104,7 @@ In the words, `-` joins syllables, `_` stretches the syllable before over one mo
 - the menu, Select and Reset do what the table above says;
 - in SING, every verse in the song file is sung, every note of every verse is reached on the beat its tune gives, and at the start of each note the ball is on the middle of its syllable, over the right line of words;
 - in PLAY, pressing fire on every note scores 100%, a little early or late still hits, much too late misses, no input scores 0% with the tune silent, the lanes work, and the one-lane setting works.
+- the picture chooser reaches every picture with its name, choosing a scene or a big sprite puts it in the band, every picture keeps every screen at 262 lines in both emulators, the title's parades take turns, and the stack never reaches the variables.
 
 It saves screenshots of every screen and a WAV of every song in `build/<volume>/`.
 
@@ -117,11 +119,17 @@ README.md               this file
 AI-USE.md               how AI was used, and how the work is checked
 JOURNAL.md              notes as the work goes
 SPECIFICATION.md        technical specification, as built
-Makefile                make, make test, make preview, make stella
+SOURCES.md              where the songs and sprites come from
+Makefile                make, make test, make preview, make sheet, make stella
 songs/christmas.txt     the Christmas volume (edit this)
 songs/sea-shanties.txt  the Sea Shanties volume
+scenes/<volume>.txt     a volume's pictures: sprites, parades, scenes
+sprites/*.txt           the sprite library
 src/logic.asm           the program: screens, controls, music, SING, PLAY
 src/display.asm         the screen-drawing code (bank 0)
+src/sprites.asm         tiles, BIG, the parade and the chooser's grid (bank 1)
+src/scenes.asm          scenes and patterns (bank 2)
+src/chooser.asm         the picture chooser (bank 3)
 src/common.inc          the code every bank shares, including drawing a line of words
 src/stubs.inc           start-up and bank-switching stubs
 src/layout.inc          fixed addresses and sizes
@@ -129,6 +137,8 @@ src/ram.inc             the 128 bytes of RAM
 src/hw.inc              2600 register names
 tools/songc.py          song compiler: tuning, bass, words, text, layout
 tools/build.py          builds one volume
+tools/picc.py           picture compiler: sprites, scenes, mazes, chooser pages
+tools/spritec.py        reads the sprite library; draws preview/sprites.png
 tools/asm2600.py        fallback assembler
 tools/m6502.py          opcode table shared by the assembler and emulator
 tools/vcsemu.py         the project's test emulation
@@ -138,4 +148,5 @@ tools/font_compare.py   draws the narrow and wide fonts side by side
 build/two-voices-*.bin  the cartridges
 build/two-voices-*.md   build reports: tuning, space used
 preview/<volume>/       screenshots and MP3s rendered from the cartridges
+preview/sprites.png     every sprite in the library
 ```

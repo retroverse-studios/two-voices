@@ -92,3 +92,20 @@ Michael asked that every source be kept track of, along with the other cartridge
 **Decisions.** Michael chose: clean room; the cartridges open source; music only from the public domain or under CC0 or CC BY; full songs, with the cartridge as big as needed and no ARM chip; and, in the end, one cartridge holding every volume, as Wake Diver grew to 256K. Birthday and Party is the next volume. Happy Birthday to You is in the public domain (a US court in 2016; the EU from 2017), so it can go in. Kookaburra Sits in the Old Gum Tree and The Wheels on the Bus are still in copyright and stay out.
 
 **A source corrected.** The song file said We Wish You a Merry Christmas was first printed in the late nineteenth century. Checking the full verses showed that the tune as sung today is first documented in Arthur Warrell's arrangement of 1935. It is free in the UK, the EU and Australia, but may stay protected in the United States until the end of 2030. SOURCES.md says so, and whether it stays is Michael's call.
+
+## 2026-12-21: pictures, a chooser, and a parade
+
+Michael asked for pictures to choose, like screen savers: Christmas scenes (a tree, a log fire, a snowman in snow, a house in snow with a lit window and chimney smoke, a dog in a Santa cap, Santa, a reindeer), Halloween ones (a pumpkin, a skeleton), a ship on the sea, and patterns (a moving rainbow, a circle growing out and in, flashes on the beat, a maze being drawn). Also sprites shown as tiles with their names, sprites from his own games, and sprites walking across the title.
+
+**What was built.**
+
+- **A sprite library.** `sprites/*.txt`, 168 sprites: 122 drawn for Two Voices and 46 taken from the studio's earlier games (Wake Diver, Keepers, Deep Six, Last Spur, Dot & Dash, Lot & Block, Stella's Evolution, Many Worlds). `make sheet` draws them all in `preview/sprites.png`. The reindeer is a plain reindeer. The arcade sprites (tank, alien, chalice, robot and the rest) are new drawings, not copies of any game's.
+- **A picture band** at the top of the title, the menu and SING, showing a scene, a pattern, a sprite as six tiles, or one big sprite. Christmas has five scenes and Sea Shanties two (the ship rocking on the waves, and a lighthouse whose lamp follows the tune). The patterns are RAINBOW, CIRCLE OUT, CIRCLE IN, PULSE, FLASH and MAZE.
+- **A chooser.** The menu's left and right now go SING, PLAY, PICTURE; fire on PICTURE opens pages of pictures, six to a row, with the name of the one under the cursor drawn letter by letter. A sprite can be shown as TILE or BIG.
+- **A parade** of two sprites walking across the title. Each volume has four parades that take turns.
+
+**Space.** The pictures need three banks of their own, so both volumes are now 32K F4 with banks laid out by role. The whole library does not fit in one bank, so each volume takes some tags: Christmas has the Christmas, party and arcade sprites (53); Sea Shanties the sea sprites, the ones from our games and eight arcade sprites (70). The Halloween sprites, the pumpkin and skeleton among them, are in the library but in no cartridge yet: they wait for a Halloween volume.
+
+**Timing.** The hard part was keeping every frame at 262 lines. Moving a player took a different number of lines at different places on the screen, so it was rewritten to take the same time anywhere; the scene loop ran four cycles over the line; and the chooser's grid rows were two lines long each. The tests now put every picture on every screen and count the lines in both emulators.
+
+**Not settled.** Which sprites each volume carries is a first choice, made to fit. Some of the drawn sprites are weaker than others (the sleigh, the butterfly, the trumpet). The plane and the jet are seen from above while the tank is side on.

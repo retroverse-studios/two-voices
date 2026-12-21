@@ -2,7 +2,7 @@
 
 Two Voices is a series of singalong cartridges for the Atari 2600: songs everyone knows, played on the console's two sound channels, with the words on screen and a bouncing ball to follow. Each cartridge is a volume, built from one engine and its own song file. There are two volumes: *Two Voices: Christmas* and *Two Voices: Sea Shanties*.
 
-This document describes version 2 as built, 20 December 2026, with the full songs added the same day (every traditional verse, 32K cartridges). It is the reference for changing or extending the project. `README.md` covers playing and building it. Version 1 was a 4K cartridge that played six carols with a Christmas tree on screen; its music engine, song format and tuning search carried over into version 2 and are described here as they now stand.
+This document describes version 2 as built, 20 December 2026, with the full songs added the same day (every traditional verse, 32K cartridges), and the pictures added on 21 December 2026 (scenes, patterns, a sprite library, the chooser and the title's parade; section 18). It is the reference for changing or extending the project. `README.md` covers playing and building it. Version 1 was a 4K cartridge that played six carols with a Christmas tree on screen; its music engine, song format and tuning search carried over into version 2 and are described here as they now stand.
 
 ---
 
@@ -12,11 +12,12 @@ This document describes version 2 as built, 20 December 2026, with the full song
 | --- | --- |
 | Series | One engine, one song file per volume (`songs/<volume>.txt`), one ROM per volume (`build/two-voices-<volume>.bin`) |
 | Volumes | Christmas (seven songs) and Sea Shanties (five songs), both 32K |
-| Cartridge | The smallest that holds the volume: 8K (F8), 16K (F6) or 32K (F4). No ARM chip, no extra RAM |
+| Cartridge | 32K (F4), eight banks of 4K. No ARM chip, no extra RAM. (Before the pictures a volume took the smallest of 8K, 16K and 32K that held it; the pictures need three banks of their own) |
 | Verses | Every traditional verse of every song. A verse whose words do not fit the tune can have a tune of its own: the same notes, split or joined |
 | TV | NTSC, exactly 262 lines a frame, checked in two emulators |
 | Songs | Public domain only, words and tune. Our own words (Deck the Den) are CC BY-NC-SA 4.0 |
 | Modes | SING (words and a bouncing ball) and PLAY (press fire on the beat) |
+| Pictures | A band at the top of the title, the menu and SING shows the picture chosen on the menu's third choice, PICTURE: a scene, a pattern, or a sprite from the library as tiles or BIG (section 18) |
 | Words | Lines up to 48 pixels wide, about 12 letters, in a narrow font |
 
 ## 2. Platform
@@ -47,28 +48,29 @@ AUDC 4 and 12 sound the same, so the compiler mixes them in the melody to get mo
 
 | Screen | What it shows | Sound |
 | --- | --- | --- |
-| Title | The volume's picture, TWO VOICES, the volume's name, PRESS FIRE | The pickup and first four bars of song 1, once |
-| Menu | Small picture, SONG 3 OF 7, the title on two lines, SING or PLAY, a hint | The pickup and first two bars of the chosen song, at half volume |
-| SING | Small picture; two lines of words, each with a band above it for the ball; the first line of the song's title, dim, below | The song, verse after verse, 45 frames apart |
+| Title | The picture band, TWO VOICES, the volume's name, a parade of sprites, PRESS FIRE | The pickup and first four bars of song 1, once |
+| Menu | A smaller picture band, SONG 3 OF 7, the title on two lines, SING / PLAY / PICTURE, a hint | The pickup and first two bars of the chosen song, at half volume |
+| Picture chooser | The page's name, three rows of six pictures with a cursor, the name of the one under it, TILE or BIG for a sprite, FIRE TO PICK | The menu's preview carries on |
+| SING | The picture band; two lines of words, each with a band above it for the ball; the first line of the song's title, dim, below | The song, verse after verse, 45 frames apart |
 | PLAY | The score line (hits and streak in big digits), three lanes of falling notes, the catcher | One verse of the song; a missed note's melody is silent |
 | Result | The song's title, then hits, notes, percentage and longest streak in big digits | None |
 
-| Input | Title | Menu | SING | PLAY | Result |
-| --- | --- | --- | --- | --- | --- |
-| Joystick up / down | | Previous / next song (wraps) | | | |
-| Joystick left / right | | SING / PLAY | | Choose lane | |
-| Fire | Menu | Start | | Hit the note | Menu |
-| Game Select | Menu, next song | Next song | Menu, next song | Menu, next song | Menu, next song |
-| Game Reset | Menu | Menu | Menu | Menu | Menu |
-| Left difficulty | | | | A: three lanes. B: one lane, fire only | |
+| Input | Title | Menu | Chooser | SING | PLAY | Result |
+| --- | --- | --- | --- | --- | --- | --- |
+| Joystick up / down | | Previous / next song (wraps) | A row up / down; down from the last row to TILE / BIG (a sprite) | | | |
+| Joystick left / right | | SING / PLAY / PICTURE | Previous / next picture, on across pages (wraps); on the TILE / BIG line, TILE / BIG | | Choose lane | |
+| Fire | Menu | Start, or open the chooser | Choose, back to the menu | | Hit the note | Menu |
+| Game Select | Menu, next song | Next song | Menu, next song | Menu, next song | Menu, next song | Menu, next song |
+| Game Reset | Menu | Menu | Menu | Menu | Menu | Menu |
+| Left difficulty | | | | | A: three lanes. B: one lane, fire only | |
 
-Inputs act once per press. After the last verse in SING the menu returns with the next song chosen. After PLAY the result stays until fire is pressed.
+Inputs act once per press. After the last verse in SING the menu returns with the next song chosen. After PLAY the result stays until fire is pressed. The chosen picture holds until the console is switched off.
 
 ---
 
 ## 4. Text
 
-- Every line of text, titles and words alike, is drawn by the compiler as a 48 x 5 pixel picture and stored in ROM. The cartridge never builds text while it runs; it copies a picture to the screen.
+- Every line of text, titles and words alike, is drawn by the compiler as a 48 x 5 pixel picture and stored in ROM; the cartridge copies the picture to the screen. The one exception is the name of the picture under the chooser's cursor, which the cartridge draws into RAM from a copy of the same font (section 18.4): a stored line for each of about 80 names would not fit.
 - On screen a line is the usual 48-pixel display: both players set to three copies close together, with vertical delay, rewritten in a 76-cycle loop. Each of the five rows is two lines tall, so a line of words is 10 lines plus 2 to set up.
 - The font is proportional: most letters 3 pixels wide, M and W 5, N 4, I and punctuation 1, with a 1-pixel gap and a 3-pixel gap between words. A line holds 48 pixels, about 12 letters. Characters: A to Z, 0 to 9 and `' , . ! ? - &`.
 - A word too long for a line can break at a syllable: it carries on at the start of the next line and the first part ends with a hyphen.
@@ -90,11 +92,9 @@ ball: $1E         ball and band colour
 words: $0E        the line being sung
 next: $06         the line coming next
 dim: $86          hints and labels
-picture:
-  ......#.......  yellow      20 or fewer rows of 20 or fewer cells, each
-  .....###......  green       with a colour name or $xx; "lights" rows
-  ...                         change colour with the melody
 ```
+
+The pictures are in their own file, `scenes/<volume>.txt` (section 18.2). An old `picture:` block in a song file is read and ignored.
 
 ### 5.2 Songs
 
@@ -223,18 +223,18 @@ The last term was added in version 2. A melody note more than 50 cents out sound
 
 ## 7. Cartridge layout
 
-Each bank is 4K and appears at $F000 to $FFFF. Bank 0 holds the screen-drawing code; the last bank (the logic bank) holds the program; the bank before it starts with the music. Words fill every gap.
+Each bank is 4K and appears at $F000 to $FFFF. Bank 0 holds the screen-drawing code; banks 1 to 3 the pictures; the last bank (the logic bank) holds the program; the bank before it starts with the music. Words fill every gap.
 
-| Address | Every bank | Bank 0 | Middle banks | Music bank (the one before the last) | Logic bank |
-| --- | --- | --- | --- | --- | --- |
-| $F000 | Start-up stubs, `FetchByte`, `CallKernel` | | | | |
-| $F020 to $F075 | The text core (`TextGo`), then `FetchMusic` | | | | |
-| $F080 | | Kernels, then the big-digit font, picture and tables | Words | The music: every tune's two streams | Program, music engine, PLAY, the tables |
-| after that | | Words | Words | Words | Words |
-| $FFF4 to $FFFB | Hotspots (F4 uses all eight; F6 $FFF6 to $FFF9; F8 $FFF8 and $FFF9) | | | | |
-| $FFFC to $FFFF | Reset and IRQ vectors | | | | |
+| Address | Every bank | Bank 0 | Bank 1 | Bank 2 | Bank 3 | Banks 4, 5 | Bank 6 (music) | Bank 7 (logic) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| $F000 | Start-up stubs, `FetchByte`, `CallKernel` | | | | | | | |
+| $F020 to $F089 | The text core (`TextGo`), `FetchMusic`, `PicCall`, `PicLogic` | | | | | | | |
+| $F0A0 | | Kernels, then the big-digit font and the fixed lines' table | Sprite kernels and set-up, then the sprites | Scene and pattern kernels and set-up, then the scenes, mazes and patterns' tables | The chooser's controls, then its items, names and letters | Words | The music: every tune's two streams | Program, music engine, PLAY, the tables |
+| after that | | Words | Words | Words | Words | Words | Words | Words |
+| $FFF4 to $FFFB | Hotspots | | | | | | | |
+| $FFFC to $FFFF | Reset and IRQ vectors | | | | | | | |
 
-In 8K the music bank is bank 0, after the kernels. Data ends at $FFF4 in every size.
+Data ends at $FFF4.
 
 - `src/common.inc` is the same in every bank, at the same addresses. Code there can switch bank in the middle and carry on at the next instruction in the other bank. The kernel in bank 0 calls `TextGo`, which switches to the bank holding the line's picture, draws the line, and switches back to bank 0 before it returns.
 - `FetchMusic` reads one byte of a tune for the music engine: it switches to the bank in `mBank`, reads `(tmp),y`, and switches back to the logic bank. Each verse's tables give its tune's bank and the addresses of its two streams, so no bank number is fixed in the code.
@@ -245,9 +245,9 @@ In 8K the music bank is bank 0, after the kernels. Data ends at $FFF4 in every s
 ### 7.1 The build (`tools/build.py`)
 
 1. A dry run assembles the program with the data in a dummy place, to measure how long the kernels, the shared tables, the common code and the program are.
-2. The compiler places the music, then the words, into the free ranges of an 8K layout. If they do not fit, it tries 16K, then 32K.
+2. `tools/picc.py` lays the pictures out after the picture banks' code (keeping every table a kernel reads within one page), then the compiler places the music, then the words, into the free ranges of the 32K layout.
 3. The real build assembles one source per bank (`build/<volume>/bank<N>_main.asm`) with dasm, or `tools/asm2600.py` if dasm is missing.
-4. Checks: no text line crosses a page; the common code is identical in every bank and ends before $F080; the cartridge has the bank-switching signature Stella uses to recognise F8, and no bytes that Stella or 6502.ts would take for another type (E0, 3F, UA at 8K; E7 at 16K; F4SC, 3E, 3F, CTY, DPC+, CDF at 32K).
+4. Checks: no text line crosses a page, and no timed loop (text, PLAY's field and lanes, placing the players, the chooser's grid, the scene and pattern loops) crosses a page; the code and data ends match between the two passes; the common code is identical in every bank and ends before $F0A0; the cartridge has the bank-switching signature Stella uses to recognise F8, and no bytes that Stella or 6502.ts would take for another type (E0, 3F, UA at 8K; E7 at 16K; F4SC, 3E, 3F, CTY, DPC+, CDF at 32K).
 5. Output: `build/two-voices-<volume>.bin`, `build/two-voices-<volume>.md` (the report), and `build/<volume>/` (generated sources, symbols, `meta.json`).
 
 ---
@@ -259,9 +259,9 @@ Every frame is exactly 262 lines.
 | Part | Lines | Timed by | Work |
 | --- | --- | --- | --- |
 | Vertical sync | 3 | `STA WSYNC` x 3 | |
-| Vertical blank | 37 | RIOT `TIM64T` = 44 | Music, PLAY's lead reader, the ball, placing the players and the ball |
+| Vertical blank | 37 | RIOT `TIM64T` = 44 | Music, PLAY's lead reader, the ball, setting up the picture band and the parade (in their banks), placing the players and the ball |
 | Picture | 192 | The kernel | Display only |
-| Overscan | 30 | RIOT `TIM64T` = 35 | Controls, judging PLAY, the score |
+| Overscan | 30 | RIOT `TIM64T` = 35 | Controls (the chooser's in bank 3, which also draws two letters of a name a frame), judging PLAY, the score |
 
 The RIOT timer drops its first count straight after it is set, so a wait of N counts of 64 cycles ends after (N - 1) x 64 cycles. 44 and 35 were measured: 262 lines in both emulators.
 
@@ -274,7 +274,11 @@ The kernel for each screen is a list of sections. Each section is called early i
 | Section | Lines | What it draws |
 | --- | --- | --- |
 | `Blank` | Y | Background only |
-| `Picture` | 1 + rows x lines a row | The volume's picture in the playfield, mirrored; rows marked as lights take the melody's note colour |
+| `PicBand` | band + 8 (88 on the title and in SING, 48 on the menu) | The picture band, drawn by a kernel in bank 1 or 2 (`PicCall`), then `RepoText` |
+| `Parade` | PARADE_H + 14 (46) | The title's parade (bank 1), then `RepoText` |
+| `Repo` | 4 | Moves both players; each gets a line of its own, so any x takes the same time |
+| `RepoText` | 6 | Puts the players, playfield and ball back as the text expects |
+| The chooser's grid row | 39 | Six sprites (bank 1, `KGrid`), then the cursor |
 | `Text`, `TextC` | 12 | One line of text in a colour |
 | `Wide` | 12 | Six big digits |
 | `Band` | 17 | The band above a line of words, with the ball in it if it is there |
@@ -362,7 +366,7 @@ Two places for words, with the first line of the song's title, dim, under them. 
 
 ## 13. RAM
 
-The 128 bytes hold the music engine (19 bytes), control (15), the kernel's pointers and scratch (16), and a 55-byte area shared by the screens, because SING, PLAY and the result never run at once. Variables end at $EC, leaving 20 bytes for the stack. `src/ram.inc` lists every byte.
+The 128 bytes hold the music engine, control, the kernel's pointers and scratch, and a 55-byte area shared by the screens, because the screens never run at once. Variables end at $EF, leaving 17 bytes for the stack; `make test` checks the stack never reaches the variables. `src/ram.inc` lists every byte. The pictures added three bytes of their own: `picSel` (the chosen picture), `beat` (frames since a melody note started) and `frameHi` (a slow clock); everything else they use is shared (section 18.6).
 
 ---
 
@@ -373,9 +377,11 @@ The 128 bytes hold the music engine (19 bytes), control (15), the kernel's point
 | dasm | The assembler |
 | `tools/asm2600.py` | Fallback assembler for the dasm subset used. Its ROM matches dasm's except for unused bytes ($FF from dasm) |
 | `tools/songc.py` | Song compiler: parsing, bass, tuning, text, words, lanes, layout |
+| `tools/spritec.py` | Reads the sprite library (`sprites/*.txt`) and draws its contact sheet (`make sheet`: `preview/sprites.png`) |
+| `tools/picc.py` | Picture compiler: a volume's sprites, scenes, mazes, patterns' tables, the chooser's items and pages, the parades |
 | `tools/build.py` | Two-pass build of one volume: `python3 tools/build.py <volume>` |
 | `tools/m6502.py` | Opcode and cycle table shared by the assembler and the emulator |
-| `tools/vcsemu.py` | The project's test emulation: 6502 with cycle counts, RIOT timer, F8, F6 and F4 banks, inputs, a TIA picture of the players, ball and playfield, and sound |
+| `tools/vcsemu.py` | The project's test emulation: 6502 with cycle counts, RIOT timer, F8, F6 and F4 banks, inputs, a TIA picture of the players (copies, sizes, vertical delay, reflection), ball and playfield, sound, and the deepest stack byte used |
 | `tools/test_rom.py` | The checks (section 15), screenshots and sound |
 | `tools/check6502.mjs` | Runs a ROM in the studio's 2600 checker (the 6502.ts emulator) with scripted buttons and difficulty switch, for screenshots and line counts |
 | `tools/font_compare.py` | The narrow and wide font compared, as a picture |
@@ -393,7 +399,11 @@ Source code uses only unique global labels, so it assembles the same with both a
 | --- | --- |
 | Timer | The RIOT timer counts as the real chip does |
 | Lines | Every frame on every screen is 262 lines with 192 visible |
-| Menu | Up and down change song and wrap; left and right change mode; Select moves on; the menu shows the chosen song's title; fire starts SING or PLAY; Reset returns to the menu from SING and PLAY |
+| Menu | Up and down change song and wrap; left and right go SING, PLAY, PICTURE and stop at the ends; Select moves on; the menu shows the chosen song's title; fire starts SING or PLAY; Reset returns to the menu from SING and PLAY |
+| Chooser | Fire on PICTURE opens it at AUTO with the name drawn; RIGHT steps through every picture on every page and round to AUTO, each with its page, place and name drawn letter for letter as the compiler would draw it; LEFT from AUTO wraps to the last; fire on a scene chooses it and the menu's band shows it; it opens again at the chosen picture; DOWN to the TILE / BIG line, RIGHT, UP and back, fire: the sprite is chosen BIG |
+| Every picture | Every scene, pattern and sprite (as tiles and BIG) on the title, the menu and in SING: every frame 262 lines with 192 visible |
+| Parades | Each of the volume's parades sets up its own sprites and moves |
+| Stack | Over every run, the stack never reaches the variables |
 | SING, verses | Every verse in the song file is sung: the count of `words:` and `verse:` entries, read from the file apart from the compiler, matches the verses SING goes through |
 | SING | For every song and every verse, every note is reached; at each note's start the ball is on that syllable's centre, in the right band, and the right line is showing; the picture shows the ball and the words there |
 | SING, tunes | In every verse the notes start on the frames that verse's own tune gives |
@@ -405,7 +415,7 @@ Source code uses only unique global labels, so it assembles the same with both a
 | PLAY, nothing | No input scores 0%; the melody is silent and the bass plays |
 | Result | Stays on screen until fire |
 
-It also runs the ROM in the studio's 2600 checker, a separate emulator by other people, ending on each screen (title, menu, SING, PLAY, result), and checks every frame there is 262 lines. With `tools/check6502.mjs` it checks that 6502.ts reads the cartridge as the scheme it was built for, Select during SING, that the ball is on the first syllable in that emulator's picture, and that PLAY shows three lanes at difficulty A and one at B. If Stella is installed, `stella -rominfo` must read the scheme too.
+It also runs the ROM in the studio's 2600 checker, a separate emulator by other people, ending on each screen (title, menu, SING, PLAY, result, the chooser, and SING with a scene, the rainbow, the maze, the flash, a sprite as tiles and a sprite BIG chosen through the chooser), and checks every frame there is 262 lines. With `tools/check6502.mjs` it checks that 6502.ts reads the cartridge as the scheme it was built for, Select during SING, that the ball is on the first syllable in that emulator's picture, and that PLAY shows three lanes at difficulty A and one at B. If Stella is installed, `stella -rominfo` must read the scheme too.
 
 It writes the screenshots to `build/<volume>/screens/`, one WAV a song to `build/<volume>/audio/` (made from the cartridge's own sound-register writes), and `timing.json`. `make preview` turns the WAVs into MP3s in `preview/<volume>/` and copies the screenshots there.
 
@@ -413,10 +423,10 @@ It writes the screenshots to `build/<volume>/screens/`, one WAV a song to `build
 
 ## 16. Volumes
 
-| Volume | Songs | Picture | Cartridge |
+| Volume | Songs | Scenes | Cartridge |
 | --- | --- | --- | --- |
-| Christmas | Jingle Bells, We Wish You a Merry Christmas, Deck the Halls, Good King Wenceslas, Silent Night, Hark! The Herald Angels Sing, Deck the Den | A tree and star | 32K F4, about 10.6K free |
-| Sea Shanties | Drunken Sailor, Spanish Ladies, Blow the Man Down, Leave Her Johnny, Shenandoah | A ship on the waves | 32K F4, about 15K free |
+| Christmas | Jingle Bells, We Wish You a Merry Christmas, Deck the Halls, Good King Wenceslas, Silent Night, Hark! The Herald Angels Sing, Deck the Den | Tree, log fire, snowman, house, Santa | 32K F4, see the build report |
+| Sea Shanties | Drunken Sailor, Spanish Ladies, Blow the Man Down, Leave Her Johnny, Shenandoah | Ship, lighthouse | 32K F4, see the build report |
 | Later | Western and campfire (Home on the Range, Red River Valley, Clementine, Streets of Laredo); party (Auld Lang Syne, For He's a Jolly Good Fellow, When the Saints Go Marching In); classics with words (Ode to Joy); instrumental classics and ragtime | | |
 
 A song goes in only when both its tune and its words are in the public domain, with the source noted in the song file. Every traditional verse goes in.
@@ -445,7 +455,7 @@ Each song's MP3, rendered from the cartridge's own sound, is kept here with its 
 
 ## 17. Known limits
 
-- **Space.** Both volumes are 32K F4 with room to spare (about 10.6K and 15K). The music engine reads tunes from another bank through `FetchMusic`, which costs about 20 cycles a byte; the checks show every frame still 262 lines. A volume larger than 32K would need a larger plain scheme, and a line list can only name 16 banks.
+- **Space.** Both volumes are 32K F4. The pictures took most of Christmas's spare room; the build report gives what is left. The music engine reads tunes from another bank through `FetchMusic`, which costs about 20 cycles a byte; the checks show every frame still 262 lines. A volume larger than 32K would need a larger plain scheme, and a line list can only name 16 banks.
 - **We Wish You a Merry Christmas.** The cartridge has the first verse and "Oh, bring us some figgy pudding". The other verses usually sung ("We won't go until we get some", "We all like our figgy pudding") were left out: the earliest known printing of the figgy-pudding verses is Arthur Warrell's arrangement of 1935, so their public-domain status is not certain everywhere. The second verse already on the cartridge has the same question.
 - **Fitting new verses.** Verses 2 to 4 of Jingle Bells, the scuppers verse of Drunken Sailor, verse 4 of Spanish Ladies and two couplets of Blow the Man Down split or join notes of the tune to fit their words. Holds (`_`) are used where a verse has fewer syllables. Other singers may fit them differently.
 - **Tuning.** A few notes sit 25 to 50 cents off, and some bass notes more than 50. That is the TIA's divider table.
@@ -454,3 +464,78 @@ Each song's MP3, rendered from the cartridge's own sound, is kept here with its 
 - **Emulation.** `tools/vcsemu.py` is a simplified TIA. The second emulator, run by every `make test`, is the check on it.
 - **Sound preview.** The WAV renderer reads the sound registers once a frame and models only the pure-tone waveforms used here.
 - **NTSC only.** On a PAL console the picture rolls and the pitches shift.
+
+---
+
+## 18. Pictures
+
+Added 21 December 2026. The band at the top of the title, the menu and SING shows a picture the player chooses. The title also has a parade of sprites under its name.
+
+### 18.1 The sprite library (`sprites/*.txt`)
+
+The library holds 168 sprites in 16 files; `make sheet` draws them all in `preview/sprites.png`. A volume's cartridge holds the ones its scene file names (section 18.2): Christmas 53, Sea Shanties 70. The whole library does not fit in one bank.
+
+```
+sprite: reindeer      an id, unique in the library
+name: REINDEER        its name on the chooser: A to Z, 0 to 9, space and ' . ! ? - &; 48 pixels at most
+tags: christmas       one or more of christmas halloween sea party general arcade games icon scene
+from: drawn for Two Voices      or the game it came from (SOURCES.md, Pictures)
+colour: brown         a colour name or $xx, for rows that name none
+frame:                up to 16 rows of 8 characters, X or ., each with a colour if it differs
+  ...
+frame:                an optional second frame, the same height
+  ...
+end
+```
+
+On the cartridge a frame is a 16-byte slot (bottom row first, padded with zeros, slots 16-aligned so a kernel's reads never cross a page) and a sprite has one column of colours, its own rows only. Columns that are the same as part of another are stored once.
+
+### 18.2 A volume's pictures (`scenes/<volume>.txt`)
+
+The comments at the top of `scenes/christmas.txt` give the format. It names the sprites (by tag or id), the title's parades and the scenes. A scene is 20 rows of 20 playfield cells (mirrored), drawn two lines a row in the big band and one in the menu's, with up to four frames, up to four colour lists, a background colour and up to two sprites over it ("props"). Frames and colour lists take turns by a rule: still, with the melody's note, every 8, 16 or 32 frames, or flicker (both note and time). A prop can drift right, fall and repeat (snow) and swap its two frames.
+
+| Volume | Scenes |
+| --- | --- |
+| Christmas | Tree (lights follow the melody, snow), log fire (flames and colours flicker with the music, a stocking), snowman in falling snow, house in snow (lit window, chimney smoke), Santa (snow) |
+| Sea Shanties | Ship (rocks on the waves, gulls fly past), lighthouse (waves roll, the lamp follows the melody, a ship sails past) |
+
+### 18.3 Picture modes
+
+| Mode | What it shows | Bank |
+| --- | --- | --- |
+| AUTO | The first scene on the title; on the menu and in SING, the scenes take turns by song (song 1 the first scene and so on) | |
+| Scene | Section 18.2 | 2, `KScene` |
+| Tiles | One sprite, six copies across (two players of three), drifting 16 pixels right and starting again, bobbing on the beat; two-frame sprites swap frames | 1, `KPair` |
+| BIG | One sprite, four times wide and as tall as the band allows, in the middle; two-frame sprites swap frames | 1, `KPair` |
+| RAINBOW | Colour bars rolling up the band | 2, `KPattern` |
+| CIRCLE OUT | A rainbow disc that grows from the middle, again and again | 2, `KPattern` |
+| CIRCLE IN | The same, shrinking | 2, `KPattern` |
+| PULSE | The disc jumps to full size on each melody note and shrinks till the next | 2, `KPattern` |
+| FLASH | The whole band flashes a colour on each melody note (a colour for each note) and fades | 2, `KPattern` |
+| MAZE | A maze in the playfield, mirrored; its paths appear one by one over about 8 seconds, then a new maze | 2, `KScene` |
+
+Patterns are drawn in the playfield, mirrored, from tables: 17 disc profiles (one byte a row: the half-width) and a 72-entry rainbow. The mazes are made by the compiler (a depth-first maze on a 9 by 9 grid, from fixed seeds) in 8 steps each.
+
+### 18.4 The chooser
+
+Fire on PICTURE opens it. Each page has a heading, up to 18 pictures in three rows of six, a cursor under the one chosen, its name, and for a sprite TILE or BIG. Page 1 is PICTURES: AUTO, the scenes and the patterns, each with an icon sprite. The next pages are the volume's sprites, by tag (CHRISTMAS, PARTY, ARCADE; AT SEA, OUR GAMES, ARCADE), numbered when a tag needs two pages. Christmas has 65 items on 5 pages, Sea Shanties 79 on 6.
+
+- The grid is the six-sprite display: both players at three copies 16 pixels apart, rewritten in a 76-cycle loop, so each row is six different sprites. Each row is 16 sprite rows of two lines plus the cursor: 39 lines.
+- The name is drawn into 30 bytes of RAM, two letters a frame in overscan, from a copy of the words' font with `&` added. It is the same picture the compiler would store: the tests compare them.
+- The choice is kept in `picSel` (bit 7 = BIG) until the console is switched off.
+
+### 18.5 The title's parade
+
+Two sprites (one to three copies each, either turned round) walk right across the title under TWO VOICES, a set gap apart, at a set speed in eighths of a pixel a frame, swapping frames as they walk. A volume has up to four parades; they take turns about every 8 seconds, by a frame clock (`frameHi`), not by chance.
+
+| Volume | Parades |
+| --- | --- |
+| Christmas | three reindeer pulling a sleigh; three penguins and a snowman; the dog in a Santa cap and Santa; gingerbread men and presents |
+| Sea Shanties | a ship and a gull; fish and a whale; crabs and an octopus; a diver and a jellyfish |
+
+### 18.6 Code and RAM
+
+- `src/sprites.asm` (bank 1): `KPair`, `KGrid`, the parade kernel, and the set-up for tiles, BIG and the parade. `src/scenes.asm` (bank 2): `KScene`, `KPattern` and their set-up. `src/chooser.asm` (bank 3): the chooser's controls and the name drawing. Each starts at $F0A0 with a jump to its kernels and one to its set-up; `PicCall` and `PicLogic` in the common code switch to the bank, call, and switch back.
+- The band's set-up runs in vertical blank in the picture's bank and leaves pointers and values in the shared RAM; the kernel only reads them.
+- RAM of their own: `picSel`, `beat`, `frameHi` (3 bytes). Shared with the other screens: the kernel's scratch (22 bytes) and 21 bytes of the screen area for the band; the parade's 20 bytes; the chooser's 50 bytes, with the 30-byte name. Variables end at $EF; 17 bytes are left for the stack, and `make test` checks the deepest byte the stack reaches.
+- SING's timing did not change: the music runs in vertical blank as before, and the SING tests check every note still starts on its frame with the ball on its syllable.
