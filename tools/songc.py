@@ -196,7 +196,7 @@ def parse_file(path):
             fail(f"{where}: unexpected '{s}'")
         elif s == "end" and not indented:
             cur, section = None, None
-        elif not indented and key in ("time", "tempo", "source", "tune"):
+        elif not indented and key in ("time", "tempo", "source", "tune", "round"):
             cur[key] = val.strip()
             section = "source" if key == "source" else None
         elif indented and section == "source":
@@ -284,6 +284,36 @@ def place_bass(pc):
     return 41 + ((pc - 41) % 12)
 
 
+def slice_events(events, start, end):
+    """The part of a list of (midi, units) between two unit counts."""
+    out, pos = [], 0
+    for m, u in events:
+        a, b = max(pos, start), min(pos + u, end)
+        if a < b:
+            out.append((m, b - a))
+        pos += u
+    return out
+
+
+def round_bass(mel, bass, bar_lens, bars, prev, title):
+    """The second voice of a round: the tune an octave down, coming in
+    'bars' bars after the first. In the first verse the chords' bass plays
+    until it comes in; in later verses (prev given) the second voice is
+    still finishing the verse before."""
+    if not 1 <= bars < len(bar_lens):
+        fail(f"{title}: round: needs a number of bars shorter than the tune")
+    lag = sum(bar_lens[:bars])
+    total = sum(u for _, u in mel)
+    low = [(None if m is None else m - 12, u) for m, u in mel]
+    if prev is None:
+        head = slice_events(bass, 0, lag)
+    else:
+        prev_low = [(None if m is None else m - 12, u) for m, u in prev]
+        n = sum(u for _, u in prev_low)
+        head = slice_events(prev_low, n - lag, n)
+    return head + slice_events(low, 0, total - lag)
+
+
 def parse_chords(song, bar_lens):
     full, upb = bar_units(song["time"])
     bars = [b.split() for b in song["chords"].split("|")]
@@ -354,8 +384,8 @@ def midi_cents(m):
     return 1200 * math.log2(f), f
 
 
-def optimise(mel, bass):
-    lead_t, bass_t = tone_list(LEAD_MODES), tone_list(BASS_MODES)
+def optimise(mel, bass, bass_modes=BASS_MODES, bass_range=BASS_RANGE):
+    lead_t, bass_t = tone_list(LEAD_MODES), tone_list(bass_modes)
     lead_k, bass_k = [t[0] for t in lead_t], [t[0] for t in bass_t]
     mel_p = [m for m, _ in mel if m is not None]
     bass_p = [m for m, _ in bass if m is not None]
@@ -364,7 +394,7 @@ def optimise(mel, bass):
         if not all(LEAD_RANGE[0] <= midi_cents(m + t)[1] <= LEAD_RANGE[1] for m in mel_p):
             continue
         for b in (-12, 0, 12):
-            if not all(BASS_RANGE[0] <= midi_cents(m + t + b)[1] <= BASS_RANGE[1] for m in bass_p):
+            if not all(bass_range[0] <= midi_cents(m + t + b)[1] <= bass_range[1] for m in bass_p):
                 continue
             for d in range(-50, 51, 2):
                 em = [nearest(lead_t, lead_k, midi_cents(m + t)[0] + d)[0] for m in mel_p]
@@ -628,20 +658,33 @@ def compile_volume(vol, outdir, layout=None, pics=None):
     for s in songs:
         # The song's tune, then any tune a verse has of its own. All of a
         # song's tunes share one key, detune and bass octave.
+        # A round (round: <bars>) gives every verse a tune of its own, as
+        # the second voice carries on from the verse before.
         tunes = []
         for vi, v in enumerate([None] + s["verses"]):
-            if vi and "melody" not in v:
+            if vi and "melody" not in v and not s.get("round"):
                 continue
             src = s if not vi else {"title": f"{s['title']}, verse {vi}", "time": s["time"],
-                                    "melody": v["melody"], "chords": v.get("chords", s["chords"])}
+                                    "melody": v.get("melody", s["melody"]),
+                                    "chords": v.get("chords", s["chords"])}
             notes, bar_lens = parse_melody(src)
             mel = [(n["midi"], n["units"]) for n in notes]
             bass = parse_chords(src, bar_lens)
+            if s.get("round"):
+                if not s["round"].strip().isdigit():
+                    fail(f"{s['title']}: round: takes a number of bars")
+                bass = round_bass(mel, bass, bar_lens, int(s["round"]),
+                                  tunes[-1]["mel"] if tunes else None, src["title"])
             if sum(u for _, u in mel) != sum(u for _, u in bass):
                 fail(f"{src['title']}: melody and bass lengths differ")
             tunes.append({"title": src["title"], "notes": notes, "bar_lens": bar_lens,
                           "mel": mel, "bass": bass, "verse": vi})
-        res = optimise([x for t in tunes for x in t["mel"]], [x for t in tunes for x in t["bass"]])
+        # A round's second voice sings the tune, so it may use the lead's
+        # pure tones and range as well as the bass's.
+        rnd = bool(s.get("round"))
+        res = optimise([x for t in tunes for x in t["mel"]], [x for t in tunes for x in t["bass"]],
+                       BASS_MODES + LEAD_MODES if rnd else BASS_MODES,
+                       (BASS_RANGE[0], LEAD_RANGE[1]) if rnd else BASS_RANGE)
         fpu = int(s["tempo"]) / 4.0
         mi = bi = 0
         for t in tunes:

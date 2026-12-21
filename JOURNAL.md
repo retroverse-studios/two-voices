@@ -163,3 +163,55 @@ New sprites, in `sprites/birthday.txt` with a new tag, `birthday`: weasel, monke
 **Checks.** `make test` ran on all three volumes: every screen and every picture at 262 lines in both emulators, every verse sung, every note reached, the ball on each syllable, PLAY scoring as it should. The studio's checker, run by hand on the new cartridge for 1,500 frames through the title, menu and SING, also counted 262 lines in every frame. The Christmas and Sea Shanties ROMs rebuilt byte for byte the same after the library and tool changes.
 
 **Not done.** The second voice singing a round was not tried here; it is a Nursery Rhymes idea (Row, Row, Row Your Boat; Frère Jacques).
+
+## 2026-12-21: Nursery Rhymes built
+
+The fourth volume, `songs/nursery-rhymes.txt` and `scenes/nursery-rhymes.txt`. On the cartridge it is called NURSERY: "NURSERY RHYMES" is too wide for the title line. It is 32K F4, with about 6,000 bytes free.
+
+**The songs.** Nine, the most a volume holds:
+
+| Song | Verses | Notes |
+| --- | --- | --- |
+| Twinkle, Twinkle, Little Star | 5 | Jane Taylor's five verses of 1806 |
+| Mary Had a Little Lamb | 12 | Sarah Josepha Hale's three stanzas of 1830, two lines to a sung verse |
+| Row, Row, Row Your Boat | 3 | The one verse, three times, as a round |
+| Hickory Dickory Dock | 1 | |
+| Frere Jacques | 2 | French, then English, as a round |
+| Old MacDonald Had a Farm | 6 | Dogs, hens, ducks, cows, pigs and cats, the animals of the 1917 "Ohio" |
+| London Bridge Is Falling Down | 11 | From falling down to "stone so strong" |
+| Humpty Dumpty | 1 | |
+| Baa, Baa, Black Sheep | 1 | |
+
+Itsy Bitsy Spider is left out: its tune is first found in print in 1948 and its writer is not known, so it cannot be shown to be free everywhere. SOURCES.md has the rest of what was left out.
+
+**Rounds.** The second voice sings Row, Row, Row Your Boat and Frere Jacques as a round, two bars behind. It was cheap: a `round:` line in the song file, about 50 lines in the song compiler, and no change to the cartridge's code, because the bass channel already plays whatever notes it is given. In the first verse the bass plays its chords for two bars, then the second voice comes in; in later verses the second voice is still finishing the verse before. At the end the second voice stops with the first, two bars short. The first try put the second voice an octave down with the bass's tones, and Frere Jacques came out 41 cents out on average, with one note 85 cents out. Letting a round's second voice use the lead's tones and range fixed it: both rounds now sit within 30 cents. The other volumes' cartridges came out byte for byte the same after the change.
+
+**Choices.**
+
+- Twinkle: Taylor's verses have four lines; the tune has six. Each verse ends by singing its own first two lines again, as the first verse does.
+- Mary: Hale wrote "he" for the lamb, and the cartridge keeps her words. The sung form repeats the last words of each line ("Mary went, Mary went"). Where that would repeat half a word, the repeat uses other words from the line: "patiently, patiently" and "ran to her, ran to her".
+- Old MacDonald: the words follow the 1917 "Ohio" (its animals and "here a bow, there a wow"), with the farmer's name and "E, I, E, I, O" as now sung. One verse at a time, not piling up the animals, as in 1917. The 1917 verse about an ass is left out.
+- London Bridge: "falling down" and "my fair lady", as most sung, with the building verses from Halliwell and Gomme. The Belfast verses about a watchman were left out; their story goes on to a dog and a bone. The song ends with Halliwell's "Build it up with stone so strong, Huzza! 'twill last for ages long".
+- Frere Jacques is spelled without its accent: the screen font has none.
+- The order of the songs follows the scenes, since AUTO shows scene 1 for song 1, scene 2 for song 2 and so on round again: night for Twinkle, Frere Jacques and Baa Baa; farm for Mary and Old MacDonald; river for Row Row and London Bridge; clock for Hickory Dickory Dock and Humpty Dumpty.
+
+**Pictures.** Four scenes:
+
+- **Night.** Stars that twinkle with the tune, a full moon, hills, a twinkling star and a lamb walking.
+- **Farm.** A red barn and a fence, clouds that drift, three black sheep walking and a hen.
+- **River.** A stone bridge with arches over shimmering water, a rowing boat and ducks.
+- **Clock.** A clock tower on a brick wall, its hands ticking with the tune, a mouse running down it, and Humpty Dumpty sitting on the wall.
+
+Parades: Mary with her lamb behind; a farmer and three pigs; a dog and three black sheep; a cat chasing a mouse. New sprites, in `sprites/nursery.txt` with a new tag, `nursery`: Mary, lamb, black sheep, cow, pig, hen, mouse (and a head-down mouse for the clock scene), clock, Humpty Dumpty, star, rowing boat, bridge, bag of wool and farmer, plus four icons. The library now has 201 sprites. The first lamb and sheep had their heads too high and looked like llamas; they were redrawn lower. The cartridge carries the nursery and everyday sprites: 36.
+
+**Fits of words to notes that are a guess.**
+
+- Twinkle: "he could not see which way to go" and "and often through my curtains peep" each split a note.
+- Mary: verses 2 to 12 split the first note, since Hale's lines have eight syllables and "Mary had a little lamb" seven.
+- Hickory Dickory Dock: "the mouse ran up the clock" has fewer syllables than the notes; "mouse" and "up" each hold over two.
+- London Bridge: the verses with longer lines (bricks and mortar, iron and steel, silver and gold, stole away, Huzza) split eighths into sixteenths.
+- Old MacDonald: "here a bow, there a wow" and the like are sung as written in 1917.
+
+**Checks.** `make test` ran on all four volumes with no failures, and on the Nursery cartridge again after the lamb and sheep were redrawn. The studio's checker, run by hand on the new cartridge for 1,500 frames through the title, menu and SING, counted 262 lines in every frame.
+
+**A snag.** The build checks that no bytes in the cartridge look like another cartridge type's bank switching. After the sheep was redrawn one row shorter, a table of word lines happened to hold the bytes `85 3F` ("store to $3F", the sign of a 3F cartridge) twice, and the build stopped. Giving the sheep its ninth row back moved the table and cleared it.

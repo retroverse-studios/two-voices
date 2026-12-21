@@ -1,0 +1,376 @@
+# Nursery sprites, drawn for Two Voices: the Nursery Rhymes volume.
+
+sprite: mary
+name: MARY
+tags: nursery
+from: drawn for Two Voices
+colour: red
+frame:
+  ...XXX..  yellow
+  ..XXXXX.  yellow
+  ..XX.XX.  skin
+  ..XXXXX.  skin
+  .XX.XX..  yellow
+  ..XXXX..  blue
+  .XXXXXX.  blue
+  X.XXXX.X  blue
+  ..XXXX..  blue
+  .XXXXXX.  blue
+  XXXXXXXX  white
+  ..X..X..  skin
+  ..X..X..  skin
+  .XX.XX..  black
+frame:
+  ...XXX..
+  ..XXXXX.
+  ..XX.XX.
+  ..XXXXX.
+  .XX.XX..
+  ..XXXX..
+  .XXXXXX.
+  .XXXXXX.
+  ..XXXX..
+  .XXXXXX.
+  XXXXXXXX
+  ..X...X.
+  .X....X.
+  XX....XX
+end
+
+sprite: lamb
+name: LAMB
+tags: nursery
+from: drawn for Two Voices
+colour: white
+frame:
+  .X.X.X..  white
+  XXXXXX..  white
+  XXXXXX..  white
+  XXXXXXXX  white
+  XXXXXXXX  white
+  .XXXX.X.  white
+  .X..X...  silver
+  .X..X...  silver
+frame:
+  .X.X.X..
+  XXXXXX..
+  XXXXXX..
+  XXXXXXXX
+  XXXXXXXX
+  .XXXX.X.
+  ..X.X...
+  .X...X..
+end
+
+sprite: black-sheep
+name: BLACK SHEEP
+tags: nursery
+from: drawn for Two Voices
+colour: darkgrey
+frame:
+  ..X.X...  darkgrey
+  .XXXXX..  darkgrey
+  XXXXXX..  darkgrey
+  XXXXXX..  darkgrey
+  XXXXXXXX  darkgrey
+  XXXXXXXX  darkgrey
+  .XXXX.X.  darkgrey
+  .X..X...  grey
+  .X..X...  grey
+frame:
+  ..X.X...
+  .XXXXX..
+  XXXXXX..
+  XXXXXX..
+  XXXXXXXX
+  XXXXXXXX
+  .XXXX.X.
+  .X...X..
+  ..X..X..
+end
+
+sprite: cow
+name: COW
+tags: nursery
+from: drawn for Two Voices
+colour: white
+frame:
+  .....X.X  silver
+  X....XXX  white
+  XXXXXX.X  white
+  .XXXXXXX  brown
+  .XX.XXX.  white
+  .XXXXXX.  white
+  .XX..X..  pink
+  .X.X.X..  white
+  .X.X.X..  grey
+frame:
+  .....X.X
+  X....XXX
+  XXXXXX.X
+  .XXXXXXX
+  .XX.XXX.
+  .XXXXXX.
+  .XX..X..
+  ..X.X.X.
+  .X..X.X.
+end
+
+sprite: pig
+name: PIG
+tags: nursery
+from: drawn for Two Voices
+colour: pink
+frame:
+  ......X.  pink
+  X.XXXXX.  pink
+  .XXXX.XX  pink
+  XXXXXXXX  pink
+  .XXXXXX.  pink
+  .X.X.X..  magenta
+frame:
+  ......X.
+  X.XXXXX.
+  .XXXX.XX
+  XXXXXXXX
+  .XXXXXX.
+  ..X.X.X.
+end
+
+sprite: hen
+name: HEN
+tags: nursery
+from: drawn for Two Voices
+colour: white
+frame:
+  .....XX.  red
+  ....XXXX  white
+  X...X.XX  white
+  XX.XXXX.  white
+  XXXXXXX.  tan
+  .XXXXX..  white
+  ..X.X...  orange
+  .XX.XX..  orange
+frame:
+  .....XX.
+  ....XXXX
+  X...X.XX
+  XX.XXXX.
+  XXXXXXX.
+  .XXXXX..
+  ...X.X..
+  ..XX.XX.
+end
+
+sprite: mouse
+name: MOUSE
+tags: nursery
+from: drawn for Two Voices
+colour: grey
+frame:
+  .....X..  pink
+  ...XXXX.  grey
+  ..XXX.XX  grey
+  X.XXXXX.  grey
+  .X.X.X..  pink
+frame:
+  .....X..
+  ...XXXX.
+  ..XXX.XX
+  X.XXXXX.
+  .XX..XX.
+end
+
+sprite: mouse-down
+name: MOUSE
+tags: scene
+from: drawn for Two Voices
+colour: grey
+frame:
+  ..X.....  pink
+  ...X....  pink
+  ...X....  pink
+  ..X.....  pink
+  ..X.....  pink
+  ...X....  pink
+  ..XXX...  grey
+  .XXXXX..  grey
+  XXXXXXX.  grey
+  .XXXXX..  grey
+  XXXXXXX.  grey
+  .XXXXX..  grey
+  X.XXX.X.  pink
+  ..XXX...  grey
+  ..X.X...  grey
+  ...X....  pink
+end
+
+sprite: clock
+name: CLOCK
+tags: nursery
+from: drawn for Two Voices
+colour: wood
+frame:
+  ..XXXX..  wood
+  .XXXXXX.  wood
+  .XXX.XX.  white
+  .XXX.XX.  white
+  .XXX..X.  white
+  .XXXXXX.  white
+  .XXXXXX.  wood
+  .X....X.  wood
+  .X.X..X.  gold
+  .X.X..X.  gold
+  .X..X.X.  gold
+  .X.XXXX.  gold
+  .X....X.  wood
+  .XXXXXX.  wood
+  XXXXXXXX  wood
+  XX....XX  wood
+frame:
+  ..XXXX..
+  .XXXXXX.
+  .XXX.XX.
+  .XXX.XX.
+  .XXX..X.
+  .XXXXXX.
+  .XXXXXX.
+  .X....X.
+  .X..X.X.
+  .X..X.X.
+  .X.X..X.
+  .XXXX.X.
+  .X....X.
+  .XXXXXX.
+  XXXXXXXX
+  XX....XX
+end
+
+sprite: humpty
+name: HUMPTY
+tags: nursery
+from: drawn for Two Voices
+colour: white
+frame:
+  ..XXXX..  white
+  .XXXXXX.  white
+  .X.XX.X.  white
+  XXXXXXXX  white
+  XX.XX.XX  white
+  XXX..XXX  white
+  .XXXXXX.  red
+  ..XXXX..  white
+  .X....X.  white
+  XXXXXXXX  orange
+  X.XXX.XX  darkorange
+  XXXXXXXX  orange
+  XX.XXX.X  darkorange
+end
+
+sprite: twinkle-star
+name: STAR
+tags: nursery
+from: drawn for Two Voices
+colour: yellow
+frame:
+  ...X....  yellow
+  ...X....  yellow
+  XXXXXXX.  yellow
+  .XXXXX..  white
+  ..XXX...  yellow
+  .XX.XX..  yellow
+  .X...X..  yellow
+frame:
+  X..X..X.
+  .X.X.X..
+  ..XXX...
+  XXX.XXX.
+  ..XXX...
+  .X.X.X..
+  X..X..X.
+end
+
+sprite: rowboat
+name: ROWBOAT
+tags: nursery
+from: drawn for Two Voices
+colour: wood
+frame:
+  ...XX...  skin
+  ..XXXX..  red
+  .X.XX.X.  wood
+  XXXXXXXX  wood
+  .XXXXXX.  brown
+  X......X  wood
+frame:
+  ...XX...
+  ..XXXX..
+  X..XX..X
+  XXXXXXXX
+  .XXXXXX.
+  ........
+end
+
+sprite: bridge
+name: BRIDGE
+tags: nursery
+from: drawn for Two Voices
+colour: grey
+frame:
+  X.X.X.X.  silver
+  XXXXXXXX  silver
+  XXXXXXXX  grey
+  XXX..XXX  grey
+  XX....XX  grey
+  X......X  grey
+  X......X  grey
+  .X.X.X.X  cyan
+end
+
+sprite: wool-bag
+name: BAG OF WOOL
+tags: nursery
+from: drawn for Two Voices
+colour: tan
+frame:
+  ...XX...  brown
+  ..X..X..  tan
+  .XXXXXX.  tan
+  XXXXXXXX  tan
+  XXXXXXXX  tan
+  XXXXXXXX  tan
+  .XXXXXX.  tan
+end
+
+sprite: farmer
+name: FARMER
+tags: nursery
+from: drawn for Two Voices
+colour: blue
+frame:
+  ..XXX...  yellow
+  .XXXXXX.  yellow
+  ..XXX...  skin
+  ..XXXX..  skin
+  ...X....  skin
+  .XXXXX..  blue
+  X.XXX.X.  blue
+  X.XXX.X.  blue
+  ..XXX...  blue
+  ..X.X...  blue
+  .X...X..  blue
+  XX...XX.  brown
+frame:
+  ..XXX...
+  .XXXXXX.
+  ..XXX...
+  ..XXXX..
+  ...X....
+  .XXXXX..
+  .XXXXX..
+  .XXXXX..
+  ..XXX...
+  ..X.X...
+  ..X.X...
+  .XX.XX..
+end

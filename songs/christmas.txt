@@ -16,6 +16,8 @@
 #   title:    up to three lines for the menu, split with /
 #   source:   where the tune and the words come from
 #   tune:     use another song's melody, chords, time and tempo
+#   round:    sing it as a round: the second voice is the tune an octave
+#             down, coming in this many bars after the first
 #   time, tempo, melody, chords: as version 1 (see SPECIFICATION.md)
 #   words:    the first verse; verse: each verse after it
 #   melody:, chords: after a verse's words give that verse a tune of its

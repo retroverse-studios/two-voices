@@ -278,3 +278,69 @@ frame:
   XXX.XXXX  darkgrey
   XXXXXXXX  darkgrey
 end
+
+sprite: icon-night-scene
+name: NIGHT
+tags: icon
+from: drawn for Two Voices
+colour: yellow
+frame:
+  .X....X.  yellow
+  ....XX..  white
+  ...XX...  white
+  ...XX..X  white
+  ...XX...  white
+  ....XX..  white
+  X.......  yellow
+  .....X..  yellow
+  XXXXXXXX  green
+end
+
+sprite: icon-farm-scene
+name: FARM
+tags: icon
+from: drawn for Two Voices
+colour: red
+frame:
+  ...XX...  red
+  ..XXXX..  red
+  .XXXXXX.  red
+  XXXXXXXX  red
+  XX.XX.XX  red
+  XX.XX.XX  red
+  XXX..XXX  red
+  XXX..XXX  red
+  XXXXXXXX  green
+end
+
+sprite: icon-river-scene
+name: RIVER
+tags: icon
+from: drawn for Two Voices
+colour: grey
+frame:
+  XXXXXXXX  silver
+  XXX..XXX  grey
+  XX....XX  grey
+  X......X  grey
+  X..XX..X  grey
+  .XX..XX.  cyan
+  XX.XX.XX  blue
+end
+
+sprite: icon-clock-scene
+name: CLOCK
+tags: icon
+from: drawn for Two Voices
+colour: white
+frame:
+  ..XXXX..  wood
+  .X.XX.X.  white
+  X..X...X  white
+  X..XXX.X  white
+  X......X  white
+  .X....X.  white
+  ..XXXX..  wood
+  ...XX...  gold
+  ..XXXX..  gold
+end

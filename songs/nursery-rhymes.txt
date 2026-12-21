@@ -1,0 +1,372 @@
+# Two Voices: Nursery Rhymes
+#
+# Every tune and every set of words here is in the public domain. Each
+# song says where it comes from on its source: line, and SOURCES.md has
+# the table. The format is described at the top of songs/christmas.txt.
+#
+# Row, Row, Row Your Boat and Frere Jacques are rounds: the second voice
+# sings the tune too, two bars behind (round: 2).
+
+volume: NURSERY
+sky: $C0
+ball: $1E
+words: $0E
+next: $06
+dim: $C6
+
+
+song: Twinkle, Twinkle, Little Star
+title: TWINKLE / TWINKLE / LITTLE STAR
+source: Words: Jane Taylor (died 1824), "The Star", in Rhymes for the
+  Nursery, 1806: all five verses. Each verse ends by singing its first
+  two lines again, as the tune needs. Tune: the French air "Ah! vous
+  dirai-je, maman", printed in 1761; sung to these words by 1838.
+time: 4/4
+tempo: 34
+melody:
+  C4q C4q G4q G4q | A4q A4q G4h | F4q F4q E4q E4q | D4q D4q C4h |
+  G4q G4q F4q F4q | E4q E4q D4h | G4q G4q F4q F4q | E4q E4q D4h |
+  C4q C4q G4q G4q | A4q A4q G4h | F4q F4q E4q E4q | D4q D4q C4h
+chords:
+  C | F:2 C:2 | F:2 C:2 | G:2 C:2 |
+  C:2 G:2 | C:2 G:2 | C:2 G:2 | C:2 G:2 |
+  C | F:2 C:2 | F:2 C:2 | G:2 C:2
+words:
+  Twin-kle, / twin-kle, / | lit-tle star, / | how I won-der / | what you are! /
+  | Up a-bove the / | world so / high, / | like a / dia-mond / | in the sky. /
+  | Twin-kle, / twin-kle, / | lit-tle star, / | how I won-der /
+  | what you are!
+verse:
+  When the / blaz-ing / | sun is gone, / | when he / noth-ing /
+  | shines up-on, / | then you / show your / | lit-tle light, / | twin-kle, /
+  twin-kle / | all the night. / | When the / blaz-ing / | sun is gone, /
+  | when he / noth-ing / | shines up-on.
+verse:
+  Then the / trav-'ller / | in the dark / | thanks you / for your /
+  | ti-ny spark, / | he could not / see / | which way to / go /
+  | if you did not / | twin-kle so. / | Then the / trav-'ller / | in the dark /
+  | thanks you / for your / | ti-ny spark.
+melody:
+  C4q C4q G4q G4q | A4q A4q G4h | F4q F4q E4q E4q | D4q D4q C4h |
+  G4q G4q F4q F4q | E4e E4e E4q D4h | G4q G4q F4q F4q | E4q E4q D4h |
+  C4q C4q G4q G4q | A4q A4q G4h | F4q F4q E4q E4q | D4q D4q C4h
+verse:
+  In the dark / blue / | sky you keep, / | and of-ten / through my /
+  | cur-tains / peep, / | for you nev-er / | shut your eye / | till the sun /
+  is / | in the sky. / | In the dark / blue / | sky you keep, / | and of-ten /
+  through my / | cur-tains / peep.
+melody:
+  C4q C4q G4q G4q | A4q A4q G4h | F4e F4e F4q E4q E4q | D4q D4q C4h |
+  G4q G4q F4q F4q | E4q E4q D4h | G4q G4q F4q F4q | E4q E4q D4h |
+  C4q C4q G4q G4q | A4q A4q G4h | F4e F4e F4q E4q E4q | D4q D4q C4h
+verse:
+  As your / bright and / | ti-ny spark / | lights the / trav-'ller /
+  | in the dark, / | though I know / not / | what you are, / | twin-kle, /
+  twin-kle, / | lit-tle star. / | As your / bright and / | ti-ny spark /
+  | lights the / trav-'ller / | in the dark.
+end
+
+song: Mary Had a Little Lamb
+title: MARY HAD A / LITTLE LAMB
+source: Words: Sarah Josepha Hale (died 1879), "Mary's Lamb", in Poems for
+  Our Children, 1830: all three stanzas, two lines to a verse, with the
+  repeats of the usual singing. Tune: the one now sung, also known as
+  "Merrily We Roll Along", the chorus of "Good Night, Ladies" (E. P.
+  Christy, died 1862; 1847). Verses 2 to 12 split the first note to fit.
+time: 4/4
+tempo: 30
+melody:
+  E4e E4e D4q C4q D4q | E4q E4q E4h | D4q D4q D4h | E4q G4q G4h |
+  E4e E4e D4q C4q D4q | E4q E4q E4q E4q | D4q D4q E4q D4q | C4w
+chords:
+  C | C | G | C | C | C | G | C
+words:
+  Ma-ry had a / | lit-tle lamb, / | lit-tle lamb, / | lit-tle lamb, /
+  | Ma-ry had a / | lit-tle lamb, / its / | fleece was / white as / | snow.
+melody:
+  E4q D4q C4q D4q | E4q E4q E4h | D4q D4q D4h | E4q G4q G4h |
+  E4q D4q C4q D4q | E4q E4q E4q E4q | D4q D4q E4q D4q | C4w
+verse:
+  And / ev-ery-where / that / | Ma-ry went, / | Ma-ry went, / | Ma-ry went, /
+  | and / ev-ery-where / that / | Ma-ry went, / the / | lamb was / sure to /
+  | go.
+verse:
+  He fol-lowed / her to / | school one / day, / | school one / day, /
+  | school one / day, / | he fol-lowed / her to / | school one / day, that /
+  | was a-gainst / the / | rule.
+verse:
+  It made the / chil-dren / | laugh and / play, / | laugh and / play, /
+  | laugh and / play, / | it made the / chil-dren / | laugh and / play, to /
+  | see a lamb at / | school.
+verse:
+  And so the / teach-er / | turned him / out, / | turned him / out, /
+  | turned him / out, / | and so the / teach-er / | turned him / out, but /
+  | still he / lin-gered / | near.
+verse:
+  And wait-ed / pa-tient- / | ly a-bout, / | pa-tient-ly, / | pa-tient-ly, /
+  | and wait-ed / pa-tient- / | ly a-bout, till / | Ma-ry did ap- / | pear.
+verse:
+  And then he / ran to / | her, and laid, / | ran to her, / | ran to her, /
+  | and then he / ran to / | her, and laid / his / | head up-on her / | arm,
+verse:
+  as if he said, / I'm / | not a-fraid, / | not a-fraid, / | not a-fraid, /
+  | as if he said, / I'm / | not a-fraid, / you'll / | keep me from / all /
+  | harm.
+verse:
+  What makes / the lamb / love / | Ma-ry so? / | Ma-ry so? / | Ma-ry so? /
+  | What makes / the lamb / love / | Ma-ry so? the / | ea-ger / chil-dren /
+  | cry.
+verse:
+  Oh, Ma-ry / loves the / | lamb, you / know, / | lamb, you / know, /
+  | lamb, you / know, / | Oh, Ma-ry / loves the / | lamb, you / know, the /
+  | teach-er did / re- / | ply.
+verse:
+  And you each / gen-tle / | an-i-mal, / | an-i-mal, / | an-i-mal, /
+  | and you each / gen-tle / | an-i-mal in / | con-fi-dence / may / | bind,
+verse:
+  and make / them fol-low / | at your call, / | at your call, /
+  | at your call, / | and make / them fol-low / | at your call, / if /
+  | you are / al-ways / | kind.
+end
+
+song: Row, Row, Row Your Boat
+title: ROW ROW ROW / YOUR BOAT
+source: Words: printed in 1852. Tune: The Franklin Square Song
+  Collection, 1881, with the name of Eliphalet Oram Lyte (died 1913).
+  Sung three times as a round: the second voice comes in two bars after
+  the first.
+time: 6/8
+tempo: 24
+round: 2
+melody:
+  C4q. C4q. | C4q D4e E4q. | E4q D4e E4q F4e | G4h. |
+  C5e C5e C5e G4e G4e G4e | E4e E4e E4e C4e C4e C4e | G4q F4e E4q D4e | C4h.
+chords:
+  C | C | C | C | C | C | G | C
+words:
+  Row, row, / | row your / boat / | gent-ly down / the / | stream. /
+  | Mer-ri-ly, / mer-ri-ly, / | mer-ri-ly, / mer-ri-ly, / | life is but a /
+  | dream.
+verse:
+  Row, row, / | row your / boat / | gent-ly down / the / | stream. /
+  | Mer-ri-ly, / mer-ri-ly, / | mer-ri-ly, / mer-ri-ly, / | life is but a /
+  | dream.
+verse:
+  Row, row, / | row your / boat / | gent-ly down / the / | stream. /
+  | Mer-ri-ly, / mer-ri-ly, / | mer-ri-ly, / mer-ri-ly, / | life is but a /
+  | dream.
+end
+
+song: Hickory Dickory Dock
+title: HICKORY / DICKORY DOCK
+source: Words: Tommy Thumb's Pretty Song Book, 1744 ("Hickere, Dickere
+  Dock"), with "the mouse ran down" from Mother Goose's Melody, about
+  1765. Tune: J. W. Elliott (died 1915), National Nursery Rhymes and
+  Nursery Songs, 1870.
+time: 6/8
+tempo: 24
+melody:
+  F#4e G4e A4e A4e B4e C#5e | D5q.~q A4e | F#4e G4e A4e A4e B4e C#5e | D5q.~q A4e |
+  D5q D5e C#5q C#5e | B4q B4e A4q. | A4e B4e A4e G4e F#4e E4e | D4q.~q.
+chords:
+  D | D | D | D | D:3 A:3 | G:3 D:3 | A | D
+words:
+  Hick-o-ry, / dick-o-ry / | dock! The / | mouse _ ran up _ / the /
+  | clock. The / | clock struck / one, the / | mouse ran / down, /
+  | hick-o-ry, / dick-o-ry / | dock!
+end
+
+song: Frere Jacques
+title: FRERE / JACQUES
+source: Tune: French, in a manuscript of about 1780 and printed in
+  1811; words and tune printed together in Paris, 1869. English words ("Are you sleeping, Brother John?") as
+  printed in Homer Rodeheaver's Sociability Songs, 1928 (Rodeheaver died
+  1955). Sung as a round: the second voice comes in two bars after the
+  first. The screen font has no accents, so Frere is spelled without.
+time: 4/4
+tempo: 30
+round: 2
+melody:
+  C4q D4q E4q C4q | C4q D4q E4q C4q | E4q F4q G4h | E4q F4q G4h |
+  G4e A4e G4e F4e E4q C4q | G4e A4e G4e F4e E4q C4q | C4q G3q C4h | C4q G3q C4h
+chords:
+  C | C | C | C | C | C | C | C
+words:
+  Fre-re / Jac-ques, / | fre-re / Jac-ques, / | dor-mez- / vous? / | Dor-mez- /
+  vous? / | Son-nez les / ma-ti-nes, / | son-nez les / ma-ti-nes, /
+  | ding, din, don, / | ding, din, don.
+verse:
+  Are you / sleep-ing, / | are you / sleep-ing, / | Bro-ther John, /
+  | Bro-ther / John? / | Morn-ing / bells / are ring-ing, / | morn-ing /
+  bells / are ring-ing, / | ding, dang, / dong, / | ding, dang, / dong.
+end
+
+song: Old MacDonald Had a Farm
+title: OLD / MACDONALD
+source: Words: the animals and their sounds as in "Ohio" ("Old Macdougal
+  had a farm"), F. T. Nettleingham, Tommy's Tunes, 1917; "Old MacDonald"
+  and "E-I-E-I-O" as on the first recording with the tune now sung, by
+  the Sam Patterson Trio, 1925. Tune: traditional, first known from that
+  recording. Left out: the 1917 verse about an ass.
+time: 4/4
+tempo: 26
+melody:
+  G4q G4q G4q D4q | E4q E4q D4h | B4q B4q A4q A4q | G4h. D4q |
+  G4q G4q G4q D4q | E4q E4q D4h | B4q B4q A4q A4q | G4h. D4e D4e |
+  G4q G4q G4q D4e D4e | G4q G4q G4h | G4e G4e G4q G4e G4e G4q | G4e G4e G4e G4e G4q G4q |
+  G4q G4q G4q D4q | E4q E4q D4h | B4q B4q A4q A4q | G4w
+chords:
+  G | C:2 G:2 | D | G | G | C:2 G:2 | D | G |
+  G | G | G | G | G | C:2 G:2 | D | G
+words:
+  Old / Mac-Don-ald / | had a farm, / | E, I, E, I, / | O, and /
+  | on that farm / he / | had some / dogs, / | E, I, E, I, / | O, with a /
+  | bow wow / here and a / | bow wow / there, / | here a bow, / there a wow, /
+  | ev-ery-where a / bow wow. / | Old / Mac-Don-ald / | had a farm, /
+  | E, I, E, I, / | O!
+verse:
+  Old / Mac-Don-ald / | had a farm, / | E, I, E, I, / | O, and /
+  | on that farm / he / | had some / hens, / | E, I, E, I, / | O, with a /
+  | cluck cluck / here and a / | cluck cluck / there, / | here a cluck, /
+  there a / cluck, / | ev-ery-where a / cluck cluck. / | Old / Mac-Don-ald /
+  | had a farm, / | E, I, E, I, / | O!
+verse:
+  Old / Mac-Don-ald / | had a farm, / | E, I, E, I, / | O, and /
+  | on that farm / he / | had some / ducks, / | E, I, E, I, / | O, with a /
+  | quack quack / here and a / | quack quack / there, / | here a quack, /
+  there a / quack, / | ev-ery-where a / quack quack. / | Old / Mac-Don-ald /
+  | had a farm, / | E, I, E, I, / | O!
+verse:
+  Old / Mac-Don-ald / | had a farm, / | E, I, E, I, / | O, and /
+  | on that farm / he / | had some / cows, / | E, I, E, I, / | O, with a /
+  | moo moo here / and a / | moo moo / there, / | here a moo, / there a moo, /
+  | ev-ery-where a / moo moo. / | Old / Mac-Don-ald / | had a farm, /
+  | E, I, E, I, / | O!
+verse:
+  Old / Mac-Don-ald / | had a farm, / | E, I, E, I, / | O, and /
+  | on that farm / he / | had some / pigs, / | E, I, E, I, / | O, with a /
+  | grunt grunt / here and a / | grunt grunt / there, / | here a grunt, /
+  there a / grunt, / | ev-ery-where a / grunt grunt. / | Old / Mac-Don-ald /
+  | had a farm, / | E, I, E, I, / | O!
+verse:
+  Old / Mac-Don-ald / | had a farm, / | E, I, E, I, / | O, and /
+  | on that farm / he / | had some / cats, / | E, I, E, I, / | O, with a /
+  | meow meow / here and a / | meow meow / there, / | here a meow, / there a /
+  meow, / | ev-ery-where a / meow meow. / | Old / Mac-Don-ald / | had a farm, /
+  | E, I, E, I, / | O!
+end
+
+song: London Bridge Is Falling Down
+title: LONDON / BRIDGE
+source: Words: the first verse as most often sung (Iona and Peter Opie,
+  The Singing Game); the building verses as printed by J. O. Halliwell
+  (wood and clay, iron and steel, silver and gold, stone so strong) and
+  by Alice B. Gomme, 1894 (bricks and mortar). Tune: A. H. Rosewig,
+  Illustrated National Nursery Songs and Games, 1879. Verses that split
+  notes to fit: bricks and mortar, iron and steel, silver and gold, stole
+  away, and the last.
+time: 2/4
+tempo: 28
+melody:
+  C5e. D5s C5e Bb4e | A4e Bb4e C5q | G4e A4e Bb4q | A4e Bb4e C5q |
+  C5e. D5s C5e Bb4e | A4e Bb4e C5q | G4q C5q | A4e F4q.
+chords:
+  F | F | C | F | F | F | C | F
+words:
+  Lon-don / Bridge is / | fall-ing / down, / | fall-ing / down, / | fall-ing /
+  down, / | Lon-don / Bridge is / | fall-ing / down, / | my fair / | la-dy.
+verse:
+  Build it up / with / | wood and / clay, / | wood and / clay, / | wood and /
+  clay, / | build it up / with / | wood and / clay, / | my fair / | la-dy.
+verse:
+  Wood and / clay will / | wash a-way, / | wash a-way, / | wash a-way, /
+  | wood and / clay will / | wash a-way, / | my fair / | la-dy.
+verse:
+  Build it up / with / | bricks and / mor-tar, / | bricks and / mor-tar, /
+  | bricks and / mor-tar, / | build it up / with / | bricks and / mor-tar, /
+  | my fair / | la-dy.
+melody:
+  C5e. D5s C5e Bb4e | A4e Bb4e C5e C5e | G4e A4e Bb4e Bb4e | A4e Bb4e C5e C5e |
+  C5e. D5s C5e Bb4e | A4e Bb4e C5e C5e | G4q C5q | A4e F4q.
+verse:
+  Bricks and / mor-tar / | will not / stay, / | will not / stay, / | will not /
+  stay, / | bricks and / mor-tar / | will not / stay, / | my fair / | la-dy.
+verse:
+  Build it up / with / | i-ron and / steel, / | i-ron and / steel, /
+  | i-ron and / steel, / | build it up / with / | i-ron and / steel, /
+  | my fair / | la-dy.
+melody:
+  C5e. D5s C5e Bb4e | A4e Bb4e C5e C5e | G4e A4e Bb4e Bb4e | A4e Bb4e C5e C5e |
+  C5e. D5s C5e Bb4e | A4e Bb4e C5e C5e | G4q C5q | A4e F4q.
+verse:
+  I-ron and / steel / | will bend / and bow, / | bend and / bow, / | bend and /
+  bow, / | i-ron and / steel / | will bend / and bow, / | my fair / | la-dy.
+melody:
+  C5e. D5s C5e Bb4e | A4e Bb4e C5e C5e | G4e A4e Bb4q | A4e Bb4e C5q |
+  C5e. D5s C5e Bb4e | A4e Bb4e C5e C5e | G4q C5q | A4e F4q.
+verse:
+  Build it up / with / | sil-ver and / gold, / | sil-ver and / gold, /
+  | sil-ver and / gold, / | build it up / with / | sil-ver and / gold, /
+  | my fair / | la-dy.
+melody:
+  C5e. D5s C5e Bb4e | A4e Bb4e C5e C5e | G4e A4e Bb4e Bb4e | A4e Bb4e C5e C5e |
+  C5e. D5s C5e Bb4e | A4e Bb4e C5e C5e | G4q C5q | A4e F4q.
+verse:
+  Sil-ver and / gold / | will be stole / a-way, / | stole a-way, /
+  | stole a-way, / | sil-ver and / gold / | will be stole / a-way, /
+  | my fair / | la-dy.
+melody:
+  C5e. D5s C5e Bb4e | A4s A4s Bb4e C5e C5e | G4e A4e Bb4q | A4e Bb4e C5q |
+  C5e. D5s C5e Bb4e | A4s A4s Bb4e C5e C5e | G4q C5q | A4e F4q.
+verse:
+  Build it up / with / | stone so / strong, / | stone so / strong, /
+  | stone so / strong, / | build it up / with / | stone so / strong, /
+  | my fair / | la-dy.
+verse:
+  Huz-za! 'Twill / last / | for a-ges / long, / | a-ges long, / | a-ges long, /
+  | huz-za! 'Twill / last / | for a-ges / long, / | my fair / | la-dy.
+melody:
+  C5e. D5s C5e Bb4e | A4e Bb4e C5e C5e | G4e A4e Bb4q | A4e Bb4e C5q |
+  C5e. D5s C5e Bb4e | A4e Bb4e C5e C5e | G4q C5q | A4e F4q.
+end
+
+song: Humpty Dumpty
+title: HUMPTY / DUMPTY
+source: Words: printed by Samuel Arnold, Juvenile Amusements, 1797, in
+  the form sung since the 19th century. Tune: J. W. Elliott (died 1915),
+  National Nursery Rhymes and Nursery Songs, 1870.
+time: 6/8
+tempo: 24
+melody:
+  D4q F4e Eb4q G4e | F4e G4e A4e Bb4q. | D4q F4e Eb4q G4e | F4e D4e Bb3e C4q. |
+  D4e D4e F4e Eb4e Eb4e G4e | F4e G4e A4e Bb4q. | D5e D5e Bb4e Eb5e Eb5e D5e | C5e Bb4e A4e Bb4q.
+chords:
+  Bb | F:3 Bb:3 | Bb | F | Bb | F:3 Bb:3 | Eb:3 Bb:3 | F:3 Bb:3
+words:
+  Hump-ty / Dump-ty / | sat on a / wall, / | Hump-ty / Dump-ty /
+  | had a great / fall. / | All the king's / hor-ses and / | all the king's /
+  men / | could-n't put / Hump-ty to- / | geth-er a-gain.
+end
+
+song: Baa, Baa, Black Sheep
+title: BAA BAA / BLACK SHEEP
+source: Words: Tommy Thumb's Pretty Song Book, 1744, in the form sung
+  since the 19th century. Tune: the "Ah! vous dirai-je, maman" air, as
+  printed with these words by A. H. Rosewig, Illustrated National
+  Nursery Songs and Games, 1879.
+time: 2/4
+tempo: 28
+melody:
+  E4q E4q | B4q B4q | C#5e D#5e E5e C#5e | B4h |
+  A4q A4q | G#4q G#4q | F#4q F#4q | E4h |
+  B4q B4e B4e | A4q A4e A4e | G#4q G#4e G#4e | F#4q. F#4e |
+  B4q B4e B4e | A4e B4e C#5e A4e | G#4q F#4e F#4e | E4h
+chords:
+  E | E | A | E | B | E | B | E |
+  E | B | E | B | E | B | E | E
+words:
+  Baa, baa, / | black sheep, / | have you an-y / | wool? / | Yes, sir, /
+  | yes, sir, / | three bags / | full. / | One for the / | mas-ter, and /
+  | one for the / | dame, and / | one for the / | lit-tle boy / who /
+  | lives down / the / | lane.
+end

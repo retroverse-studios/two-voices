@@ -57,6 +57,26 @@ The tunes were transcribed for this cartridge, by note, from the plain melody sc
 
 Other sources used for the words: [Auld Lang Syne](https://en.wikipedia.org/wiki/Auld_Lang_Syne), [Pop Goes the Weasel](https://en.wikipedia.org/wiki/Pop_Goes_the_Weasel) and the [Library of Congress](https://blogs.loc.gov/music/2016/07/sheet-music-spotlight-pop-goes-the-weasel/), [Here We Go Round the Mulberry Bush](https://en.wikipedia.org/wiki/Here_We_Go_Round_the_Mulberry_Bush), Newell's *Games and Songs of American Children*, 1883 ([Project Gutenberg](https://www.gutenberg.org/ebooks/45762)) and Gomme, 1894 ([Project Gutenberg](https://www.gutenberg.org/ebooks/41727)).
 
+### Nursery Rhymes
+
+| Song | Tune | Words |
+| --- | --- | --- |
+| Twinkle, Twinkle, Little Star | The French air "Ah! vous dirai-je, maman", printed in 1761; sung to these words by 1838 | Jane Taylor (died 1824), "The Star", *Rhymes for the Nursery*, 1806: all five verses |
+| Mary Had a Little Lamb | The tune now sung, also known as "Merrily We Roll Along": the chorus of "Good Night, Ladies", E. P. Christy (died 1862), 1847 | Sarah Josepha Hale (died 1879), "Mary's Lamb", *Poems for Our Children*, 1830: all three stanzas |
+| Row, Row, Row Your Boat | *The Franklin Square Song Collection*, 1881, with the name of Eliphalet Oram Lyte (died 1913) | Printed in 1852 |
+| Hickory Dickory Dock | J. W. Elliott (died 1915), *National Nursery Rhymes and Nursery Songs*, 1870 | *Tommy Thumb's Pretty Song Book*, 1744; "the mouse ran down" from *Mother Goose's Melody*, about 1765 |
+| Frere Jacques | French, in a manuscript of about 1780, printed in 1811; words and tune printed together in Paris, 1869 | French: traditional. English ("Are you sleeping, Brother John?"): as printed in Homer Rodeheaver's *Sociability Songs*, 1928 (Rodeheaver died 1955) |
+| Old MacDonald Had a Farm | Traditional; first known from the Sam Patterson Trio's recording, 1925 | The animals and their sounds from "Ohio" ("Old Macdougal had a farm"), F. T. Nettleingham, *Tommy's Tunes*, 1917; "Old MacDonald" and "E-I-E-I-O" as on the 1925 recording |
+| London Bridge Is Falling Down | A. H. Rosewig, *Illustrated National Nursery Songs and Games*, Philadelphia, 1879 | The first verse as most often sung (Iona and Peter Opie, *The Singing Game*); the building verses as printed by J. O. Halliwell (wood and clay, iron and steel, silver and gold, stone so strong) and by Alice B. Gomme, 1894 (bricks and mortar) |
+| Humpty Dumpty | J. W. Elliott (died 1915), *National Nursery Rhymes and Nursery Songs*, 1870 | Samuel Arnold, *Juvenile Amusements*, 1797, in the form sung since the 19th century |
+| Baa, Baa, Black Sheep | The "Ah! vous dirai-je, maman" air, as printed with these words by A. H. Rosewig, 1879 | *Tommy Thumb's Pretty Song Book*, 1744, in the form sung since the 19th century |
+
+Old MacDonald Had a Farm: the tune now sung is first known from a commercial recording of 1925 (Edison 51644), sung as a traditional song, and no one has claimed it. As an anonymous work published in 1925 it is in the public domain in the US (published before 1930) and, 70 years after it was made public, in the UK, the EU and Australia.
+
+Frere Jacques: the English words are first found in Rodeheaver's book of 1928. Whoever wrote them, they are in the public domain in the US (published before 1930). In the UK, the EU and Australia they are free if Rodeheaver wrote them (he died in 1955, so his term ended at the end of 2025) or if the writer is unknown.
+
+The tunes were transcribed for this cartridge, by note, from the plain melody scores on each song's Wikipedia page, and from the usual tune where the page has none (Mary Had a Little Lamb, Old MacDonald, Frere Jacques). Sources used for the words: Wikipedia's page for each song; Gomme, 1894 ([Project Gutenberg](https://www.gutenberg.org/ebooks/41727)); Newell, 1883 ([Project Gutenberg](https://www.gutenberg.org/ebooks/45762)); Nettleingham's *Tommy's Tunes*, 1917 ([Google Books](https://books.google.com/books?id=spNQAAAAYAAJ)); Elliott's book ([Internet Archive](https://archive.org/details/mothergoosesnurs00elli)).
+
 ## Songs left out, and why
 
 | Song | Why |
@@ -69,14 +89,18 @@ Other sources used for the words: [Auld Lang Syne](https://en.wikipedia.org/wiki
 | When the Saints Go Marching In: "when the moon turns into blood" | Birthday and Party. A Winsett verse from the Book of Revelation, left out as not suited to a children's party. The other four Winsett verses are in |
 | When the Saints Go Marching In: Luther G. Presley's verses (1937) and later added lines | Presley died in 1974, so his words are still in copyright outside the US; the later lines ("when the drums begin to bang") have no early source |
 | Happy Birthday to You: the "how old are you now?" and other added verses | Later additions with no early source |
+| Itsy Bitsy Spider | Nursery Rhymes. The words are older, but the tune now sung is first found in print in 1948; who wrote it, and whether it is free everywhere, is not known |
+| Hickory Dickory Dock: the verses for two o'clock, three o'clock and so on | Nursery Rhymes. Later additions with no early source |
+| London Bridge Is Falling Down: "get a man to watch all night", "perhaps that man might fall asleep" | Nursery Rhymes. From a longer Belfast version (Gomme, 1894) whose story goes on with a dog and a bone; the cartridge ends with Halliwell's "stone so strong" instead. "How shall we build it up again?" is left out to keep the verses in one pattern |
+| Old MacDonald Had a Farm: the 1917 verse about an ass | Nursery Rhymes. Left out of a children's cartridge for the word |
 
 Happy Birthday to You was once on this list. It is now in the public domain: a US court declared so in 2016 ([WIPO Magazine](https://www.wipo.int/en/web/wipo-magazine/articles/in-the-courts-court-confirms-legal-status-of-happy-birthday-to-you-55581), [IPWatchdog](https://ipwatchdog.com/2016/07/28/happy-birthday-to-you-settlement/)), and in the European Union its term ended at the start of 2017, 70 years after Patty Hill's death in 1946.
 
 ## Pictures
 
-The sprite library (`sprites/*.txt`, 182 sprites, all shown in `preview/sprites.png`) has two kinds of sprite. Each sprite's `from:` line says which.
+The sprite library (`sprites/*.txt`, 201 sprites, all shown in `preview/sprites.png`) has two kinds of sprite. Each sprite's `from:` line says which.
 
-- **Drawn for Two Voices (136).** Drawn by generative AI models for this project: the Christmas, Halloween, sea, party, birthday, everyday and arcade sprites, the chooser's icons and the scenes' props. The arcade sprites (a tank, an alien, a chalice, a robot and the rest) are new drawings in the spirit of the early games, not copies of any game's graphics.
+- **Drawn for Two Voices (155).** Drawn by generative AI models for this project: the Christmas, Halloween, sea, party, birthday, nursery, everyday and arcade sprites, the chooser's icons and the scenes' props. The arcade sprites (a tank, an alien, a chalice, a robot and the rest) are new drawings in the spirit of the early games, not copies of any game's graphics.
 - **Taken from the studio's own games (46).** Sprites from RetroVerse Studios' earlier 2600 games, copied from their source and, where a sprite was wider than 8 pixels or taller than 16 rows, redrawn to fit. The `from:` line gives the file and table each came from and what was changed.
 
 | Game | Sprites | Which |
