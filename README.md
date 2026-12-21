@@ -14,8 +14,11 @@ Each cartridge is a volume, built from the same engine and its own song file.
 | **Music Hall** | Daisy Bell, Oh! I Do Like to Be Beside the Seaside, In the Good Old Summer Time, Waiting at the Church | 32K |
 | **World Songs** (Around the World) | Sur le Pont d'Avignon, Funiculì Funiculà, Sakura Sakura, Alouette, Molly Malone, Muss i denn, Santa Lucia, La Cucaracha, Loch Lomond, each sung in its own language | 32K |
 | **Campfire** (Campfire and Folk) | Clementine, Home on the Range, Low Bridge (the Erie Canal), On Top of Old Smoky, Red River Valley, Down in the Valley, This Old Man, She'll Be Coming Round the Mountain | 32K |
+| **Hymns** (Hymns and Spirituals) | Amazing Grace, All Things Bright and Beautiful, Michael Row the Boat Ashore, Swing Low Sweet Chariot, Abide with Me, Go Tell It on the Mountain, Down by the Riverside, The Battle Hymn of the Republic | 32K |
 
-Most songs are whole: every traditional verse is on the cartridge, apart from verses that do not suit a family singalong (about drink or fighting, for example; [SOURCES.md](SOURCES.md) lists each one) and two verses of We Wish You a Merry Christmas whose source is being checked ([SPECIFICATION.md](SPECIFICATION.md), section 17). On World Songs and Campfire some long songs lose verses for room; SOURCES.md says which.
+Most songs are whole: every traditional verse is on the cartridge, apart from verses that do not suit a family singalong (about drink or fighting, for example; [SOURCES.md](SOURCES.md) lists each one) and two verses of We Wish You a Merry Christmas whose source is being checked ([SPECIFICATION.md](SPECIFICATION.md), section 17). On World Songs, Campfire and Hymns some long songs lose verses for room; SOURCES.md says which.
+
+The religious songs are on a cartridge of their own, Hymns, so that no other cartridge carries them and people choose whether to download it. Its four spirituals were made by enslaved African Americans; SOURCES.md names the collections that first printed them.
 
 ![The Christmas title screen](preview/christmas/title.png) ![SING: Jingle Bells, with the ball over the words](preview/christmas/sing.png)
 
@@ -33,11 +36,13 @@ Most songs are whole: every traditional verse is on the cartridge, apart from ve
 
 ![The Campfire title screen, with a campfire under the stars](preview/campfire/title.png) ![SING: Clementine](preview/campfire/sing.png)
 
+![The Hymns title screen, with a stained-glass window](preview/hymns/title.png) ![SING: Amazing Grace](preview/hymns/sing.png)
+
 Every tune and every word is in the public domain, except *Deck the Den*: new words to Deck the Halls, written for the studio's Third Voice albums. Its words are under the Creative Commons Attribution licence (CC BY 4.0): anyone may use them for anything, with credit. Each song file says where its tunes and words come from.
 
 A few pieces are tunes to play along with and have no words: on Marching, Pack Up Your Troubles, The Stars and Stripes Forever and Colonel Bogey. PLAY and LISTEN work as for any song; SING shows a row of note signs, one for each note, and the ball hops along them.
 
-The ROMs are `build/two-voices-christmas.bin`, `build/two-voices-sea-shanties.bin`, `build/two-voices-birthday-party.bin`, `build/two-voices-nursery-rhymes.bin`, `build/two-voices-marching.bin`, `build/two-voices-music-hall.bin`, `build/two-voices-around-the-world.bin` and `build/two-voices-campfire.bin`. They run in [Stella](https://stella-emu.github.io/) or on a 2600 from a flash cartridge. They are NTSC.
+The ROMs are `build/two-voices-christmas.bin`, `build/two-voices-sea-shanties.bin`, `build/two-voices-birthday-party.bin`, `build/two-voices-nursery-rhymes.bin`, `build/two-voices-marching.bin`, `build/two-voices-music-hall.bin`, `build/two-voices-around-the-world.bin`, `build/two-voices-campfire.bin` and `build/two-voices-hymns.bin`. They run in [Stella](https://stella-emu.github.io/) or on a 2600 from a flash cartridge. They are NTSC.
 
 ## Controls
 
@@ -66,7 +71,7 @@ In Stella the keys are: arrow keys for the joystick, space for fire, F1 for Game
   - BACK: back to the menu.
 
   The settings hold until the console is switched off.
-- **Picture chooser.** Pages of pictures, six to a row, with a cursor and the name of the one under it. The first page has AUTO, the volume's scenes (Christmas: tree, log fire, snowman, house in snow, Santa; Sea Shanties: ship, lighthouse; Party Songs: cake, party, fireworks; Nursery: night, farm, river, clock; Marching: parade, hill, bandstand, flags; Music Hall: stage, pier, bicycle; World Songs: bridge, Vesuvius, cherry tree, world, Dublin; Campfire: campfire, prairie, canal, mountain) and six patterns (rainbow, circle out, circle in, pulse, flash, maze). The other pages are sprites, shown as a row of six tiles or one big sprite. Fire chooses and goes back to the options.
+- **Picture chooser.** Pages of pictures, six to a row, with a cursor and the name of the one under it. The first page has AUTO, the volume's scenes (Christmas: tree, log fire, snowman, house in snow, Santa; Sea Shanties: ship, lighthouse; Party Songs: cake, party, fireworks; Nursery: night, farm, river, clock; Marching: parade, hill, bandstand, flags; Music Hall: stage, pier, bicycle; World Songs: bridge, Vesuvius, cherry tree, world, Dublin; Campfire: campfire, prairie, canal, mountain; Hymns: window, sunrise, riverside, chariot) and six patterns (rainbow, circle out, circle in, pulse, flash, maze). The other pages are sprites, shown as a row of six tiles or one big sprite. Fire chooses and goes back to the options.
 - **SING.** The picture over most of the screen, then the words two lines at a time. The line being sung is bright and the next one is grey. The ball hops along the words and lands on each syllable as it is sung. Every verse on the cartridge is sung, then the menu comes back with the next song chosen.
 - **LISTEN.** The picture over the whole screen and the song, every verse. For the first few seconds the song's title shows at the bottom, a line at a time, then it goes. At the end of the song, AFTER decides what comes next.
 - **PLAY.** Notes fall in three lanes, low, middle and high, by their pitch. Move the catcher to the lane (STICK on the options screen says how) and press fire as a note reaches the line at the bottom. At STICK CATCH there is no fire to press: a note plays when it reaches the line with the catcher in its lane. Hits, and the current streak, show at the top. A missed note is silent; the bass plays on. The notes change colour as the streak grows: white, then yellow at 10, orange at 20, red at 30 and purple at 40. A miss turns them white again. When the song is three misses from stopping, the notes flash red.

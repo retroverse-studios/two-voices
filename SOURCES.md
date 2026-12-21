@@ -179,6 +179,34 @@ The tunes were transcribed for this cartridge, note by note, from scans of these
 
 The Fox was transcribed too (Baring-Gould and Sharp, 1906, no. 31, the English tune) but is not on the cartridge: its seven verses needed more than 4,000 bytes, and there was no room.
 
+### Hymns and Spirituals
+
+The religious songs have a cartridge of their own, so that no other cartridge carries them and people choose whether to download it.
+
+| Song | Tune | Words |
+| --- | --- | --- |
+| Amazing Grace | "New Britain", anonymous American, first printed in *Columbian Harmony*, 1829; E. O. Excell (died 1921), *Coronation Hymns*, Chicago, 1910, no. 282, "arr. by E. O. Excell", the soprano line | John Newton (died 1807), *Olney Hymns*, 1779, verses 1 to 3, and the anonymous "When we've been there ten thousand years" (printed in *Uncle Tom's Cabin*, 1852), as Excell prints them |
+| All Things Bright and Beautiful | William Henry Monk (died 1889); *Hymns Ancient and Modern*, William Clowes and Sons, London, 1889, hymn 573, the soprano line. Not Martin Shaw's "Royal Oak" | Cecil Frances Alexander (died 1895), *Hymns for Little Children*, 1848: the refrain and five of the print's six verses |
+| Michael, Row the Boat Ashore | Spiritual made by enslaved African Americans on the Port Royal Islands, South Carolina; William Francis Allen, Charles Pickard Ware and Lucy McKim Garrison, *Slave Songs of the United States*, A. Simpson, New York, 1867, no. 31, collected by Ware | From the same print: seven of its 22 verses |
+| Swing Low, Sweet Chariot | Spiritual made by enslaved African Americans, credited to Wallace Willis, enslaved in the Choctaw Nation; as sung by the Jubilee Singers of Fisk University, in Theodore F. Seward (died 1902), *Jubilee Songs: Complete*, Biglow & Main, New York, 1872, p. 29, the top line | From the same print: all four verses |
+| Abide with Me | "Eventide", William Henry Monk, 1861; *Hymns Ancient and Modern*, 1889, hymn 27, the soprano line | Henry Francis Lyte (died 1847): four of the five verses the print gives (Lyte's 1, 2, 6 and 8) |
+| Go Tell It on the Mountain | Christmas spiritual made by enslaved African Americans; *Religious Folk Songs of the Negro as Sung on the Plantations*, new edition, Hampton Institute Press, Hampton, Va., 1909, p. 174, the voice line | From the same print: both verses ("When I was a seeker", "He made me a watchman") and the chorus |
+| Down by the Riverside | Spiritual made by enslaved African Americans; Homer A. Rodeheaver (died 1955), *Rodeheaver's Plantation Melodies*, Rodeheaver Company, Chicago, 1918, p. 6, the earliest known print, the top line | From the same print: verses 1 to 4 of eight, each with the chorus |
+| The Battle Hymn of the Republic | "John Brown's Body" ("Say, Brothers, Will You Meet Us"), attributed to William Steffe (died 1890); Joe Mitchell Chapple (died 1950), ed., *Heart Songs Dear to the American People*, Boston, 1909, p. 312, the top line | Julia Ward Howe (died 1910), *The Atlantic Monthly*, February 1862: stanzas 1, 2, 4 and 5 of five, each with the chorus |
+
+**The spirituals.** Michael, Row the Boat Ashore, Swing Low, Sweet Chariot, Go Tell It on the Mountain and Down by the Riverside were made by enslaved African Americans, whose names were, with few exceptions, not written down. The cartridge takes each from the collection that first printed it with its tune, or the oldest one found:
+
+- *Slave Songs of the United States* (1867), the first book of spirituals with their tunes, gathered during the Civil War by William Francis Allen, Charles Pickard Ware and Lucy McKim Garrison ([scan](https://archive.org/details/slavesongsofunit00alle)). Ware heard Michael, Row the Boat Ashore sung by the oarsmen of the Port Royal Islands, where it kept time with their strokes.
+- *Jubilee Songs: Complete* (1872), the songs of the Fisk Jubilee Singers, the students of Fisk University in Nashville, most of them born into slavery, whose concert tours brought the spirituals to audiences in the North and in Europe ([scan](https://archive.org/details/jubileesongscomp00sewa)). The *Encyclopedia of Oklahoma History and Culture* records that Swing Low, Sweet Chariot was one of the songs of Wallace Willis, who was enslaved in the Choctaw Nation, and that the singers learned it in 1871 from Alexander Reid, who had heard Willis sing ([entry](https://www.okhistory.org/publications/enc/entry.php?entry=WI018)).
+- *Religious Folk Songs of the Negro as Sung on the Plantations* (1909), the songbook of the Hampton Institute in Virginia, a school founded for freed people ([scan](https://archive.org/details/religiousfolkson00hamp)): Go Tell It on the Mountain. The song's first known printing, the first verse and refrain only, was in Hampton's journal *The Southern Workman* in December 1906 ([Hymnology Archive](https://www.hymnologyarchive.com/go-tell-it-on-the-mountain)).
+- *Rodeheaver's Plantation Melodies* (1918), the earliest known print of Down by the Riverside ([scan](https://archive.org/details/rodeheavers-plantation-melodies-1918)).
+
+The old prints write the spirituals' words in a spelling meant to show how the singers spoke ("de", "gwine", "mudder"). The spelling is the editors', not the singers'. The cartridge sings every word as printed, in standard spelling. Only the tune is taken from each print, never its piano or choir parts.
+
+**The hymns.** Amazing Grace was read from E. O. Excell's *Coronation Hymns* (1910), whose form of the tune is the one sung today ([scan](https://archive.org/details/coronationhymns0000eoex_f0r6)). All Things Bright and Beautiful and Abide with Me were read from the 1889 *Hymns Ancient and Modern* ([scan](https://archive.org/details/hmode00chur)); its music editor W. H. Monk wrote both tunes, and its supplement editor Charles Steggall died in 1905. The tune of All Things Bright and Beautiful usually sung in Britain is Martin Shaw's "Royal Oak" of 1915; Shaw died in 1958, so it is in copyright in the UK, the EU and Australia until the end of 2028, and Monk's older tune is used instead. The Battle Hymn of the Republic was read from *Heart Songs* (1909, [scan](https://archive.org/details/heartsongsdearto00chap)).
+
+**Go Tell It on the Mountain.** The 1909 Hampton print names no arranger and no writer: its title page says only "arranged by the musical directors" of the Institute. It is therefore treated as an anonymous work published in 1909: free in the US, and free in the UK, the EU and Australia, where an anonymous work is free 70 years after publication. Only its voice line, the traditional tune, is used. The verses sung in most hymnals today ("While shepherds kept their watching") are not on the cartridge: they were written by John W. Work II (died 1925) but first printed in 1940, and a US publication of 1940 can be protected until the end of 2035.
+
 ## Songs left out, and why
 
 | Song | Why |
@@ -204,7 +232,7 @@ The Fox was transcribed too (Baring-Gould and Sharp, 1906, no. 31, the English t
 | O Sole Mio | 1898. An Italian court named a third writer, Alfredo Mazzucchi (died 1972), in 2002, which keeps it in copyright in the EU |
 | Scotland the Brave: the words | The tune is traditional, but the words are Cliff Hanley's of 1950, still in copyright. The tune could go on a Play-only volume |
 | The Ants Go Marching | Marching. No printed source before the 1990 Barney special was found, and that version is credited to Robert D. Singleton. One claim of an 1897 print could not be checked. The tune (When Johnny Comes Marching Home) is free |
-| Battle Hymn of the Republic, John Brown's Body | Marching. The words are openly religious ("Glory, hallelujah"), and John Brown's Body is about a dead man "a-mouldering in the grave". They could go on the Hymns and Spirituals cartridge |
+| Battle Hymn of the Republic, John Brown's Body | Marching. The words are openly religious ("Glory, hallelujah"), and John Brown's Body is about a dead man "a-mouldering in the grave". The Battle Hymn is on the Hymns and Spirituals cartridge |
 | Marching Through Georgia | Marching. Henry Clay Work, 1865. It celebrates Sherman's march and is still resented in the American South |
 | Men of Harlech: the words | Marching. Every English text (Oliphant 1862, Baker 1862) is about battle and the dying |
 | Hinky Dinky Parlez-vous (Mademoiselle from Armentières) | Marching. The traditional verses are bawdy |
@@ -256,8 +284,8 @@ The Fox was transcribed too (Baring-Gould and Sharp, 1906, no. 31, the English t
 | Polly Wolly Doodle | Campfire and Folk. Minstrel song (Virginia Minstrels, 1843). |
 | Oh! Susanna | Campfire and Folk. Minstrel song in dialect. Verse 2 has a racial slur, and verse 4 (to be checked against the 1848 print) another. Verses 1 and 3 alone would make a short song, but the minstrel rule applies. |
 | I've Been Working on the Railroad | Campfire and Folk. First printed as "Levee Song", Princeton, 1894, in minstrel dialect; "Someone's in the kitchen with Dinah" is from the minstrel stage. |
-| Michael, Row the Boat Ashore | Campfire and Folk. Openly religious (a spiritual); kept for a Hymns and Spirituals cartridge. |
-| Kumbaya | Campfire and Folk. A prayer ("Come by here, my Lord"); kept for a Hymns and Spirituals cartridge. |
+| Michael, Row the Boat Ashore | Campfire and Folk. Openly religious (a spiritual); now on the Hymns and Spirituals cartridge. |
+| Kumbaya | Campfire and Folk. A prayer ("Come by here, my Lord"); not on the Hymns and Spirituals cartridge either (see below). |
 | The Ants Go Marching | Campfire and Folk. No source before 1990 found (see Marching). |
 | Clementine: the churchyard and father verses | Campfire and Folk. Corpse and suicide jokes. |
 | Home on the Range: "The red man was pressed…" | Campfire and Folk. Celebrates removal of Native people. |
@@ -266,11 +294,25 @@ The Fox was transcribed too (Baring-Gould and Sharp, 1906, no. 31, the English t
 | Down in the Valley: the "Birmingham Jail" verses | Campfire and Folk. From Darby and Tarlton's 1927 song (Tarlton died 1979). |
 | Streets of Laredo | Campfire and Folk. Free (printed 1910), but it is a dying cowboy's funeral. |
 | Goober Peas | Campfire and Folk. A Confederate soldiers' song. |
-| Swing Low, Sweet Chariot | Campfire and Folk. Openly religious; kept for a Hymns and Spirituals cartridge. |
+| Swing Low, Sweet Chariot | Campfire and Folk. Openly religious; now on the Hymns and Spirituals cartridge. |
 | Buffalo Gals, Shoo Fly, Old Dan Tucker | Campfire and Folk. Minstrel songs. |
 | The Fox | Campfire and Folk. Free (Baring-Gould and Sharp, 1906) and transcribed, but its seven verses needed more than 4,000 bytes and there was no room |
 | Home on the Range, verses 6 and 7; Red River Valley, verses 5 to 8; Down in the Valley, verses 6 to 9; On Top of Old Smoky, verses 5, 9 and 10 | Campfire and Folk. No room |
 | On Top of Old Smoky, verses 3 and 4 | Campfire and Folk. The thief and the grave: too dark for a family singalong |
+| Michael, Row the Boat Ashore: verses 3 to 5, 7 to 9, 13 and 15 to 21 | Hymns and Spirituals. No room; the seven verses about the boat and the river are kept |
+| Michael, Row the Boat Ashore: verse 14 ("I wonder if my maussa deh") | Hymns and Spirituals. It asks after the enslaver; on a singalong screen, without its history, it cannot be understood as it was meant. The separate "Words from Hilton Head" printed with the song are another place's version and are not used either |
+| Michael, Row the Boat Ashore: the tune and verses popular since the 1950s | Hymns and Spirituals. They come from later arrangements; the cartridge sings the 1867 tune, which is not the same |
+| Swing Low, Sweet Chariot, Michael, Row the Boat Ashore, Go Tell It on the Mountain, Down by the Riverside: the dialect spellings | Hymns and Spirituals. The editors' spellings ("de", "gwine") are written in standard spelling; every word is kept |
+| All Things Bright and Beautiful: verse 3 ("The rich man in his castle, the poor man at his gate, God made them, high or lowly, and order'd their estate") | Hymns and Spirituals. It presents a fixed social order as God's will; most hymnals now leave it out |
+| All Things Bright and Beautiful: Martin Shaw's tune "Royal Oak" | Hymns and Spirituals. 1915; Shaw died in 1958, so it is in copyright in the UK, the EU and Australia until the end of 2028. W. H. Monk's tune is used |
+| Abide with Me: Lyte's verse 7 ("I fear no foe") | Hymns and Spirituals. No room |
+| Abide with Me: Lyte's verses 3 to 5 | Hymns and Spirituals. Not in the 1889 print, and seldom sung |
+| The Battle Hymn of the Republic: stanza 3 ("I have read a fiery gospel") | Hymns and Spirituals. No room |
+| Down by the Riverside: verses 5 to 8 ("Goin' to meet my dear old mother", "father", "the Hebrew children", "my loving Jesus") | Hymns and Spirituals. No room; the print gives them as first lines only, below the music |
+| Go Tell It on the Mountain: the verses "While shepherds kept their watching" | Hymns and Spirituals. By John W. Work II (died 1925), but first printed in 1940; a US publication of 1940 can be protected until the end of 2035. The 1909 verses are sung |
+| Kumbaya | Hymns and Spirituals. No print of its tune before 1931 was found. The earliest versions are a 1926 field recording by Robert Winslow Gordon and a 1926 manuscript of the words, neither printed; the first print found is Marvin Frey's of 1939 (Frey died 1992). It can come back if an old enough print turns up |
+| He's Got the Whole World in His Hands | Hymns and Spirituals. First printed in 1927 in *Spirituals Triumphant, Old and New*, edited and arranged by Edward Boatner, who died in 1981, so the print is in copyright in the UK, the EU and Australia until the end of 2051. No other print before 1931 was found |
+| Morning Has Broken | Hymns and Spirituals. Eleanor Farjeon's words of 1931; she died in 1965, so they are in copyright in the UK, the EU and Australia until the end of 2035 |
 
 ### Still being checked
 
@@ -285,9 +327,9 @@ Happy Birthday to You was once on this list. It is now in the public domain: a U
 
 ## Pictures
 
-The sprite library (`sprites/*.txt`, 253 sprites, all shown in `preview/sprites.png`) has two kinds of sprite. Each sprite's `from:` line says which.
+The sprite library (`sprites/*.txt`, 263 sprites, all shown in `preview/sprites.png`) has two kinds of sprite. Each sprite's `from:` line says which.
 
-- **Drawn for Two Voices (207).** Drawn by generative AI models for this project: the Christmas, Halloween, sea, party, birthday, nursery, marching, music hall, world, folk, everyday and arcade sprites, the chooser's icons and the scenes' props. The arcade sprites (a tank, an alien, a chalice, a robot and the rest) are new drawings in the spirit of the early games, not copies of any game's graphics.
+- **Drawn for Two Voices (217).** Drawn by generative AI models for this project: the Christmas, Halloween, sea, party, birthday, nursery, marching, music hall, world, folk, hymns, everyday and arcade sprites, the chooser's icons and the scenes' props. The arcade sprites (a tank, an alien, a chalice, a robot and the rest) are new drawings in the spirit of the early games, not copies of any game's graphics.
 - **Taken from the studio's own games (46).** Sprites from RetroVerse Studios' earlier 2600 games, copied from their source and, where a sprite was wider than 8 pixels or taller than 16 rows, redrawn to fit. The `from:` line gives the file and table each came from and what was changed.
 
 | Game | Sprites | Which |

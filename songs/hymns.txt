@@ -1,0 +1,486 @@
+# Two Voices: Hymns and Spirituals
+#
+# The religious songs have a cartridge of their own, so that no other
+# cartridge carries them and people choose whether to download it.
+#
+# Every tune and every set of words here is in the public domain in the
+# United States, the United Kingdom and the EU, and Australia. Each song
+# says on its source: line which old print its tune and words were read
+# from. The spirituals were made by enslaved African Americans; each one's
+# source: line names the collection it was printed in. The format is
+# described at the top of songs/christmas.txt.
+
+volume: HYMNS
+sky: $80
+ball: $1E
+words: $0E
+next: $06
+dim: $86
+
+song: Amazing Grace
+title: AMAZING / GRACE
+source: Words by John Newton (died 1807), Olney Hymns, 1779; the verse
+  "When we've been there ten thousand years" is anonymous (printed in
+  Uncle Tom's Cabin, 1852). Tune "New Britain", anonymous American (Columbian
+  Harmony, 1829), arranged by E. O. Excell (died 1921). Tune (the soprano
+  line) and words read from E. O. Excell, ed., Coronation Hymns for the Church
+  and Sunday-School (E. O. Excell, Chicago, copyright 1910), No. 282
+  "Amazing Grace", "arr. by E. O. Excell" (archive.org
+  coronationhymns0000eoex_f0r6, PDF page index 281). All four verses as that
+  print gives them: Newton's verses 1, 2 and 3 and "When we've been there".
+time: 3/4
+tempo: 30
+melody:
+  D4q |
+  G4h B4e G4e | B4h A4q | G4h E4q | D4h D4q |
+  G4h B4e G4e | B4h A4q | D5h B4q | D5q. B4e D5e B4e |
+  G4h D4q | E4q. G4e G4e E4e | D4h D4q | G4h B4e G4e |
+  B4h A4q | G4h
+chords:
+  - |
+  G | G:2 D:1 | G:2 C:1 | G |
+  G | G:2 D:1 | G | G |
+  G | C | G | Em:2 G:1 |
+  G:2 D:1 | G
+words:
+  A-maz-ing _ / grace! how / sweet the / sound, That / saved a _ /
+  wretch like / me! I / once _ was _ / lost, but / now _ am _ / found, Was /
+  blind, but _ / now I see.
+verse:
+  'Twas grace / that _ taught / my heart / to fear, / And grace / my _ fears /
+  re-lieved, / How pre-_- / cious _ did / that grace _ / ap-_-pear / The hour /
+  I _ first / be-lieved!
+verse:
+  Through / ma-ny _ / dan-gers, / toils and / snares, I / have al-_- /
+  read-y / come, 'Tis / grace _ hath _ / brought me / safe _ thus _ / far, And /
+  grace will _ / lead me / home.
+verse:
+  When we've / been _ there / ten thou- / sand years, / Bright / shin-ing _ /
+  as the / sun, We've / no _ less _ / days to / sing _ God's _ / praise Than /
+  when we _ / first be- / gun.
+end
+
+song: All Things Bright and Beautiful
+title: ALL THINGS / BRIGHT AND / BEAUTIFUL
+source: Words by Cecil Frances Alexander (died 1895), Hymns for Little
+  Children, 1848. Tune "All things bright and beautiful" by William Henry
+  Monk (died 1889). Tune (the soprano line) and words read from Hymns
+  Ancient and Modern for Use in the Services of the Church, with
+  accompanying tunes, musical editor W. H. Monk, supplemental tunes revised
+  by Charles Steggall (died 1905) (William Clowes and Sons, London, 1889),
+  Hymn 573, p. 814-815 (archive.org hmode00chur, PDF page indexes 851-852).
+  As the print directs, verse 1 is sung first and as the refrain after each
+  verse; the refrain is in D and the verses in A, as printed. Verses 2, 4, 5,
+  6 and 7 of the print's seven; verse 3 ("The rich man in his castle, The
+  poor man at his gate, God made them, high or lowly, And order'd their
+  estate") is left out: it presents a fixed social order as God's will, and
+  most hymnals now drop it. "Flower" is sung as one syllable, as the print's
+  7 6 7 6 metre needs. Bass: D stands in for the print's F sharp minor
+  and C sharp for its F sharp chord, as a low F sharp is too far out of tune
+  on the TIA.
+time: 4/4
+tempo: 30
+melody:
+  F#4q |
+  E4q A4q A4q. G#4e | A4h A4q F#4q | E4q A4q A4q. G#4e | A4h. A#4q |
+  B4q. C#5e D5q B4q | G#4h A4q F#4q | E4q. F#4e G#4q B4q | A4w |
+  D5q F#4q G4q B4q | A4q. F#4e D4q F#4q | E4q C#5q C#5q B4q | A4w |
+  D5q F#4q G4q B4q | A4q. F#4e D4q B4q | A4q D5q F#4q. E4e | D4h.
+chords:
+  D |
+  A:2 Bm:1 E:1 | A:3 D:1 | A:1 D:1 A:1 E:1 | A:3 C#:1 |
+  Bm | E:2 D:2 | A:2 E:2 | A |
+  D:2 G:1 A:1 | D:2 Bm:2 | A:3 E:1 | A |
+  D:2 A:2 | D:2 Bm:1 Em:1 | D:1 Bm:1 A:2 | D
+words:
+  All things / bright and / beau-ti-ful, / All crea- / tures great /
+  and small, / All things / wise and / won-der-ful, / The Lord / God made /
+  them all. /
+  Each lit-tle / flower that / o-pens, / Each lit-tle / bird that / sings, He /
+  made their / glow-ing / co-lours, He / made their / ti-ny wings. /
+  All things / bright and / beau-ti-ful, / All crea- / tures great /
+  and small, / All things / wise and / won-der-ful, / The Lord / God made /
+  them all.
+melody:
+  D5q F#4q G4q B4q | A4q. F#4e D4q F#4q | E4q C#5q C#5q B4q | A4w |
+  D5q F#4q G4q B4q | A4q. F#4e D4q B4q | A4q D5q F#4q. E4e | D4h. F#4q |
+  E4q A4q A4q. G#4e | A4h A4q F#4q | E4q A4q A4q. G#4e | A4h. A#4q |
+  B4q. C#5e D5q B4q | G#4h A4q F#4q | E4q. F#4e G#4q B4q | A4w |
+  D5q F#4q G4q B4q | A4q. F#4e D4q F#4q | E4q C#5q C#5q B4q | A4w |
+  D5q F#4q G4q B4q | A4q. F#4e D4q B4q | A4q D5q F#4q. E4e | D4h.
+chords:
+  D:2 G:1 A:1 | D:2 Bm:2 | A:3 E:1 | A |
+  D:2 A:2 | D:2 Bm:1 Em:1 | D:1 Bm:1 A:2 | D |
+  A:2 Bm:1 E:1 | A:3 D:1 | A:1 D:1 A:1 E:1 | A:3 C#:1 |
+  Bm | E:2 D:2 | A:2 E:2 | A |
+  D:2 G:1 A:1 | D:2 Bm:2 | A:3 E:1 | A |
+  D:2 A:2 | D:2 Bm:1 Em:1 | D:1 Bm:1 A:2 | D
+verse:
+  The pur-ple- / head-ed / moun-tain, / The riv-er / run-ning by, /
+  The sun-set / and the / morn-ing, / That bright- / ens up / the sky. /
+  All things / bright and / beau-ti-ful, / All crea- / tures great /
+  and small, / All things / wise and / won-der-ful, / The Lord / God made /
+  them all.
+verse:
+  The cold / wind in the / win-ter, / The pleas-ant / sum-mer sun, /
+  The ripe / fruits in the / gar-den, He / made them / ev-'ry one. /
+  All things / bright and / beau-ti-ful, / All crea- / tures great /
+  and small, / All things / wise and / won-der-ful, / The Lord / God made /
+  them all.
+verse:
+  The tall / trees in the / green-wood, / The mead-ows / where we / play, /
+  The rush-es / by the / wa-ter, We / gath-er / ev-'ry day. /
+  All things / bright and / beau-ti-ful, / All crea- / tures great /
+  and small, / All things / wise and / won-der-ful, / The Lord / God made /
+  them all.
+verse:
+  He gave us / eyes to / see them, / And lips that / we might / tell, /
+  How great is / God Al- / might-y, Who / has made / all things / well. /
+  All things / bright and / beau-ti-ful, / All crea- / tures great /
+  and small, / All things / wise and / won-der-ful, / The Lord / God made /
+  them all.
+end
+
+song: Michael, Row the Boat Ashore
+title: MICHAEL, / ROW THE BOAT / ASHORE
+source: Spiritual of enslaved African Americans, Port Royal Islands, South
+  Carolina, collected by Charles Pickard Ware (died 1921). Tune and words
+  read from William Francis Allen (died 1889), Charles Pickard Ware and
+  Lucy McKim Garrison (died 1877), Slave Songs of the United States (A.
+  Simpson & Co., New York, 1867), no. 31, pp. 23-24 (archive.org
+  slavesongsofunit00alle, PDF page indexes 82-83): the 1867 tune, which
+  is not the 1950s-60s popular tune. Seven of the print's 22 verses, the
+  boat and river ones: 1, 2, 6, 10, 11, 12 and 22; the others did not fit
+  on the cartridge. The 1867 dialect spelling put in standard spelling with every
+  word kept ("the" for "de", "mother", "brother", "father" for "mudder",
+  "brudder", "fader", "there" for "deh", "going" for "gwine", "that" for
+  "dat", "never", "river" for "neber", "riber", "t'other" for "t' oder").
+  The print has the tune only; the chords are ours. Verses with more
+  syllables split notes of the tune to fit. All sung to the tune of
+  verse 1; the print gives verse 2 a lower second tune.
+time: 2/4
+tempo: 36
+melody:
+  Eb4e G4e |
+  Bb4e. Bb4s Bb4e C5e | Bb4e Re G4e Bb4e | C5h | Bb4e Re
+chords:
+  - | Bb | Bb:1 Eb:1 | Eb | Bb
+words:
+  Mich-ael row / the boat / a-shore, / Hal-le- / lu-jah!
+verse:
+  Mich-ael boat / a gos-pel / boat, / Hal-le- / lu-jah!
+verse:
+  Mich-ael boat / a mu-sic / boat, / Hal-le- / lu-jah!
+verse:
+  Broth-er, / lend a / help-in' / hand, / Hal-le- / lu-jah!
+verse:
+  Sis-ter, / help for / trim that / boat, / Hal-le- / lu-jah!
+verse:
+  Jor-dan / stream is / wide and / deep, / Hal-le- / lu-jah!
+verse:
+  Sin-ner row / to save / your soul, / Hal-le- / lu-jah!
+
+
+end
+
+song: Swing Low, Sweet Chariot
+title: SWING LOW, / SWEET / CHARIOT
+source: Spiritual of enslaved African Americans, as sung by the Jubilee
+  Singers of Fisk University. Tune (the top line) and words read from
+  Theodore F. Seward (died 1902), Jubilee Songs: Complete (Biglow & Main,
+  New York, 1872), p. 29 (archive.org jubileesongscomp00sewa, PDF page
+  index 30). The chorus comes first and after every verse, as the print's
+  D.C. asks. All four verses: 1 and 2 under the notes (verse 2 with the
+  small notes printed for it), 3 and 4 printed below the music, which
+  split or join the same notes to fit their words.
+time: 2/4
+tempo: 48
+melody:
+  A4e F4q A4e | F4e. F4s D4s C4e. | F4s F4s F4s F4s A4s C5s C5e | C5h |
+  C5e A4q C5e | F4e. F4s D4s C4e. | F4s F4s F4s F4s A4s A4s G4e | F4q. A4e |
+  C5s F4e D4s F4e F4s F4s | F4s F4s F4e D4s C4e. | F4s F4s F4s F4s A4s C5s C5e | C5q. C5e |
+  D5s C5s A4e A4e F4e | F4s F4s F4s F4s D4s C4e. | F4s F4s F4s F4s A4s A4s G4e | F4h |
+  A4e F4q A4e | F4e. F4s D4s C4e. | F4s F4s F4s F4s A4s C5s C5e | C5h |
+  C5e A4q C5e | F4e. F4s D4s C4e. | F4s F4s F4s F4s A4s A4s G4e | F4q.
+chords:
+  F | F | F | F | F | F | F:1 C:1 | F |
+  F | F | F | F | F | F | F:1 C:1 | F |
+  F | F | F | F | F | F | F:1 C:1 | F
+words:
+  Swing low, / sweet / char-i-ot _ / Com-ing for / to car-ry / me home, /
+  Swing low, / sweet / char-i-ot _ / Com-ing for / to car-ry / me home. /
+  I looked / o-ver / Jor-dan, and / what did I / see _ / Com-ing for / to car-ry /
+  me home? / A band _ / of an-gels / com-ing / af-ter me _ / Com-ing for /
+  to car-ry / me home. /
+  Swing low, / sweet / char-i-ot _ / Com-ing for / to car-ry / me home, /
+  Swing low, / sweet / char-i-ot _ / Com-ing for / to car-ry / me home.
+verse:
+  If you get / there be- / fore I do _ / Com-ing for / to car-ry / me home, /
+  Tell all _ / my friends / I'm com- / ing too _ / Com-ing for / to car-ry /
+  me home. /
+  Swing low, / sweet / char-i-ot _ / Com-ing for / to car-ry / me home, /
+  Swing low, / sweet / char-i-ot _ / Com-ing for / to car-ry / me home.
+melody:
+  A4e |
+  C5e F4e F4e F4e | F4e F4e D4s C4e. | F4s F4s F4s F4s A4s C5s C5e | C5q. C5e |
+  D5s C5s A4e A4e F4e | F4e F4e D4s C4e. | F4s F4s F4s F4s A4s A4s G4e | F4h |
+  A4e F4q A4e | F4e. F4s D4s C4e. | F4s F4s F4s F4s A4s C5s C5e | C5h |
+  C5e A4q C5e | F4e. F4s D4s C4e. | F4s F4s F4s F4s A4s A4s G4e | F4q.
+chords:
+  - |
+  F | F | F | F | F | F | F:1 C:1 | F |
+  F | F | F | F | F | F | F:1 C:1 | F
+verse:
+  The bright- / est day / that ev-er / I saw _ / Com-ing for / to car-ry /
+  me home, / When Je- _ / sus washed / my sins / a-way _ / Com-ing for /
+  to car-ry / me home. /
+  Swing low, / sweet / char-i-ot _ / Com-ing for / to car-ry / me home, /
+  Swing low, / sweet / char-i-ot _ / Com-ing for / to car-ry / me home.
+melody:
+  A4e |
+  C5e F4e F4e F4e | F4s F4s F4e D4s C4e. | F4s F4s F4s F4s A4s C5s C5e | C5q. C5e |
+  D5s C5s A4e A4e F4e | F4e F4e D4s C4e. | F4s F4s F4s F4s A4s A4s G4e | F4h |
+  A4e F4q A4e | F4e. F4s D4s C4e. | F4s F4s F4s F4s A4s C5s C5e | C5h |
+  C5e A4q C5e | F4e. F4s D4s C4e. | F4s F4s F4s F4s A4s A4s G4e | F4q.
+chords:
+  - |
+  F | F | F | F | F | F | F:1 C:1 | F |
+  F | F | F | F | F | F | F:1 C:1 | F
+verse:
+  I'm some- / times up / and some- / times down _ / Com-ing for / to car-ry /
+  me home, / But still _ / my soul / feels heav- / en-ly / bound _ /
+  Com-ing for / to car-ry / me home. /
+  Swing low, / sweet / char-i-ot _ / Com-ing for / to car-ry / me home, /
+  Swing low, / sweet / char-i-ot _ / Com-ing for / to car-ry / me home.
+melody:
+  A4e |
+  C5e F4e F4e F4e | F4e F4e D4s C4e. | F4s F4s F4s F4s A4s C5s C5e | C5q. C5e |
+  D5s C5s A4e A4e F4e | F4s F4s F4e D4s C4e. | F4s F4s F4s F4s A4s A4s G4e | F4h |
+  A4e F4q A4e | F4e. F4s D4s C4e. | F4s F4s F4s F4s A4s C5s C5e | C5h |
+  C5e A4q C5e | F4e. F4s D4s C4e. | F4s F4s F4s F4s A4s A4s G4e | F4q.
+chords:
+  - |
+  F | F | F | F | F | F | F:1 C:1 | F |
+  F | F | F | F | F | F | F:1 C:1 | F
+end
+
+song: Abide with Me
+title: ABIDE / WITH ME
+source: Words by Henry Francis Lyte (died 1847), 1847. Tune "Eventide" by
+  William Henry Monk (died 1889), 1861. Tune (the soprano line) and words
+  read from Hymns Ancient and Modern for Use in the Services of the Church,
+  with accompanying tunes, musical editor W. H. Monk, supplemental tunes
+  revised by Charles Steggall (died 1905) (William Clowes and Sons, London,
+  1889), Hymn 27, p. 32 (archive.org hmode00chur, PDF page index 69). The
+  print's four-minim bars (4/2) are written here as two bars of 4/4 each.
+  Four of the five verses the print gives: Lyte's verses 1, 2, 6 and 8;
+  verse 7 ("I fear no foe") did not fit on the cartridge. Lyte's
+  verses 3 to 5 ("Not a brief glance I beg, a passing word", "Come not in
+  terrors, as the King of kings", "Thou on my head in early youth didst
+  smile") are not in the print and are left out. Bass: A flat stands in for
+  the print's F minor and C for its F major chords, as a low F is too far out
+  of tune on the TIA.
+time: 4/4
+tempo: 22
+melody:
+  G4w | G4h F4h | Eb4w | Bb4w | C5h Bb4h | Bb4h Ab4h | G4w | ~w |
+  G4w | Ab4h Bb4h | C5w | Bb4w | Ab4h F4h | G4h A4h | Bb4w | ~w |
+  G4w | G4h F4h | Eb4w | Bb4w | Bb4h Ab4h | Ab4h G4h | F4w | ~w |
+  F4w | G4h Ab4h | G4h F4h | Eb4h Ab4h | G4w | F4w | Eb4w | ~w
+chords:
+  Eb | Eb:2 Bb:2 | Eb | Eb | Ab:2 Eb:2 | Cm:2 Bb:2 | Eb | Eb |
+  Eb | Ab:2 Bb:2 | Ab | Eb | Ab:2 Bb:2 | Eb:2 C:2 | Bb | Bb |
+  Eb | Eb:2 Bb:2 | Cm | Eb | Ab | C | C | C |
+  Bb | Eb:2 Bb:2 | Eb:2 Bb:2 | Cm:2 Ab:2 | Eb | Bb | Eb | Eb
+words:
+  A-bide / with me, / fast falls / the e- / ven-tide, / The dark- / ness /
+  deep-ens, / Lord, with / me a- / bide, / When oth- / er help- / ers fail, /
+  and com- / forts flee, / Help of / the help- / less, O / a-bide / with me.
+verse:
+  Swift to / its close / ebbs out / life's lit- / tle day, / Earth's joys /
+  grow dim, / its glo- / ries pass / a-way, / Change and / de-cay / in all /
+  a-round / I see, / O Thou / who chang- / est not, / a-bide / with me.
+verse:
+  I need / Thy pres- / ence ev- / 'ry pass- / ing hour, / What but / Thy grace /
+  can foil / the temp- / ter's power? / Who like / Thy-self / my guide /
+  and stay / can be? / Through / cloud and / sun- / shine, Lord, / a-bide /
+  with me.
+verse:
+  Hold Thou / Thy Cross / be-fore / my clos- / ing eyes, / Shine through /
+  the gloom, / and point / me to / the skies, / Heav'n's / morn-ing / breaks, /
+  and earth's / vain sha- / dows flee, / In life, / in death, / O Lord, /
+  a-bide / with me.
+
+end
+
+song: Go Tell It on the Mountain
+title: GO TELL IT / ON THE / MOUNTAIN
+source: Christmas spiritual of enslaved African Americans. Tune (the voice
+  line; the verses are printed in one voice, the chorus in four parts, of
+  which this is the top line) and words read from Religious Folk Songs of
+  the Negro as Sung on the Plantations, new edition, "arranged by the
+  musical directors of The Hampton Normal and Agricultural Institute from
+  the original edition by Thomas P. Fenner" (The Institute Press,
+  Hampton, Va., 1909), p. 174 (archive.org religiousfolkson00hamp, PDF
+  page index 183), "Go Tell it on de Mountain (Christmas Plantation
+  Song)". Both verses with the chorus. The print's dialect spelling is put
+  in standard spelling with every word kept ("the" for "de", "That" for
+  "Dat", "asked" and "showed" for "ask'" and "show'", "and" for "an'").
+  The chorus's two quarter-note triplets are written as two dotted eighths
+  and an eighth. The print names no arranger and no writer, so it is an
+  anonymous work of 1909, and the voice line is the traditional tune. The
+  1940 verses ("While shepherds kept their watching") are not used: they
+  were first printed in 1940.
+time: 4/4
+tempo: 32
+melody:
+  A4q C5q C5q D5q | C5q A4h F4q | G4q G4q F4q G4q | A4h Rq F4q |
+  A4q C5q C5q D5q | C5q A4h F4q | G4q G4q F4q D4q | C4h Bb4h |
+  A4h A4e. G4s F4e. D4s | C4h F4q Rq | G4e G4q G4e G4q F4q | A4e. G4e. A4e F4q Rq |
+  A4h A4e. G4s F4e. D4s | C4h F4q Re F4e | A4e A4q. G4e. F4e. G4e | F4w
+chords:
+  F | F | C | F | F | F | C:2 Bb:2 | C |
+  F | F | C | F | F | F | F:2 C:2 | F
+words:
+  When I was / a seek- / er I / sought both / night and / day, I /
+  asked the / Lord to / help me, / And He / showed me / the way _ /
+  Go tell it / on the / moun-tain, / O-ver the / hills and / ev-er-y- /
+  where, Go / tell it / on the / moun-tain, / That Je-sus / Christ _ is /
+  born.
+verse:
+  He made me / a watch- / man up- / on a / cit-y / wall, And /
+  if I am / a Chris- / tian, I / am the / least of / all _ /
+  Go tell it / on the / moun-tain, / O-ver the / hills and / ev-er-y- /
+  where, Go / tell it / on the / moun-tain, / That Je-sus / Christ _ is /
+  born.
+end
+
+song: Down by the Riverside
+title: DOWN BY THE / RIVERSIDE
+source: Spiritual made by enslaved African Americans. Tune (the top line
+  of the SATB setting) and words read from Homer A. Rodeheaver (died
+  1955), ed. and arr., Rodeheaver's Plantation Melodies (The Rodeheaver
+  Company, Chicago, 1918), p. 6, "Down By the River-Side" (archive.org
+  rodeheavers-plantation-melodies-1918, PDF page index 7), the earliest
+  known print of the song. Verses 1 to 4, printed under the notes, each
+  with the chorus; verses 5 to 8, printed below the music as first lines
+  only, did not fit on the cartridge. The repeat and its first and second
+  endings are written out. Dialect spellings in standard spelling:
+  "Goin't'" as "goin' to", "dem" as "the". In the solo bars the print's
+  bass rests, and so does the bass here.
+time: 4/4
+tempo: 28
+melody:
+  C5s B4s |
+  C5e Eb4e Eb4e F4e F4e Ab4e Ab4e C5e | C5q C5e. B4s C5s Bb4e. Ab4q |
+  Bb4q Bb4e. C5s Bb4s Ab4e. F4q | Ab4q Ab4e. G4s Ab4s F4e. Eb4e C5s B4s |
+  C5e Eb4e Eb4e F4e F4e Ab4e Ab4e C5e | C5q C5e. B4s C5s Bb4e. Ab4e Ab4s Ab4s |
+  C5e Bb4q. Ab4q G4q | Ab4h. Bb4e C5e |
+  Db5s Db5e. Db5e Db5e Db5q Ab4e Bb4e | C5s C5e. C5e C5e C5q Ab4e Ab4e |
+  C5e Bb4q. Ab4q Bb4q | C5h~q Bb4e C5e |
+  Db5s Db5e. Db5e Db5e Db5q Ab4e Bb4e | C5s C5e. C5e C5e C5q Ab4e Ab4e |
+  C5e Bb4q. Ab4q G4q | Ab4h.
+chords:
+  - |
+  - | Ab | Db | Db:3 Ab:1 |
+  - | Ab |
+  Eb | Ab |
+  Db | Ab | Eb:2 F:1 Eb:1 | Ab |
+  Db | Ab | Eb | Ab
+words:
+  Goin' to / lay down _ my / bur-_-den, _ / Down by the / riv-er-side, /
+  Down by the / riv-er-side, / Down by the / riv-er-side, / Goin' to /
+  lay down _ my / bur-_-den, _ / Down by the / riv-er-side. / Goin' to /
+  stud-y war / no more. / Ain't goin'+ to / stud-y war / no more, /
+  Ain't goin'+ to / stud-y war / no more, / Ain't goin'+ to / stud-y war /
+  no more, / Ain't goin'+ to / stud-y war / no more, / Ain't goin'+ to /
+  stud-y war / no more, / Ain't goin'+ to / stud-y war / no more.
+verse:
+  Goin' to / lay down my / sword and _ / shield, _ / Down by the / riv-er-side, /
+  Down by the / riv-er-side, / Down by the / riv-er-side, / Goin' to /
+  lay down my / sword and _ / shield, _ / Down by the / riv-er-side. / Goin' to /
+  stud-y war / no more. / Ain't goin'+ to / stud-y war / no more, /
+  Ain't goin'+ to / stud-y war / no more, / Ain't goin'+ to / stud-y war /
+  no more, / Ain't goin'+ to / stud-y war / no more, / Ain't goin'+ to /
+  stud-y war / no more, / Ain't goin'+ to / stud-y war / no more.
+verse:
+  Goin' to / try on my / long white _ / robe, _ / Down by the / riv-er-side, /
+  Down by the / riv-er-side, / Down by the / riv-er-side, / Goin' to /
+  try on my / long white _ / robe, _ / Down by the / riv-er-side. / Goin' to /
+  stud-y war / no more. / Ain't goin'+ to / stud-y war / no more, /
+  Ain't goin'+ to / stud-y war / no more, / Ain't goin'+ to / stud-y war /
+  no more, / Ain't goin'+ to / stud-y war / no more, / Ain't goin'+ to /
+  stud-y war / no more, / Ain't goin'+ to / stud-y war / no more.
+verse:
+  Goin' to / try on my / star-ry _ / crown, _ / Down by the / riv-er-side, /
+  Down by the / riv-er-side, / Down by the / riv-er-side, / Goin' to /
+  try on my / star-ry _ / crown, _ / Down by the / riv-er-side. / Goin' to /
+  stud-y war / no more. / Ain't goin'+ to / stud-y war / no more, /
+  Ain't goin'+ to / stud-y war / no more, / Ain't goin'+ to / stud-y war /
+  no more, / Ain't goin'+ to / stud-y war / no more, / Ain't goin'+ to /
+  stud-y war / no more, / Ain't goin'+ to / stud-y war / no more.
+end
+
+song: The Battle Hymn of the Republic
+title: BATTLE HYMN / OF THE / REPUBLIC
+source: Words by Julia Ward Howe (died 1910), The Atlantic Monthly,
+  February 1862. Tune "John Brown's Body" ("Say, Brothers, Will You Meet
+  Us"), attributed to William Steffe (died 1890). Tune (the top line, no
+  arranger named) and words read from Joe Mitchell Chapple (died 1950),
+  ed., Heart Songs Dear to the American People (Chapple Publishing Co.,
+  Boston, 1909), p. 312, "Battle Hymn of the Republic", "Old Plantation
+  Melody" (archive.org heartsongsdearto00chap, PDF page index 333).
+  Stanzas 1, 2, 4 and 5 of Howe's five as printed there, the fifth with
+  "let us die to make men free", each with the chorus. Stanza 3 ("I have
+  read a fiery gospel") did not fit on the cartridge. Spelling and capitals as printed;
+  the font has no colon, semicolon or quotation mark, so commas stand in.
+  In bar 4 the bass plays B (the print's bass note there, under G7)
+  rather than G, which keeps the bass in tune on the TIA.
+time: 4/4
+tempo: 28
+melody:
+  G4e G4e |
+  G4e. G4s G4e. F4s E4e G4e C5e D5e | E5s E5e. E5e. D5s C5q C5e B4e |
+  A4e. A4s A4e. B4s C5e. B4s C5e. A4s | G4e. A4s G4e E4e G4q G4e G4e |
+  G4e. G4s G4e. F4s E4e G4e C5e D5e | E5s E5e. E5e. D5s C5q C5q |
+  D5q D5q C5q B4q | C5h. Rq |
+  G4q. F4e E4e G4e C5e D5e | E5h C5q Rq |
+  A4q. B4e C5e. B4s C5e. A4s | G4h E4q Rq |
+  G4q. F4e E4e G4e C5e D5e | E5h C5q C5q |
+  D5q D5q C5q B4q | C5h.
+chords:
+  - |
+  C | C | F | C:3 B:1 |
+  C | C | F:2 G:2 | C |
+  C | C | F | C |
+  C | C:3 F:1 | F:2 G:2 | C
+words:
+  Mine _ / eyes have / seen the / glo-ry / of the / com-ing / of the / Lord, He is /
+  tramp-ing out / the vin-tage / where the / grapes / of wrath / are stored, / He hath /
+  loosed the / fate-ful / light-ning / of his / ter-ri-ble / quick sword, / His truth /
+  is march-ing / on. /
+  Glo-ry, / glo-ry, / hal-le-lu-jah! / Glo-ry, / glo-ry, / hal-le-lu-jah! /
+  Glo-ry, / glo-ry, / hal-le-lu-jah! / His truth / is march-ing / on.
+verse:
+  I have / seen him / in the / watch-fires / of a / hun-dred / cir-cling / camps, / They have /
+  build-ed Him / an al-tar / in the / eve-ning / dews and / damps, / I have /
+  read his / right-eous / sen-tence / by the / dim and / flar-ing / lamps, / His day /
+  is march-ing / on. /
+  Glo-ry, / glo-ry, / hal-le-lu-jah! / Glo-ry, / glo-ry, / hal-le-lu-jah! /
+  Glo-ry, / glo-ry, / hal-le-lu-jah! / His truth / is march-ing / on.
+verse:
+  He has / sound-ed / forth the / trum-pet / that shall / nev-er call / re-treat, / He is /
+  sift-ing out / the hearts / of men be- / fore his / judg-ment- / seat, / O, be /
+  swift, / my soul, / to an-swer / Him! be / ju-bi-lant, / my feet, / Our God /
+  is march-ing / on. /
+  Glo-ry, / glo-ry, / hal-le-lu-jah! / Glo-ry, / glo-ry, / hal-le-lu-jah! /
+  Glo-ry, / glo-ry, / hal-le-lu-jah! / His truth / is march-ing / on.
+verse:
+  In the / beau-ty / of the / lil-ies / Christ was / born a-cross / the sea, / With a /
+  glo-ry / in His / bo-som / that trans- / fig-ures / you and me, / As He /
+  died to make / men ho-ly, / let us / die to make / men free, / While God /
+  is march-ing / on. /
+  Glo-ry, / glo-ry, / hal-le-lu-jah! / Glo-ry, / glo-ry, / hal-le-lu-jah! /
+  Glo-ry, / glo-ry, / hal-le-lu-jah! / His truth / is march-ing / on.
+
+end

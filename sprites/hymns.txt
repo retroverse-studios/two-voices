@@ -1,0 +1,121 @@
+# Hymns and Spirituals sprites, drawn for Two Voices: the Hymns and Spirituals volume.
+
+sprite: dove
+name: DOVE
+tags: hymns
+from: drawn for Two Voices
+colour: white
+frame:
+  .XX.....  white
+  ..XX....  white
+  ...XX.XX  white
+  XXXXXXXX  white
+  .XXXXXX.  white
+  ...XX...  silver
+  ........
+frame:
+  ........
+  ........
+  ......XX  white
+  XXXXXXXX  white
+  .XXXXXX.  white
+  ..XXX...  silver
+  ...XX...  silver
+end
+
+sprite: chariot
+name: CHARIOT
+tags: hymns
+from: drawn for Two Voices
+colour: gold
+frame:
+  X.......  gold
+  XX......  gold
+  XXXX....  gold
+  XXXXXXXX  gold
+  .XXX....  wood
+  X.X.X...  wood
+  XX.XX...  wood
+  .XXX....  wood
+frame:
+  X.......
+  XX......
+  XXXX....
+  XXXXXXXX
+  .XXX....
+  XX.XX...
+  X.X.X...
+  .XXX....
+end
+
+sprite: chapel
+name: CHAPEL
+tags: hymns
+from: drawn for Two Voices
+colour: white
+frame:
+  ...X....  gold
+  ..XXX...  gold
+  ...X....  gold
+  ..XXX...  white
+  .XXXXX..  white
+  XXXXXXX.  red
+  .XXXXX..  white
+  .X.X.X..  white
+  .XXXXX..  white
+  .XX.XX..  white
+  .XX.XX..  wood
+end
+
+sprite: lily
+name: LILY
+tags: hymns
+from: drawn for Two Voices
+colour: white
+frame:
+  X.....X.  white
+  XX...XX.  white
+  .XX.XX..  white
+  ..XXX...  white
+  ...X....  yellow
+  ...X....  green
+  .X.X....  green
+  ..XX.X..  green
+  ...XXX..  green
+  ...X....  green
+end
+
+sprite: hymn-book
+name: HYMN BOOK
+tags: hymns
+from: drawn for Two Voices
+colour: white
+frame:
+  .XX..XX.  white
+  X..XX..X  white
+  XXX.XXXX  white
+  X..XX..X  white
+  XXX.XXXX  white
+  X..XX..X  white
+  XXXXXXXX  darkred
+  .......X  gold
+end
+
+sprite: harp
+name: HARP
+tags: hymns
+from: drawn for Two Voices
+colour: gold
+frame:
+  XX......  gold
+  XXXX....  gold
+  X.X.XX..  gold
+  X.X.X.XX  gold
+  X.X.X.X.  gold
+  X.X.X.X.  gold
+  X.X.XX..  gold
+  X.XX....  gold
+  XXX.....  gold
+  XX......  gold
+  XXX.....  wood
+end

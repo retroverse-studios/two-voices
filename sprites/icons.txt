@@ -586,3 +586,63 @@ frame:
   X.X.X.X.  darkgreen
   XXXXXXXX  wood
 end
+
+sprite: icon-window-scene
+name: WINDOW
+tags: icon
+from: drawn for Two Voices
+colour: red
+frame:
+  ..XXXX..  yellow
+  .XX.XXX.  red
+  .XX.XXX.  blue
+  .X.X.X..  darkgrey
+  .XX.XXX.  green
+  .XX.XXX.  violet
+  XXXXXXXX  grey
+end
+
+sprite: icon-sunrise-scene
+name: SUNRISE
+tags: icon
+from: drawn for Two Voices
+colour: yellow
+frame:
+  X..X..X.  yellow
+  .X...X..  yellow
+  ..XXX...  yellow
+  .XXXXX..  orange
+  XXXXXXXX  lightgreen
+  XXXXXXXX  green
+  X.X.X.X.  darkgreen
+end
+
+sprite: icon-riverside-scene
+name: RIVERSIDE
+tags: icon
+from: drawn for Two Voices
+colour: blue
+frame:
+  .XX...X.  green
+  XXXX.XXX  green
+  .XX...X.  wood
+  ...XX...  wood
+  XXXXXXXX  lightblue
+  X.XX.XX.  blue
+  XXXXXXXX  green
+end
+
+sprite: icon-chariot-scene
+name: CHARIOT
+tags: icon
+from: drawn for Two Voices
+colour: gold
+frame:
+  X....X..  white
+  ..X....X  white
+  X...XX..  wood
+  XXXXXXX.  gold
+  .XX..X.X  wood
+  XXXXXXXX  purple
+  XXXXXXXX  violet
+end

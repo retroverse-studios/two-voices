@@ -1,0 +1,176 @@
+# Two Voices: the Hymns and Spirituals volume's pictures. tools/picc.py
+# reads this; scenes/christmas.txt explains the format. AUTO shows the
+# scenes in turn by song: window, sunrise, riverside, chariot, then again.
+
+sprites: hymns general lamb rowboat candle spur-horse
+
+parade: spur-horse 1 chariot 1 gap 0 speed 5
+parade: lamb 3 dove 1 gap 48 speed 3
+parade: rowboat 1 dove 2 gap 40 speed 3
+parade: bird 3 dove 1 gap 56 speed 6
+
+scene: window
+name: WINDOW
+icon: icon-window-scene
+sky: $02
+frames: still
+colours: note
+prop: candle x 20 y 24 colour red anim 8
+prop: candle x 132 y 24 colour red anim 8
+frame:
+  ....................
+  .................### yellow/gold/orange/yellow
+  ...............##### red/blue/violet/green
+  ..............###### blue/violet/green/red
+  .............####### darkgrey
+  .............##.#### green/red/blue/yellow
+  .............##.#### violet/green/red/blue
+  .............##.#### red/blue/yellow/violet
+  .............####### darkgrey
+  .............##.#### blue/yellow/violet/green
+  .............##.#### yellow/violet/green/red
+  .............##.#### green/red/blue/violet
+  .............####### darkgrey
+  .............##.#### violet/green/yellow/blue
+  .............##.#### red/blue/green/yellow
+  .............##.#### blue/yellow/red/green
+  .............####### darkgrey
+  ...........######### grey
+  #################### wood
+  #################### brown
+end
+
+scene: sunrise
+name: SUNRISE
+icon: icon-sunrise-scene
+sky: $9C
+frames: still
+colours: 32
+prop: bird x 0 y 4 colour white move anim 16
+prop: lamb x 24 y 26 colour white copies 2 anim 32
+frame:
+  ....................
+  ..##................ white
+  .####..........#.... white/yellow/white/yellow
+  ...........#.......# yellow
+  .............#...#.. yellow
+  ....................
+  ..................## yellow
+  ................#### yellow/gold/yellow/gold
+  ...............##### yellow
+  ..............###### gold/yellow/gold/yellow
+  ..............###### orange/gold/orange/gold
+  ######.........##### lightgreen
+  #################### lightgreen
+  #################### green
+  #################### green
+  #################### green
+  #################### green
+  #################### darkgreen
+  #################### darkgreen
+  #################### olive
+end
+
+scene: riverside
+name: RIVERSIDE
+icon: icon-riverside-scene
+sky: $9C
+frames: 16
+colours: 16
+prop: rowboat x 0 y 24 colour wood move anim 16
+prop: dove x 56 y 2 colour white move anim 16
+frame:
+  ....................
+  ....................
+  ....................
+  ..##......##.....##. green
+  .####....####...#### green
+  ######..######.##### green
+  .####....####...#### darkgreen
+  ..##......##.....##. wood
+  #################### lightgreen
+  #################### blue/lightblue
+  #.###.###.###.###.## lightblue/blue
+  #################### blue/lightblue
+  ##.###.###.###.###.# lightblue/blue
+  #################### blue/lightblue
+  #.###.###.###.###.## lightblue/blue
+  #################### blue/lightblue
+  #################### tan
+  #################### lightgreen
+  #################### green
+  #################### darkgreen
+frame:
+  ....................
+  ....................
+  ....................
+  ..##......##.....##.
+  .####....####...####
+  ######..######.#####
+  .####....####...####
+  ..##......##.....##.
+  ####################
+  ####################
+  ###.###.###.###.###.
+  ####################
+  #.###.###.###.###.##
+  ####################
+  ###.###.###.###.###.
+  ####################
+  ####################
+  ####################
+  ####################
+  ####################
+end
+
+scene: chariot
+name: CHARIOT
+icon: icon-chariot-scene
+sky: $62
+frames: note
+colours: still
+prop: chariot x 0 y 12 colour gold move anim 8
+prop: spur-horse x 8 y 6 colour white move anim 8
+frame:
+  .#........#......#.. white
+  ....#.........#..... silver
+  ..........#......... white
+  .#.................. silver
+  ......#.........#... white
+  ....................
+  ..#................. silver
+  ....................
+  ....................
+  ....................
+  ....................
+  ....................
+  ....................
+  ####################  $64
+  #################### $46
+  #################### $36
+  ..###..........###.. $02
+  .#####.......####### $02
+  #################### $00
+  #################### $00
+frame:
+  ..........#......#..
+  .#..#...............
+  ..........#.........
+  ................#...
+  ......#.............
+  ..#.................
+  ....................
+  ....................
+  ....................
+  ....................
+  ....................
+  ....................
+  ....................
+  ####################
+  ####################
+  ####################
+  ..###..........###..
+  .#####.......#######
+  ####################
+  ####################
+end

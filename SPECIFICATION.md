@@ -11,7 +11,7 @@ This document describes version 2 as built, 20 December 2026, with the full song
 | Decision | Choice |
 | --- | --- |
 | Series | One engine, one song file per volume (`songs/<volume>.txt`), one ROM per volume (`build/two-voices-<volume>.bin`) |
-| Volumes | Christmas (seven songs), Sea Shanties (five songs), Birthday and Party (six songs), Nursery Rhymes (nine songs), Marching (six songs and three play-along pieces), Music Hall (four songs), Around the World (nine songs, WORLD SONGS on the title) and Campfire and Folk (eight songs, CAMPFIRE on the title), all 32K |
+| Volumes | Christmas (seven songs), Sea Shanties (five songs), Birthday and Party (six songs), Nursery Rhymes (nine songs), Marching (six songs and three play-along pieces), Music Hall (four songs), Around the World (nine songs, WORLD SONGS on the title), Campfire and Folk (eight songs, CAMPFIRE on the title) and Hymns and Spirituals (eight songs, HYMNS on the title), all 32K |
 | Cartridge | 32K (F4), eight banks of 4K. No ARM chip, no extra RAM. (Before the pictures a volume took the smallest of 8K, 16K and 32K that held it; the pictures need three banks of their own) |
 | Verses | Every traditional verse of every song. A verse whose words do not fit the tune can have a tune of its own: the same notes, split or joined |
 | TV | NTSC, exactly 262 lines a frame, checked in two emulators |
@@ -502,6 +502,7 @@ It writes the screenshots to `build/<volume>/screens/`, one WAV a song to `build
 | Music Hall | Daisy Bell, Oh! I Do Like to Be Beside the Seaside, In the Good Old Summer Time, Waiting at the Church | Stage, pier, bicycle | 32K F4, about 2,500 bytes free (see the build report) |
 | Around the World (World Songs) | Sur le Pont d'Avignon, Funiculì Funiculà, Sakura Sakura, Alouette, Molly Malone, Muss i denn, Santa Lucia, La Cucaracha, Loch Lomond, each in its own language in plain capitals | Bridge, Vesuvius, cherry tree, world, Dublin | 32K F4, about 750 bytes free (see the build report) |
 | Campfire and Folk (Campfire) | Clementine, Home on the Range, Low Bridge (the Erie Canal), On Top of Old Smoky, Red River Valley, Down in the Valley, This Old Man, She'll Be Coming Round the Mountain | Campfire, prairie, canal, mountain | 32K F4, about 230 bytes free (see the build report) |
+| Hymns and Spirituals (Hymns) | Amazing Grace, All Things Bright and Beautiful, Michael Row the Boat Ashore, Swing Low Sweet Chariot, Abide with Me, Go Tell It on the Mountain, Down by the Riverside, The Battle Hymn of the Republic | Window, sunrise, riverside, chariot | 32K F4, about 250 bytes free (see the build report) |
 | Later | Western and campfire (Streets of Laredo, The Fox); classics with words (Ode to Joy); instrumental classics and ragtime | | |
 
 A song goes in only when both its tune and its words are in the public domain, with the source noted in the song file. Every traditional verse goes in.
@@ -576,12 +577,12 @@ Added 21 December 2026. The band at the top of the title and the menu, most of t
 
 ### 18.1 The sprite library (`sprites/*.txt`)
 
-The library holds 253 sprites in 22 files; `make sheet` draws them all in `preview/sprites.png`. A volume's cartridge holds the ones its scene file names (section 18.2): Christmas 53, Sea Shanties 70, Party Songs 62, Nursery 36, Marching 34, Music Hall 30, World Songs 32, Campfire 32. The whole library does not fit in one bank.
+The library holds 263 sprites in 23 files; `make sheet` draws them all in `preview/sprites.png`. A volume's cartridge holds the ones its scene file names (section 18.2): Christmas 53, Sea Shanties 70, Party Songs 62, Nursery 36, Marching 34, Music Hall 30, World Songs 32, Campfire 32, Hymns 32. The whole library does not fit in one bank.
 
 ```
 sprite: reindeer      an id, unique in the library
 name: REINDEER        its name on the chooser: A to Z, 0 to 9, space and ' . ! ? - &; 48 pixels at most
-tags: christmas       one or more of christmas halloween sea party birthday nursery marching music-hall world folk general arcade games icon scene
+tags: christmas       one or more of christmas halloween sea party birthday nursery marching music-hall world folk hymns general arcade games icon scene
 from: drawn for Two Voices      or the game it came from (SOURCES.md, Pictures)
 colour: brown         a colour name or $xx, for rows that name none
 frame:                up to 16 rows of 8 characters, X or ., each with a colour if it differs
@@ -607,6 +608,7 @@ The comments at the top of `scenes/christmas.txt` give the format. It names the 
 | Music Hall | Stage (red curtains and a gold fringe, footlights that flicker with the melody; a singer in a big hat sings and a comic in a bowler strolls across), pier (a pier with a pavilion over rolling waves; a lady promenades and a gull flies past), bicycle (a country lane under a hedge, hills and the sun; a bicycle made for two rides by, its wheels turning) |
 | World Songs | Bridge (the Pont d'Avignon with its arches over the river, towers and a chapel; three dancers dance on it and a lark flies past), Vesuvius (the volcano at sunset over Naples and the bay, its crater glowing with the melody, smoke rising, the funicular on its side), cherry tree (a tree in blossom with petals falling), world (a globe on a stand under the stars, its bands of land and sea changing colour as it turns; a biplane and a lark fly past), Dublin (a terrace of brick houses over a cobbled street; Molly Malone wheels her barrow by) |
 | Campfire | Campfire (a fire under the stars, its glow changing with each note of the tune and the flames flickering, two cowboys beside it; the stars twinkle with the tune), prairie (the prairie at night under a moon, purple hills, two buffalo and a covered wagon drifting by), canal (a canal under a low stone bridge; a mule walks the towpath and a canal boat drifts under the bridge; the water ripples), mountain (a snow-capped mountain over green hills; a train runs along the line with its smoke) |
+| Hymns | Window (a stained-glass window in a dark church, its panes changing colour with each note of the tune, a candle on each side), sunrise (the sun rising over green hills under a sky of clouds, its rays above it; lambs graze and a bird flies past), riverside (trees on the far bank, a river whose ripples move, a rowing boat and a dove), chariot (an evening sky whose stars twinkle with the tune, a glowing horizon over dark hills; a white horse draws a golden chariot across the sky) |
 
 ### 18.3 Picture modes
 
@@ -627,7 +629,7 @@ Patterns are drawn in the playfield, mirrored, from tables: 17 disc profiles (on
 
 ### 18.4 The chooser
 
-Fire on the options screen's PICTURE line opens it; choosing goes back there. Each page has a heading, up to 18 pictures in three rows of six, a cursor under the one chosen, its name, and for a sprite TILE or BIG. Page 1 is PICTURES: AUTO, the scenes and the patterns, each with an icon sprite. The next pages are the volume's sprites, by tag (CHRISTMAS, PARTY, ARCADE; AT SEA, OUR GAMES, ARCADE; PARTY, BIRTHDAY, EVERYDAY, ARCADE; NURSERY, EVERYDAY; MARCHING, PARTY, EVERYDAY; MUSIC HALL, EVERYDAY; WORLD, EVERYDAY; FOLK, EVERYDAY, OUR GAMES), numbered when a tag needs two pages. Christmas has 65 items on 5 pages, Sea Shanties 79 on 6, Party Songs 72 on 6, Nursery 47 on 4, Marching 45 on 5, Music Hall 40 on 4, World Songs 44 on 4, Campfire 43 on 5.
+Fire on the options screen's PICTURE line opens it; choosing goes back there. Each page has a heading, up to 18 pictures in three rows of six, a cursor under the one chosen, its name, and for a sprite TILE or BIG. Page 1 is PICTURES: AUTO, the scenes and the patterns, each with an icon sprite. The next pages are the volume's sprites, by tag (CHRISTMAS, PARTY, ARCADE; AT SEA, OUR GAMES, ARCADE; PARTY, BIRTHDAY, EVERYDAY, ARCADE; NURSERY, EVERYDAY; MARCHING, PARTY, EVERYDAY; MUSIC HALL, EVERYDAY; WORLD, EVERYDAY; FOLK, EVERYDAY, OUR GAMES; HYMNS, EVERYDAY, NURSERY, CHRISTMAS, OUR GAMES), numbered when a tag needs two pages. Christmas has 65 items on 5 pages, Sea Shanties 79 on 6, Party Songs 72 on 6, Nursery 47 on 4, Marching 45 on 5, Music Hall 40 on 4, World Songs 44 on 4, Campfire 43 on 5, Hymns 43 on 7.
 
 - The grid is the six-sprite display: both players at three copies 16 pixels apart, rewritten in a 76-cycle loop, so each row is six different sprites. Each row is 16 sprite rows of two lines plus the cursor: 39 lines.
 - The name is drawn into 30 bytes of RAM, two letters a frame in overscan, from a copy of the words' font with `&` added. It is the same picture the compiler would store: the tests compare them.
@@ -647,6 +649,7 @@ Two sprites (one to three copies each, either turned round) walk right across th
 | Music Hall | a singer and three comics; three bicycles made for two; four pierrots; a comic and three singers |
 | World Songs | three dancers and a lark; Molly Malone and her barrow; three boats and the funicular; a biplane and three larks |
 | Campfire | a cowboy and his horse; a mule and a canal boat; three geese and a fox; a wagon and two buffalo |
+| Hymns | a horse drawing a chariot; three lambs and a dove; a rowing boat and two doves; three birds and a dove |
 
 ### 18.6 Code and RAM
 
