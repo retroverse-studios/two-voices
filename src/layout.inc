@@ -21,13 +21,40 @@ SPRBANK   = 1
 SCNBANK   = 2
 PKBANK    = 3           ; the chooser: its controls, names and pages
 
-; Screens
+; Screens. The first four show the picture band.
 SC_TITLE  = 0
 SC_MENU   = 1
 SC_SING   = 2
-SC_PLAY   = 3
-SC_RESULT = 4
-SC_PICK   = 5           ; the picture chooser
+SC_LISTEN = 3           ; the picture over the whole screen, the song played
+SC_PLAY   = 4
+SC_RESULT = 5
+SC_PICK   = 6           ; the picture chooser
+SC_OPTS   = 7           ; the options
+
+; The menu's modes (mode)
+M_SING    = 0
+M_PLAY    = 1
+M_LISTEN  = 2
+M_OPTS    = 3
+
+; opts: the settings, kept until the console is switched off.
+;   bits 0-1  LEVEL: 0 EASY, 1 NORMAL, 2 HARD
+;   bits 2-3  AFTER (what LISTEN does when a song ends): 0 STOP, 1 NEXT, 2 LOOP
+;   bit 6     the left difficulty switch as last read (1 = A)
+LV_EASY   = 0
+LV_NORMAL = 1
+LV_HARD   = 2
+AF_STOP   = 0
+AF_NEXT   = 4
+AF_LOOP   = 8
+OPT_START = LV_NORMAL | AF_LOOP
+
+; The options screen's lines (optRow)
+OR_LEVEL  = 0
+OR_PIC    = 1
+OR_AFTER  = 2
+OR_BACK   = 3
+OPTX      = 50          ; x of the marker beside the chosen line
 
 ; Picture kernels (Y for PicCall)
 K_SCENE   = 0           ; scene bank: a playfield scene with two sprites
@@ -47,9 +74,25 @@ L_PICKGO  = 1           ; chooser bank: open the chooser
 TILEX     = 32
 BIGX      = 64
 
-; The picture band at the top of the title, menu and SING, in lines
-BAND_BIG  = 80          ; title and SING
-BAND_MENU = 40          ; menu
+; The picture band, in lines. Its rows are steps of two lines, and in SING
+; and LISTEN each step has one or two more lines (the picture is the same,
+; taller).
+BAND_BIG  = 80          ; title: 40 steps of 2 lines
+BAND_MENU = 40          ; menu: 20 steps of 2 lines
+BAND_SING = 120         ; SING: 40 steps of 3 lines
+BAND_LTIT = 168         ; LISTEN with the title under it: 42 steps of 4 lines
+BAND_LFUL = 188         ; LISTEN: 47 steps of 4 lines, the whole screen
+
+; The band's kinds (bandT), set each frame for the picture banks
+BT_TITLE  = 0
+BT_MENU   = 1
+BT_SING   = 2
+BT_LTITLE = 3
+BT_LFULL  = 4
+
+; LISTEN shows the song's title under the picture at the start, a line at
+; a time. lsT counts down once every two frames: LS_LINE a line.
+LS_LINE   = 60
 PARADE_H  = 32          ; the title's parade: 16 rows of 2 lines
 
 ; The chooser's grid: six pictures 16 apart from x GRIDX (players 0 and 1
@@ -78,3 +121,4 @@ ARCH      = 10           ; height of a hop in lines
 
 ; PLAY
 LEAD      = 112          ; notes appear this many frames before they are due
+WARNCOL   = $46          ; the falling notes flash this colour before PLAY stops

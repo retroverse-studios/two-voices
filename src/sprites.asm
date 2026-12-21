@@ -270,7 +270,7 @@ PairDone
 ; ===========================================================================
 
 ; SprPrep: the band shows sprite picItem - FIRSTSPR, as six tiles or BIG
-; (picSel bit 7). The band is BAND_MENU lines on the menu, else BAND_BIG.
+; (picSel bit 7). The band's lines depend on its kind (bandT).
 SprPrep
     lda #SPRBANK
     sta picBank
@@ -301,13 +301,9 @@ SprPrep
     sta sfa+1
     lda SprB,x
     jsr SlotPtr             ; frame A in sfa, frame B in spt
-    ldy #BAND_BIG
-    lda screen
-    cmp #SC_MENU
-    bne SPBand
-    ldy #BAND_MENU
-SPBand
-    sty plines
+    ldy bandT
+    lda TileLin,y
+    sta plines
     lda picSel
     bmi SPBig
 
@@ -381,26 +377,18 @@ SPBigA
     sta pb
     lda #>SLOTS
     sta pb+1
+    ldy bandT
     lda SprH,x              ; rows
+    clc
+    adc BigBase,y           ; the tables for this band
     tax
-    lda screen
-    cmp #SC_MENU
-    beq SPBigMenu
-    lda BigRepT,x
+    lda BigRep,x
     sta prep
-    lda BigLinT,x
+    lda BigLin,x
     sta plines
-    lda #BAND_BIG
-    ldy BigTopT,x
-    jmp SPBigPad
-SPBigMenu
-    lda BigRepM,x
-    sta prep
-    lda BigLinM,x
-    sta plines
-    lda #BAND_MENU
-    ldy BigTopM,x
-SPBigPad                    ; the blank lines: half above, half below
+    lda BigTop,x
+    pha
+    lda BigBand,y           ; the blank lines: half above, half below
     sec
     sbc plines
     tax
@@ -409,7 +397,13 @@ SPBigPad                    ; the blank lines: half above, half below
     txa
     sec
     sbc ppre
+    cpy #BT_LTITLE          ; LISTEN with its title under the band: the
+    bne SPBigPost           ; band is 20 lines shorter at the bottom
+    sbc #BAND_LFUL-BAND_LTIT ; (carry set)
+SPBigPost
     sta ppost
+    pla
+    tay
     ; fall through
 
 ; SPRow: the first row (Y) into pg0-pc1, and pk to the row after it.
@@ -542,6 +536,12 @@ PSB
     lda spt+1
     sta parade+1,y
     rts
+
+; By the band's kind (BT_...): its lines for tiles; for BIG, where its
+; tables start and its lines (LISTEN with its title takes 20 off the end).
+TileLin .byte BAND_BIG, BAND_MENU, BAND_SING, BAND_LTIT, BAND_LFUL
+BigBase .byte 0-1, 16-1, 32-1, 48-1, 48-1    ; (heights start at 1)
+BigBand .byte BAND_BIG, BAND_MENU, BAND_SING, BAND_LFUL, BAND_LFUL
 
 SKLo    .byte <(KPair-1), <(KPair-1), <(KGrid-1)
 SKHi    .byte >(KPair-1), >(KPair-1), >(KGrid-1)

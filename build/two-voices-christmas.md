@@ -16,24 +16,24 @@ Length is the whole song in SING, every verse. Notes are the first verse's (PLAY
 Tunes: a verse can have a tune of its own, the same notes split or joined to fit its words.
 
 Distinct TIA tones: 42. Music data: 1696 bytes.
-Distinct text lines: 445 (13350 bytes).
+Distinct text lines: 454 (13620 bytes).
 
-Bank 0: 2620 of the 2643 bytes left after the code used; 23 free.
-Bank 1: 703 of the 707 bytes left after the code used; 4 free.
-Bank 2: 444 of the 462 bytes left after the code used; 18 free.
-Bank 3: 2590 of the 2608 bytes left after the code used; 18 free.
-Bank 4: 3919 of the 3946 bytes left after the code used; 27 free.
-Bank 5: 3935 of the 3946 bytes left after the code used; 11 free.
-Bank 6: 3742 of the 3946 bytes left after the code used; 204 free.
-Bank 7: 0 of the 1370 bytes left after the code used; 1370 free.
+Bank 0: 2374 of the 2392 bytes left after the code used; 18 free.
+Bank 1: 609 of the 613 bytes left after the code used; 4 free.
+Bank 2: 377 of the 395 bytes left after the code used; 18 free.
+Bank 3: 2604 of the 2608 bytes left after the code used; 4 free.
+Bank 4: 3944 of the 3946 bytes left after the code used; 2 free.
+Bank 5: 3939 of the 3946 bytes left after the code used; 7 free.
+Bank 6: 3934 of the 3946 bytes left after the code used; 12 free.
+Bank 7: 442 of the 948 bytes left after the code used; 506 free.
 
 Error is measured after the detune, so it is how far each note sits from
 the song's own (slightly shifted) tuning: what your ear actually judges.
 Under about 25 cents sounds in tune; 25 to 50 sounds sour; above 50 is a wrong note.
 
 Common code (every bank): $F000-$F089.
-Bank 0: kernels end at $F520; digits, picture and tables $F520-$F5A0; words from $F5A1.
-Logic bank: program and tables end at $FA9A; words from there. Music: bank 6, $F08A, 1696 bytes.
-Pictures: 53 sprites (79 frames), 5 scenes, 65 items on 5 chooser pages. bank 1: code $F0A0-$F3EB, data to $FD30; bank 2: code $F0A0-$F45B, data to $FE25; bank 3: code $F0A0-$F268, data to $F5C3.
-RAM: variables end at $00EF; 17 bytes left for the stack.
-ROM: build/two-voices-christmas.bin, 32768 bytes (F4); about 1675 bytes free in all.
+Bank 0: kernels end at $F5A0; digits, picture and tables $F600-$F69B; words from $F69C.
+Logic bank: program and tables end at $FC40; words from there. Music: bank 6, $F08A, 1696 bytes.
+Pictures: 53 sprites (79 frames), 5 scenes, 65 items on 5 chooser pages. bank 1: code $F0A0-$F3ED, data to $FD8E; bank 2: code $F0A0-$F4B1, data to $FE68; bank 3: code $F0A0-$F268, data to $F5C3.
+RAM: variables end at $00F0; 16 bytes left for the stack.
+ROM: build/two-voices-christmas.bin, 32768 bytes (F4); about 571 bytes free in all.

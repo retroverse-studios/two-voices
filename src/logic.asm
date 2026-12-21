@@ -5,8 +5,9 @@
 ; songs/<volume>.txt by tools/songc.py, which writes music.inc (the tunes,
 ; here) and the words (in the display banks).
 ;
-; Screens: title, menu, SING (words and a bouncing ball), PLAY (press fire
-; on the beat) and the result of a PLAY.
+; Screens: title, menu, SING (words and a bouncing ball), LISTEN (the
+; picture over the whole screen), PLAY (press fire on the beat), the result
+; of a PLAY, the options and the picture chooser.
 ;
 ; Frame: 262 lines, NTSC.
 ;   3 lines vertical sync
@@ -47,6 +48,10 @@ ClearMem
     txs
     pha
     bne ClearMem        ; clears the TIA and RAM; leaves the stack at $FF
+    lda SWCHB           ; the settings start at NORMAL and LOOP, whatever
+    and #$40            ; the left difficulty switch says; it acts when it
+    ora #OPT_START      ; is moved
+    sta opts
     jsr GoTitle
 
 ; ===========================================================================
@@ -102,10 +107,19 @@ MLMusic
     jmp MLPos
 MLNotPlay
     cmp #SC_SING
-    bne MLPos
+    bne MLNotSing
     jsr BallTick
+    jmp MLPos
+MLNotSing
+    cmp #SC_LISTEN
+    bne MLPos
+    jsr ListenTick
 MLPos
     jsr SetupFrame
+    lda screen
+    cmp #SC_PLAY
+    bne WaitVBlank
+    jsr NoteColour      ; last: it leaves the colour in fieldCol (tmp+3)
 
 WaitVBlank
     lda INTIM
@@ -146,9 +160,12 @@ SetupFrame
     sta CTRLPF
     lda #SKYCOL
     sta COLUBK
+    lda #0
+    sta REFP0
+    sta REFP1
     ldx screen
-    cpx #SC_PLAY        ; the title, the menu and SING start with the
-    bcs SFText          ; picture band: set it up, players where it wants
+    cpx #SC_PLAY        ; the title, the menu, SING and LISTEN start with
+    bcs SFText          ; the picture band: set it up, players where it wants
     jsr PicSetup
     ldx #0
     lda picX0
@@ -172,8 +189,12 @@ SFBallX
     lda ballPos
 SFNotSing
     cpx #SC_PICK
-    bne SFBall
+    bne SFNotPick
     lda pkX             ; the chooser's cursor
+SFNotPick
+    cpx #SC_OPTS
+    bne SFBall
+    lda #OPTX           ; the options' marker
 SFBall
     ldx #4
     jsr PosObject
@@ -182,9 +203,18 @@ SFBall
     rts
 
 ; PicSetup: the picture band for this frame. picSel 0 is AUTO: the
-; volume's first scene on the title; on the menu and in SING, a scene for
-; each song in turn. The title also sets up its parade.
+; volume's first scene on the title; on the menu, in SING and in LISTEN, a
+; scene for each song in turn. The title also sets up its parade.
 PicSetup
+    ldx screen          ; the band's kind, for the picture banks
+    lda ScrBand,x
+    cpx #SC_LISTEN
+    bne PSKind
+    ldy lsT             ; LISTEN with the title under the band
+    beq PSKind
+    lda #BT_LTITLE
+PSKind
+    sta bandT
     lda screen
     bne PSNotTitle
     ldx #SPRBANK
@@ -266,6 +296,20 @@ ReadInput
     sta newBtn
     lda tmp+3
     sta btnPrev
+    ; the left difficulty switch acts when it is moved: to B, EASY; to A,
+    ; NORMAL. The options screen sets LEVEL too; the last change counts.
+    lda SWCHB
+    eor opts
+    and #$40
+    beq RINoFlip
+    lda opts
+    eor #$40
+    and #$FC
+    sta opts
+    and #$40
+    beq RINoFlip        ; B: EASY (0)
+    inc opts            ; A: NORMAL (1)
+RINoFlip
     rts
 
 ; ScreenInput: Reset goes to the menu from anywhere; Select chooses the
@@ -282,33 +326,35 @@ SINoReset
     cmp #SC_TITLE
     beq SISelTitle
     jsr NextSongIdx
+    lda screen          ; LISTEN plays the next song
+    cmp #SC_LISTEN
+    bne SISelTitle
+    jmp GoListen
 SISelTitle
     jmp GoMenu
 SINoSelect
-    ldx screen
-    cpx #SC_TITLE
-    beq SITitle
-    cpx #SC_MENU
-    beq SIMenu
-    cpx #SC_PLAY
-    beq SIPlay
-    cpx #SC_RESULT
-    beq SIResult
-    cpx #SC_PICK
-    beq SIPick
+    ldx screen          ; each screen's own controls
+    lda SIHi,x
+    pha
+    lda SILo,x
+    pha
     rts
 SIPick
     ldx #PKBANK
     ldy #L_PICKIN
     jsr PicLogic
     beq SIDone
-    jmp GoMenu
-SITitle
-SIResult
+    lda #OR_PIC         ; a picture chosen: back to the options
+    jmp GoOptsRow
+SITitle                 ; (also the result and LISTEN)
     lda newBtn
     bpl SIDone
     jmp GoMenu
 SIPlay
+    jsr Stopped         ; too many misses in a row: the song stops
+    bcc SIPlayOn
+    jmp GoResult
+SIPlayOn
     lda newBtn
     bpl SIDone
     jmp Judge
@@ -318,21 +364,18 @@ SIDone
 SIMenu
     lda newBtn
     bpl SIMNoFire
-    lda mode
-    beq SIMSing
-    cmp #2
-    beq SIMPick
-    jmp GoPlay
-SIMSing
-    jmp GoSing
-SIMPick
-    jmp GoPick
+    ldx mode            ; SING, PLAY, LISTEN or the options
+    lda MGoHi,x
+    pha
+    lda MGoLo,x
+    pha
+    rts
 SIMNoFire
     lda tmp+2
     asl
     bcc SIMNoRight
-    lda mode            ; SING, PLAY, PICTURE
-    cmp #2
+    lda mode
+    cmp #M_OPTS
     bcs SIMSame
     inc mode
 SIMSame
@@ -358,6 +401,87 @@ SIMNoDown
     sta song
 SIMUp
     jmp GoMenu
+
+; The options: up and down choose a line; left and right change LEVEL or
+; AFTER; fire on PICTURE opens the chooser, on any other line goes back to
+; the menu.
+SIOpts
+    lda newBtn
+    bpl SIONoFire
+    lda optRow
+    cmp #OR_PIC
+    bne SIOMenu
+    jmp GoPick
+SIOMenu
+    jmp GoMenu
+SIONoFire
+    lda tmp+2
+    asl
+    bcs SIORight
+    asl
+    bcs SIOLeft
+    asl
+    bcs SIODown
+    asl
+    bcc SIODone
+    lda optRow          ; up
+    beq SIODone
+    dec optRow
+    rts
+SIODown
+    lda optRow
+    cmp #OR_BACK
+    bcs SIODone
+    inc optRow
+    rts
+SIORight
+    ldx #1
+    bne SIOChange
+SIOLeft
+    ldx #$FF
+SIOChange
+    lda optRow
+    beq SIOLevel
+    cmp #OR_AFTER
+    bne SIODone
+    lda opts            ; AFTER: bits 2-3
+    lsr
+    lsr
+    and #3
+    jsr Step3
+    asl
+    asl
+    sta tmp
+    lda opts
+    and #$F3
+    ora tmp
+    sta opts
+    rts
+SIOLevel
+    lda opts            ; LEVEL: bits 0-1
+    and #3
+    jsr Step3
+    sta tmp
+    lda opts
+    and #$FC
+    ora tmp
+    sta opts
+SIODone
+    rts
+
+; Step3: A (0-2) moved by X (1 or -1), staying within 0-2.
+Step3
+    stx tmp
+    clc
+    adc tmp
+    bpl S3NotLow
+    lda #0
+S3NotLow
+    cmp #3
+    bcc S3Done
+    lda #2
+S3Done
+    rts
 
 NextSongIdx
     inc song
@@ -412,6 +536,16 @@ GoMenu
     sta prevHi
     rts
 
+; The options, at line A.
+GoOptsRow
+    sta optRow
+    lda #SC_OPTS
+    sta screen
+    rts
+GoOpts
+    lda #OR_LEVEL
+    beq GoOptsRow
+
 ; The picture chooser (bank 3 has its controls).
 GoPick
     lda #SC_PICK
@@ -443,9 +577,14 @@ TitleSlots
     sta slotH+3
     rts
 
-; SING: verse by verse, with the words.
+; SING: verse by verse, with the words. LISTEN: the same verses, with the
+; picture over the screen and the title under it at first.
+GoListen
+    lda #SC_LISTEN
+    bne GoSong
 GoSing
     lda #SC_SING
+GoSong
     sta screen
     lda #0
     sta verse
@@ -456,20 +595,52 @@ GoSing
     ldx song
     lda SV0,x
     sta vIndex
-    lda ST1B,x          ; the title, dim, under the words
-    sta slotB+2
-    lda ST1L,x
-    sta slotL+2
-    lda ST1H,x
-    sta slotH+2
+    lda screen
+    cmp #SC_LISTEN
+    bne GSStart
+    jsr TitleSlots      ; slots 1-3: the title's lines
+    lda #3*LS_LINE
+    sta lsT
+GSStart
     jmp StartVerse
+
+; ListenTick: the title under the picture, a line every LS_LINE x 2
+; frames; it ends early when the next line is blank.
+ListenTick
+    lda lsT
+    beq LTkDone
+    lda frame
+    lsr
+    bcs LTkDone
+    dec lsT
+    lda lsT
+    ldx #2
+    cmp #2*LS_LINE
+    beq LTkNext
+    inx
+    cmp #LS_LINE
+    bne LTkDone
+LTkNext                 ; slot X is the next line: is it blank?
+    lda slotL,x
+    cmp #BLANK_L
+    bne LTkDone
+    lda slotH,x
+    cmp #BLANK_H
+    bne LTkDone
+    lda slotB,x
+    cmp #BLANK_B
+    bne LTkDone
+    lda #0
+    sta lsT
+LTkDone
+    rts
 
 ; PLAY: notes start falling LEAD frames before the music.
 GoPlay
     lda #SC_PLAY
     sta screen
     lda #0
-    ldx #53
+    ldx #54
 GPClear
     sta U,x
     dex
@@ -502,8 +673,8 @@ GPClear
     sta lanH
     lda SLanB,x
     sta lanB
-    lda SWCHB           ; left difficulty: bit 6, 0 = B (beginner)
-    and #$40
+    lda opts            ; EASY: one lane
+    and #3
     bne GPThree
     lda #1
     sta oneLane
@@ -528,6 +699,12 @@ GoResult
     sta slotL
     lda ST1H,x
     sta slotH
+    jsr Stopped
+    lda #CL_FINISHED
+    bcc GRLine
+    lda #CL_STOPPED
+GRLine
+    sta resLine
     lda hits
     ldx #wideBuf
     jsr Wide6
@@ -697,7 +874,10 @@ UCOut
 StreamEnded
     lda screen
     cmp #SC_SING
+    beq SEVerse
+    cmp #SC_LISTEN
     bne SENotSing
+SEVerse
     inc verse
     inc vIndex
     ldx song
@@ -706,6 +886,22 @@ StreamEnded
     bcs SESongDone
     jmp StartVerse
 SESongDone
+    lda screen
+    cmp #SC_LISTEN
+    bne SEMenu
+    lda opts            ; LISTEN: what AFTER says
+    and #AF_NEXT|AF_LOOP
+    beq SEMenu          ; STOP
+    cmp #AF_LOOP
+    beq SELoop
+    ldx song            ; NEXT: on to the next song, but not past the last
+    inx
+    cpx #NUMSONGS
+    bcs SEMenu
+SELoop
+    jsr NextSongIdx
+    jmp GoListen
+SEMenu
     jsr NextSongIdx
     jmp GoMenu
 SENotSing
@@ -838,10 +1034,14 @@ StartVerse
     sta hopSmall
     sta ballBand
     sta toBand
+    lda screen          ; LISTEN keeps the title in slots 1-3
+    cmp #SC_LISTEN
+    beq SVNoWords
     lda #0
     jsr LoadLineInto
     lda #1
     jsr LoadLineInto
+SVNoWords
     jsr PeekLyric
     and #$3F
     sta ballFrom
@@ -1131,11 +1331,12 @@ Expire
     lda #0
     sta rows,x
     sta streak
+    inc missRun
 EXDone
     rts
 
 ; Judge: fire was pressed. Look for a note in the joystick's lane in the
-; four slots from 6 frames ago onwards.
+; four slots from 6 frames ago onwards; at HARD, three from 5 frames ago.
 Judge
     lda #7              ; beginner: any note
     ldy oneLane
@@ -1154,13 +1355,16 @@ JMaskX
     txa
 JMask
     sta tmp
+    lda opts
+    and #3
+    tax
     lda now
     sec
-    sbc #6
+    sbc JEarly,x
     lsr
     lsr
     sta tmp+1
-    ldy #4
+    ldy JSlots,x
 JLoop
     lda tmp+1
     and #31
@@ -1175,6 +1379,7 @@ JLoop
 JHit
     lda #0
     sta rows,x
+    sta missRun
     cpx curSlot
     bne JNotNow
     sta mute            ; the note already sounding is heard from now
@@ -1188,6 +1393,51 @@ JNotNow
 JFlash
     lda #8
     sta hitFlash
+    rts
+
+; Stopped: carry set if the notes missed in a row have reached the
+; level's limit (never at EASY).
+Stopped
+    lda opts
+    and #3
+    beq StNo
+    tax
+    lda missRun
+    cmp StopAt,x
+    rts
+StNo
+    clc
+    rts
+
+; NoteColour: the falling notes' colour, by the streak (a step every 10
+; notes); flashing from WarnAt misses in a row, before PLAY stops.
+NoteColour
+    lda opts
+    and #3
+    beq NCStreak
+    tax
+    lda missRun
+    cmp WarnAt,x
+    bcc NCStreak
+    lda frame
+    and #8
+    beq NCStreak
+    lda #WARNCOL
+    bne NCSet
+NCStreak
+    ldx #0
+    lda streak
+NCTen
+    cmp #10
+    bcc NCGot
+    sbc #10
+    inx
+    cpx #4
+    bcc NCTen
+NCGot
+    lda StreakCol,x
+NCSet
+    sta fieldCol
     rts
 
 ; Header: the score line at the top of PLAY: hits, then the streak.
@@ -1325,6 +1575,28 @@ FloorVol    .byte 7, 8
 Arc         .byte 0, 2, 4, 5, 7, 8, 9, 9, 10, 9, 9, 8, 7, 5, 4, 2
 
 LaneBit     .byte 1, 2, 4, 2
+
+; By LEVEL (EASY, NORMAL, HARD): the hit window, misses in a row that stop
+; the song and that start the warning (EASY never stops)
+JEarly      .byte 6, 6, 4
+JSlots      .byte 4, 4, 3
+StopAt      .byte 0, 10, 5
+WarnAt      .byte 0, 7, 2
+
+; The falling notes' colours as the streak grows: white, yellow, orange,
+; red, purple
+StreakCol   .byte $0E, $1E, $2C, $44, $58
+
+; The band's kind for each screen with one (title, menu, SING, LISTEN)
+ScrBand     .byte BT_TITLE, BT_MENU, BT_SING, BT_LFULL
+
+; Each screen's controls (SC_ order), and the menu's modes (M_ order)
+SILo        .byte <(SITitle-1), <(SIMenu-1), <(SIDone-1), <(SITitle-1)
+            .byte <(SIPlay-1), <(SITitle-1), <(SIPick-1), <(SIOpts-1)
+SIHi        .byte >(SITitle-1), >(SIMenu-1), >(SIDone-1), >(SITitle-1)
+            .byte >(SIPlay-1), >(SITitle-1), >(SIPick-1), >(SIOpts-1)
+MGoLo       .byte <(GoSing-1), <(GoPlay-1), <(GoListen-1), <(GoOpts-1)
+MGoHi       .byte >(GoSing-1), >(GoPlay-1), >(GoListen-1), >(GoOpts-1)
 
     include "music.inc"
 

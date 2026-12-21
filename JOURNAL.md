@@ -215,3 +215,42 @@ Parades: Mary with her lamb behind; a farmer and three pigs; a dog and three bla
 **Checks.** `make test` ran on all four volumes with no failures, and on the Nursery cartridge again after the lamb and sheep were redrawn. The studio's checker, run by hand on the new cartridge for 1,500 frames through the title, menu and SING, counted 262 lines in every frame.
 
 **A snag.** The build checks that no bytes in the cartridge look like another cartridge type's bank switching. After the sheep was redrawn one row shorter, a table of word lines happened to hold the bytes `85 3F` ("store to $3F", the sign of a 3F cartridge) twice, and the build stopped. Giving the sheep its ninth row back moved the table and cleared it.
+
+## 2026-12-21: Options, LISTEN and a bigger picture
+
+Michael played the Christmas cartridge in Stella and reported:
+
+- In PLAY every note fell in the middle lane. Stella starts with the left difficulty switch at B, and B meant one lane. He set a rule for all his games: every console switch a game uses must also be on an options screen in the game, and the switch keeps working.
+- The picture in SING was squashed into a strip. He wanted it bigger while singing.
+- He wanted a mode just to listen: the picture over the whole screen, playing on by itself, round and round.
+- In PLAY he wanted the notes to change colour as the streak grows, and the song to stop after too many misses in a row, with a warning first.
+
+**What changed.**
+
+- **Menu.** Two rows. Up and down choose the song; left and right choose the mode: SING, PLAY, LISTEN or OPTIONS. The PICTURE choice and the hint line are gone from the menu.
+- **Options.** A screen of its own: LEVEL (EASY, NORMAL, HARD), PICTURE (fire opens the chooser, which comes back here), AFTER (STOP, NEXT, LOOP) and BACK. A marker sits beside the chosen line.
+- **The left difficulty switch** now acts when it is moved: to B, EASY; to A, NORMAL. Where it sits at power-on does not count, so the cartridge always starts at NORMAL. The last change wins, the switch's or the options screen's. It is the only console switch the cartridge reads besides Select and Reset.
+- **SING.** The picture is 120 lines tall, up from 80. Under it are the two lines of words with the ball's bands. The dim title line is gone to make room.
+- **LISTEN.** The picture over the whole screen, 188 of the 192 lines, and every verse of the song. For the first seconds the band stops 20 lines short and the title shows at the bottom, 2 seconds a line; then it goes and the picture grows to fill the screen. Fire goes to the menu, Select plays the next song.
+- **PLAY.** The notes are white, then yellow from a streak of 10, orange from 20, red from 30 and purple from 40; a miss turns them white. NORMAL stops after 10 misses in a row, HARD after 5. From 3 misses before that, the notes flash red. The result says FINISHED or STOPPED.
+
+**Choices.**
+
+- AFTER starts at LOOP. LISTEN is the mode for leaving on, as music in the background at a party or on Christmas Day; LOOP keeps it going with nobody at the joystick. STOP and NEXT are there for one song or one pass through the cartridge.
+- EASY never stops early. It is the one-lane level for small children and first tries, and a song that stops would end it before the tune was heard. Its notes never flash.
+- HARD's window is 4 frames early to 7 late; NORMAL's is 6 early to 9 late. The first try at HARD took 3 frames off the early side and only 1 off the late side. Moving it by a frame made it 2 tighter on each side.
+- The warning flash is red for 8 frames, then the streak's colour for 8.
+- A scene row is 8 lines in LISTEN, 6 in SING and 4 on the title. In LISTEN the bottom row (the ground, the sea) runs 20 lines further when the title goes. Patterns stay centred in every band. BIG sprites use up to 8 lines a row.
+- Nothing was dropped from any cartridge. The new screens, the text lines for them and the bands' tables took about 1,100 bytes on each volume. Christmas has about 570 bytes left, Sea Shanties 4,500, Party Songs 8,600, Nursery 4,900.
+- RAM: one new byte, `opts`, for LEVEL, AFTER and the switch's last reading. Everything else uses bytes the other screens leave free. The variables now end at $F0; the stack reaches $F3 at its deepest in the tests.
+
+**What did not work at first.**
+
+- The first taller band gave 253-line frames and a grey screen. The loop for the extra lines sat after the line loop's exit, so leaving the loop fell into it. Putting it before the line loop fixed it.
+- The tables for BIG sprites in four band sizes did not fit in Sea Shanties' sprite bank. They now cover heights 1 to 16 rows, the tallest a sprite can be.
+- LISTEN's frames came out 263 lines in both emulators. The way from the start of the frame into the band's kernel takes more than one line. LISTEN now starts with a blank line, and the bands are 168 and 188 lines, not 172 and 192.
+- In LISTEN the patterns sat off-centre, because they shared one map with the title and SING. Each band now has its own.
+- On the options screen LEVEL and its value ran together ("LEVELNORMAL"). The value moved one place right.
+- The tests' timing checks for PLAY picked notes with no other note within 24 frames. Most songs' notes are exactly 24 apart, so in the song tested there were none, and the "much too late misses" checks had been passing with no presses at all. They now use notes with no other within 20 frames, and play the rest on time so HARD does not stop the song.
+
+**Checks.** `make test` ran on all four volumes with no failures: Christmas 250 checks, Sea Shanties 229, Party Songs 238, Nursery 266. Every screen, the options and LISTEN included, and every picture in SING and in LISTEN, with the title and without, kept every frame at 262 lines in the project's emulation and in the studio's checker. The stack's deepest byte was $F3 on every volume.

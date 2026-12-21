@@ -34,6 +34,8 @@ DRY_ADDR = 0xF800
 
 BAND_BIG = 80                # lines: keep in step with src/layout.inc
 BAND_MENU = 40
+BAND_SING = 120
+BAND_LFUL = 188
 STEPS_BIG = BAND_BIG // 2
 STEPS_MENU = BAND_MENU // 2
 ROWS = 20                    # rows in a scene
@@ -485,20 +487,26 @@ def compile_pictures(volume, outdir, starts=None):
     spr.add("SprH", sh)
     t_pl = spr.add("PageLo", [0] * (len(pages) * GRID))
     t_ph = spr.add("PageHi", [0] * (len(pages) * GRID))
+    # BIG: for each band (title, menu, SING, LISTEN) and each height
+    # 1-16, the lines a row, the lines of rows and the first row shown.
     big = {}
-    for nm, band in (("T", BAND_BIG), ("M", BAND_MENU)):
+    allrep, alllin, alltop = [], [], []
+    for nm, band in (("T", BAND_BIG), ("M", BAND_MENU), ("S", BAND_SING), ("L", BAND_LFUL)):
         rep, lin, top = [], [], []
-        for h in range(17):
-            hh = max(1, h)
+        for h in range(1, 17):
+            hh = h
             r = max(2, min(8, band // hh))
             R = min(16, band // r)
             rep.append(r)
             lin.append(R * r)
             top.append(min(15, hh - 1 + (R - hh) // 2))
-        spr.add(f"BigRep{nm}", rep)
-        spr.add(f"BigLin{nm}", lin)
-        spr.add(f"BigTop{nm}", top)
+        allrep += rep
+        alllin += lin
+        alltop += top
         big[nm] = (rep, lin, top)
+    spr.add("BigRep", allrep)
+    spr.add("BigLin", alllin)
+    spr.add("BigTop", alltop)
     pidx = {s["id"]: i for i, s in enumerate(shown)}
     nus = {1: 0, 2: 1, 3: 3}
     spr.add("ParA", [pidx[p["a"]] for p in vol["parades"]])
@@ -620,11 +628,22 @@ def compile_pictures(volume, outdir, starts=None):
         scn.add(k, v)
     t_pr = {k: scn.add(k, [0] * len(props)) for k in ("PrAL", "PrAH", "PrBL", "PrBH")}
     # patterns
-    rowmap = list(range(STEPS_MENU)) + [0] * (64 - STEPS_MENU) + [s >> 1 for s in range(STEPS_BIG)]
-    fold = ([abs(2 * s - (STEPS_MENU - 1)) for s in range(STEPS_MENU)] + [0] * (64 - STEPS_MENU) +
-            [abs(2 * s - (STEPS_BIG - 1)) // 2 for s in range(STEPS_BIG)])
-    scn.add("RowMap", rowmap, "page")
-    scn.add("FoldMap", fold, "page")
+    # Maps from a step of the band (0 at the bottom) to a row of the
+    # picture (scenes), or to how far the step is from the middle
+    # (patterns). The menu's band has a row a step. The others have two
+    # steps a row: RowMapL is LISTEN's, with five steps more of the bottom
+    # row under it and two of the top row over it; the title, SING and
+    # LISTEN with its title showing start five steps into it. The patterns
+    # are centred in each band: FoldMapL is LISTEN's (with its title
+    # showing, five steps into it), FoldMapT the title's and SING's.
+    rows_l = [0] * 5 + [s >> 1 for s in range(STEPS_BIG)] + [STEPS_BIG // 2 - 1] * 2
+    far = STEPS_BIG // 2 - 1
+    fold_l = [min(far, abs(s - (len(rows_l) - 1) // 2)) for s in range(len(rows_l))]
+    scn.add("RowMapL", rows_l, "page")
+    scn.add("RowMapM", list(range(STEPS_MENU)), "page")
+    scn.add("FoldMapL", fold_l, "page")
+    scn.add("FoldMapT", [abs(2 * s - (STEPS_BIG - 1)) // 2 for s in range(STEPS_BIG)], "page")
+    scn.add("FoldMapM", [abs(2 * s - (STEPS_MENU - 1)) for s in range(STEPS_MENU)], "page")
     profs = circle_profiles()
     prof_items = [scn.add(f"Prof{i}", p, "page") for i, p in enumerate(profs)]
     t_profl = scn.add("ProfL", [0] * len(profs))
@@ -633,9 +652,10 @@ def compile_pictures(volume, outdir, starts=None):
     scn.add("PfW0", w0)
     scn.add("PfW1", w1)
     scn.add("PfW2", w2)
-    rb = [RAINBOW_HUES[(i // 2) % len(RAINBOW_HUES)] for i in range(STEPS_BIG + 32)]
+    steps_l = len(rows_l)
+    rb = [RAINBOW_HUES[(i // 2) % len(RAINBOW_HUES)] for i in range(steps_l + 32)]
     scn.add("Rainbow", rb, "page")
-    scn.add("ZeroCol", [0] * STEPS_BIG, "page")
+    scn.add("ZeroCol", [0] * steps_l, "page")
     scn.add("FlashHue", FLASH_HUES)
 
     # ---- chooser bank
@@ -701,8 +721,8 @@ def compile_pictures(volume, outdir, starts=None):
     for p in pages:
         if p["head"] not in heads:
             heads.append(p["head"])
-    lines = [("MODENONE", None), ("PICOFF", None), ("PICON", None), ("FIRECHOOSE", "FIRE TO PICK"),
-             ("OPTTILE", None), ("OPTBIG", None)]
+    lines = [("PICTURE", "PICTURE"), ("FIRECHOOSE", "FIRE TO PICK"), ("OPTTILE", None), ("OPTBIG", None)]
+    nfixed = len(lines)
     lines += [(f"HEAD{k}", h) for k, h in enumerate(heads)]
 
     def finish(const_base):
@@ -710,7 +730,7 @@ def compile_pictures(volume, outdir, starts=None):
         PageHead and writes the files."""
         for it in pick.items:
             if it["label"] == "PageHead":
-                it["bytes"] = [const_base + 6 + heads.index(p["head"]) for p in pages]
+                it["bytes"] = [const_base + nfixed + heads.index(p["head"]) for p in pages]
         spr.write(os.path.join(outdir, "sprdata.inc"), dry,
                   [f"{len(shown)} sprites ({len(slots) - 1} frames in slots) and {len(icons)} icons"])
         scn.write(os.path.join(outdir, "scndata.inc"), dry,

@@ -33,7 +33,7 @@ sys.path.insert(0, HERE)
 import songc  # noqa: E402
 import picc  # noqa: E402
 
-SHARED_TIMED = 96       # WideFont (60) and the Const tables (36) must share a page
+# WideFont and the Const tables (shared.inc) must share a page.
 
 
 def fail(msg):
@@ -209,7 +209,7 @@ def build(volume, use_dasm=None, scheme=None):
     logic_end = need(syms[7], "LOGIC_END", "logic bank")
     code_ends = {key: need(syms[b], f"{lab}_CODE_END", f"bank {b}") for b, key, lab in PIC_ENDS}
     shared_org = kernel_end
-    if (shared_org & 0xFF) + SHARED_TIMED > 256:
+    if (shared_org & 0xFF) + shared_len > 256:
         shared_org = (shared_org | 0xFF) + 1
     first = shared_org + shared_len
     end = songc.DATA_END

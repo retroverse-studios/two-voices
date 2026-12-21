@@ -1,6 +1,6 @@
 # Two Voices
 
-Singalong cartridges for the Atari 2600. Each one holds songs everyone knows, played on the console's two sound channels: the tune on one, a bass line on the other. Pick a song and SING along with the words on screen and a ball that bounces from syllable to syllable, or PLAY it: press fire as each note falls into place, and the tune only sounds when you hit it.
+Singalong cartridges for the Atari 2600. Each one holds songs everyone knows, played on the console's two sound channels: the tune on one, a bass line on the other. Pick a song and SING along with the words on screen and a ball that bounces from syllable to syllable, PLAY it: press fire as each note falls into place, and the tune only sounds when you hit it, or LISTEN, with the picture over the whole screen and the songs playing one after another.
 
 Each cartridge is a volume, built from the same engine and its own song file.
 
@@ -29,23 +29,37 @@ The ROMs are `build/two-voices-christmas.bin`, `build/two-voices-sea-shanties.bi
 
 | Input | What it does |
 | --- | --- |
-| Fire | On the title: go to the menu. On the menu: start, or on PICTURE open the picture chooser. On the chooser: choose the picture. In PLAY: hit the note. On the result: back to the menu |
-| Joystick up and down | Choose the song (menu). On the chooser: a row up or down, and down to TILE / BIG for a sprite |
-| Joystick left and right | Choose SING, PLAY or PICTURE (menu). On the chooser: the previous or next picture, page after page; on the TILE / BIG line, tiles or one big sprite. In PLAY: left for the low lane, centre for the middle, right for the high lane |
-| Game Select | Next song, from anywhere |
+| Fire | On the title: go to the menu. On the menu: start SING, PLAY or LISTEN, or open OPTIONS. On the options: on PICTURE, open the picture chooser; on any other line, back to the menu. On the chooser: choose the picture, back to the options. In LISTEN: back to the menu. In PLAY: hit the note. On the result: back to the menu |
+| Joystick up and down | Choose the song (menu). Choose a line (options). On the chooser: a row up or down, and down to TILE / BIG for a sprite |
+| Joystick left and right | Choose SING, PLAY, LISTEN or OPTIONS (menu). Change LEVEL or AFTER (options). On the chooser: the previous or next picture, page after page; on the TILE / BIG line, tiles or one big sprite. In PLAY: left for the low lane, centre for the middle, right for the high lane |
+| Game Select | Next song, from anywhere. In LISTEN the next song plays |
 | Game Reset | Back to the menu, from anywhere |
-| Left difficulty switch | A: three lanes in PLAY. B: one lane, press fire only |
+| Left difficulty switch | Moving it to B sets LEVEL to EASY; moving it to A sets NORMAL. The options screen sets LEVEL too, and the last change counts |
+
+Every setting is on the options screen, so you never need the console's switches. The cartridge starts at NORMAL whichever way the left difficulty switch is set. Stella starts with that switch at B, which used to put PLAY in one lane: now it plays three lanes until you choose EASY on the options screen or flip the switch.
 
 In Stella the keys are: arrow keys for the joystick, space for fire, F1 for Game Select, F2 for Game Reset, F5 and F6 for the left difficulty switch. On a Mac laptop hold Fn with the F keys.
 
 ## Screens
 
 - **Title.** The picture, the names, a parade of sprites walking across (a few parades take turns), and the start of the first song.
-- **Menu.** The picture, smaller, the song's number and title and the mode, SING, PLAY or PICTURE. The first two bars of the chosen song play quietly.
-- **Picture chooser.** Pages of pictures, six to a row, with a cursor and the name of the one under it. The first page has AUTO, the volume's scenes (Christmas: tree, log fire, snowman, house in snow, Santa; Sea Shanties: ship, lighthouse; Party Songs: cake, party, fireworks; Nursery: night, farm, river, clock) and six patterns (rainbow, circle out, circle in, pulse, flash, maze). The other pages are sprites, shown as a row of six tiles or one big sprite. Fire chooses; the choice stays until the console is switched off.
-- **SING.** The picture, then the words two lines at a time. The line being sung is bright and the next one is grey. The ball hops along the words and lands on each syllable as it is sung. Every verse on the cartridge is sung, then the menu comes back with the next song chosen.
-- **PLAY.** Notes fall in three lanes, low, middle and high, by their pitch. Point the joystick at the lane and press fire as a note reaches the line at the bottom. Hits, and the current streak, show at the top. A missed note is silent; the bass plays on.
-- **Result.** Notes hit, out of how many, the percentage and the longest streak. Fire goes back to the menu.
+- **Menu.** Two rows. The song: a small picture, the song's number and its title (up and down). The mode: SING, PLAY, LISTEN or OPTIONS (left and right). The first two bars of the chosen song play quietly.
+- **Options.** Four lines:
+  - LEVEL: EASY (one lane, press fire only; the song never stops early), NORMAL (three lanes; the song stops after 10 misses in a row) or HARD (three lanes, less time either side of each note; the song stops after 5 misses in a row). It starts at NORMAL.
+  - PICTURE: fire opens the picture chooser.
+  - AFTER: what LISTEN does when a song ends. STOP goes back to the menu. NEXT plays the next song and stops after the last. LOOP plays the next song and goes round from the last to the first. It starts at LOOP.
+  - BACK: back to the menu.
+
+  The settings hold until the console is switched off.
+- **Picture chooser.** Pages of pictures, six to a row, with a cursor and the name of the one under it. The first page has AUTO, the volume's scenes (Christmas: tree, log fire, snowman, house in snow, Santa; Sea Shanties: ship, lighthouse; Party Songs: cake, party, fireworks; Nursery: night, farm, river, clock) and six patterns (rainbow, circle out, circle in, pulse, flash, maze). The other pages are sprites, shown as a row of six tiles or one big sprite. Fire chooses and goes back to the options.
+- **SING.** The picture over most of the screen, then the words two lines at a time. The line being sung is bright and the next one is grey. The ball hops along the words and lands on each syllable as it is sung. Every verse on the cartridge is sung, then the menu comes back with the next song chosen.
+- **LISTEN.** The picture over the whole screen and the song, every verse. For the first few seconds the song's title shows at the bottom, a line at a time, then it goes. At the end of the song, AFTER decides what comes next.
+- **PLAY.** Notes fall in three lanes, low, middle and high, by their pitch. Point the joystick at the lane and press fire as a note reaches the line at the bottom. Hits, and the current streak, show at the top. A missed note is silent; the bass plays on. The notes change colour as the streak grows: white, then yellow at 10, orange at 20, red at 30 and purple at 40. A miss turns them white again. When the song is three misses from stopping, the notes flash red.
+- **Result.** FINISHED, or STOPPED if too many notes were missed in a row, then notes hit, out of how many, the percentage and the longest streak. Fire goes back to the menu.
+
+![The menu](preview/christmas/vcsemu-menu.png) ![The options screen](preview/christmas/vcsemu-options.png)
+
+![LISTEN with the title showing](preview/christmas/vcsemu-listen-title.png) ![LISTEN, the picture over the whole screen](preview/christmas/vcsemu-listen.png)
 
 ## Listening
 
@@ -107,9 +121,10 @@ In the words, `-` joins syllables, `_` stretches the syllable before over one mo
 
 - every frame of every screen is exactly 262 lines (the NTSC TV's count), in the project's own emulation and in the studio's 2600 checker, a separate emulator written by other people;
 - the studio's checker and Stella read the cartridge as the bank-switching type it was built for;
-- the menu, Select and Reset do what the table above says;
+- the menu, Select and Reset do what the table above says; every line and value of the options screen; the left difficulty switch acting when it is moved, not by where it starts;
 - in SING, every verse in the song file is sung, every note of every verse is reached on the beat its tune gives, and at the start of each note the ball is on the middle of its syllable, over the right line of words;
-- in PLAY, pressing fire on every note scores 100%, a little early or late still hits, much too late misses, no input scores 0% with the tune silent, the lanes work, and the one-lane setting works.
+- in SING the picture is 120 lines tall with the words under it; in LISTEN the title shows under the picture a line at a time, then the picture fills the screen, every verse plays, and STOP, NEXT and LOOP do what they say, round from the last song to the first;
+- in PLAY, pressing fire on every note scores 100%, a little early or late still hits, too early or too late misses, HARD's window is tighter than NORMAL's, no input stops the song after 10 misses in a row at NORMAL and 5 at HARD with the notes flashing first, EASY plays to the end with the tune silent, the lanes work, the one-lane setting works, and the notes change colour with the streak;
 - the picture chooser reaches every picture with its name, choosing a scene or a big sprite puts it in the band, every picture keeps every screen at 262 lines in both emulators, the title's parades take turns, and the stack never reaches the variables.
 
 It saves screenshots of every screen and a WAV of every song in `build/<volume>/`.

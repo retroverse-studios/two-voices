@@ -5,7 +5,10 @@
 // frame. The tests use it as a second, independent emulator.
 //
 //   node tools/check6502.mjs rom.bin --frames 600 --tap fire@100-101
-//        --tap select@200 --diff A --peek 0x9a,0x9b --shot name@300 --out dir
+//        --tap select@200 --diff A --flip B@400 --peek 0x9a,0x9b --shot name@300 --out dir
+//
+// --diff sets the left difficulty switch at power-on; --flip X@f moves it
+// to X (A or B) at frame f.
 //
 // Prints one JSON object: the lines in every frame, the peeked RAM bytes at
 // the start of every frame, the cartridge type and the screenshots saved.
@@ -28,13 +31,18 @@ const CartridgeFactory = unwrap(require('6502.ts/lib/machine/stella/cartridge/Ca
 const CartridgeInfo = unwrap(require('6502.ts/lib/machine/stella/cartridge/CartridgeInfo'));
 
 const args = process.argv.slice(2);
-const opts = { frames: 300, taps: [], peek: [], shots: [], diff: 'B', out: '.' };
+const opts = { frames: 300, taps: [], peek: [], shots: [], diff: 'B', flips: [], out: '.' };
 const romPath = args.shift();
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
   if (a === '--frames') opts.frames = Number(args[++i]);
   else if (a === '--diff') opts.diff = args[++i].toUpperCase();
   else if (a === '--out') opts.out = args[++i];
+  else if (a === '--flip') {
+    const m = /^([AB])@(\d+)$/i.exec(args[++i]);
+    if (!m) throw new Error(`bad --flip ${args[i]}`);
+    opts.flips.push({ to: m[1].toUpperCase(), at: Number(m[2]) });
+  }
   else if (a === '--peek') opts.peek = args[++i].split(',').map((x) => Number(x));
   else if (a === '--tap') {
     const m = /^(\w+)@(\d+)(?:-(\d+))?$/.exec(args[++i]);
@@ -129,7 +137,8 @@ const buttons = { left: joy.getLeft(), right: joy.getRight(), up: joy.getUp(), d
   fire: joy.getFire(), select: panel.getSelectSwitch(), reset: panel.getResetButton() };
 // The left difficulty switch. In 6502.ts a switch that is on reads as 0 in
 // SWCHB bit 6, which is B (amateur); off reads 1, A (pro).
-panel.getDifficultySwitchP0().toggle(opts.diff === 'B');
+const diff = panel.getDifficultySwitchP0();
+diff.toggle(opts.diff === 'B');
 
 let seen = -1;
 let crashed = null;
@@ -138,6 +147,9 @@ while (frames < opts.frames && lineNow < (opts.frames + 4) * 262 * 4) {
     seen = frames;
     for (const [name, sw] of Object.entries(buttons)) {
       sw.toggle(opts.taps.some((t) => t.button === name && frames >= t.at && frames < t.until));
+    }
+    for (const f of opts.flips) {
+      if (f.at === frames) diff.toggle(f.to === 'B');
     }
   }
   try {

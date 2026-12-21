@@ -62,12 +62,13 @@ KTitle
     rts
 TITLE_REST = 192 - 4 - (BAND_BIG + 8) - 4 - 12 - 12 - 4 - (PARADE_H + 14) - 4 - 12
 
-; Menu: small picture, "SONG 3 OF 7", the title, SING or PLAY, PICTURE, a hint.
+; Menu: a small picture; the first row, the song ("SONG 3 OF 7" and its
+; title); the second row, the mode between arrows.
 KMenu
-    ldy #6
+    ldy #18
     jsr Blank
     jsr PicBand
-    ldy #6
+    ldy #12
     jsr Blank
     ldx #0
     lda #NUMCOL
@@ -83,36 +84,25 @@ KMenu
     ldx #3
     lda #TITLECOL
     jsr Text
-    ldy #6
+    ldy #16
     jsr Blank
-    ldy mode
-    ldx ModeLine1,y
+    ldx mode            ; CL_MSING + mode
+    lda ModeLine,x
+    tax
     lda #MODECOL
-    jsr TextC
-    ldy #2
-    jsr Blank
-    ldy mode
-    ldx ModeLine2,y
-    lda #MODECOL
-    jsr TextC
-    ldy #4
-    jsr Blank
-    ldy mode
-    ldx ModeHint,y
-    lda #HINTCOL
     jsr TextC
     ldy #MENU_REST
     jsr Blank
     rts
-MENU_REST = 192 - 6 - (BAND_MENU + 8) - 6 - 12 - 4 - 36 - 6 - 12 - 2 - 12 - 4 - 12
+MENU_REST = 192 - 18 - (BAND_MENU + 8) - 12 - 12 - 4 - 36 - 16 - 12
 
-; Sing: the picture, then two lines of words, each with the ball's band
-; above it, then the song's title, dim.
+; Sing: the picture, taller, then two lines of words, each with the ball's
+; band above it.
 KSing
     ldy #2
     jsr Blank
     jsr PicBand
-    ldy #2
+    ldy #3
     jsr Blank
     ldx #0
     jsr Band
@@ -123,16 +113,103 @@ KSing
     jsr Band
     ldx #1
     jsr WordColour
-    jsr Text
-    ldy #8
-    jsr Blank
-    ldx #2
-    lda #DIMCOL
     jsr Text
     ldy #SING_REST
     jsr Blank
     rts
-SING_REST = 192 - 2 - (BAND_BIG + 8) - 2 - 17 - 12 - 17 - 12 - 8 - 12
+SING_REST = 192 - 2 - (BAND_SING + 8) - 3 - 17 - 12 - 17 - 12
+
+; Listen: the picture over the whole screen. At the start of a song the
+; band stops 20 lines short and the title shows under it, a line at a
+; time (slots 1 to 3, by the time left, lsT). The first line is blank: the
+; way here from the start of the frame is too long for the band's first.
+KListen
+    ldy #1
+    jsr Blank
+    ldx picBank
+    ldy picKern
+    jsr PicCall         ; BAND_LTIT + 2 or BAND_LFUL + 2 lines
+    lda bandT
+    cmp #BT_LFULL
+    beq KLFull
+    jsr RepoText        ; 6
+    ldx #1
+    lda lsT
+    cmp #2*LS_LINE+1
+    bcs KLLine
+    inx
+    cmp #LS_LINE+1
+    bcs KLLine
+    inx
+KLLine
+    lda #TITLECOL
+    jsr Text            ; 12
+    ldy #192-1-2-BAND_LTIT-6-12
+    jmp Blank
+KLFull
+    ldy #192-1-2-BAND_LFUL
+    jmp Blank
+
+; Options: the heading, then LEVEL, PICTURE, AFTER and BACK. The chosen
+; line is bright, with the ball beside it.
+KOpts
+    lda #MODECOL
+    sta COLUPF          ; the ball's colour
+    ldy #24
+    jsr Blank
+    ldx #CL_OPTIONS
+    lda #NUMCOL
+    jsr TextC
+    ldy #16
+    jsr Blank
+    lda opts
+    and #3
+    clc
+    adc #CL_LVEASY
+    tax
+    ldy #OR_LEVEL
+    jsr OptLine
+    ldy #8
+    jsr Blank
+    ldx #CL_PICTURE
+    ldy #OR_PIC
+    jsr OptLine
+    ldy #8
+    jsr Blank
+    lda opts
+    lsr
+    lsr
+    and #3
+    clc
+    adc #CL_AFSTOP
+    tax
+    ldy #OR_AFTER
+    jsr OptLine
+    ldy #8
+    jsr Blank
+    ldx #CL_BACK
+    ldy #OR_BACK
+    jsr OptLine
+    ldy #OPTS_REST
+    jsr Blank
+    rts
+OPTS_REST = 192 - 24 - 12 - 16 - 4 * 13 - 3 * 8
+
+; OptLine: fixed line X for the options' line Y. Uses 13 lines: one to
+; choose the colour and the marker, then the text.
+OptLine
+    sta WSYNC
+    lda #HINTCOL
+    cpy optRow
+    bne OLDim
+    lda #2
+    sta ENABL
+    lda #MODECOL
+OLDim
+    jsr TextC
+    lda #0
+    sta ENABL
+    rts
 
 ; Play: the score line, the falling notes, the hit line and the catcher.
 KPlay
@@ -157,14 +234,20 @@ KPlay
     rts
 PLAY_REST = 192 - 6 - 12 - 12 - 4 - 113 - 3 - 7
 
-; Result: the title, then notes hit, out of, score and best streak.
+; Result: the title, FINISHED or STOPPED, then notes hit, out of, score
+; and best streak.
 KResult
     ldy #6
     jsr Blank
     ldx #0
     lda #TITLECOL
     jsr Text
-    ldy #8
+    ldy #3
+    jsr Blank
+    ldx resLine
+    lda #MODECOL
+    jsr TextC
+    ldy #6
     jsr Blank
     ldx #CL_NOTESHIT
     lda #HINTCOL
@@ -204,7 +287,7 @@ KResult
     ldy #RESULT_REST
     jsr Blank
     rts
-RESULT_REST = 192 - 6 - 12 - 8 - 4 * 24 - 3 * 3 - 8 - 12
+RESULT_REST = 192 - 6 - 12 - 3 - 12 - 6 - 4 * 24 - 3 * 3 - 8 - 12
 
 ; The picture chooser: the page's name, three rows of six pictures with a
 ; cursor under one, then the name of the one under the cursor, TILE or BIG,
@@ -573,7 +656,7 @@ Wide
 Field
     lda #0
     sta CTRLPF
-    lda #NOTECOL
+    lda fieldCol        ; by the streak; flashing before PLAY stops
     sta COLUPF
     ldy #LEAD-1
     tya
@@ -694,14 +777,14 @@ CatchDraw
 ; ===========================================================================
 
 KernLo
-    .byte <(KTitle-1), <(KMenu-1), <(KSing-1), <(KPlay-1), <(KResult-1), <(KPick-1)
+    .byte <(KTitle-1), <(KMenu-1), <(KSing-1), <(KListen-1)
+    .byte <(KPlay-1), <(KResult-1), <(KPick-1), <(KOpts-1)
 KernHi
-    .byte >(KTitle-1), >(KMenu-1), >(KSing-1), >(KPlay-1), >(KResult-1), >(KPick-1)
+    .byte >(KTitle-1), >(KMenu-1), >(KSing-1), >(KListen-1)
+    .byte >(KPlay-1), >(KResult-1), >(KPick-1), >(KOpts-1)
 
-; The menu's two mode lines and its hint, by mode (SING, PLAY, PICTURE)
-ModeLine1   .byte CL_SING, CL_PLAY, CL_MODENONE
-ModeLine2   .byte CL_PICOFF, CL_PICOFF, CL_PICON
-ModeHint    .byte CL_FIRESTART, CL_FIRESTART, CL_FIRECHOOSE
+; The menu's mode line, by mode (SING, PLAY, LISTEN, OPTIONS)
+ModeLine    .byte CL_MSING, CL_MPLAY, CL_MLISTEN, CL_MOPTS
 
 ; Playfield values for lane masks 0-7 (bit 0 low, 1 middle, 2 high)
     align 32

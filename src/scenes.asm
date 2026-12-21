@@ -10,11 +10,14 @@
 ;             rainbow bars, circles growing out and in, a pulse and a flash
 ;             on each note
 ;
-; Both draw the band in steps of two lines: the first line of a step sets
-; the playfield, its colour and the sprites; the rest of the step works out
-; the next step. The step counter (stp) counts down to 0. On the title and
-; in SING the band is 40 steps and each picture row takes two of them; on
-; the menu it is 20 steps, a row each (RowMap does this).
+; Both draw the band in steps: the first line of a step sets the playfield,
+; its colour and the sprites; the rest of the step works out the next step.
+; A step is two lines, and `idle` more (one in SING, two in LISTEN), so the
+; same picture can be drawn taller. The step counter (stp) counts down to
+; 0. A map (rmp) gives each step its row of the picture: on the title, in
+; SING and in LISTEN two steps a row, with more of the top and bottom rows
+; in LISTEN; on the menu a row a step. The band's kind (bandT) picks the
+; steps, the extra lines and the map (the Bt tables at the end).
 ; ---------------------------------------------------------------------------
 
     processor 6502
@@ -44,8 +47,9 @@ ScnLogic
     rts
 
 ; ===========================================================================
-; KScene: uses 2 + 2 x (steps) lines. The first step's values are worked
-; out in vertical blank (ScnPrep).
+; KScene: uses 2 + (2 + idle) x (steps) lines. The first step's values are
+; worked out in vertical blank (ScnPrep). In the loop X holds sprite 0's
+; next row and A sprite 1's.
 ; ===========================================================================
 KScene
     sta WSYNC               ; line 1
@@ -66,16 +70,29 @@ KScene
     sta VDELP1
     lda #$21
     sta CTRLPF
-    lda nxt0
-    ldx nxt1
+    ldx nxt0
+    lda nxt1
     ldy ncol
     sta WSYNC               ; line 2
     jmp ScLineA             ; (3 cycles, as the loop's branch takes)
     align 128               ; the loop must not cross a page
 PG_SCENE_START
+; The step's extra lines (X of them), after its first line. The registers
+; hold the step's picture; then the next step is worked out as below,
+; starting at the same cycle (35) of the last extra line.
+ScIdle
+    sta WSYNC
+    dex
+    bne ScIdle              ; 4: X is 0
+    ldx #5                  ; 6
+ScIdleD
+    dex
+    bne ScIdleD             ; 30
+    nop                     ; 32
+    jmp ScCalc              ; 35
 ScLineA                     ; (3 cycles in: the branch)
-    sta GRP0                ; 6
-    stx GRP1                ; 9
+    stx GRP0                ; 6
+    sta GRP1                ; 9
     sty COLUPF              ; 12
     lda npf0
     sta PF0                 ; 18
@@ -83,11 +100,13 @@ ScLineA                     ; (3 cycles in: the branch)
     sta PF1                 ; 24
     lda npf2
     sta PF2                 ; 30
-    dec stp                 ; 35  the next step
-    lda stp
-    ora rsel
-    tax
-    ldy RowMap,x            ; 47  its row of the picture
+    ldx idle                ; 33
+    bne ScIdle              ; 35  (36 to the extra lines)
+ScCalc                      ; 35
+    dec stp                 ; 40  the next step
+    ldy stp                 ; 43
+    lda (rmp),y             ; 48  its row of the picture
+    tay                     ; 50
     lda (sp0),y
     sta npf0
     lda (sp1),y
@@ -95,7 +114,7 @@ ScLineA                     ; (3 cycles in: the branch)
     lda (sp2),y
     sta npf2
     lda (scp),y
-    sta ncol                ; 79: the second line, cycle 3
+    sta ncol                ; 82: the second line, cycle 6
     lda stp                 ; sprite 0's row: (stp + o0) & m0, if under h0
     clc
     adc o0
@@ -104,11 +123,11 @@ ScLineA                     ; (3 cycles in: the branch)
     bcs ScOff0
     tay
     lda (g0p),y
-    jmp ScSet0
+    jmp ScSet0              ; 32 at most
 ScOff0
     lda #0
 ScSet0
-    sta nxt0                ; 32 at most (cycles in the second line)
+    tax                     ; 34 at most (cycles in the second line)
     lda stp                 ; sprite 1
     clc
     adc o1
@@ -117,15 +136,13 @@ ScSet0
     bcs ScOff1
     tay
     lda (g1p),y
-    jmp ScSet1              ; 58 at most
+    jmp ScSet1              ; 60 at most
 ScOff1
     lda #0
 ScSet1
-    tax                     ; 60
-    lda nxt0                ; 63
-    ldy ncol                ; 66
-    bit stp                 ; 69  past step 0: done
-    sta WSYNC               ; 72
+    ldy ncol                ; 63
+    bit stp                 ; 66  past step 0: done
+    sta WSYNC               ; 69
     bpl ScLineA
 PG_SCENE_END
     lda #0                  ; the line after the band
@@ -137,7 +154,7 @@ PG_SCENE_END
     rts
 
 ; ===========================================================================
-; KPattern: uses 2 + 2 x (steps) lines. Each step's playfield is the
+; KPattern: uses 2 + (2 + idle) x (steps) lines. Each step's playfield is the
 ; middle w columns (w from the circle's table, prof), mirrored; its colour
 ; comes from the colour table (scp) at the step plus phase, ORed with tint.
 ; ===========================================================================
@@ -154,7 +171,17 @@ KPattern
     sta CTRLPF
     ldy ncol
     sta WSYNC               ; line 2
+    jmp PtLineA
 PG_PAT_START
+PtIdle                      ; as ScIdle
+    sta WSYNC
+    dex
+    bne PtIdle              ; 4: X is 0
+    ldx #4                  ; 6
+PtIdleD
+    dex
+    bne PtIdleD             ; 25
+    jmp PtCalc              ; 28
 PtLineA                     ; (3 in)
     sty COLUPF              ; 6
     lda npf0
@@ -163,11 +190,13 @@ PtLineA                     ; (3 in)
     sta PF1                 ; 18
     lda npf2
     sta PF2                 ; 24
+    ldx idle
+    bne PtIdle              ; 29
+PtCalc
     dec stp
-    lda stp
-    ora rsel
-    tax
-    ldy FoldMap,x           ; how far the next step is from the middle
+    ldy stp
+    lda (rmp),y             ; how far the next step is from the middle
+    tay
     lda (prof),y
     tax                     ; the circle's half width there, in columns
     lda PfW0,x
@@ -201,16 +230,13 @@ PG_PAT_END
 ScnPrep
     lda #SCNBANK
     sta picBank
-    ldx #BAND_BIG/2-1       ; steps less one, and how rows map to steps
-    lda #64
-    ldy screen
-    cpy #SC_MENU
-    bne SPSteps
-    ldx #BAND_MENU/2-1
-    lda #0
-SPSteps
-    stx stp
-    sta rsel
+    ldx bandT
+    lda BtSteps,x           ; steps less one
+    sta stp
+    lda BtIdle,x
+    sta idle
+    lda BtAdj,x
+    sta ScAdj
     lda picItem
     cmp #FIRSTPAT
     bcc SPScene
@@ -404,6 +430,8 @@ PSShow
 PSFall0
     clc
     adc PrO,y
+    clc
+    adc ScAdj
     sta o0,x
     lda frame               ; and it sways
     lsr
@@ -417,6 +445,8 @@ PSFall0
     jmp PSX
 PSStill
     lda PrO,y
+    clc
+    adc ScAdj
     sta o0,x
     lda PrX,y
     sta Steps
@@ -470,10 +500,14 @@ PSPic1
 ; FirstStep: the band's first (top) step into npf0-npf2, ncol, nxt0 and
 ; nxt1, as the kernel works out each later one.
 FirstStep
-    lda stp
-    ora rsel
-    tax
-    ldy RowMap,x
+    ldx bandT
+    lda BtRowL,x
+    sta rmp
+    lda BtRowH,x
+    sta rmp+1
+    ldy stp
+    lda (rmp),y
+    tay
     lda (sp0),y
     sta npf0
     lda (sp1),y
@@ -576,10 +610,14 @@ SPFade
     ora tint
     sta tint
 SPFirst
-    lda stp
-    ora rsel
-    tax
-    ldy FoldMap,x
+    ldx bandT
+    lda BtFoldL,x
+    sta rmp
+    lda BtFoldH,x
+    sta rmp+1
+    ldy stp
+    lda (rmp),y
+    tay
     lda (prof),y
     tax
     lda PfW0,x
@@ -596,6 +634,17 @@ SPFirst
     ora tint
     sta ncol
     rts
+
+; The band's kinds (BT_...): title, menu, SING, LISTEN with its title,
+; LISTEN. Steps less one; extra lines a step; added to the props' offsets
+; (LISTEN's map has five steps under the picture's bottom row); the maps.
+BtSteps .byte 39, 19, 39, 41, 46
+BtIdle  .byte 0, 0, 1, 2, 2
+BtAdj   .byte 0, 0, 0, 0, $FB
+BtRowL  .byte <(RowMapL+5), <RowMapM, <(RowMapL+5), <(RowMapL+5), <RowMapL
+BtRowH  .byte >(RowMapL+5), >RowMapM, >(RowMapL+5), >(RowMapL+5), >RowMapL
+BtFoldL .byte <FoldMapT, <FoldMapM, <FoldMapT, <(FoldMapL+5), <FoldMapL
+BtFoldH .byte >FoldMapT, >FoldMapM, >FoldMapT, >(FoldMapL+5), >FoldMapL
 
 ScKLo   .byte <(KScene-1), <(KPattern-1)
 ScKHi   .byte >(KScene-1), >(KPattern-1)

@@ -1,8 +1,8 @@
 ; ram.inc: the 128 bytes of RAM, shared by every bank.
 ;
 ; The 2600 has 128 bytes, and the stack lives at the top of them. The
-; screens never run at once, so SING, PLAY and the result screen share one
-; area ("the union" at U).
+; screens never run at once, so SING, LISTEN, PLAY, the result, the options
+; and the chooser share one area ("the union" at U).
 
     seg.u Variables
     org $80
@@ -26,9 +26,10 @@ fetchX    ds 1         ; FetchMusic keeps X here
 ; ---- control ----
 frame     ds 1
 now       ds 1         ; PLAY's clock: 0 when the music starts
-screen    ds 1         ; SC_TITLE ... SC_RESULT
+screen    ds 1         ; SC_TITLE ... SC_OPTS
 song      ds 1         ; chosen song, 0-based
-mode      ds 1         ; the menu: 0 = SING, 1 = PLAY, 2 = PICTURE
+mode      ds 1         ; the menu: SING, PLAY, LISTEN or OPTIONS (M_...)
+opts      ds 1         ; LEVEL, AFTER and the difficulty switch (layout.inc)
 verse     ds 1         ; verse being sung, 0-based
 vIndex    ds 1         ; the same verse in the volume's verse tables
 joyPrev   ds 1         ; joystick bits last frame (1 = pressed)
@@ -55,6 +56,13 @@ U         ds 55
 slotB     = U          ; 4 slots
 slotL     = U+4
 slotH     = U+8
+
+; LISTEN uses SING's bytes (it plays every verse) and these: slots 1-3
+; hold the title's lines, and
+lsT       = U+52       ; the title's time left under the picture, in 2 frames
+
+; OPTIONS
+optRow    = U+12       ; the line chosen (OR_...)
 
 ; SING
 lyrL      = U+12       ; the words stream: one byte for each melody note
@@ -88,22 +96,27 @@ lanB      = U+38
 laneByte  = U+39
 laneLeft  = U+40
 curSlot   = U+41       ; slot of the melody note now sounding
-oneLane   = U+42       ; 1 = left difficulty at B: everything in the middle lane
+oneLane   = U+42       ; 1 = EASY: everything in the middle lane
 countin   = U+43       ; 1 = notes are falling but the music has not started
 hitFlash  = U+44       ; frames left of the catcher's flash
 hits      = U+45
 streak    = U+46
 best      = U+47
 hdrBuf    = U+48       ; 6 wide-font codes: the score line at the top (48-53)
+missRun   = U+54       ; notes missed in a row
+fieldCol  = tmp+3      ; the falling notes' colour this frame (set at the end of
+                       ; vertical blank, read by the kernel)
 
 ; RESULT: four lines of big digits (24 codes), after PLAY's rows are done
 wideBuf   = U+12       ; U+12 to U+35; hits, streak and best stay put
+resLine   = U+36       ; FINISHED or STOPPED (a fixed line, CL_...)
 
 ; ---- pictures ----
 ; The picture kernels' working bytes. Block A (PKA) is tmp to ktmp+2, 22
 ; bytes the program and the text kernel use at other times: the picture band
 ; is drawn first, before any text, and set up last in vertical blank. Block
-; B (PKB) is U+29 to U+54, which the title, the menu and SING leave free.
+; B (PKB) is U+29 to U+54, which the title, the menu, SING and LISTEN
+; leave free (LISTEN keeps its title clock, lsT, in PKB+23).
 PKA       = tmp
 PKB       = U+29
 
@@ -120,15 +133,15 @@ m0        = PKA+14
 m1        = PKA+15
 h0        = PKA+16
 h1        = PKA+17
-stp       = PKA+18     ; steps (two lines each) left in the band
-rsel      = PKA+19     ; 0: a row a step (menu), 64: a row every two steps
+stp       = PKA+18     ; steps left in the band
+idle      = PKA+19     ; lines a step has after its first two (0-2)
 npf0      = PKA+20     ; the next step's playfield, colour and sprites
 npf1      = PKA+21
 npf2      = PKB
 ncol      = PKB+1
 nxt0      = PKB+2
 nxt1      = PKB+3
-; the pattern kernel (scene bank) also uses scp, stp, rsel, npf0-2, ncol
+; the pattern kernel (scene bank) also uses scp, stp, idle, rmp, npf0-2, ncol
 prof      = PKA+8      ; pointer to the circle's widths, one a step
 phase     = PKA+10     ; added to the step to read the colours
 tint      = PKA+11     ; ORed into every colour
@@ -161,9 +174,13 @@ picKern   = PKB+12
 ScIdx     = PKB+13     ; scene bank
 Steps     = PKB+14
 PropWho   = PKB+15
+ScAdj     = PKB+16     ; scene bank: added to the props' row offsets
 pscr      = PKB+15     ; sprite bank (2 bytes)
 spt       = PKB+17     ; sprite bank: a slot's address (2 bytes)
 sfa       = PKB+19     ; sprite bank: frame A's address (2 bytes)
+rmp       = PKB+21     ; the band's map of steps to picture rows (scenes) or
+                       ; to distance from the middle (patterns); 2 bytes
+bandT     = PKB+24     ; the band's kind (BT_...), set before the set-up
 picItem   = fetchX     ; the item the picture routines set up (fetchX is
                        ; free outside FetchMusic)
 

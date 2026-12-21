@@ -770,22 +770,33 @@ def compile_volume(vol, outdir, layout=None, pics=None):
     consts["SERIES"] = add_plain("TWO VOICES", "series name")
     consts["VOLUME"] = add_plain(vol["name"], "volume name")
     consts["PRESSFIRE"] = add_plain("PRESS FIRE", "press fire")
-    consts["SING"] = add_text(render_placed([("<SING>", 12), ("PLAY", 36)], "mode"), "mode sing")
-    consts["PLAY"] = add_text(render_placed([("SING", 12), ("<PLAY>", 36)], "mode"), "mode play")
-    consts["FIRESTART"] = add_plain("FIRE TO START", "fire to start")
+    # The menu's second row: the mode between arrows (left and right). The
+    # four are in order, as the program picks them by number (M_...).
+    for name, text in (("MSING", "SING"), ("MPLAY", "PLAY"), ("MLISTEN", "LISTEN"),
+                       ("MOPTS", "OPTIONS")):
+        consts[name] = add_text(render_placed([("<", 3), (text, 24), (">", 45)], "mode"),
+                                f"mode {text.lower()}")
     consts["HEADER"] = add_text(render_placed([("HITS", 12), ("STREAK", 36)], "header"), "header")
     consts["NOTESHIT"] = add_plain("NOTES HIT", "notes hit")
     consts["OUTOF"] = add_plain("OUT OF", "out of")
     consts["SCORE"] = add_plain("SCORE", "score")
     consts["BEST"] = add_plain("BEST STREAK", "best streak")
-    const_order = ["BLANK", "SERIES", "VOLUME", "PRESSFIRE", "SING", "PLAY", "FIRESTART",
-                   "HEADER", "NOTESHIT", "OUTOF", "SCORE", "BEST"]
-    # the pictures: the menu's third choice, the chooser's lines and page names
+    consts["FINISHED"] = add_plain("FINISHED", "finished")
+    consts["STOPPED"] = add_plain("STOPPED", "stopped")
+    # The options screen. Each setting's lines are in the order of its
+    # values (LV_..., AF_... / 4): the program picks them by number.
+    consts["OPTIONS"] = add_plain("OPTIONS", "options")
+    for name, label, value in (("LVEASY", "LEVEL", "EASY"), ("LVNORM", "LEVEL", "NORMAL"),
+                               ("LVHARD", "LEVEL", "HARD"), ("AFSTOP", "AFTER", "STOP"),
+                               ("AFNEXT", "AFTER", "NEXT"), ("AFLOOP", "AFTER", "LOOP")):
+        consts[name] = add_text(render_placed([(label, 9), (value, 35)], "option"), name.lower())
+    consts["BACK"] = add_plain("BACK", "back")
+    const_order = ["BLANK", "SERIES", "VOLUME", "PRESSFIRE", "MSING", "MPLAY", "MLISTEN", "MOPTS",
+                   "HEADER", "NOTESHIT", "OUTOF", "SCORE", "BEST", "FINISHED", "STOPPED",
+                   "OPTIONS", "LVEASY", "LVNORM", "LVHARD", "AFSTOP", "AFNEXT", "AFLOOP", "BACK"]
+    # the pictures: the chooser's lines and page names, and PICTURE
     if pics is not None:
-        made = {"MODENONE": render_placed([("SING", 12), ("PLAY", 36)], "mode"),
-                "PICOFF": render_line("PICTURE", "mode")[0],
-                "PICON": render_line("<PICTURE>", "mode")[0],
-                "OPTTILE": render_placed([("<TILE>", 12), ("BIG", 36)], "option"),
+        made = {"OPTTILE": render_placed([("<TILE>", 12), ("BIG", 36)], "option"),
                 "OPTBIG": render_placed([("TILE", 12), ("<BIG>", 36)], "option")}
         pic_base = len(const_order)
         for name, text in pics["lines"]:

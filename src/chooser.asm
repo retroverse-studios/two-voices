@@ -9,7 +9,7 @@
 ;
 ;   LEFT / RIGHT   the previous or next picture, on to the next page
 ;   UP / DOWN      a row up or down; down from the last row to TILE / BIG
-;   FIRE           choose it and go back to the menu
+;   FIRE           choose it and go back to the options
 ;
 ; The name is drawn into RAM (nameBuf) as a line of text, two letters a
 ; frame, from a small copy of the words' narrow font.
