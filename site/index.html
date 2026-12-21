@@ -28,7 +28,7 @@
     <p class="over">Singalong cartridges for the Atari 2600</p>
     <h1>Two Voices<span>Sing along</span></h1>
     <p class="lede">Songs everyone knows, on the console's two sound channels: the tune on one, the bass on the other. Sing along with the words on screen and a ball that bounces from syllable to syllable, or play the tune yourself as the notes fall.</p>
-    <p class="sub">Six cartridges so far: Christmas, Sea Shanties, Party Songs, Nursery, Marching and Music Hall, every song complete with all its verses. Open source, with songs from the public domain.</p>
+    <p class="sub">Eight cartridges so far: Christmas, Sea Shanties, Party Songs, Nursery, Marching, Music Hall, Around the World and Campfire, every song complete with all its verses. Open source, with songs from the public domain.</p>
     <div class="buttons">
       <a class="btn go" href="#play">Play it in your browser</a>
       <a class="btn" href="#listen">Listen</a>
@@ -49,6 +49,8 @@
       <button class="btn" type="button" data-vol="nursery-rhymes" aria-pressed="false">Nursery</button>
       <button class="btn" type="button" data-vol="marching" aria-pressed="false">Marching</button>
       <button class="btn" type="button" data-vol="music-hall" aria-pressed="false">Music Hall</button>
+      <button class="btn" type="button" data-vol="around-the-world" aria-pressed="false">Around the World</button>
+      <button class="btn" type="button" data-vol="campfire" aria-pressed="false">Campfire</button>
     </div>
     <div class="screen" id="screen" tabindex="0" aria-label="The Atari 2600 screen. Click it, then use the arrow keys and Space.">
       <canvas id="tv"></canvas>
@@ -79,9 +81,9 @@
       <tr><td>Level (left difficulty)</td><td>Flip to A for NORMAL, to B for EASY. The same setting is on the OPTIONS screen</td></tr>
     </table>
     <p><b>SING.</b> The picture fills the top of the screen, and the words come two lines at a time below it: the line being sung is bright, the next one waits below it. The ball hops along and lands on each syllable as it is sung, through every verse.</p>
-    <p><b>PLAY.</b> The tune's notes fall in three lanes by pitch. Move the catcher to the lane and press fire as a note reaches the line. A push moves it one lane and it stays there, wrapping round at the ends; STICK on the OPTIONS screen switches to HOLD, where it follows the stick and springs back to the middle. A note you miss stays silent while the bass plays on, so you hear the tune only as well as you play it. The notes change colour as your streak grows, every ten hits. Miss ten in a row and the song stops, and the notes flash red as a warning first. At the end you get your hits, your score, your longest streak, and whether you finished.</p>
+    <p><b>PLAY.</b> The tune's notes fall in three lanes by pitch. Move the catcher to the lane and press fire as a note reaches the line. A push moves it one lane and it stays there, wrapping round at the ends; STICK on the OPTIONS screen switches to HOLD, where it follows the stick and springs back to the middle, or to CATCH, where you steer as before and a note plays by itself when it reaches the line in your lane: no fire needed. A note you miss stays silent while the bass plays on, so you hear the tune only as well as you play it. The notes change colour as your streak grows, every ten hits. Miss ten in a row and the song stops, and the notes flash red as a warning first. At the end you get your hits, your score, your longest streak, and whether you finished.</p>
     <p><b>LISTEN.</b> The picture fills the whole screen and the song plays through, then the next one, round the cartridge for as long as you like.</p>
-    <p><b>OPTIONS.</b> LEVEL is EASY (one lane, fire alone, never stops), NORMAL (three lanes) or HARD (a tighter timing window, and five misses in a row end the song). PICTURE chooses what shows: a scene, a moving pattern, or any sprite on the cartridge as tiles or one big one (<a href="#pictures">more below</a>). AFTER sets what LISTEN does when a song ends: STOP, NEXT or LOOP. STICK is STEP or HOLD, as in PLAY above.</p>
+    <p><b>OPTIONS.</b> LEVEL is EASY (one lane, fire alone, never stops), NORMAL (three lanes) or HARD (a tighter timing window, and five misses in a row end the song). PICTURE chooses what shows: a scene, a moving pattern, or any sprite on the cartridge as tiles or one big one (<a href="#pictures">more below</a>). AFTER sets what LISTEN does when a song ends: STOP, NEXT or LOOP. STICK is STEP, HOLD or CATCH, as in PLAY above.</p>
     <p>The 2600 can't play every note exactly, so the song compiler tries every key and a little sharp or flat, and keeps the version closest to true. A few notes still land off. That is part of how 2600 music sounds.</p>
   </div>
 </div></section>
@@ -128,6 +130,18 @@
     <figure><img src="img/music-hall/sing.png" width="640" height="424" loading="lazy" alt="SING: the stage above the words of Daisy Bell."><figcaption>SING</figcaption></figure>
     <figure><img src="img/music-hall/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: a singer on the stage with footlights, filling the screen."><figcaption>LISTEN</figcaption></figure>
   </div>
+  <h3 class="vol-head">Around the World <small>· the bridge at Avignon, Vesuvius, a cherry tree, a globe, a Dublin street</small></h3>
+  <div class="shots">
+    <figure><img src="img/around-the-world/title.png" width="640" height="424" loading="lazy" alt="The World Songs title: dancers on the bridge at Avignon, TWO VOICES WORLD SONGS, a parade of dancers, PRESS FIRE."><figcaption>Title</figcaption></figure>
+    <figure><img src="img/around-the-world/sing.png" width="640" height="424" loading="lazy" alt="SING: the bridge at Avignon above the French words of Sur le Pont d'Avignon."><figcaption>SING</figcaption></figure>
+    <figure><img src="img/around-the-world/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: dancers on the bridge over the river, filling the screen."><figcaption>LISTEN</figcaption></figure>
+  </div>
+  <h3 class="vol-head">Campfire <small>· a fire under the stars, the prairie, a canal, a mountain train</small></h3>
+  <div class="shots">
+    <figure><img src="img/campfire/title.png" width="640" height="424" loading="lazy" alt="The Campfire title: two cowboys by a fire under the stars, TWO VOICES CAMPFIRE, a cowboy and his horse, PRESS FIRE."><figcaption>Title</figcaption></figure>
+    <figure><img src="img/campfire/sing.png" width="640" height="424" loading="lazy" alt="SING: the campfire above the words of Clementine."><figcaption>SING</figcaption></figure>
+    <figure><img src="img/campfire/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the campfire under the stars, filling the screen."><figcaption>LISTEN</figcaption></figure>
+  </div>
   <h3 class="vol-head">PLAY <small>· the same on every cartridge</small></h3>
   <div class="shots">
     <figure><img src="img/christmas/play-difficulty-a.png" width="640" height="424" loading="lazy" alt="PLAY at NORMAL: hits and streak at the top, notes falling in three lanes towards the line."><figcaption>Three lanes</figcaption></figure>
@@ -158,7 +172,7 @@
     <figure><img src="img/sea-shanties/sing-sprite-big.png" width="640" height="424" loading="lazy" alt="Sea Shanties with one big sprite: a treasure chest above the words."><figcaption>One big sprite</figcaption></figure>
     <figure><img src="img/sea-shanties/pick.png" width="640" height="424" loading="lazy" alt="The Sea Shanties chooser: icons for AUTO, the ship, the lighthouse and the patterns."><figcaption>The chooser</figcaption></figure>
   </div>
-  <p class="keys">The whole sprite library, 168 drawings with their names: <a href="img/sprites.png">the contact sheet</a>. Each cartridge carries the ones that suit its volume.</p>
+  <p class="keys">The whole sprite library, 253 drawings with their names: <a href="img/sprites.png">the contact sheet</a>. Each cartridge carries the ones that suit its volume.</p>
 </div></section>
 
 <section id="listen"><div class="in two">
@@ -168,7 +182,7 @@
     <p class="sub">They are going on <a href="https://third-voice.retroverse.studio/">Third Voice</a> too, beside the studio's songs about the 2600, to play on its radio station between the songs.</p>
     <div id="download">
       <h3 class="vol-head">Download the ROMs</h3>
-      <p><a class="btn" href="two-voices-christmas.bin" download>Christmas&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-sea-shanties.bin" download>Sea Shanties&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-birthday-party.bin" download>Party Songs&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-nursery-rhymes.bin" download>Nursery&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-marching.bin" download>Marching&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-music-hall.bin" download>Music Hall&nbsp;<small>32K</small></a></p>
+      <p><a class="btn" href="two-voices-christmas.bin" download>Christmas&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-sea-shanties.bin" download>Sea Shanties&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-birthday-party.bin" download>Party Songs&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-nursery-rhymes.bin" download>Nursery&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-marching.bin" download>Marching&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-music-hall.bin" download>Music Hall&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-around-the-world.bin" download>Around the World&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-campfire.bin" download>Campfire&nbsp;<small>32K</small></a></p>
       <p class="sub">NTSC, F4 bank switching, no extra chips. They run in <a href="https://stella-emu.github.io/">Stella</a> or on a 2600 from a flash cartridge. In Stella: arrow keys and Space, F1 for SELECT, F2 for RESET, F5 and F6 for the left difficulty switch, which is also LEVEL on the OPTIONS screen.</p>
     </div>
   </div>
@@ -231,6 +245,29 @@
       <li><b>In the Good Old Summer Time</b><span>George Evans and Ren Shields, 1902</span><audio controls preload="none" src="audio/music-hall/03-in-the-good-old-summer-time.mp3"></audio></li>
       <li><b>Waiting at the Church</b><span>Henry Pether and Fred W. Leigh, 1906</span><audio controls preload="none" src="audio/music-hall/04-waiting-at-the-church.mp3"></audio></li>
     </ol>
+    <h3 class="vol-head">Around the World</h3>
+    <ol class="songs">
+      <li><b>Sur le Pont d'Avignon</b><span>French, traditional · in French, two verses</span><audio controls preload="none" src="audio/around-the-world/01-sur-le-pont-d-avignon.mp3"></audio></li>
+      <li><b>Funiculì, Funiculà</b><span>Luigi Denza and Peppino Turco, 1880 · in Neapolitan, two verses</span><audio controls preload="none" src="audio/around-the-world/02-funiculi-funicula.mp3"></audio></li>
+      <li><b>Sakura Sakura</b><span>Japanese, printed 1888 · in Japanese</span><audio controls preload="none" src="audio/around-the-world/03-sakura-sakura.mp3"></audio></li>
+      <li><b>Alouette</b><span>French Canadian, printed 1879 · in French, six verses</span><audio controls preload="none" src="audio/around-the-world/04-alouette.mp3"></audio></li>
+      <li><b>Molly Malone</b><span>Anonymous, printed 1876 · three verses</span><audio controls preload="none" src="audio/around-the-world/05-molly-malone.mp3"></audio></li>
+      <li><b>Muss i denn</b><span>Swabian, set by Friedrich Silcher · in German, two verses</span><audio controls preload="none" src="audio/around-the-world/06-muss-i-denn.mp3"></audio></li>
+      <li><b>Santa Lucia</b><span>Neapolitan; words by Teodoro Cottrau, 1849 · in Italian, three verses</span><audio controls preload="none" src="audio/around-the-world/07-santa-lucia.mp3"></audio></li>
+      <li><b>La Cucaracha</b><span>Mexican, traditional · in Spanish, three verses</span><audio controls preload="none" src="audio/around-the-world/08-la-cucaracha.mp3"></audio></li>
+      <li><b>Loch Lomond</b><span>Scottish, traditional · three verses</span><audio controls preload="none" src="audio/around-the-world/09-loch-lomond.mp3"></audio></li>
+    </ol>
+    <h3 class="vol-head">Campfire</h3>
+    <ol class="songs">
+      <li><b>Oh My Darling, Clementine</b><span>Percy Montrose, 1884 · four verses</span><audio controls preload="none" src="audio/campfire/01-oh-my-darling-clementine.mp3"></audio></li>
+      <li><b>Home on the Range</b><span>Brewster Higley and Daniel Kelley, 1870s · four verses</span><audio controls preload="none" src="audio/campfire/02-home-on-the-range.mp3"></audio></li>
+      <li><b>Low Bridge, Everybody Down (The Erie Canal)</b><span>Thomas S. Allen, 1912 · two verses</span><audio controls preload="none" src="audio/campfire/03-low-bridge-everybody-down.mp3"></audio></li>
+      <li><b>On Top of Old Smoky</b><span>Appalachian, collected 1916 · seven verses</span><audio controls preload="none" src="audio/campfire/04-on-top-of-old-smoky.mp3"></audio></li>
+      <li><b>Red River Valley</b><span>Traditional, known by 1879 · four verses</span><audio controls preload="none" src="audio/campfire/05-red-river-valley.mp3"></audio></li>
+      <li><b>Down in the Valley</b><span>Traditional, collected by 1909 · five verses</span><audio controls preload="none" src="audio/campfire/06-down-in-the-valley.mp3"></audio></li>
+      <li><b>This Old Man</b><span>Traditional, printed 1906 · ten verses</span><audio controls preload="none" src="audio/campfire/07-this-old-man.mp3"></audio></li>
+      <li><b>She'll Be Coming Round the Mountain</b><span>Traditional, sung in the 1890s · three verses</span><audio controls preload="none" src="audio/campfire/08-she-ll-be-coming-round-the-mountain.mp3"></audio></li>
+    </ol>
   </div>
 </div></section>
 
@@ -251,7 +288,7 @@
       <tr><td>O Sole Mio</td><td>An Italian court named a third writer, who died in 1972</td></tr>
       <tr><td>Camptown Races, Jimmy Crack Corn, Turkey in the Straw, Dixie</td><td>Free, but they come from minstrel shows and their words mock Black people</td></tr>
     </table>
-    <p>Still being checked: We Wish You a Merry Christmas (its tune as sung dates from 1935), Waltzing Matilda (the 1903 version is free, a 1941 arrangement is not), Hava Nagila, and Mexico's Las Mañanitas and Cielito Lindo. Happy Birthday to You was on this list until a US court and the end of its European term set it free in 2016 and 2017.</p>
+    <p>Still being checked: We Wish You a Merry Christmas (its tune as sung dates from 1935), Waltzing Matilda (the 1903 version is free, a 1941 arrangement is not), Hava Nagila, Mexico's Las Mañanitas and Cielito Lindo, and Kalinka and Arirang (no print of their tunes old enough to be sure of has been found yet). Happy Birthday to You was on this list until a US court and the end of its European term set it free in 2016 and 2017.</p>
     <p><a href="sources.html">Sources</a> gives the dates and the evidence for every song, on the cartridges and off them. To suggest a song, <a href="https://github.com/retroverse-studios/two-voices/issues">open an issue</a> and say where it comes from.</p>
   </div>
 </div></section>
@@ -262,9 +299,8 @@
     <p>Each volume is a cartridge of its own, a series that grows to a full set of singalong songs. Plain bank switching, no extra chips. <a href="volumes.html">The volumes</a> lists them all.</p>
   </div>
   <div class="cards">
-    <div class="card"><span class="tag soon">NEXT</span><h3>Around the World</h3><p>Alouette, Sur le Pont d'Avignon, Santa Lucia, Kalinka, Sakura Sakura, Arirang and Molly Malone, each in its own language.</p></div>
-    <div class="card"><span class="tag soon">PLANNED</span><h3>Campfire and Folk</h3><p>Clementine, Home on the Range, She'll Be Coming Round the Mountain, Red River Valley and The Erie Canal, round a fire that flickers with the tune.</p></div>
-    <div class="card"><span class="tag soon">PLANNED</span><h3>Hymns and Spirituals, and Originals</h3><p>Amazing Grace and Swing Low on a cartridge of their own, for those who want it. Then new songs written for Two Voices: a nursery rhyme, a march, a round.</p></div>
+    <div class="card"><span class="tag soon">NEXT</span><h3>Hymns and Spirituals</h3><p>Amazing Grace, Swing Low and other hymns and spirituals on a cartridge of their own, for those who want it.</p></div>
+    <div class="card"><span class="tag soon">PLANNED</span><h3>Originals</h3><p>New songs written for Two Voices: a nursery rhyme, a march, a round, a lullaby, a campfire song and a party song.</p></div>
   </div>
 </div></section>
 
