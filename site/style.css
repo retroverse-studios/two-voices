@@ -157,3 +157,7 @@ footer p { margin: 0 0 .6em; max-width: 54rem; }
   a { color: #111; }
   th, td { border-color: #ccc; }
 }
+
+/* The manual: screenshots at a size that keeps their pixels sharp, two to a row */
+.page-manual .doc img { width: 320px; max-width: 48%; image-rendering: pixelated; margin: 6px 10px 6px 0; vertical-align: top; border: 1px solid var(--line); }
+@media print { .page-manual .doc img { width: 46%; max-width: 46%; break-inside: avoid; } .page-manual .doc h2 { break-after: avoid; } }

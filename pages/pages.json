@@ -2,6 +2,13 @@
   "repo": "https://github.com/retroverse-studios/two-voices",
   "pages": [
     {
+      "from": "MANUAL.md",
+      "to": "manual.html",
+      "toc": 2,
+      "pdf": true,
+      "description": "The manual for Two Voices, singalong cartridges for the Atari 2600: how to play, the menu, SING, PLAY, LISTEN, the options, the switches, the pictures and the ten cartridges."
+    },
+    {
       "from": "AI-USE.md",
       "to": "ai-use.html"
     },
