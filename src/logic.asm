@@ -313,7 +313,10 @@ RINoFlip
     rts
 
 ; ScreenInput: Reset goes to the menu from anywhere; Select chooses the
-; next song and goes to the menu; then each screen's own controls.
+; next song and goes to the menu; then each screen's own controls. The
+; joystick can do what the switches do: fire goes to the menu in SING and
+; LISTEN, and so does fire held for about 2 seconds in PLAY; right and left
+; play the next or the previous song in SING and LISTEN.
 ScreenInput
     lda newBtn
     lsr
@@ -346,18 +349,55 @@ SIPick
     beq SIDone
     lda #OR_PIC         ; a picture chosen: back to the options
     jmp GoOptsRow
-SITitle                 ; (also the result and LISTEN)
+SITitle                 ; (also the result)
     lda newBtn
     bpl SIDone
+SIMenuGo
     jmp GoMenu
+SISong                  ; SING and LISTEN
+    lda newBtn
+    bmi SIMenuGo
+    lda tmp+2
+    asl
+    bcc SISNoRight
+    jsr NextSongIdx
+    jmp SISAgain
+SISNoRight
+    asl
+    bcc SIDone
+    jsr PrevSongIdx
+SISAgain
+    lda screen          ; the same screen, the new song
+    jmp GoSong
 SIPlay
     jsr Stopped         ; too many misses in a row: the song stops
     bcc SIPlayOn
     jmp GoResult
 SIPlayOn
+    jsr PlayLane
     lda newBtn
-    bpl SIDone
+    bpl SIPHeld
+    lda oneLane         ; a fresh press: the hold count starts at 1
+    and #$87
+    ora #$08
+    sta oneLane
     jmp Judge
+SIPHeld
+    lda btnPrev
+    bpl SIDone          ; fire not held
+    lda oneLane
+    and #$78
+    beq SIDone          ; not held since a fresh press
+    lda frame
+    and #15
+    bne SIDone
+    lda oneLane         ; a step every 16 frames
+    clc
+    adc #$08
+    sta oneLane
+    and #$78
+    cmp #(HOLD_STEPS+1)*8
+    bcs SIMenuGo
 SIDone
     rts
 
@@ -395,11 +435,7 @@ SIMNoLeft
 SIMNoDown
     asl
     bcc SIDone
-    dec song
-    bpl SIMUp
-    lda #NUMSONGS-1
-    sta song
-SIMUp
+    jsr PrevSongIdx
     jmp GoMenu
 
 ; The options: up and down choose a line; left and right change LEVEL or
@@ -442,6 +478,13 @@ SIOLeft
 SIOChange
     lda optRow
     beq SIOLevel
+    cmp #OR_STICK
+    bne SIONotStick
+    lda opts            ; STICK: STEP or HOLD, either way
+    eor #ST_HOLD
+    sta opts
+    rts
+SIONotStick
     cmp #OR_AFTER
     bne SIODone
     lda opts            ; AFTER: bits 2-3
@@ -491,6 +534,14 @@ NextSongIdx
     lda #0
     sta song
 NSIDone
+    rts
+
+PrevSongIdx
+    dec song
+    bpl PSIDone
+    lda #NUMSONGS-1
+    sta song
+PSIDone
     rts
 
 ; ===========================================================================
@@ -673,12 +724,15 @@ GPClear
     sta lanH
     lda SLanB,x
     sta lanB
-    lda opts            ; EASY: one lane
-    and #3
+    lda opts            ; the catcher starts in the middle lane;
+    and #3              ; at EASY it stays there
+    beq GPEasy
+    lda #2
     bne GPThree
-    lda #1
-    sta oneLane
+GPEasy
+    lda #$82
 GPThree
+    sta oneLane
     lda #256-LEAD-1     ; the first lead step happens at now = -LEAD
     sta now
     rts
@@ -1272,8 +1326,8 @@ LTNoCarry
     lda tmp
     beq LTDone
     jsr NextLane
-    ldy oneLane
-    beq LTLane
+    bit oneLane
+    bpl LTLane
     lda #2              ; beginner: everything in the middle lane
 LTLane
     sta tmp
@@ -1339,20 +1393,10 @@ EXDone
 ; four slots from 6 frames ago onwards; at HARD, three from 5 frames ago.
 Judge
     lda #7              ; beginner: any note
-    ldy oneLane
-    bne JMask
-    lda joyNow
-    ldx #2              ; centre: middle lane
-    asl
-    bcc JNotRight
-    ldx #4
-    bne JMaskX
-JNotRight
-    asl
-    bcc JMaskX
-    ldx #1
-JMaskX
-    txa
+    bit oneLane
+    bmi JMask
+    lda oneLane         ; the catcher's lane
+    and #7
 JMask
     sta tmp
     lda opts
@@ -1393,6 +1437,55 @@ JNotNow
 JFlash
     lda #8
     sta hitFlash
+    rts
+
+; PlayLane: the catcher's lane, each frame of PLAY (not at EASY). HOLD:
+; where the stick points. STEP: each new push left or right moves it one
+; lane, round from low to high and high to low; it stays when let go.
+PlayLane
+    lda oneLane
+    bmi PLDone
+    bit opts
+    bpl PLStep
+    lda joyNow          ; HOLD
+    ldx #2
+    asl
+    bcc PLHNotRight
+    ldx #4
+    bne PLHSet
+PLHNotRight
+    asl
+    bcc PLHSet
+    ldx #1
+PLHSet
+    txa
+    bne PLSet
+PLStep
+    lda tmp+2           ; newly pushed: bit 7 right, bit 6 left
+    asl
+    bcc PLNotRight
+    lda oneLane         ; up a lane: 1, 2, 4, then 1
+    and #7
+    asl
+    cmp #8
+    bcc PLSet
+    lda #1
+    bne PLSet
+PLNotRight
+    asl
+    bcc PLDone
+    lda oneLane         ; down a lane: 4, 2, 1, then 4
+    and #7
+    lsr
+    bne PLSet
+    lda #4
+PLSet
+    sta tmp
+    lda oneLane
+    and #$F8
+    ora tmp
+    sta oneLane
+PLDone
     rts
 
 ; Stopped: carry set if the notes missed in a row have reached the
@@ -1591,9 +1684,9 @@ StreakCol   .byte $0E, $1E, $2C, $44, $58
 ScrBand     .byte BT_TITLE, BT_MENU, BT_SING, BT_LFULL
 
 ; Each screen's controls (SC_ order), and the menu's modes (M_ order)
-SILo        .byte <(SITitle-1), <(SIMenu-1), <(SIDone-1), <(SITitle-1)
+SILo        .byte <(SITitle-1), <(SIMenu-1), <(SISong-1), <(SISong-1)
             .byte <(SIPlay-1), <(SITitle-1), <(SIPick-1), <(SIOpts-1)
-SIHi        .byte >(SITitle-1), >(SIMenu-1), >(SIDone-1), >(SITitle-1)
+SIHi        .byte >(SITitle-1), >(SIMenu-1), >(SISong-1), >(SISong-1)
             .byte >(SIPlay-1), >(SITitle-1), >(SIPick-1), >(SIOpts-1)
 MGoLo       .byte <(GoSing-1), <(GoPlay-1), <(GoListen-1), <(GoOpts-1)
 MGoHi       .byte >(GoSing-1), >(GoPlay-1), >(GoListen-1), >(GoOpts-1)

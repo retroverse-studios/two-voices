@@ -18,24 +18,24 @@ Length is the whole song in SING, every verse. Notes are the first verse's (PLAY
 Tunes: a verse can have a tune of its own, the same notes split or joined to fit its words.
 
 Distinct TIA tones: 33. Music data: 1572 bytes.
-Distinct text lines: 337 (10110 bytes).
+Distinct text lines: 339 (10170 bytes).
 
-Bank 0: 2395 of the 2395 bytes left after the code used; 0 free.
+Bank 0: 2389 of the 2389 bytes left after the code used; 0 free.
 Bank 1: 1213 of the 1217 bytes left after the code used; 4 free.
-Bank 2: 491 of the 496 bytes left after the code used; 5 free.
+Bank 2: 484 of the 496 bytes left after the code used; 12 free.
 Bank 3: 2802 of the 2806 bytes left after the code used; 4 free.
-Bank 4: 3927 of the 3946 bytes left after the code used; 19 free.
-Bank 5: 2177 of the 3946 bytes left after the code used; 1769 free.
+Bank 4: 3946 of the 3946 bytes left after the code used; 0 free.
+Bank 5: 2231 of the 3946 bytes left after the code used; 1715 free.
 Bank 6: 1572 of the 3946 bytes left after the code used; 2374 free.
-Bank 7: 0 of the 717 bytes left after the code used; 717 free.
+Bank 7: 0 of the 577 bytes left after the code used; 577 free.
 
 Error is measured after the detune, so it is how far each note sits from
 the song's own (slightly shifted) tuning: what your ear actually judges.
 Under about 25 cents sounds in tune; 25 to 50 sounds sour; above 50 is a wrong note.
 
 Common code (every bank): $F000-$F089.
-Bank 0: kernels end at $F5A0; digits, picture and tables $F600-$F698; words from $F699.
-Logic bank: program and tables end at $FD27; words from there. Music: bank 6, $F08A, 1572 bytes.
+Bank 0: kernels end at $F5A0; digits, picture and tables $F600-$F69E; words from $F69F.
+Logic bank: program and tables end at $FDB3; words from there. Music: bank 6, $F08A, 1572 bytes.
 Pictures: 36 sprites (64 frames), 4 scenes, 47 items on 4 chooser pages. bank 1: code $F0A0-$F3ED, data to $FB32; bank 2: code $F0A0-$F4B1, data to $FE03; bank 3: code $F0A0-$F268, data to $F4FD.
 RAM: variables end at $00F0; 16 bytes left for the stack.
-ROM: build/two-voices-nursery-rhymes.bin, 32768 bytes (F4); about 4892 bytes free in all.
+ROM: build/two-voices-nursery-rhymes.bin, 32768 bytes (F4); about 4686 bytes free in all.

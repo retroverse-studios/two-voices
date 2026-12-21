@@ -155,6 +155,8 @@ LEVELS = ["EASY", "NORMAL", "HARD"]
 LEVEL_LINES = ["LVEASY", "LVNORM", "LVHARD"]
 AFTERS = ["STOP", "NEXT", "LOOP"]
 AFTER_LINES = ["AFSTOP", "AFNEXT", "AFLOOP"]
+STICKS = ["STEP", "HOLD"]
+STICK_LINES = ["STSTEP", "STHOLD"]
 
 
 def tally(ctx, cart, label):
@@ -193,6 +195,20 @@ def after(cart):
     return cart.ram("OPTS") >> 2 & 3
 
 
+def stick(cart):
+    """STICK: 0 STEP, 1 HOLD."""
+    return cart.ram("OPTS") >> 7
+
+
+def lane(cart):
+    """PLAY: the catcher's lane bit (1 low, 2 middle, 4 high)."""
+    return cart.ram("ONELANE") & 7
+
+
+def easy_lane(cart):
+    return cart.ram("ONELANE") >> 7
+
+
 def open_options(cart):
     """From the menu: right to OPTIONS, fire."""
     for _ in range(3 - cart.ram("MODE")):
@@ -200,9 +216,9 @@ def open_options(cart):
     cart.tap(fire=True, wait=6)
 
 
-def set_options(cart, lv=None, af=None):
-    """From the menu: set LEVEL and AFTER on the options screen, then back
-    to the menu (fire), with the mode SING again."""
+def set_options(cart, lv=None, af=None, st=None):
+    """From the menu: set LEVEL, AFTER and STICK on the options screen, then
+    back to the menu (fire), with the mode SING again."""
     open_options(cart)
     if lv is not None:
         for _ in range(2):
@@ -215,6 +231,11 @@ def set_options(cart, lv=None, af=None):
         for _ in range(2):
             cart.tap(LEFT, wait=3)
         for _ in range(af):
+            cart.tap(RIGHT, wait=3)
+    if st is not None:
+        while cart.ram("OPTROW") < 3:
+            cart.tap(DOWN, wait=3)
+        if stick(cart) != st:
             cart.tap(RIGHT, wait=3)
     cart.tap(fire=True, wait=4)
     for _ in range(3):
@@ -328,35 +349,40 @@ def marker_on(ctx, rows, xy):
 
 def test_options(ctx):
     cart = to_menu(ctx)
-    check(level(cart) == 1 and after(cart) == 2, "power-on: LEVEL is NORMAL and AFTER is LOOP")
+    check(level(cart) == 1 and after(cart) == 2 and stick(cart) == 0,
+          "power-on: LEVEL is NORMAL, AFTER is LOOP and STICK is STEP")
     open_options(cart)
     rows = last_rows(cart)
     heading = line_at(ctx, rows, "OPTIONS")
-    lines = [line_at(ctx, rows, n) for n in ("LVNORM", "PICTURE", "AFLOOP", "BACK")]
+    lines = [line_at(ctx, rows, n) for n in ("LVNORM", "PICTURE", "AFLOOP", "STSTEP", "BACK")]
     check(cart.ram("SCREEN") == ctx.c("SC_OPTS") and cart.ram("OPTROW") == 0 and heading is not None
           and all(lines) and [y for _, y in lines] == sorted(y for _, y in lines)
           and marker_on(ctx, rows, lines[0]),
-          f"options: the heading, then LEVEL NORMAL, PICTURE, AFTER LOOP and BACK, the marker on LEVEL "
+          f"options: the heading, then LEVEL NORMAL, PICTURE, AFTER LOOP, STICK STEP and BACK, the marker on LEVEL "
           f"({heading}, {lines})")
-    row_lines = lambda lv, af: [LEVEL_LINES[lv], "PICTURE", AFTER_LINES[af], "BACK"]
-    seq = [(RIGHT, 0, 2, 2, "LEVEL, right: HARD"), (RIGHT, 0, 2, 2, "right on HARD stays"),
-           (LEFT, 0, 1, 2, "left: NORMAL"), (LEFT, 0, 0, 2, "left: EASY"),
-           (LEFT, 0, 0, 2, "left on EASY stays"), (RIGHT, 0, 1, 2, "right: NORMAL"),
-           (DOWN, 1, 1, 2, "down: PICTURE"), (RIGHT, 1, 1, 2, "right on PICTURE changes nothing"),
-           (DOWN, 2, 1, 2, "down: AFTER"), (LEFT, 2, 1, 1, "AFTER, left: NEXT"),
-           (LEFT, 2, 1, 0, "left: STOP"), (LEFT, 2, 1, 0, "left on STOP stays"),
-           (RIGHT, 2, 1, 1, "right: NEXT"), (RIGHT, 2, 1, 2, "right: LOOP"),
-           (RIGHT, 2, 1, 2, "right on LOOP stays"), (DOWN, 3, 1, 2, "down: BACK"),
-           (DOWN, 3, 1, 2, "down on BACK stays"), (UP, 2, 1, 2, "up: AFTER"), (UP, 1, 1, 2, "up: PICTURE"),
-           (UP, 0, 1, 2, "up: LEVEL"), (UP, 0, 1, 2, "up on LEVEL stays")]
-    for swcha, row, lv, af, label in seq:
+    row_lines = lambda lv, af, st: [LEVEL_LINES[lv], "PICTURE", AFTER_LINES[af], STICK_LINES[st], "BACK"]
+    seq = [(RIGHT, 0, 2, 2, 0, "LEVEL, right: HARD"), (RIGHT, 0, 2, 2, 0, "right on HARD stays"),
+           (LEFT, 0, 1, 2, 0, "left: NORMAL"), (LEFT, 0, 0, 2, 0, "left: EASY"),
+           (LEFT, 0, 0, 2, 0, "left on EASY stays"), (RIGHT, 0, 1, 2, 0, "right: NORMAL"),
+           (DOWN, 1, 1, 2, 0, "down: PICTURE"), (RIGHT, 1, 1, 2, 0, "right on PICTURE changes nothing"),
+           (DOWN, 2, 1, 2, 0, "down: AFTER"), (LEFT, 2, 1, 1, 0, "AFTER, left: NEXT"),
+           (LEFT, 2, 1, 0, 0, "left: STOP"), (LEFT, 2, 1, 0, 0, "left on STOP stays"),
+           (RIGHT, 2, 1, 1, 0, "right: NEXT"), (RIGHT, 2, 1, 2, 0, "right: LOOP"),
+           (RIGHT, 2, 1, 2, 0, "right on LOOP stays"), (DOWN, 3, 1, 2, 0, "down: STICK"),
+           (RIGHT, 3, 1, 2, 1, "STICK, right: HOLD"), (RIGHT, 3, 1, 2, 0, "right again: STEP"),
+           (LEFT, 3, 1, 2, 1, "left: HOLD"), (LEFT, 3, 1, 2, 0, "left again: STEP"),
+           (DOWN, 4, 1, 2, 0, "down: BACK"), (DOWN, 4, 1, 2, 0, "down on BACK stays"),
+           (UP, 3, 1, 2, 0, "up: STICK"), (UP, 2, 1, 2, 0, "up: AFTER"), (UP, 1, 1, 2, 0, "up: PICTURE"),
+           (UP, 0, 1, 2, 0, "up: LEVEL"), (UP, 0, 1, 2, 0, "up on LEVEL stays")]
+    for swcha, row, lv, af, st, label in seq:
         cart.tap(swcha, wait=3)
         rows = last_rows(cart)
-        at = [line_at(ctx, rows, n) for n in row_lines(lv, af)]
-        ok = (cart.ram("OPTROW") == row and level(cart) == lv and after(cart) == af and all(at)
-              and marker_on(ctx, rows, at[row]) and not any(marker_on(ctx, rows, at[r]) for r in range(4) if r != row))
+        at = [line_at(ctx, rows, n) for n in row_lines(lv, af, st)]
+        ok = (cart.ram("OPTROW") == row and level(cart) == lv and after(cart) == af and stick(cart) == st
+              and all(at) and marker_on(ctx, rows, at[row])
+              and not any(marker_on(ctx, rows, at[r]) for r in range(5) if r != row))
         check(ok, f"options, {label}: line {row}, LEVEL {LEVELS[level(cart)]}, AFTER {AFTERS[after(cart)]}, "
-              f"each line drawn with the marker on the chosen one")
+              f"STICK {STICKS[stick(cart)]}, each line drawn with the marker on the chosen one")
     cart.tap(fire=True)
     check(cart.ram("SCREEN") == ctx.c("SC_MENU"), "options: fire on LEVEL goes back to the menu")
     cart.tap(fire=True)
@@ -374,6 +400,11 @@ def test_options(ctx):
     check(cart.ram("SCREEN") == ctx.c("SC_MENU"), "options: fire on AFTER goes back to the menu")
     cart.tap(fire=True)
     for _ in range(3):
+        cart.tap(DOWN)
+    cart.tap(fire=True)
+    check(cart.ram("SCREEN") == ctx.c("SC_MENU"), "options: fire on STICK goes back to the menu")
+    cart.tap(fire=True)
+    for _ in range(4):
         cart.tap(DOWN)
     cart.tap(fire=True)
     check(cart.ram("SCREEN") == ctx.c("SC_MENU"), "options: fire on BACK goes back to the menu")
@@ -416,14 +447,150 @@ def test_switch(ctx):
     check(level(cart) == 1, "moving the switch again sets NORMAL")
     choose(cart, 0, 1)
     cart.tap(fire=True, wait=4)
-    check(cart.ram("SCREEN") == ctx.c("SC_PLAY") and cart.ram("ONELANE") == 0, "PLAY at NORMAL: three lanes")
+    check(cart.ram("SCREEN") == ctx.c("SC_PLAY") and easy_lane(cart) == 0, "PLAY at NORMAL: three lanes")
     cart.swchb = DIFF_B
     cart.run(4)
     cart.tap(swchb=DIFF_B & ~1)
     cart.tap(fire=True, wait=4)
-    check(cart.ram("SCREEN") == ctx.c("SC_PLAY") and cart.ram("ONELANE") == 1,
+    check(cart.ram("SCREEN") == ctx.c("SC_PLAY") and easy_lane(cart) == 1,
           "the switch moved to B during PLAY: the next PLAY is EASY, one lane")
     tally(ctx, cart, "the left difficulty switch and LEVEL")
+
+
+# ---------------------------------------------------------------------- controls
+
+def hold(cart, swcha=CENTRE, fire=False, n=20):
+    """Hold the stick (and fire) for n frames from the next frame, then let go."""
+    cart.press(cart.frame() + 1, swcha, fire, n=n)
+    cart.run(n)
+    cart.run(2)
+
+
+def start_mode(ctx, mode, song=0, lv=1, st=0):
+    cart = to_menu(ctx)
+    if lv != 1 or st:
+        set_options(cart, lv=None if lv == 1 else lv, st=st or None)
+    choose(cart, song, mode)
+    cart.tap(fire=True, wait=4)
+    return cart
+
+
+def test_controls(ctx):
+    """PLAY's STICK option (STEP and HOLD), and the joystick doing what the
+    console switches do: fire to the menu in SING, LISTEN and (held) PLAY;
+    right and left for the next and previous song in SING and LISTEN."""
+    n = ctx.nsongs
+    sc = lambda c: c.ram("SCREEN")
+
+    # STEP (the default): one lane a push, kept when let go, round both ways
+    keep = lambda c, i: poke(c, "MISSRUN", 0)      # notes missed here must not stop the song
+    cart = start_mode(ctx, 1, lv=1)
+    cart.hooks.append(keep)
+    check(sc(cart) == ctx.c("SC_PLAY") and stick(cart) == 0 and lane(cart) == 2 and easy_lane(cart) == 0,
+          "PLAY, STICK STEP (the default): the catcher starts in the middle lane")
+    got = []
+    for push, want, label in ((RIGHT, 4, "right: high"), (RIGHT, 1, "right on high: round to low"),
+                              (RIGHT, 2, "right: middle"), (LEFT, 1, "left: low"),
+                              (LEFT, 4, "left on low: round to high"), (LEFT, 2, "left: middle")):
+        cart.press(cart.frame() + 1, push, n=30)
+        cart.run(30)
+        held = lane(cart)
+        cart.run(20)
+        got.append((label, held, lane(cart)))
+        check(sc(cart) == ctx.c("SC_PLAY") and held == want and lane(cart) == want,
+              f"PLAY, STEP, {label}: held for 30 frames it moves one lane and does not repeat; "
+              f"let go, it stays (lane {held}, then {lane(cart)})")
+    cart.tap(swchb=DIFF_A & ~1)
+    tally(ctx, cart, "PLAY with STICK STEP, pushes held and let go")
+
+    # HOLD: the catcher follows the stick, as before
+    cart = start_mode(ctx, 1, lv=1, st=1)
+    cart.hooks.append(keep)
+    ok = sc(cart) == ctx.c("SC_PLAY") and stick(cart) == 1 and lane(cart) == 2
+    seen = []
+    for swcha, want in ((RIGHT, 4), (CENTRE, 2), (LEFT, 1), (CENTRE, 2), (RIGHT, 4)):
+        cart.press(cart.frame() + 1, swcha, n=12)
+        cart.run(10)
+        seen.append(lane(cart))
+        ok = ok and lane(cart) == want
+    cart.run(10)
+    ok = ok and lane(cart) == 2
+    check(ok, f"PLAY, STICK HOLD: right high, centre middle, left low, back to middle when let go ({seen})")
+    tally(ctx, cart, "PLAY with STICK HOLD")
+
+    # EASY: one lane, the stick does not move the catcher
+    cart = start_mode(ctx, 1, lv=0)
+    cart.tap(RIGHT, wait=10)
+    cart.tap(LEFT, wait=10)
+    check(easy_lane(cart) == 1 and lane(cart) == 2, "PLAY, EASY: the catcher stays in the one lane")
+
+    # PLAY: fire held about 2 seconds goes to the menu; short presses and a
+    # press held a little long do not; the hold counts from a fresh press
+    cart = start_mode(ctx, 1, lv=0)
+    for _ in range(12):
+        cart.tap(fire=True, wait=6)
+    hold(cart, fire=True, n=60)
+    a = sc(cart)
+    hold(cart, fire=True, n=100)
+    b = sc(cart)
+    check(a == ctx.c("SC_PLAY") and b == ctx.c("SC_PLAY"),
+          "PLAY: short presses and fire held 1 or 1.7 seconds keep playing")
+    cart.press(cart.frame() + 1, fire=True, n=200)
+    cart.run(1)
+    t0 = cart.frame()
+    cart.run_until(lambda c: sc(c) != ctx.c("SC_PLAY"), 200)
+    took = cart.frame() - t0
+    check(sc(cart) == ctx.c("SC_MENU") and 105 <= took <= 135,
+          f"PLAY: fire held from a fresh press goes to the menu after {took} frames (about 2 seconds)")
+    cart.run(80)
+    check(sc(cart) == ctx.c("SC_MENU"), "the menu: fire still held from PLAY does not start a song")
+    tally(ctx, cart, "PLAY, fire held to go to the menu")
+    # held over from the menu: no fresh press, so no count
+    cart = to_menu(ctx)
+    set_options(cart, lv=0)
+    choose(cart, 0, 1)
+    cart.press(cart.frame() + 1, fire=True, n=260)
+    cart.run(250)
+    check(sc(cart) == ctx.c("SC_PLAY"), "PLAY: fire held over from the menu, 4 seconds, does not end PLAY")
+
+    # SING and LISTEN: fire to the menu; right and left change the song
+    for mode, name in ((0, "SING"), (2, "LISTEN")):
+        want = ctx.c("SC_SING") if mode == 0 else ctx.c("SC_LISTEN")
+        cart = to_menu(ctx)
+        choose(cart, 0, mode)
+        cart.press(cart.frame() + 1, fire=True, n=90)
+        cart.run(90)
+        check(sc(cart) == want, f"{name}: fire held over from the menu does not end it")
+        cart.run(10)
+        cart.tap(fire=True)
+        check(sc(cart) == ctx.c("SC_MENU") and cart.ram("SONG") == 0,
+              f"{name}: a fresh press of fire goes back to the menu, the song stopped")
+        cart.run(20)
+        check(sc(cart) == ctx.c("SC_MENU"), f"{name}: one press acts once (still on the menu)")
+        cart = to_menu(ctx)
+        choose(cart, 0, mode)
+        cart.tap(fire=True, wait=60)
+        steps = []
+        for push, song, label in ((RIGHT, 1 % n, "right: the next song"),
+                                  (LEFT, 0, "left: the previous song"),
+                                  (LEFT, n - 1, "left on song 1: the last song")):
+            cart.press(cart.frame() + 1, push, n=40)
+            cart.run(42)
+            ok = sc(cart) == want and cart.ram("SONG") == song and cart.ram("VERSE") == 0
+            check(ok, f"{name}, {label}, held 40 frames: it starts, once (song {cart.ram('SONG') + 1})")
+        cart.run(30)
+        cart.tap(RIGHT, wait=30)
+        check(sc(cart) == want and cart.ram("SONG") == 0, f"{name}, right on the last song: song 1")
+        cart.tap(swchb=DIFF_A & ~2)
+        if mode == 0:
+            check(sc(cart) == ctx.c("SC_MENU") and cart.ram("SONG") == 1 % n,
+                  "SING: Game Select still goes to the menu with the next song")
+        else:
+            check(sc(cart) == want and cart.ram("SONG") == 1 % n,
+                  "LISTEN: Game Select still plays the next song")
+        cart.tap(swchb=DIFF_A & ~1)
+        check(sc(cart) == ctx.c("SC_MENU"), f"{name}: Game Reset still goes to the menu")
+        tally(ctx, cart, f"{name} with the joystick's song and menu controls")
 
 
 # ---------------------------------------------------------------------- sing
@@ -555,18 +722,20 @@ def slug(t):
 
 # ---------------------------------------------------------------------- play
 
-def play_song(ctx, k, lv, how, offset=0, only=None, skip=(), rest=False):
-    """PLAY song k at LEVEL lv (0 EASY, 1 NORMAL, 2 HARD). how: 'perfect'
-    (fire on every note, joystick on its lane), 'centre' (fire on every
-    note, joystick centred), 'none'. With only, those notes are played
+def play_song(ctx, k, lv, how, offset=0, only=None, skip=(), rest=False, st=0):
+    """PLAY song k at LEVEL lv (0 EASY, 1 NORMAL, 2 HARD) and STICK st
+    (0 STEP, 1 HOLD). how: 'perfect' (fire on every note with the catcher
+    on its lane: at STEP, one push left or right a few frames before, when
+    the lane changes; at HOLD, the stick held to the lane), 'centre' (fire
+    on every note, joystick centred), 'none'. With only, those notes are played
     offset frames off, and the rest not at all, or (rest) on time. Notes in
     skip are not played. Returns
     the cart, whether the result came, hits, best streak, the result's
     numbers, the sound and, for each PLAY frame, (fieldCol, streak, missRun)."""
     meta = ctx.meta["songs"][k]
     cart = to_menu(ctx)
-    if lv != 1:
-        set_options(cart, lv=lv)
+    if lv != 1 or st:
+        set_options(cart, lv=None if lv == 1 else lv, st=st or None)
     choose(cart, k, 1)
     cart.tap(fire=True, wait=0)
     for _ in range(5):
@@ -580,11 +749,19 @@ def play_song(ctx, k, lv, how, offset=0, only=None, skip=(), rest=False):
         first -= 1
     t0 = first + 1 + ctx.c("LEAD")
     if how != "none":
-        for j, (s, lane) in enumerate(zip(meta["starts"], meta["lanes"])):
+        at = 1                  # STEP: the catcher starts in the middle lane
+        for j, (s, ln) in enumerate(zip(meta["starts"], meta["lanes"])):
             if (only is not None and j not in only and not rest) or j in skip:
                 continue
             f = t0 + s + (offset if only is None or j in only else 0)
-            stick = (LEFT, CENTRE, RIGHT)[lane] if how == "perfect" else CENTRE
+            stick = CENTRE
+            if how == "perfect" and st == 1:
+                stick = (LEFT, CENTRE, RIGHT)[ln]
+            elif how == "perfect" and ln != at:
+                push = RIGHT if ln == (at + 1) % 3 else LEFT
+                cart.script[f - 3] = (push, 0x80, cart.swchb)
+                cart.script[f - 2] = (push, 0x80, cart.swchb)
+                at = ln
             cart.script[f] = (stick, 0x00, cart.swchb)
             cart.script[f - 1] = (stick, 0x80, cart.swchb)
     audv = {0: [], 1: []}
@@ -643,9 +820,14 @@ def test_play(ctx, k):
     cart, ok, hits, best, shown, audv = play_song(ctx, k, 1, "perfect")
     check(ok and hits == total and best == total and shown == [str(total), str(total), "100%", str(total)]
           and result_line(ctx, cart) == "FINISHED",
-          f"PLAY {title}, NORMAL: fire on every note in its lane scores {hits} of {total}, "
+          f"PLAY {title}, NORMAL, STICK STEP: fire on every note in its lane scores {hits} of {total}, "
           f"the result screen shows {shown} and {result_line(ctx, cart)}")
     check(any(audv[0]), f"PLAY {title}: hit notes are heard")
+    c2, ok2, hits2, *_ = play_song(ctx, k, 1, "perfect", st=1)
+    check(ok2 and hits2 == total and result_line(ctx, c2) == "FINISHED",
+          f"PLAY {title}, NORMAL, STICK HOLD: fire on every note with the stick held to its lane "
+          f"scores {hits2} of {total}")
+    tally(ctx, c2, f"PLAY {title} (STICK HOLD)")
     cart.run(60)
     check(cart.ram("SCREEN") == ctx.c("SC_RESULT"), f"PLAY {title}: the result stays until fire")
     tally(ctx, cart, f"PLAY {title} (perfect) and the result")
@@ -681,7 +863,7 @@ def test_play(ctx, k):
               f"stops after the run of {longest} notes in the other lanes")
 
     cart, ok, hits, best, shown, audv = play_song(ctx, k, 0, "centre")
-    check(ok and hits == total and shown[2] == "100%" and cart.ram("ONELANE") == 1,
+    check(ok and hits == total and shown[2] == "100%" and easy_lane(cart) == 1,
           f"PLAY {title}, EASY (one lane): fire alone on every note scores {shown[2]}")
 
     # misses in a row: NORMAL stops after 10, HARD after 5, EASY never; the
@@ -1123,6 +1305,11 @@ def independent(ctx, k_play):
     run_checker(ctx, [a for t in taps for a in ("--tap", t)], "result",
                 f + 3 + ctx.c("LEAD") + song["length"] + 45 + 60)
 
+    taps, f = taps_to(ctx, 0, 1)
+    pl = f + 3 + ctx.c("LEAD")
+    taps += [f"right@{pl + 20}-{pl + 50}", f"left@{pl + 70}-{pl + 72}", f"left@{pl + 90}-{pl + 92}",
+             f"fire@{pl + 110}-{pl + 112}", f"fire@{pl + 140}-{pl + 290}"]
+    run_checker(ctx, [a for t in taps for a in ("--tap", t)], "play-step", pl + 330)
     taps, f = taps_to(ctx, 0, 3)
     run_checker(ctx, [a for t in taps for a in ("--tap", t)], "options", f + 60)
     taps, f = taps_to(ctx, 0, 2)
@@ -1220,7 +1407,7 @@ def independent(ctx, k_play):
         d = run_harness(ctx, [a for t in taps for a in ("--tap", t)] + [a for fl in flips for a in ("--flip", fl)] +
                         ["--diff", diff, "--shot", f"play-difficulty-{shot}@{f + 3 + ctx.c('LEAD') + 200}"],
                         f + ctx.c("LEAD") + 210, peek)
-        check(set(d["lines"][2:]) == {262} and d["ram"][-1][3] == want,
+        check(set(d["lines"][2:]) == {262} and d["ram"][-1][3] >> 7 == want,
               f"6502.ts (harness), PLAY with the left difficulty {label}: "
               f"{'one lane' if want else 'three lanes'}, every frame 262 lines")
 
@@ -1276,6 +1463,7 @@ def main():
     test_menu(ctx)
     test_options(ctx)
     test_switch(ctx)
+    test_controls(ctx)
     test_pictures(ctx)
     test_sing_band(ctx)
     test_listen(ctx)

@@ -150,67 +150,6 @@ KLFull
     ldy #192-1-2-BAND_LFUL
     jmp Blank
 
-; Options: the heading, then LEVEL, PICTURE, AFTER and BACK. The chosen
-; line is bright, with the ball beside it.
-KOpts
-    lda #MODECOL
-    sta COLUPF          ; the ball's colour
-    ldy #24
-    jsr Blank
-    ldx #CL_OPTIONS
-    lda #NUMCOL
-    jsr TextC
-    ldy #16
-    jsr Blank
-    lda opts
-    and #3
-    clc
-    adc #CL_LVEASY
-    tax
-    ldy #OR_LEVEL
-    jsr OptLine
-    ldy #8
-    jsr Blank
-    ldx #CL_PICTURE
-    ldy #OR_PIC
-    jsr OptLine
-    ldy #8
-    jsr Blank
-    lda opts
-    lsr
-    lsr
-    and #3
-    clc
-    adc #CL_AFSTOP
-    tax
-    ldy #OR_AFTER
-    jsr OptLine
-    ldy #8
-    jsr Blank
-    ldx #CL_BACK
-    ldy #OR_BACK
-    jsr OptLine
-    ldy #OPTS_REST
-    jsr Blank
-    rts
-OPTS_REST = 192 - 24 - 12 - 16 - 4 * 13 - 3 * 8
-
-; OptLine: fixed line X for the options' line Y. Uses 13 lines: one to
-; choose the colour and the marker, then the text.
-OptLine
-    sta WSYNC
-    lda #HINTCOL
-    cpy optRow
-    bne OLDim
-    lda #2
-    sta ENABL
-    lda #MODECOL
-OLDim
-    jsr TextC
-    lda #0
-    sta ENABL
-    rts
-
 ; Play: the score line, the falling notes, the hit line and the catcher.
 KPlay
     ldy #6
@@ -748,22 +687,12 @@ PG_LANE_END
     sta CTRLPF
     rts
 
-; Catcher: the lane the joystick points at (all three at the beginner
-; setting), bright for a moment after a hit. Uses 7 lines.
+; Catcher: the catcher's lane (the middle one at EASY), bright for a
+; moment after a hit. Uses 7 lines.
 Catcher
-    ldx #2
     lda oneLane
-    bne CatchColour
-    lda joyNow
-    asl                 ; right -> carry
-    bcc CatchNotRight
-    ldx #4
-    bne CatchColour
-CatchNotRight
-    asl                 ; left -> carry
-    bcc CatchColour
-    ldx #1
-CatchColour
+    and #7
+    tax
     lda #CATCHCOL
     ldy hitFlash
     beq CatchDraw
@@ -771,6 +700,76 @@ CatchColour
 CatchDraw
     ldy #6
     jmp Lanes
+
+; Options: the heading, then LEVEL, PICTURE, AFTER and BACK. The chosen
+; line is bright, with the ball beside it.
+KOpts
+    lda #MODECOL
+    sta COLUPF          ; the ball's colour
+    ldy #24
+    jsr Blank
+    ldx #CL_OPTIONS
+    lda #NUMCOL
+    jsr TextC
+    ldy #16
+    jsr Blank
+    lda opts
+    and #3
+    clc
+    adc #CL_LVEASY
+    tax
+    ldy #OR_LEVEL
+    jsr OptLine
+    ldy #8
+    jsr Blank
+    ldx #CL_PICTURE
+    ldy #OR_PIC
+    jsr OptLine
+    ldy #8
+    jsr Blank
+    lda opts
+    lsr
+    lsr
+    and #3
+    clc
+    adc #CL_AFSTOP
+    tax
+    ldy #OR_AFTER
+    jsr OptLine
+    ldy #8
+    jsr Blank
+    ldx #CL_STSTEP
+    bit opts
+    bpl KOStep
+    ldx #CL_STHOLD
+KOStep
+    ldy #OR_STICK
+    jsr OptLine
+    ldy #8
+    jsr Blank
+    ldx #CL_BACK
+    ldy #OR_BACK
+    jsr OptLine
+    ldy #OPTS_REST
+    jsr Blank
+    rts
+OPTS_REST = 192 - 24 - 12 - 16 - 5 * 13 - 4 * 8
+
+; OptLine: fixed line X for the options' line Y. Uses 13 lines: one to
+; choose the colour and the marker, then the text.
+OptLine
+    sta WSYNC
+    lda #HINTCOL
+    cpy optRow
+    bne OLDim
+    lda #2
+    sta ENABL
+    lda #MODECOL
+OLDim
+    jsr TextC
+    lda #0
+    sta ENABL
+    rts
 
 ; ===========================================================================
 ; Tables

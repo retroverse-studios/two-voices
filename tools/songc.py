@@ -830,12 +830,14 @@ def compile_volume(vol, outdir, layout=None, pics=None):
     consts["OPTIONS"] = add_plain("OPTIONS", "options")
     for name, label, value in (("LVEASY", "LEVEL", "EASY"), ("LVNORM", "LEVEL", "NORMAL"),
                                ("LVHARD", "LEVEL", "HARD"), ("AFSTOP", "AFTER", "STOP"),
-                               ("AFNEXT", "AFTER", "NEXT"), ("AFLOOP", "AFTER", "LOOP")):
+                               ("AFNEXT", "AFTER", "NEXT"), ("AFLOOP", "AFTER", "LOOP"),
+                               ("STSTEP", "STICK", "STEP"), ("STHOLD", "STICK", "HOLD")):
         consts[name] = add_text(render_placed([(label, 9), (value, 35)], "option"), name.lower())
     consts["BACK"] = add_plain("BACK", "back")
     const_order = ["BLANK", "SERIES", "VOLUME", "PRESSFIRE", "MSING", "MPLAY", "MLISTEN", "MOPTS",
                    "HEADER", "NOTESHIT", "OUTOF", "SCORE", "BEST", "FINISHED", "STOPPED",
-                   "OPTIONS", "LVEASY", "LVNORM", "LVHARD", "AFSTOP", "AFNEXT", "AFLOOP", "BACK"]
+                   "OPTIONS", "LVEASY", "LVNORM", "LVHARD", "AFSTOP", "AFNEXT", "AFLOOP",
+                   "STSTEP", "STHOLD", "BACK"]
     # the pictures: the chooser's lines and page names, and PICTURE
     if pics is not None:
         made = {"OPTTILE": render_placed([("<TILE>", 12), ("BIG", 36)], "option"),

@@ -14,24 +14,24 @@ Length is the whole song in SING, every verse. Notes are the first verse's (PLAY
 Tunes: a verse can have a tune of its own, the same notes split or joined to fit its words.
 
 Distinct TIA tones: 32. Music data: 1027 bytes.
-Distinct text lines: 330 (9900 bytes).
+Distinct text lines: 332 (9960 bytes).
 
-Bank 0: 2370 of the 2389 bytes left after the code used; 19 free.
+Bank 0: 2362 of the 2383 bytes left after the code used; 21 free.
 Bank 1: 0 of the 7 bytes left after the code used; 7 free.
-Bank 2: 754 of the 775 bytes left after the code used; 21 free.
-Bank 3: 2423 of the 2441 bytes left after the code used; 18 free.
-Bank 4: 3923 of the 3946 bytes left after the code used; 23 free.
-Bank 5: 3313 of the 3946 bytes left after the code used; 633 free.
+Bank 2: 751 of the 775 bytes left after the code used; 24 free.
+Bank 3: 2415 of the 2441 bytes left after the code used; 26 free.
+Bank 4: 3926 of the 3946 bytes left after the code used; 20 free.
+Bank 5: 3389 of the 3946 bytes left after the code used; 557 free.
 Bank 6: 1027 of the 3946 bytes left after the code used; 2919 free.
-Bank 7: 0 of the 898 bytes left after the code used; 898 free.
+Bank 7: 0 of the 758 bytes left after the code used; 758 free.
 
 Error is measured after the detune, so it is how far each note sits from
 the song's own (slightly shifted) tuning: what your ear actually judges.
 Under about 25 cents sounds in tune; 25 to 50 sounds sour; above 50 is a wrong note.
 
 Common code (every bank): $F000-$F089.
-Bank 0: kernels end at $F5A0; digits, picture and tables $F600-$F69E; words from $F69F.
-Logic bank: program and tables end at $FC72; words from there. Music: bank 6, $F08A, 1027 bytes.
+Bank 0: kernels end at $F5A0; digits, picture and tables $F600-$F6A4; words from $F6A5.
+Logic bank: program and tables end at $FCFE; words from there. Music: bank 6, $F08A, 1027 bytes.
 Pictures: 70 sprites (104 frames), 2 scenes, 79 items on 6 chooser pages. bank 1: code $F0A0-$F3ED, data to $FFEC; bank 2: code $F0A0-$F4B1, data to $FCEC; bank 3: code $F0A0-$F268, data to $F66A.
 RAM: variables end at $00F0; 16 bytes left for the stack.
-ROM: build/two-voices-sea-shanties.bin, 32768 bytes (F4); about 4538 bytes free in all.
+ROM: build/two-voices-sea-shanties.bin, 32768 bytes (F4); about 4332 bytes free in all.

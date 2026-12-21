@@ -41,19 +41,27 @@ M_OPTS    = 3
 ;   bits 0-1  LEVEL: 0 EASY, 1 NORMAL, 2 HARD
 ;   bits 2-3  AFTER (what LISTEN does when a song ends): 0 STOP, 1 NEXT, 2 LOOP
 ;   bit 6     the left difficulty switch as last read (1 = A)
+;   bit 7     STICK (PLAY's catcher): 0 STEP (a push moves it a lane and it
+;             stays), 1 HOLD (it follows the stick: left low, centre middle,
+;             right high)
 LV_EASY   = 0
 LV_NORMAL = 1
 LV_HARD   = 2
 AF_STOP   = 0
 AF_NEXT   = 4
 AF_LOOP   = 8
-OPT_START = LV_NORMAL | AF_LOOP
+ST_HOLD   = $80
+OPT_START = LV_NORMAL | AF_LOOP     ; STICK starts at STEP
+; PLAY: fire held this many steps of 16 frames, from a fresh press, goes
+; back to the menu (about 2 seconds; the joystick's Reset)
+HOLD_STEPS = 8
 
 ; The options screen's lines (optRow)
 OR_LEVEL  = 0
 OR_PIC    = 1
 OR_AFTER  = 2
-OR_BACK   = 3
+OR_STICK  = 3
+OR_BACK   = 4
 OPTX      = 50          ; x of the marker beside the chosen line
 
 ; Picture kernels (Y for PicCall)

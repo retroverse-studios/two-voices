@@ -96,7 +96,10 @@ lanB      = U+38
 laneByte  = U+39
 laneLeft  = U+40
 curSlot   = U+41       ; slot of the melody note now sounding
-oneLane   = U+42       ; 1 = EASY: everything in the middle lane
+oneLane   = U+42       ; bit 7: EASY, everything in the middle lane
+                       ; bits 0-2: the catcher's lane (1 low, 2 middle, 4 high)
+                       ; bits 3-6: fire held, in steps of 16 frames since a
+                       ; fresh press (0 = not since one)
 countin   = U+43       ; 1 = notes are falling but the music has not started
 hitFlash  = U+44       ; frames left of the catcher's flash
 hits      = U+45
