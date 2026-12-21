@@ -6,7 +6,7 @@ Where the songs come from, what was looked at before building, and how Two Voice
 
 - **Clean room.** The music engine, the song compiler, the text display, the pictures' code and every screen were written for this project. No code from other 2600 cartridges was copied or adapted. What is known about the console's sound and display comes from the scene's public documentation, starting with the Stella Programmer's Guide; [AI-USE.md](AI-USE.md) names it and the tools.
 - **Open source.** The code, the ROMs and the song files are under the MIT licence ([LICENSE](LICENSE)). The documents are under CC BY-NC-SA 4.0 ([LICENSE-DOCS](LICENSE-DOCS)).
-- **Free music only.** Every tune and every word is in the public domain, or under a licence that allows any use (CC0 or CC BY). The tune is taken from an old printed source or a plain transcription of one, not from a recent arrangement or recording, which can carry its own copyright. Each song's `source:` line in `songs/<volume>.txt` says where it came from.
+- **Free music only.** Every tune and every word is in the public domain, or under a licence that allows any use (CC0 or CC BY), as the studio's own songs are. The tune is taken from an old printed source or a plain transcription of one, not from a recent arrangement or recording, which can carry its own copyright. Each song's `source:` line in `songs/<volume>.txt` says where it came from.
 
 ## The songs
 
@@ -207,6 +207,23 @@ The old prints write the spirituals' words in a spelling meant to show how the s
 
 **Go Tell It on the Mountain.** The 1909 Hampton print names no arranger and no writer: its title page says only "arranged by the musical directors" of the Institute. It is therefore treated as an anonymous work published in 1909: free in the US, and free in the UK, the EU and Australia, where an anonymous work is free 70 years after publication. Only its voice line, the traditional tune, is used. The verses sung in most hymnals today ("While shepherds kept their watching") are not on the cartridge: they were written by John W. Work II (died 1925) but first printed in 1940, and a US publication of 1940 can be protected until the end of 2035.
 
+### Originals
+
+Six new songs, words and tunes, written for Two Voices by RetroVerse Studios in 2026: the studio's own, written with generative AI models under Michael Borck's direction. They are under the Creative Commons Attribution licence (CC BY 4.0): anyone may use them for anything, with credit to "RetroVerse Studios". Each song's `source:` line says so. The words, with verse and chorus headings, are also in [originals/LYRICS.md](originals/LYRICS.md).
+
+| Song | Kind | Tune and words |
+| --- | --- | --- |
+| The Odd Sock | Nursery rhyme | RetroVerse Studios, 2026, CC BY 4.0 |
+| Rain on the Roof | Round, for two voices | RetroVerse Studios, 2026, CC BY 4.0 |
+| Pass It On | Party song, for pass the parcel | RetroVerse Studios, 2026, CC BY 4.0 |
+| Toast It Slow | Campfire song | RetroVerse Studios, 2026, CC BY 4.0 |
+| Sleepy House | Lullaby | RetroVerse Studios, 2026, CC BY 4.0 |
+| The Tidy-Up March | March | RetroVerse Studios, 2026, CC BY 4.0 |
+
+The tunes are meant to borrow from no existing song. Each was compared, phrase by phrase, with well-known tunes of its kind, and phrases that came close were rewritten: The Odd Sock's third line began like Ode to Joy, Rain on the Roof's first bar climbed like the bugle call Reveille, and Pass It On's third line ran down the scale as Joy to the World begins. Sleepy House was compared with Away in a Manger and Brahms' Lullaby, The Tidy-Up March with Yankee Doodle and The British Grenadiers, Pass It On with Happy Birthday and Pop Goes the Weasel, and Toast It Slow with Clementine and Home on the Range. A likeness to a song not on those lists may have been missed; please open an issue if you hear one.
+
+Nothing was left out of this volume.
+
 ## Songs left out, and why
 
 | Song | Why |
@@ -327,9 +344,9 @@ Happy Birthday to You was once on this list. It is now in the public domain: a U
 
 ## Pictures
 
-The sprite library (`sprites/*.txt`, 263 sprites, all shown in `preview/sprites.png`) has two kinds of sprite. Each sprite's `from:` line says which.
+The sprite library (`sprites/*.txt`, 272 sprites, all shown in `preview/sprites.png`) has two kinds of sprite. Each sprite's `from:` line says which.
 
-- **Drawn for Two Voices (217).** Drawn by generative AI models for this project: the Christmas, Halloween, sea, party, birthday, nursery, marching, music hall, world, folk, hymns, everyday and arcade sprites, the chooser's icons and the scenes' props. The arcade sprites (a tank, an alien, a chalice, a robot and the rest) are new drawings in the spirit of the early games, not copies of any game's graphics.
+- **Drawn for Two Voices (226).** Drawn by generative AI models for this project: the Christmas, Halloween, sea, party, birthday, nursery, marching, music hall, world, folk, hymns, home, everyday and arcade sprites, the chooser's icons and the scenes' props. The arcade sprites (a tank, an alien, a chalice, a robot and the rest) are new drawings in the spirit of the early games, not copies of any game's graphics.
 - **Taken from the studio's own games (46).** Sprites from RetroVerse Studios' earlier 2600 games, copied from their source and, where a sprite was wider than 8 pixels or taller than 16 rows, redrawn to fit. The `from:` line gives the file and table each came from and what was changed.
 
 | Game | Sprites | Which |

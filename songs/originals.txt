@@ -1,0 +1,221 @@
+# Two Voices: Originals
+#
+# New songs written for Two Voices. Every word and every note here is
+# RetroVerse Studios' own, written in 2026 with generative AI models under
+# Michael Borck's direction, and is under the Creative Commons Attribution
+# licence (CC BY 4.0): anyone may use them for anything, with credit to
+# "RetroVerse Studios". No tune or words were taken from another song.
+# The words alone, with verse and chorus headings, are in originals/LYRICS.md.
+# The format is described at the top of songs/christmas.txt.
+
+volume: ORIGINALS
+sky: $80
+ball: $1E
+words: $0E
+next: $06
+dim: $86
+
+song: The Odd Sock
+title: THE ODD / SOCK
+source: Words and tune by RetroVerse Studios, 2026, written for Two
+  Voices. CC BY 4.0, credit "RetroVerse Studios". A nursery rhyme in
+  three verses.
+time: 2/4
+tempo: 26
+melody:
+  C4e E4e G4e E4e | F4e D4e G4q | A4e G4e F4e E4e | D4e E4e C4q |
+  E4e G4e F4e A4e | G4e E4e D4q | F4e A4e G4e E4e | D4e B3e C4q
+chords:
+  C | G | F | G:1 C:1 |
+  C:1 F:1 | G | F:1 C:1 | G:1 C:1
+words:
+  One red sock / is all a-lone, / where's its / bro-ther? / Where's it /
+  gone? Not / be-neath the / kit-chen chair, / not up-stairs / and not down /
+  there.
+verse:
+  Ask the dog / and ask the / cat, look / in-side of / Grand-ad's /
+  hat, shake / the blan-ket, / shake the / bed, still no / sock of shin-y /
+  red.
+verse:
+  There it is on / Ted-dy's feet! / Ted-dy / thought it / looked so /
+  neat. Two red / socks / to-ge-ther, so / on they go, / and off we / go!
+end
+
+song: Rain on the Roof
+title: RAIN ON / THE ROOF
+source: Words and tune by RetroVerse Studios, 2026, written for Two
+  Voices. CC BY 4.0, credit "RetroVerse Studios". Sung three times as a
+  round: the second voice comes in two bars after the first.
+time: 4/4
+tempo: 28
+round: 2
+melody:
+  E4e G4e C5e B4e A4e G4e E4q | G4q E4q C4h |
+  C5e B4e C5e G4e A4e G4e E4q | E4q G4q C5h |
+  G4s A4s G4s F4s E4s F4s E4s D4s C4e E4e G4q | G4e E4e G4q C4h |
+  C5q G4q C5q G4q | E4q G3q C4h
+chords:
+  C | C | C | C | C | C | C | C
+words:
+  Rain is / fall-ing on / the roof, / drip, drop, / drip. Wel-ly /
+  boots are by / the door, / splash, / splash, / splash! / Pit-ter /
+  pat-ter, / pit-ter pat-ter / down the / lane, all the / way home. /
+  Boots off, / coats off, / time for tea!
+verse:
+  Rain is / fall-ing on / the roof, / drip, drop, / drip. Wel-ly /
+  boots are by / the door, / splash, / splash, / splash! / Pit-ter /
+  pat-ter, / pit-ter pat-ter / down the / lane, all the / way home. /
+  Boots off, / coats off, / time for tea!
+verse:
+  Rain is / fall-ing on / the roof, / drip, drop, / drip. Wel-ly /
+  boots are by / the door, / splash, / splash, / splash! / Pit-ter /
+  pat-ter, / pit-ter pat-ter / down the / lane, all the / way home. /
+  Boots off, / coats off, / time for tea!
+end
+
+song: Pass It On
+title: PASS IT / ON
+source: Words and tune by RetroVerse Studios, 2026, written for Two
+  Voices. CC BY 4.0, credit "RetroVerse Studios". A party song for pass
+  the parcel: three verses, each with the chorus.
+time: 4/4
+tempo: 22
+melody:
+  E4q G4q C5q G4q | A4q G4q E4h | F4q A4q D5q A4q | B4q A4q G4h |
+  C5q B4q A4q G4q | F4q D4q G4h | E4q F4q G4q A4q | B4q D5q C5h |
+  G4e G4e C5q A4e A4e D5q | B4e B4e C5q A4e A4e G4e E4e | G4h Rh |
+  G4e G4e C5q A4e A4e D5q | E5e D5e C5q A4e B4e C5q | C5h
+chords:
+  C | F:2 C:2 | F | G |
+  F:2 C:2 | F:2 G:2 | C:2 F:2 | G:2 C:2 |
+  C:2 F:2 | C:2 F:2 | C |
+  C:2 F:2 | C:2 G:2 | C
+words:
+  Pa-per red and / pa-per blue, / rib-bons / wrapped / a-round it too, /
+  pass it left / and pass it / right, hold it, / hold it, hold /
+  on tight! Pass / it on, pass it / on, round the / ring till the /
+  mu-sic's gone! / Pass it on, / pass it on, / who will be / the luck-y /
+  one?
+verse:
+  When the / mu-sic stops, / hoo-ray! Tear / a lay-er right / a-way. Is the /
+  prize there? / No, not yet! / How much / pa-per can we / get? Pass it /
+  on, pass it / on, round the / ring till the / mu-sic's gone! /
+  Pass it on, / pass it on, / who will be / the luck-y / one?
+verse:
+  One more / lay-er, one / more go, is it / in-side? Yes or / no? Tear the /
+  last bit, look / and see, it's a / prize for you / and me! Pass /
+  it on, pass it / on, round the / ring till the / mu-sic's gone! /
+  Pass it on, / pass it on, / who will be / the luck-y / one?
+end
+
+song: Toast It Slow
+title: TOAST IT / SLOW
+source: Words and tune by RetroVerse Studios, 2026, written for Two
+  Voices. CC BY 4.0, credit "RetroVerse Studios". A campfire song about
+  marshmallows: three verses, each with the chorus.
+time: 4/4
+tempo: 26
+melody:
+  D4q F#4e A4e A4q F#4e A4e | B4h Rq A4e B4e | D5q B4e A4e F#4e A4e B4q | Rh Rq A4e A4e |
+  B4q A4e F#4e G4q E4q | F#4h Rq D4q | E4q F#4q G4q E4q | D4h Rh |
+  A4q A4q D5h | B4q B4q F#4h | G4q G4e G4e A4e B4e A4e G4e | F#4h Rh |
+  E4q E4q F#4q G4q | A4q B4q A4h | A4q E4q D4h
+chords:
+  D | G | D | A |
+  G | D | A | D |
+  D | G:2 D:2 | G | D |
+  A | D | A:2 D:2
+words:
+  Find a stick / that's long / and straight, / put a marsh- / mal-low /
+  on the end, / hold it o-ver / the glow-ing / coals and / turn it /
+  round, my / friend. Toast / it slow, / toast it / slow, gold-en /
+  brown is the / way to go, / not too near / and not too / far, toast it /
+  slow!
+verse:
+  Sit to-ge-ther / round the / fire and a / blan-ket o-ver / our knees, /
+  watch the / sparks fly up / to the stars / a-bove the / sleep-ing /
+  trees. Toast / it slow, / toast it / slow, gold-en / brown is the /
+  way to go, / not too near / and not too / far, toast it / slow!
+verse:
+  When the fire / is burn-ing / low, hear the / owl call out / from the /
+  hill, one / more song / and then off / to bed, we'll / sing it soft /
+  and still. / Toast it / slow, toast / it slow, / gold-en / brown is the /
+  way to go, / not too near / and not too / far, toast it / slow!
+end
+
+song: Sleepy House
+title: SLEEPY / HOUSE
+source: Words and tune by RetroVerse Studios, 2026, written for Two
+  Voices. CC BY 4.0, credit "RetroVerse Studios". A lullaby: three
+  verses, each with the chorus.
+time: 3/4
+tempo: 34
+melody:
+  G3q |
+  C4h E4q | D4q C4e D4e E4q | G4q E4h | ~h E4q |
+  F4h E4q | D4q C4q D4q | E4h. | ~h G3q |
+  A4h G4q | F4q E4e F4e G4q | A4q G4h | ~h G4q |
+  A4h G4q | E4h D4q | C4h. | Rh. |
+  E4h D4q | E4h G4q | A4q G4q E4q | G4h F4q | E4h. |
+  D4q E4e F4e G4q | A4q G4q F4q | E4h D4q | C4h E4q | D4h G3q | C4h.
+chords:
+  - |
+  C | G | C | C |
+  F | G | C | C |
+  F | F:2 C:1 | F:1 C:2 | C |
+  F | C:2 G:1 | C | C |
+  C:2 G:1 | C | F:1 C:2 | G | C |
+  G | F | C:2 G:1 | C | G | C
+words:
+  The cat is / curled on the / win-dow seat, / the dog is / down on the /
+  mat, the / ket-tle's cold / and the clock / ticks slow, / so close your /
+  eyes like / that. Hush / now, hush / now, the / stars are out / to keep /
+  watch on the / house and the / gar-den, and / you can go to / sleep.
+verse:
+  The cars are / still in the / qui-et street, / the birds are /
+  tucked in the / tree, the / moon looks / in at the / win-dow pane, /
+  and smiles at / you and me. / Hush now, / hush now, the / stars are out /
+  to keep / watch on the / house and the / gar-den, and / you can go to /
+  sleep.
+verse:
+  The lights / are off on / the land-ing / now, the toys / are back in /
+  their bed, the / night is soft / and the wind / is low, so / rest your /
+  sleep-y head. / Hush now, / hush now, the / stars are out / to keep /
+  watch on the / house and the / gar-den, and / you can go to / sleep.
+end
+
+song: The Tidy-Up March
+title: THE TIDY-UP / MARCH
+source: Words and tune by RetroVerse Studios, 2026, written for Two
+  Voices. CC BY 4.0, credit "RetroVerse Studios". A march: three verses,
+  each with the chorus.
+time: 4/4
+tempo: 22
+melody:
+  G3q |
+  C4q. C4e E4q C4q | G4q G4q Rq G4q | A4q. G4e F4q E4q | D4h Rq G3q |
+  C4q. C4e E4q G4q | C5q A4q Rq A4e G4e | F4q. E4e D4q E4q | C4h Rh |
+  G4q E4q G4q E4q | F4q. F4e A4q F4q | G4h Rh |
+  C5q. B4e A4q G4q | A4q. G4e F4q E4q | D4q. E4e F4q D4q | C4h Rh
+chords:
+  - |
+  C | C | Dm | G |
+  C | Dm | G | C |
+  C | Dm | C |
+  Dm:2 C:2 | Dm:2 C:2 | G | C
+words:
+  The drum-mer / bangs the / sauce-pan, the / pi-per toots a / straw, the /
+  cap-tain / shouts At- / ten-tion! and / we stamp / a-cross the /
+  floor. Left, / right, left, / right, march / a-round the / room! Pick up /
+  all the / build-ing / blocks and / sweep up / with the / broom!
+verse:
+  We march / a-long the / land-ing, we / march a-long / the hall, we /
+  march in-to / the bed-room / and we pick / up ev-'ry ball. / Left, right, /
+  left, right, / march a-round / the room! / Pick up all / the build-ing /
+  blocks and / sweep up / with the / broom!
+verse:
+  And when the / room is ti-dy / we halt and / stand up / straight, the /
+  cap-tain gives / out bis-cuits / on a shin-y / sil-ver plate! /
+  Left, right, / left, right, / march a-round / the room! / Pick up all /
+  the build-ing / blocks and / sweep up / with the / broom!
+end

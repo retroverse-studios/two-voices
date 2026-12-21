@@ -42,7 +42,7 @@ SPRITE_DIR = os.path.join(ROOT, "sprites")
 MAX_ROWS = 16
 NAME_CHARS = re.compile(r"^[A-Z0-9 '\-!?.&]{1,11}$")
 TAGS = ("christmas", "halloween", "sea", "party", "birthday", "nursery", "marching",
-        "music-hall", "world", "folk", "hymns", "general", "arcade", "games", "icon", "scene")
+        "music-hall", "world", "folk", "hymns", "home", "general", "arcade", "games", "icon", "scene")
 
 # NTSC colour values by name. Sprites, scenes and song files share these.
 PALETTE = {

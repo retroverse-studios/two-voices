@@ -470,3 +470,27 @@ The ninth volume, HYMNS on the title: Amazing Grace, All Things Bright and Beaut
 **Bars to check by ear.** Swing Low: the "char-i-ot" figure, a sixteenth then a dotted eighth, and verse bar 1's C on "looked". Down by the Riverside: the short-long snap on "riv-er", and bar 4's E flat (the scan is a low-resolution copy). Go Tell It: the rise from C to B flat on "way" at the end of each verse (the print also gives C, D, E), and the two triplets written as dotted eighths and an eighth. Battle Hymn: the pickup read as two eighths. All Things Bright and Beautiful: the leap from D down to F sharp at the start of the refrain, and the key change from A back to D at each refrain. Abide with Me: the A natural on "Lord, with me a-bide". The Battle Hymn's bass is 50 cents out at worst, the edge of sour.
 
 **Checks.** `make VOLUMES=hymns test`: 349 checks, 0 failures. Every frame of every screen is 262 lines in the project's emulation and in the studio's checker (title 2,116 frames, SING 56,431, LISTEN 11,736, PLAY 22,797 in the first), and the stack's deepest byte is $F3. The studio's checker on the ROM for 600 frames: F4 detected, every frame 262 lines. Every scene and parade was looked at in LISTEN and on the title. The other eight ROMs did not change (the same bytes as in the last commit).
+
+## 2026-12-21: Originals built
+
+The tenth volume, ORIGINALS on the title: six short new songs, words and tunes, written for Two Voices, one of each kind Michael asked for. The Odd Sock (a nursery rhyme, 2/4, a sock lost and found on Teddy's feet), Rain on the Roof (a round for two voices, the second two bars behind, sung three times), Pass It On (a party song for pass the parcel, three verses and a chorus), Toast It Slow (a campfire song about toasting a marshmallow), Sleepy House (a lullaby in 3/4, the house and the street going quiet for the night) and The Tidy-Up March (a march for putting the toys away). 32K F4, about 8,500 bytes free: short songs, so there is room for more.
+
+They are the studio's own, written with generative AI models under Michael's direction, under CC BY 4.0 with credit to RetroVerse Studios. Each `source:` line says so, and so do VOLUMES.md, SOURCES.md and AI-USE.md. The words are also in `originals/LYRICS.md`, as plain text with verse and chorus headings, so that they can become full sung versions later.
+
+**Keeping the tunes new.** Each tune was compared, phrase by phrase, with well-known tunes of its kind. Three phrases came too close and were rewritten: The Odd Sock's third line began E E F G like Ode to Joy; Rain on the Roof's first bar climbed E G C G E G C like Reveille (now E G C B A G E); Pass It On's third line ran straight down the scale from C, as Joy to the World begins (now C B A G, F D G). Sleepy House was compared with Away in a Manger and Brahms' Lullaby, The Tidy-Up March with Yankee Doodle and The British Grenadiers, Pass It On with Happy Birthday and Pop Goes the Weasel, Toast It Slow with Clementine and Home on the Range. A likeness to another song may still have been missed.
+
+**Choices.**
+
+- The round uses one chord, C, all through, so that the two voices agree wherever they are.
+- The Tidy-Up March had F chords whose bass the 2600 plays 57 cents out; they are D minor now (43 cents at worst).
+- Sleepy House keeps one bass G that is 57 cents out: no other chord tried there fitted the tune. It may sound sour; check by ear.
+- The font has no quotation marks, so "Attention!" in the march is sung without them.
+- The library sprite MARSHMALLOW was 49 pixels wide, one too many; its name on the chooser is MALLOW.
+
+**Pictures.** Three new scenes: home (a house under a red roof, a washing line of red socks, a cat), rain (the house in the rain, windows lit, puddles on the path), and bedtime (the house at night under the moon and twinkling stars, a cat on the lawn). The party scene is Party Songs' and the campfire scene is Campfire's. The first bedtime moon was drawn in the playfield, which mirrors, so it showed two moons; the moon is a sprite now. New sprites in `sprites/home.txt` (an odd sock, a kettle, a marshmallow, a welly boot, a broom, and falling rain) and three icons, with the tag `home` (AT HOME on the chooser). Four parades: socks and wellies, a cat and a dog, a broom and kettles, marshmallows and a campfire.
+
+**Word fits that are guesses.** None held over notes: every syllable has its own note, as the tunes were written to the words. "Marshmallow" is split across two screen lines (marsh- / mal-low).
+
+**Bars to check by ear.** Sleepy House's bass G (57 cents). Rain on the Roof sung as a round: whether the two voices are clear together. Pass It On's chorus at tempo 22, the fastest here. Toast It Slow's rests at the ends of lines, meant for a breath.
+
+**Checks.** `make VOLUMES=originals test`: 319 checks, 0 failures. Every frame of every screen is 262 lines in the project's emulation and in the studio's checker (SING 26,148 frames, LISTEN 7,620, PLAY 15,031 in the first), and the stack's deepest byte is $F3. The studio's checker on the ROM for 600 frames: F4 detected, every frame 262 lines. Every scene and parade was looked at in LISTEN and on the title. The other nine ROMs did not change (the same bytes as in the last commit).

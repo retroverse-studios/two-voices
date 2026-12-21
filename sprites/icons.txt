@@ -646,3 +646,48 @@ frame:
   XXXXXXXX  purple
   XXXXXXXX  violet
 end
+
+sprite: icon-home-scene
+name: HOME
+tags: icon
+from: drawn for Two Voices
+colour: red
+frame:
+  ...XX...  red
+  ..XXXX..  red
+  .XXXXXX.  red
+  .X.XX.X.  white
+  .XXXXXX.  white
+  .XX..XX.  white
+  XXXXXXXX  green
+end
+
+sprite: icon-rain-scene
+name: RAIN
+tags: icon
+from: drawn for Two Voices
+colour: lightblue
+frame:
+  .XXXXXX.  grey
+  XXXXXXXX  grey
+  .X..X..X  lightblue
+  X..X..X.  lightblue
+  ..X..X..  lightblue
+  .XXX..XX  blue
+  XXXXXXXX  green
+end
+
+sprite: icon-bedtime-scene
+name: BEDTIME
+tags: icon
+from: drawn for Two Voices
+colour: yellow
+frame:
+  .XX...X.  yellow
+  X......X  yellow
+  X.X.....  yellow
+  .XX.XX..  red
+  ...XXXX.  red
+  ...X.XX.  yellow
+  XXXXXXXX  darkgreen
+end

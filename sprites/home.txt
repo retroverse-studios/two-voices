@@ -1,0 +1,107 @@
+# At-home sprites, drawn for Two Voices: the Originals volume.
+
+sprite: sock
+name: SOCK
+tags: home
+from: drawn for Two Voices
+colour: red
+frame:
+  .XXXX...  white
+  .XXXX...  red
+  .XXXX...  red
+  .XXXX...  white
+  .XXXX...  red
+  .XXXXX..  red
+  .XXXXXX.  red
+  ..XXXXX.  red
+end
+
+sprite: kettle
+name: KETTLE
+tags: home
+from: drawn for Two Voices
+colour: silver
+frame:
+  ...XX...  darkgrey
+  .XXXXXX.  silver
+  X......X  silver
+  .XXXXXXX  silver
+  XXXXXXX.  silver
+  XXXXXXX.  silver
+  XXXXXXX.  silver
+  .XXXXX..  grey
+end
+
+sprite: marshmallow
+name: MALLOW
+tags: home
+from: drawn for Two Voices
+colour: white
+frame:
+  .....XX.  tan
+  ....XXXX  white
+  ....XXXX  white
+  .....XX.  white
+  ....X...  wood
+  ...X....  wood
+  ..X.....  wood
+  .X......  wood
+  X.......  wood
+end
+
+sprite: welly
+name: WELLY
+tags: home
+from: drawn for Two Voices
+colour: green
+frame:
+  .XXXX...  green
+  .XXXX...  green
+  .XXXX...  green
+  .XXXX...  green
+  .XXXX...  green
+  .XXXXXX.  green
+  .XXXXXXX  green
+  .XXXXXXX  darkgreen
+end
+
+sprite: broom
+name: BROOM
+tags: home
+from: drawn for Two Voices
+colour: wood
+frame:
+  ......X.  wood
+  .....X..  wood
+  ....X...  wood
+  ...X....  wood
+  ..XX....  red
+  .XXXX...  gold
+  XXXXX...  gold
+  XXXX....  gold
+  X.X.....  gold
+end
+
+sprite: rain
+name: RAIN
+tags: scene
+from: drawn for Two Voices
+colour: lightblue
+frame:
+  X.......
+  X.......
+  ........
+  ....X...
+  ....X...
+  ........
+  ..X.....
+  ..X.....
+  ........
+  ......X.
+  ......X.
+  ........
+  .X......
+  .X......
+  .....X..
+  .....X..
+end
