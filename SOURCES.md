@@ -128,6 +128,34 @@ The words are as those prints give them. All four are free everywhere: every wri
 
 Five of the nine songs planned for Music Hall are not on the cartridge (see Songs left out).
 
+### Around the World
+
+Each song is sung in its own language, in plain capitals: the screen's font has A to Z and no accents, so accents are dropped (TETE, COSI, FUNICULI) and German umlauts are written AE, OE, UE (STAEDTELE, MAEDELE). Sakura is in Hepburn romanisation.
+
+| Song | Tune | Words |
+| --- | --- | --- |
+| Sur le Pont d'Avignon | French, traditional; Granville Bantock (died 1946), *One Hundred Folksongs of All Nations*, Oliver Ditson, Boston, 1911, no. 20 | French, traditional, from the same print: the refrain and two verses (the drinkers' verse is left out) |
+| Funiculì, Funiculà | Luigi Denza (died 1922), 1880; G. Schirmer, New York, 1886 | Giuseppe (Peppino) Turco (died 1903), in Neapolitan: verses 1 and 2 of three, each with the chorus |
+| Sakura Sakura | Japanese, Edo period; printed with these words by the Tokyo Music School, 1888; Bantock, 1911, no. 95 | The 1888 verse, sung twice |
+| Alouette | French Canadian, traditional; *A Pocket Song Book for McGill College*, Montreal, 1879, p. 9 | From the same print: all six verses (head, beak, nose, back, feet, neck) |
+| Molly Malone | Anonymous; *Carmina Collegensia*, Oliver Ditson, Boston, 1876, p. 73 | From the same print: all three verses, each with the chorus |
+| Muss i denn | Swabian folk song, 1825, as set by Friedrich Silcher (died 1860); Bantock, 1911, no. 29 | Traditional, and Heinrich Wagner, 1824: the two verses printed under the notes |
+| Santa Lucia | Neapolitan barcarolle, published by Teodoro Cottrau (died 1879), 1849; Bantock, 1911, no. 49 | Cottrau, in Italian: verses 1, 2 and 5 of six |
+| La Cucaracha | Mexican, traditional; Carl Sandburg, *The American Songbag*, Harcourt, Brace, New York, 1927, pp. 290-291, arranged by Alfred G. Wathall (died 1938) | Anonymous; *El Laud Hispano-Americano*, C. Santos, Los Angeles, 1921, pp. 105-106: the refrain and three verses |
+| Loch Lomond | Scottish, traditional; *Heart Songs Dear to the American People*, Chapple, Boston, 1909, pp. 406-407 | From the same print: all three verses, each with the chorus |
+
+The tunes were transcribed for this cartridge, note by note, from scans of these prints on the Internet Archive:
+
+- Bantock, *One Hundred Folksongs of All Nations*, 1911 ([scan](https://archive.org/details/onehundredfolkso00bant)): Sur le Pont d'Avignon (pp. 32-33), Muss i denn (pp. 48-49), Santa Lucia (pp. 84-85, checked against two Library of Congress prints of 1871 and 1872), Sakura (p. 166). Only the original-language words were used, not Bantock's English.
+- "Funiculi-Funicula", G. Schirmer, New York, 1886, Library of Congress copy ([scan](https://archive.org/details/loc-american-sheet-mus-2024748124-funicul-funicul)). It prints an Italian translation; Turco's Neapolitan words were fitted to its notes.
+- *A Pocket Song Book for the use of the students and graduates of McGill College*, Montreal, 1879 ([scan](https://archive.org/details/McGillLibrary-rbsc_pocket-song-book_M1970P631879-17888)). Its Alouette is not cumulative: each verse names one part.
+- *Carmina Collegensia*, edited by Henry Randall Waite, Ditson, 1876 ([scan](https://archive.org/details/carminacollegens00wait)). The pitches were checked against *The Scottish Students' Song Book*; nothing was taken from that book.
+- *The American Songbag*, 1927 ([scan](https://archive.org/details/americansongbag00carl)): the tune only. It is the oldest print of the La Cucaracha tune that was found. Its own words (marijuana, Villa and Carranza) are not used. Sandburg (died 1967) compiled the book; the tune is traditional and its arranger died in 1938. The book is free in the US (published 1927) and its music is free in the UK, the EU and Australia.
+- *El Laud Hispano-Americano*, 1921 ([scan](https://archive.org/details/ellaudhispanoame00sant)): the La Cucaracha words, a words-only print.
+- *Heart Songs*, 1909 ([scan](https://archive.org/details/heartsongsdearto00chap)): Loch Lomond.
+
+Kalinka and Arirang were planned but are not on the cartridge: no print of either tune old enough to be free could be found (see Songs left out). Muss i denn and Loch Lomond, from the planned reserves, took their places.
+
 ## Songs left out, and why
 
 | Song | Why |
@@ -184,27 +212,28 @@ Five of the nine songs planned for Music Hall are not on the cartridge (see Song
 | I Love a Lassie | Music Hall. 1905. Harry Lauder died in 1950, but co-writer Gerald Grafton's dates were not confirmed. |
 | Who Were You With Last Night? | Music Hall. 1912. The writers are free (Mark Sheridan died 1918, Fred Godfrey died 1953), but the song is suggestive. |
 | The Man Who Broke the Bank at Monte Carlo | Music Hall. Free (Fred Gilbert died 1903), but it is about a gambler and fraudster. |
+| Kalinka | Around the World. Ivan Larionov's song of 1860 is free, but no print of it before the Soviet songbooks could be found; the older songbooks searched (Schindler 1918-19, Wallman 1884, Botsford 1921, Newmarch) do not have it. It can come back if an old print turns up |
+| Arirang | Around the World. The tune sung today comes from the 1926 film; no print of it before 1931 was found, and no source names its composer with dates. Hulbert's 1896 "A-ra-rung" in *The Korean Repository* is a different, older tune |
+| Sur le Pont d'Avignon: "Les buveurs font comm' ça" | Around the World. The drinkers' verse |
+| Funiculì, Funiculà: verse 3 | Around the World. Left out for room on the cartridge; it is a proposal ("Sposamme, oje ne") |
+| Santa Lucia: verses 3, 4 and 6 | Around the World. Left out for room on the cartridge |
+| Muss i denn: Bantock's third verse | Around the World. Printed as a poem below the music, without the repeated words the tune needs |
+| La Cucaracha: the other verses | Around the World. The Songbag's marijuana refrain, its Villa, Carranza and Zapata verses, its verses ranking girls and old women, and "Dona Clara" (a death joke); of *El Laud*'s verses, the insult "Que fea te ves", two whose lines do not fit the tune, one whose meaning is unclear, and one left out for length |
+| La Cucaracha: "las dos patitas de atras" and "Dicen que la cucaracha" | Around the World. No print before 1927 was found |
+| O Sole Mio | Around the World. Mazzucchi (died 1972) was named a co-writer by an Italian court in 2002 |
+| Cielito Lindo | Around the World. Quirino Mendoza y Cortés died in 1957, so it is in copyright in the UK and EU until the end of 2027, and much longer in Mexico |
+| Tumbalalaika | Around the World. Written by Abraham Ellstein in 1940 (Ellstein died 1963). Not the old folk song it sounds like |
+| Katyusha | Around the World. Matvey Blanter, 1938; Blanter died 1990 |
+| Mo Li Hua (the familiar version) | Around the World. He Fang's 1942/1957 version is in copyright. Only Barrow's 1804 or Bantock's 1911 tune is free |
+| Korobeiniki | Around the World. The words are a seduction metaphor; the tune was a reserve as a play-along piece, but there was no room |
+| O Tannenbaum, Au clair de la lune | Around the World. Reserves, not needed |
+| Bella Ciao | Around the World. Origin unclear, first recorded after 1945, and politically charged |
+| Guantanamera | Around the World. Joseíto Fernández died 1979 |
+| Waltzing Matilda | Belongs on the Australian Bush Songs volume |
 
 ### For the next volumes
 
-Checked in December 2026 for the Around the World and Campfire and Folk cartridges, before they were built. A song or verse is left out when it is still in copyright somewhere, when its source could not be found, when it comes from the minstrel stage, when its words are openly religious, or when it does not suit a family singalong.
-
-**Around the World**
-
-| Song | Why |
-| --- | --- |
-| O Sole Mio | Already left out: Mazzucchi (died 1972) was named a co-writer by an Italian court in 2002. |
-| Cielito Lindo | Quirino Mendoza y Cortés died in 1957, so it is in copyright in the UK and EU until the end of 2027, and much longer in Mexico. |
-| Tumbalalaika | Written by Abraham Ellstein in 1940 (Ellstein died 1963). Not the old folk song it sounds like. |
-| Katyusha | Matvey Blanter, 1938; Blanter died 1990. |
-| Mo Li Hua (the familiar version) | He Fang's 1942/1957 version is in copyright. Only Barrow's 1804 or Bantock's 1911 tune is free. |
-| La Cucaracha: the marijuana, revolutionary and "Moor" verses | Drugs, war politics, an ethnic slur. |
-| Korobeiniki: the words | A seduction metaphor. The tune could be Play only. |
-| Au clair de la lune, verses 3–4 | Innuendo. |
-| Hava Nagila, Las Mañanitas | Still being checked (SOURCES.md). |
-| Bella Ciao | Origin unclear, first recorded after 1945, and politically charged. |
-| Guantanamera | Joseíto Fernández died 1979. |
-| Waltzing Matilda | Belongs on the Australian Bush Songs volume, not here. |
+Checked in December 2026 for the Campfire and Folk cartridge, before it was built. The Around the World rows are in the table above. A song or verse is left out when it is still in copyright somewhere, when its source could not be found, when it comes from the minstrel stage, when its words are openly religious, or when it does not suit a family singalong.
 
 **Campfire and Folk**
 
@@ -232,16 +261,16 @@ Checked in December 2026 for the Around the World and Campfire and Folk cartridg
 | --- | --- |
 | We Wish You a Merry Christmas | On the Christmas cartridge. The familiar tune is first found in Arthur Warrell's arrangement of 1935 (Warrell died 1939): free in the UK, the EU and Australia, but perhaps protected in the US until the end of 2030 |
 | Waltzing Matilda | Banjo Paterson's words (1895) and Christina Macpherson's tune as arranged by Marie Cowan (1903) are free. A later American arrangement of 1941 is not; the cartridge would use the 1903 version |
-| Hava Nagila | The tune is a traditional Hasidic melody, but who wrote the words (1918) is disputed, and one claimed writer died in 1981 |
+| Hava Nagila | Around the World, not on it. The tune is a traditional Hasidic melody, but who wrote the words (1918) is disputed, and one claimed writer died in 1981 |
 | Las Mañanitas, Cielito Lindo | Much-loved Mexican songs. Mexico protects songs for 100 years after the writer's death, so each needs its own check |
 
 Happy Birthday to You was once on this list. It is now in the public domain: a US court declared so in 2016 ([WIPO Magazine](https://www.wipo.int/en/web/wipo-magazine/articles/in-the-courts-court-confirms-legal-status-of-happy-birthday-to-you-55581), [IPWatchdog](https://ipwatchdog.com/2016/07/28/happy-birthday-to-you-settlement/)), and in the European Union its term ended at the start of 2017, 70 years after Patty Hill's death in 1946.
 
 ## Pictures
 
-The sprite library (`sprites/*.txt`, 226 sprites, all shown in `preview/sprites.png`) has two kinds of sprite. Each sprite's `from:` line says which.
+The sprite library (`sprites/*.txt`, 242 sprites, all shown in `preview/sprites.png`) has two kinds of sprite. Each sprite's `from:` line says which.
 
-- **Drawn for Two Voices (180).** Drawn by generative AI models for this project: the Christmas, Halloween, sea, party, birthday, nursery, marching, music hall, everyday and arcade sprites, the chooser's icons and the scenes' props. The arcade sprites (a tank, an alien, a chalice, a robot and the rest) are new drawings in the spirit of the early games, not copies of any game's graphics.
+- **Drawn for Two Voices (196).** Drawn by generative AI models for this project: the Christmas, Halloween, sea, party, birthday, nursery, marching, music hall, world, everyday and arcade sprites, the chooser's icons and the scenes' props. The arcade sprites (a tank, an alien, a chalice, a robot and the rest) are new drawings in the spirit of the early games, not copies of any game's graphics.
 - **Taken from the studio's own games (46).** Sprites from RetroVerse Studios' earlier 2600 games, copied from their source and, where a sprite was wider than 8 pixels or taller than 16 rows, redrawn to fit. The `from:` line gives the file and table each came from and what was changed.
 
 | Game | Sprites | Which |

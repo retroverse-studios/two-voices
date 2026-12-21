@@ -1,0 +1,231 @@
+# Around the World sprites, drawn for Two Voices: the Around the World volume.
+
+sprite: dancer
+name: DANCER
+tags: world
+from: drawn for Two Voices
+colour: red
+frame:
+  ..XXXX..  brown
+  ..XXXX..  skin
+  ...XX...  skin
+  X.XXXX.X  skin
+  .XXXXXX.  red
+  ..XXXX..  red
+  ..XXXX..  white
+  .XXXXXX.  blue
+  .XXXXXX.  blue
+  XXXXXXXX  blue
+  XXXXXXXX  white
+  ..X..X..  skin
+  ..X..X..  skin
+  .XX..XX.  black
+frame:
+  ..XXXX..
+  ..XXXX..
+  ...XX...
+  ..XXXX..
+  .XXXXXX.
+  X.XXXX.X
+  ..XXXX..
+  .XXXXXX.
+  XXXXXXXX
+  XXXXXXXX
+  XXXXXXXX
+  .X....X.
+  X......X
+  X......X
+end
+
+sprite: lark
+name: LARK
+tags: world
+from: drawn for Two Voices
+colour: wood
+frame:
+  X......X  wood
+  XX....XX  wood
+  .XX..XX.  wood
+  ..XXXX..  tan
+  ...XX.X.  tan
+  ..XXXX..  wood
+  ...XX...  wood
+frame:
+  ........
+  ........
+  ......X.
+  .XXXXXXX
+  XXX.XX..
+  X.XXXX..
+  ...XX...
+end
+
+sprite: molly
+name: MOLLY
+tags: world
+from: drawn for Two Voices
+colour: green
+frame:
+  ..XXX...  red
+  .XXXXX..  red
+  .XXXX...  skin
+  XXXXX...  red
+  ..XX....  green
+  .XXXXX..  green
+  X.XXX.X.  green
+  X.XXX..X  skin
+  ..XXX...  green
+  .XXXXX..  green
+  .XXXXX..  green
+  XXXXXXX.  green
+  ..X.X...  black
+  .XX.XX..  black
+frame:
+  ..XXX...
+  .XXXXX..
+  .XXXX...
+  XXXXX...
+  ..XX....
+  .XXXXX..
+  X.XXX.X.
+  X.XXX..X
+  ..XXX...
+  .XXXXX..
+  .XXXXX..
+  XXXXXXX.
+  .X...X..
+  XX...XX.
+end
+
+sprite: barrow
+name: BARROW
+tags: world
+from: drawn for Two Voices
+colour: wood
+frame:
+  ...XX.X.  tan
+  ..XXXXXX  tan
+  XXXXXXXX  wood
+  .XXXXXXX  wood
+  ..XXXXXX  wood
+  ...XXX..  black
+  ..X...X.  black
+  ...XXX..  black
+frame:
+  ..X.XX..
+  ..XXXXXX
+  XXXXXXXX
+  .XXXXXXX
+  ..XXXXXX
+  ...XXX..
+  ..X.X.X.
+  ...XXX..
+end
+
+sprite: boat
+name: BOAT
+tags: world
+from: drawn for Two Voices
+colour: white
+frame:
+  ...X....  white
+  ...XX...  white
+  ...XXX..  white
+  ...XXXX.  white
+  ...XXXXX  white
+  ...X....  wood
+  XXXXXXXX  blue
+  .XXXXXX.  wood
+  ..XXXX..  wood
+frame:
+  ....X...
+  ....XX..
+  ....XXX.
+  ....XXXX
+  ....XXXX
+  ....X...
+  XXXXXXXX
+  .XXXXXX.
+  ..XXXX..
+end
+
+sprite: funicular
+name: FUNICULAR
+tags: world
+from: drawn for Two Voices
+colour: red
+frame:
+  ...XX...  black
+  XXXXXXXX  red
+  X..X..XX  yellow
+  X..X..XX  yellow
+  XXXXXXXX  red
+  XXXXXXXX  red
+  .X....X.  black
+end
+
+sprite: blossom
+name: BLOSSOM
+tags: world
+from: drawn for Two Voices
+colour: pink
+frame:
+  ...XX...  pink
+  ...XX...  pink
+  XX.XX.XX  pink
+  XXX..XXX  pink
+  ...XX...  magenta
+  .XX..XX.  pink
+  .XX..XX.  pink
+  .X....X.  pink
+end
+
+sprite: lantern
+name: LANTERN
+tags: world
+from: drawn for Two Voices
+colour: red
+frame:
+  ...XX...  black
+  ..XXXX..  black
+  .XXXXXX.  red
+  XXXXXXXX  red
+  XX.XX.XX  yellow
+  XXXXXXXX  red
+  XXXXXXXX  red
+  .XXXXXX.  red
+  ..XXXX..  black
+  ...XX...  yellow
+  ..X..X..  yellow
+end
+
+sprite: globe
+name: GLOBE
+tags: world
+from: drawn for Two Voices
+colour: blue
+frame:
+  ..XXXX..  blue
+  .XX..XX.  green
+  XXX...XX  green
+  XX..XXXX  blue
+  X...XXXX  green
+  XXX..X.X  green
+  .XXX.XX.  blue
+  ..XXXX..  blue
+  ...XX...  gold
+  .XXXXXX.  gold
+end
+
+sprite: biplane
+name: BIPLANE
+tags: world
+from: drawn for Two Voices
+colour: red
+frame:
+  .X......  red
+  .XX..X..  red
+  XXXXXXXX  red
+  .XX.XXX.  silver
+  ....X...  black
+end

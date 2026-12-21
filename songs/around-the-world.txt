@@ -1,0 +1,455 @@
+# Two Voices: Around the World
+#
+# Every tune and every set of words here is in the public domain in the
+# United States, the United Kingdom and the EU, and Australia. Each song
+# says on its source: line which old print its tune and words were read
+# from. The format is described at the top of songs/christmas.txt.
+#
+# Each song is sung in its own language, written in plain capitals: the
+# screen font has A to Z and no accents, so accents are dropped (TETE,
+# COSI, FUNICULI) and German umlauts are written AE, OE, UE (STAEDTELE).
+# Japanese is written in Hepburn romanisation.
+#
+# A word that ends in "+" runs into the next word: both are sung on one
+# note, as Italian and Neapolitan join two vowels ("pla-ci-da+ e l'on-da"
+# sings "da e" on one note). The screen shows both words as written.
+
+volume: WORLD SONGS
+sky: $80
+ball: $1E
+words: $0E
+next: $06
+dim: $86
+
+
+song: Sur le Pont d'Avignon
+title: SUR LE PONT / D'AVIGNON
+source: French, traditional. Tune and words read from Granville Bantock
+  (died 1946), One Hundred Folksongs of All Nations (Oliver Ditson,
+  Boston, 1911), no. 20, pp. 32-33 (archive.org onehundredfolkso00bant).
+  The refrain, then each verse with the refrain, as printed. Bantock's
+  third verse (the drinkers) is left out.
+time: 2/4
+tempo: 28
+melody:
+  G4e G4e G4e. G4s | A4e A4e A4q | B4e. C5s D5e G4e | F#4e. G4s A4e D4e |
+  G4e G4e G4e. G4s | A4e A4e A4q | B4e. C5s D5e G4e | A4e F#4e G4e Re |
+  G4e. G4s G4e G4e | A4q G4q | G4e. G4s G4e G4e | A4q G4q |
+  G4e G4e G4e. G4s | A4e A4e A4q | B4e. C5s D5e G4e | F#4e. G4s A4e D4e |
+  G4e G4e G4e. G4s | A4e A4e A4q | B4e. C5s D5e G4e | A4e F#4e G4e Re
+chords:
+  G | D | G | C:1 D:1 | G | D | G | D:1 G:1 |
+  G | C:1 G:1 | G | D:1 G:1 |
+  G | D | G | C:1 D:1 | G | D | G | D:1 G:1
+words:
+  Sur le pont _ / d'A-vi-gnon, / l'on y pas-se, / l'on y dan-se, /
+  Sur le pont _ / d'A-vi-gnon / l'on y dan-se / tous en rond. /
+  Les mes- / sieurs font / comm' ca, / Les da- / mes font / comm' ca. /
+  Sur le pont _ / d'A-vi-gnon, / l'on y pas-se, / l'on y dan-se, /
+  Sur le pont _ / d'A-vi-gnon / l'on y dan-se / tous en rond.
+verse:
+  Les ab- / bes font / comm' ca, / Les sol- / dats font / comm' ca. /
+  Sur le pont _ / d'A-vi-gnon, / l'on y pas-se, / l'on y dan-se, /
+  Sur le pont _ / d'A-vi-gnon / l'on y dan-se / tous en rond.
+melody:
+  G4e. G4s G4e G4e | A4q G4q | G4e. G4s G4e G4e | A4q G4q |
+  G4e G4e G4e. G4s | A4e A4e A4q | B4e. C5s D5e G4e | F#4e. G4s A4e D4e |
+  G4e G4e G4e. G4s | A4e A4e A4q | B4e. C5s D5e G4e | A4e F#4e G4e Re
+chords:
+  G | C:1 G:1 | G | D:1 G:1 |
+  G | D | G | C:1 D:1 | G | D | G | D:1 G:1
+end
+
+
+song: Funiculi, Funicula
+title: FUNICULI / FUNICULA
+source: Music by Luigi Denza (died 1922), words in Neapolitan by Peppino
+  Turco (died 1903); Ricordi, 1880. Tune read from the G. Schirmer
+  edition, New York, 1886 (Library of Congress, archive.org
+  loc-american-sheet-mus-2024748124-funicul-funicul, pp. 3-7), which
+  prints an Italian translation; the first two of Turco's three verses,
+  in Neapolitan, are fitted to it. The chorus is sung once each time, as
+  the solo sings it.
+time: 6/8
+tempo: 22
+melody:
+  C5e |
+  F5h. | F5q F5e E5q E5e | C5q C5e D5q D5e | A4q. A4q. |
+  ~q A4e G4q F4e | F4h. | ~e Re A4e G4q F4e | F4h. | ~e Re Re Rq C5e |
+  F5h. | F5q F5e E5q E5e | C5q C5e D5q D5e | A4q. A4q. |
+  ~q A4e G4q F4e | F4h. | ~q A4e G4q F4e | F4h. | ~e Re Re Rq A4e |
+  A4h. | A4q A4e B4q B4e | A4q A4e B4q B4e | A4q. A4q. |
+  ~q E4e E4q E4e | E4h. | ~e Re E4e E4q E4e | E4h. | ~e Re Re Rq C5e |
+  C5h. | C5q C5e D5q D5e | C5q C5e D5q D5e | C5q. C5q. |
+  ~q G4e G4q G4e | G4h. | ~e Re G4e G4q G4e | G4h. | ~e Re Re Rq Re |
+  E5q. D5e Re Re | E5q. D5e Re Re | F5q E5e D5q F5e | E5q.~e Re Re |
+  E5q. D5e Re Re | E5q. D5e Re Re | F5q E5e D5q F5e | C5e Re A4e A4q A4e |
+  A4q A4e A4q A4e | A4q A4e A4q A4e | A4q A4e A4q A4e | F5h. |
+  G5q F5e D5q F5e | C5e Re A4e A4q Bb4e | C5q Bb4e A4q G4e | F4e Re Re Rq
+chords:
+  - |
+  F | F | Dm | F | C | F | C | F | F |
+  F | F | Dm | F | C | F | C | F | F |
+  Am | E | E | Am | E | Am | E | Am | Am |
+  C | G | G | C | C | C | C | C | C |
+  C | C | C | C | C | C | C | F |
+  F | F | F | F | Dm | F | C | F
+words:
+  Ais-se-ra, / Nan-ni-ne, / me ne sa- / gliet-te _ /
+  tu sa-je+ ad- / do? Tu sa- / je+ ad-do? /
+  Ad-do 'sto / co-re 'ngra- / to cchiu di- / spiet-to _ /
+  far-me nun / po! Far-me / nun po! /
+  Ad-do lo / fuo-co co-ce, / ma se fu- / je _ /
+  te las-sa / sta! Te las- / sa sta! /
+  E nun te / cor-re ap- / pries-so, / nun te / stru-je, /
+  su-lo+ a / guar-da! Su- / lo+ a guar-da! /
+  Jam-me, / jam-me, / 'ncop-pa / jam-me ja, / jam-me, / jam-me, /
+  'ncop-pa / jam-me ja, / fu-ni-cu-li, / fu-ni-cu-la, / fu-ni-cu-li, /
+  fu-ni-cu-la! / 'ncop-pa / jam-me ja, / fu-ni-cu-li, / fu-ni-cu-la!
+verse:
+  Ne, jam-me / da la ter- / ra a la / mon-ta-gna, /
+  nu pas-so / nc'e! Nu pas- / so nc'e! /
+  Se ve-de / Fran-cia, / Pro-ce-ta e / la Spa-gna, /
+  io ve-co+ a / tte! Io ve- / co+ a tte! /
+  Ti-ra-to / co la fu-ne, / dit-to / 'nfat-to _ /
+  'ncie-lo / se va! 'Ncie- / lo se va! /
+  Se va comm' / 'a lo vien- / to a l'in- / tra-sat-to, /
+  gue, sa-glie, / sa! Gue, sa- / glie, sa! /
+  Jam-me, / jam-me, / 'ncop-pa / jam-me ja, / jam-me, / jam-me, /
+  'ncop-pa / jam-me ja, / fu-ni-cu-li, / fu-ni-cu-la, / fu-ni-cu-li, /
+  fu-ni-cu-la! / 'ncop-pa / jam-me ja, / fu-ni-cu-li, / fu-ni-cu-la!
+end
+
+
+song: Sakura Sakura
+title: SAKURA / SAKURA
+source: Japanese, an Edo-period melody, printed with these words in the
+  Tokyo Music School's koto collection, 1888. Tune and words read from
+  Granville Bantock (died 1946), One Hundred Folksongs of All Nations
+  (Oliver Ditson, Boston, 1911), no. 95, p. 166 (archive.org
+  onehundredfolkso00bant). The 1888 verse, sung twice.
+time: 4/4
+tempo: 52
+melody:
+  D5q D5q E5h | D5q D5q E5h | D5q E5q F5q E5q | D5q E5e D5e Bb4h |
+  A4q F4q A4q Bb4q | A4q A4e F4e E4h | D5q E5q F5q E5q | D5q E5e D5e Bb4h |
+  A4q F4q A4q Bb4q | A4q A4e F4e E4h | D5q D5q E5h | D5q D5q E5h |
+  G4q A4q Bb4h | E5e D5e Bb4q A4h
+chords:
+  Dm | Dm | Dm | Bb | Dm | A | Dm | Bb |
+  Dm | A | Dm | Dm | Gm | A
+words:
+  Sa-ku-ra, / sa-ku-ra, / ya-yoi no so- / ra-_-_ wa, /
+  mi-wa-ta-su / ka-gi-_-ri, / ka-su-mi ka / ku-mo-_ ka, /
+  ni-oi zo / i-zu-_-_ ru, / i-za-ya, / i-za-ya, /
+  mi-_ ni / yu-_-_ kan.
+verse:
+  Sa-ku-ra, / sa-ku-ra, / ya-yoi no so- / ra-_-_ wa, /
+  mi-wa-ta-su / ka-gi-_-ri, / ka-su-mi ka / ku-mo-_ ka, /
+  ni-oi zo / i-zu-_-_ ru, / i-za-ya, / i-za-ya, /
+  mi-_ ni / yu-_-_ kan.
+end
+
+
+song: Alouette
+title: ALOUETTE
+source: French Canadian, traditional. Tune and words read from A Pocket
+  Song Book for the use of the students and graduates of McGill College
+  (Montreal, 1879), p. 9 (archive.org
+  McGillLibrary-rbsc_pocket-song-book_M1970P631879-17888): six verses,
+  the head, the beak, the nose, the back, the feet and the neck. The
+  print is in 2/4 with dotted sixteenths; here every note is twice as
+  long, in 4/4. The first part is sung again after "Oh!", as the print's
+  D.C. says.
+time: 4/4
+tempo: 20
+melody:
+  E4e. F#4s |
+  G#4q G#4q F#4e. G#4s F#4e. D#4s | E4q B3q Rq E4e. F#4s |
+  G#4q G#4q F#4e. G#4s F#4e. D#4s | E4q Rq Rq B3e. B3s |
+  E4e E4e E4e F#4e B4q B4e. C#5s | B4e A4e G#4e F#4e E4e Re B4e. B4s |
+  B4h Rq B4e. B4s | B4h Rh | A4h. E4e. F#4s |
+  G#4q G#4q F#4e. G#4s F#4e. D#4s | E4q B3q Rq E4e. F#4s |
+  G#4q G#4q F#4e. G#4s F#4e. D#4s | E4q Rh.
+chords:
+  - |
+  E:2 B:2 | E | E:2 B:2 | E |
+  E | E | B | B | A:3 B:1 |
+  E:2 B:2 | E | E:2 B:2 | E
+words:
+  Alou-et-te, / gen-til-le / A-lou-et-te, / A-lou-et-te, / je te / plu-me-rai. /
+  Je te plu-me- / rai la tete, / je te plu-me- / rai la tete. /
+  A la tete, / a la tete. / Oh! /
+  Alou-et-te, / gen-til-le / A-lou-et-te, / A-lou-et-te, / je te / plu-me-rai.
+verse:
+  Alou-et-te, / gen-til-le / A-lou-et-te, / A-lou-et-te, / je te / plu-me-rai. /
+  Je te plu-me- / rai le bec, / je te plu-me- / rai le bec. /
+  A le bec, / a le bec. / Oh! /
+  Alou-et-te, / gen-til-le / A-lou-et-te, / A-lou-et-te, / je te / plu-me-rai.
+verse:
+  Alou-et-te, / gen-til-le / A-lou-et-te, / A-lou-et-te, / je te / plu-me-rai. /
+  Je te plu-me- / rai le nez, / je te plu-me- / rai le nez. /
+  A le nez, / a le nez. / Oh! /
+  Alou-et-te, / gen-til-le / A-lou-et-te, / A-lou-et-te, / je te / plu-me-rai.
+verse:
+  Alou-et-te, / gen-til-le / A-lou-et-te, / A-lou-et-te, / je te / plu-me-rai. /
+  Je te plu-me- / rai le dos, / je te plu-me- / rai le dos. /
+  A le dos, / a le dos. / Oh! /
+  Alou-et-te, / gen-til-le / A-lou-et-te, / A-lou-et-te, / je te / plu-me-rai.
+verse:
+  Alou-et-te, / gen-til-le / A-lou-et-te, / A-lou-et-te, / je te / plu-me-rai. /
+  Je te plu-me- / rai les / pattes, je te / plu-me-rai / les pattes. /
+  A les pattes, / a les pattes. / Oh! /
+  Alou-et-te, / gen-til-le / A-lou-et-te, / A-lou-et-te, / je te / plu-me-rai.
+verse:
+  Alou-et-te, / gen-til-le / A-lou-et-te, / A-lou-et-te, / je te / plu-me-rai. /
+  Je te plu-me- / rai le cou, / je te plu-me- / rai le cou. /
+  A le cou, / a le cou. / Oh! /
+  Alou-et-te, / gen-til-le / A-lou-et-te, / A-lou-et-te, / je te / plu-me-rai.
+end
+
+
+song: Molly Malone
+title: MOLLY / MALONE
+source: Anonymous ("Cockles and Mussels"). Tune and words read from
+  Carmina Collegensia (Ditson, Boston, 1876), p. 73 (archive.org
+  carminacollegens00wait, PDF page 355), the earliest print found. Its
+  pitches were checked against The Scottish Students' Song Book (1897),
+  p. 269; nothing was taken from that print. All three verses, each with
+  the chorus. Verse 3 prints "faver"; it is sung here as "fever". Bar 11
+  prints a sixteenth where bar 7 has an eighth; it is read as bar 7, so
+  the bar adds up. Verses 2 and 3 join two notes, as the print's tie does.
+time: 3/4
+tempo: 28
+melody:
+  G4e |
+  C5q C5e C5s E5e. C5s C5s | D5e. D5s D5s D5s D5e F5e F5e | E5e G5e. G5s G5e F5e D5e | E5s D5e. D5e D5q G4e |
+  C5e. C5s C5e C5s E5e. C5e | D5e D5e. D5s D5s F5e. F5s F5s | E5s G5e. C5e E5s G5e. C5e | D5e D5e. C5s C5q G4e |
+  C5e. C5s C5e C5s E5e. C5e | D5e. D5s D5e D5s F5e. F5s F5s | E5s G5e. C5e E5s G5e. C5e | D5e D5e. C5s C5q
+chords:
+  - |
+  C | G | C | G |
+  C | G | C | G:2 C |
+  C | G | C | G:2 C
+words:
+  In | Dub-lin / Ci-ty, / where the | / girls they / are so / pret-ty, /
+  'Twas | there / I first met / with sweet | / Mol-ly / Ma-lone, She | /
+  drove a / wheel-/ bar-row, / thro' | / streets / broad and / nar-row, /
+  Cry-ing | /
+  Cock-les and / mus-sels, a-| / live, all / a-live. /
+  A-|live, a-live-o! _ / A-|live, a-live-o! _ /
+  Cry-ing | / Cock-les and / mus-sels, a-| / live, all / a-live!
+verse:
+  She | was a / fish-mon-ger, / and | / that was the / won-der, Her | /
+  fa-ther and / moth-er were | / fish-mon-gers / too, They | /
+  drove wheel-/ bar-rows, / through | / streets / broad and / nar-row, /
+  Cry-ing | /
+  Cock-les and / mus-sels, a-| / live, all / a-live. /
+  A-|live, a-live-o! _ / A-|live, a-live-o! _ /
+  Cry-ing | / Cock-les and / mus-sels, a-| / live, all / a-live!
+melody:
+  G4e |
+  C5q C5e C5s E5e. C5s C5s | D5e.~s D5s D5s D5e F5e F5e | E5e G5e. G5s G5e F5e D5e | E5s D5e. D5e D5q G4e |
+  C5e.~s C5e C5s E5e. C5e | D5e D5e. D5s D5s F5e. F5s F5s | E5s G5e. C5e E5s G5e. C5e | D5e D5e. C5s C5q G4e |
+  C5e. C5s C5e C5s E5e. C5e | D5e. D5s D5e D5s F5e. F5s F5s | E5s G5e. C5e E5s G5e. C5e | D5e D5e. C5s C5q
+verse:
+  She | died of / the fe-ver, / and | / noth-ing / could save / her, And | /
+  that was the / end of sweet | / Mol-ly / Ma-lone, / But+ her | /
+  ghost drives / a bar-row, / through | / streets / broad and / nar-row, /
+  Cry-ing | /
+  Cock-les and / mus-sels, a-| / live, all / a-live. /
+  A-|live, a-live-o! _ / A-|live, a-live-o! _ /
+  Cry-ing | / Cock-les and / mus-sels, a-| / live, all / a-live!
+melody:
+  G4e |
+  C5q C5e C5s E5e. C5s C5s | D5e.~s D5s D5s D5e F5e F5e | E5e G5e. G5s G5e F5e D5e | E5s D5e. D5e D5q G4e |
+  C5e. C5s C5e C5s E5e. C5e | D5e D5e. D5s D5s F5e. F5s F5s | E5s G5e. C5e E5s G5e. C5e | D5e D5e. C5s C5q G4e |
+  C5e. C5s C5e C5s E5e. C5e | D5e. D5s D5e D5s F5e. F5s F5s | E5s G5e. C5e E5s G5e. C5e | D5e D5e. C5s C5q
+end
+
+
+song: Muss i denn
+title: MUSS I DENN
+source: Swabian folk song, printed 1825; tune as set by Friedrich Silcher
+  (died 1860), words of the second verse by Heinrich Wagner, 1824. Tune
+  and words read from Granville Bantock (died 1946), One Hundred Folksongs
+  of All Nations (Oliver Ditson, Boston, 1911), no. 29, pp. 48-49
+  (archive.org onehundredfolkso00bant). The two verses printed under the
+  notes; Bantock's third verse, printed below as a poem, is left out.
+time: 2/4
+tempo: 36
+melody:
+  E4s F#4s |
+  G#4e G#4s B4s A4e A4s C#5s | B4e B4s A4s G#4q | B4e B4s A4s G#4e G#4s B4s | A4e A4e F#4e B4e |
+  G#4q Re E4s F#4s |
+  G#4e G#4s B4s A4e A4s C#5s | B4e B4s A4s G#4q | B4e B4s A4s G#4e G#4s B4s | A4e A4e F#4e B4e |
+  G#4q Re G#4s G#4s |
+  F#4e. G#4s A4e F#4e | G#4e. A4s B4e B4s B4s | C#5e C#5e E5e D#5s C#5s | B4q Re G#4s A4s |
+  B4e B4s C#5s B4e B4s E5s | B4e B4s A4s G#4q | B4e B4s A4s G#4e G#4s B4s | A4e A4e F#4e B4e |
+  G#4q Re
+chords:
+  - |
+  E | B:1 E:1 | E | B | E |
+  E | B:1 E:1 | E | B | E |
+  B | E | A:1 B:1 | E |
+  E | B:1 E:1 | E | B | E
+words:
+  Muss i denn, / muss i denn / zum _ Staed- / te-le 'naus, /
+  Staed-te-le / 'naus, und _ / du, mein / Schatz, / bleibst hier. /
+  Wenn i / komm', wenn / i komm', / wenn i wie- / drum _ komm', /
+  wie-drum _ / komm', kehr' i / ein, mein / Schatz, / bei dir. /
+  Kann i gleich / nit all-weil / bei dir sein, / han i doch / mein Freud' / an _ dir. /
+  Wenn i / komm', wenn / i komm', / wenn i wie- / drum _ komm', /
+  wie-drum _ / komm', kehr' i / ein, mein / Schatz, / bei dir.
+verse:
+  Wie du / weinst, wie / du weinst, / dass i wan- / de-re muss, /
+  wan-de-re / muss, wie / wenn d'Lieb' / jetzt waer / vor-bei! /
+  Sind au / drauss, sind / au drauss, / der _ Mae- / de-le viel, /
+  Mae-de-le / viel, lie-ber / Schatz, i / bleib / dir treu. /
+  Denk du net, / wenn i en / An-dre seh, / so sei mein' / Lieb' vor-_-_- / bei. /
+  Sind au / drauss, sind / au drauss, / der _ Mae- / de-le viel, /
+  Mae-de-le / viel, lie-ber / Schatz, i / bleib / dir treu.
+end
+
+
+song: Santa Lucia
+title: SANTA / LUCIA
+source: Neapolitan barcarolle; Italian words by Teodoro Cottrau (died
+  1879), 1849. Tune and words read from Granville Bantock (died
+  1946), One Hundred Folksongs of All Nations (Oliver Ditson, Boston,
+  1911), no. 49, pp. 84-85 (archive.org onehundredfolkso00bant).
+  Verses 1, 2 and 5 of the six printed; each half of each verse is sung
+  twice, as printed. "Santa Lucia" is the
+  waterfront of Naples.
+time: 3/8
+tempo: 48
+melody:
+  Bb4e Bb4e. Eb5s | Eb5s D5s D5q | Ab4e Ab4e. C5s | C5s Bb4s Bb4q |
+  G4e C5e Bb4e | Bb4s A4s Ab4q | Ab4e G4e F4e | C5e Bb4q |
+  Bb4e Bb4e. Eb5s | Eb5s D5s D5q | Ab4e Ab4e. C5s | C5s Bb4s Bb4q |
+  G4e C5e Bb4e | Bb4s A4s Ab4q | Ab4e G4e F4e | C5e Bb4q |
+  G5e F5e Eb5e | D5s C5s F5q | F5e Eb5e C5e | A4s Bb4s Eb5q |
+  G5s Eb5s Eb5s Bb4s Bb4s G4s | Ab4s F5s F5q | F5e C5e. D5s | F5e Eb5q |
+  G5e F5e Eb5e | D5s C5s F5q | F5e Eb5e C5e | A4s Bb4s Eb5q |
+  G5s Eb5s Eb5s Bb4s Bb4s G4s | Ab4s F5s F5q | F5e G5e. F5s | F5e Eb5e Re
+chords:
+  Eb | Eb | Ab | Eb | Eb | Bb | Bb | Eb |
+  Eb | Eb | Ab | Eb | Eb | Bb | Bb | Eb |
+  Eb | Bb | F | Bb | Eb | Bb | Bb | Eb |
+  Eb | Bb | F | Bb | Eb | Bb | Bb | Eb
+words:
+  Sul ma-re / luc-ci-ca / l'a-stro / d'ar-gen-_-to, /
+  pla-ci-da+ e / l'on-_-da, / pro-spe-ro+ e+ il / ven-to. /
+  Sul ma-re / luc-ci-ca / l'a-stro / d'ar-gen-_-to, /
+  pla-ci-da+ e / l'on-_-da, / pro-spe-ro+ e+ il / ven-to. /
+  Ve-ni-te+ al- / l'a-gi-le / bar-chet-ta / mi-_-a, /
+  San-_-ta-_ Lu-_- / ci-_-a! / San-ta Lu- / ci-a! /
+  Ve-ni-te+ al- / l'a-gi-le / bar-chet-ta / mi-_-a, /
+  San-_-ta-_ Lu-_- / ci-_-a! / San-ta Lu- / ci-a!
+verse:
+  Con que-sto / zef-fi-ro / co-si / so-a-_-ve, /
+  oh! com' e / bel-_-lo / star su la / na-ve! /
+  Con que-sto / zef-fi-ro / co-si / so-a-_-ve, /
+  oh! com' e / bel-_-lo / star su la / na-ve! /
+  Su pas-sag- / gie-_-ri, / ve-ni-te / vi-_-a! /
+  San-_-ta-_ Lu-_- / ci-_-a! / San-ta Lu- / ci-a! /
+  Su pas-sag- / gie-_-ri, / ve-ni-te / vi-_-a! /
+  San-_-ta-_ Lu-_- / ci-_-a! / San-ta Lu- / ci-a!
+verse:
+  O dol-ce / Na-po-li, / o suol be- / a-_-to, /
+  o-ve sor- / ri-de-re / vol-le+ il cre- / a-to, /
+  O dol-ce / Na-po-li, / o suol be- / a-_-to, /
+  o-ve sor- / ri-de-re / vol-le+ il cre- / a-to, /
+  tu sei l'im- / pe-_-ro / del-l'ar-mo- / ni-_-a! /
+  San-_-ta-_ Lu-_- / ci-_-a! / San-ta Lu- / ci-a! /
+  tu sei l'im- / pe-_-ro / del-l'ar-mo- / ni-_-a! /
+  San-_-ta-_ Lu-_- / ci-_-a! / San-ta Lu- / ci-a!
+end
+
+
+song: La Cucaracha
+title: LA / CUCARACHA
+source: Mexican, traditional. Tune read from Carl Sandburg, The American
+  Songbag (Harcourt, Brace, New York, 1927), pp. 290-291, arranged by
+  A. G. W. (Alfred G. Wathall, died 1938) (archive.org
+  americansongbag00carl, PDF pp. 318-319). Words: the corrido as printed
+  in El Laud Hispano-Americano (C. Santos, Los Angeles, 1921), pp.
+  105-106 (archive.org ellaudhispanoame00sant, PDF pp. 111-112): its
+  refrain, sung after every verse as the book says, and three of its
+  verses. The Songbag's own refrain (marihuana) and its verses about
+  Villa, Carranza and Zapata and about girls and old women are not used.
+time: 3/4
+tempo: 28
+melody:
+  G3e G3e C4e C4e E4e E4e | G4q E4h | G4e G4e A4e G4e F4e E4e | F4q D4h |
+  G3e G3e B3e B3e D4e D4e | F4q D4h | G4e A4e G4e F4e E4e D4e | E4q C4e G3e G3e G3e |
+  C4q E4e. G3s G3e. G3s | C4q E4h | C4e B3e C4e B3e C4e C#4e | D4q. G3e G3e G3e |
+  B3q D4e. G3s G3e. G3s | B3q D4h | G4e A4e G4e F4e E4e D4e | C4h.
+chords:
+  C | C | C | G | G | G | G | C |
+  C | C | F | G | G | G | G | C
+words:
+  Po-bre de la / Cu-ca-ra-cha, / se que-ja de / co-ra-zon, _ /
+  de no+ u-sar / ro-pa / plan-cha-da / por la es- / ca-sez del / car-bon. /
+  La cu-ca-ra-cha, / la cu-ca-ra-cha, / ya no quie-re / ca-mi-nar, /
+  por-que no / tie-ne, / por-que no / tie-ne / di-ne-ro / pa-ra gas-tar.
+verse:
+  Se que-ja la / Cu-ca-ra-cha / de lo ca-ro / del ja-bon, _ /
+  que no / en-cuen-tra / com-bus-ti-ble / en to-da la / po-bla-cion. _ /
+  La cu-ca-ra-cha, / la cu-ca-ra-cha, / ya no quie-re / ca-mi-nar, /
+  por-que no / tie-ne, / por-que no / tie-ne / di-ne-ro / pa-ra gas-tar.
+melody:
+  G3e G3e C4e C4e E4e E4e | G4q E4h | G4e G4e A4e G4e F4e E4e | F4q D4h |
+  G3s G3s G3e B3e B3e D4e D4e | F4q D4h | G4e A4e G4e F4e E4e D4e | E4q C4e G3e G3e G3e |
+  C4q E4e. G3s G3e. G3s | C4q E4h | C4e B3e C4e B3e C4e C#4e | D4q. G3e G3e G3e |
+  B3q D4e. G3s G3e. G3s | B3q D4h | G4e A4e G4e F4e E4e D4e | C4h.
+verse:
+  A-ho-ra / co-me / en-sa-la-da, / ver-do-la-ga / y quin-to-nil, /
+  por-que no / tie-ne / di-ne-ro / pa-ra com-prar / met-la-pil. _ /
+  La cu-ca-ra-cha, / la cu-ca-ra-cha, / ya no quie-re / ca-mi-nar, /
+  por-que no / tie-ne, / por-que no / tie-ne / di-ne-ro / pa-ra gas-tar.
+melody:
+  G3s G3s G3e C4e C4e E4e E4e | G4q E4h | G4e G4e A4e G4e F4e E4e | F4q D4h |
+  G3e G3e B3e B3e D4e D4e | F4q D4h | G4e A4e G4e F4e E4e D4e | E4q C4e G3e G3e G3e |
+  C4q E4e. G3s G3e. G3s | C4q E4h | C4e B3e C4e B3e C4e C#4e | D4q. G3e G3e G3e |
+  B3q D4e. G3s G3e. G3s | B3q D4h | G4e A4e G4e F4e E4e D4e | C4h.
+end
+
+
+song: Loch Lomond
+title: LOCH / LOMOND
+source: Scottish, traditional. Tune and words read from Heart Songs
+  Dear to the American People (Chapple, Boston, 1909), pp. 406-407
+  (archive.org heartsongsdearto00chap), where it is headed "Scotch
+  Folksong". All three verses, each with the chorus. The print slows at
+  the end of the chorus; here it keeps time.
+time: 4/4
+tempo: 32
+melody:
+  C4e E4e |
+  F4q F4e G4e A4q G4e. F4s | G4q G4e F4e D4q C4e E4e | F4q F4e F4e F4q A4e C5e | D5h C5q C5e C5e |
+  D5e D5e D5e C5e A4q A4e C5e | Bb4e A4e G4e F4e D4q C4e E4e | F4s F4e. A4s C5e. D5q C5e A4e | G4h F4q C4q |
+  F4q F4e G4e A4q A4e G4e | F4q F4e D4e C4q C4e E4e | F4q F4e F4e F4e A4q C5e | D5h C5q C5q |
+  D5q D5e C5e A4q A4e C5e | Bb4e A4e G4e F4e D4q C4e E4e | F4s F4e. A4s C5e. D5q C5e A4e | G4h F4h | ~q
+chords:
+  - |
+  F | C | F | Bb:2 F:2 |
+  Bb:2 F:2 | C | F:2 Bb:2 | C:2 F:2 |
+  F | Dm:2 C:2 | F | Bb:2 F:2 |
+  Bb:2 F:2 | C | F:2 Bb:2 | C:2 F:2 | F
+words:
+  By yon / bon-nie banks, / and by yon / bon-nie braes _ / Where the / sun shines _ / bright on / Loch Lo-mon', /
+  Where _ me _ / and my true / love were / ev-er wont / to gae, / On the / bon-nie, / bon-nie banks / of Loch / Lo-mon'. /
+  Oh! ye'll tak' / the high road, / and I'll tak' / the low road, / And I'll be / in Scot-land / a-fore ye, /
+  But me / and my true / love will / nev-er meet / a-gain / On the / bon-nie, / bon-nie banks / of Loch / Lo-mond.
+verse:
+  'Twas there / that we / part-ed in / yon sha-dy / glen _ On the / steep, steep _ / side o' Ben / Lo-mon', /
+  Where in / pur-_-ple _ / hue _ The Hie- / land hills / we view, / And the / moon _ com-ing / out in the / gloam-ing. /
+  Oh! ye'll tak' / the high road, / and I'll tak' / the low road, / And I'll be / in Scot-land / a-fore ye, /
+  But me / and my true / love will / nev-er meet / a-gain / On the / bon-nie, / bon-nie banks / of Loch / Lo-mond.
+verse:
+  The wee / bir-dies sing / and the wild / flow-ers / spring, And in / sun-shine the _ / wa-ters are / sleep-in', /
+  But the / bro-ken / heart _ it kens / Nae sec-ond / Spring a-gain, / Tho' the / wae-_-fu' / may cease / frae their / greet-in'. /
+  Oh! ye'll tak' / the high road, / and I'll tak' / the low road, / And I'll be / in Scot-land / a-fore ye, /
+  But me / and my true / love will / nev-er meet / a-gain / On the / bon-nie, / bon-nie banks / of Loch / Lo-mond.
+end

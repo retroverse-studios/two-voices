@@ -590,10 +590,13 @@ def parse_words(song, vnum, text, notes, bar_lens):
             fail(f"{where}: a line cannot start with '_'; put the _ before the /")
         seq.append((li, wi, si, True))
 
+    joining = False         # the token before ended in "+"
     for tok in toks:
         if tok == "/":
             if not lines[-1]:
                 fail(f"{where}: an empty line (two / together)")
+            if joining:
+                fail(f"{where}: a '+' cannot join across a /")
             lines.append([])
             continue
         # A word: syllables joined by "-". A "|" before a syllable marks a
@@ -601,20 +604,32 @@ def parse_words(song, vnum, text, notes, bar_lens):
         # ("Si-_-lent"). A token of only "|" or "_" stands alone.
         trail = len(tok) - len(tok.rstrip("|"))
         core = tok.rstrip("|")
+        # A word that ends in "+" runs into the next word: its last syllable
+        # and the next word's first are sung on one note, as when Italian
+        # elides two vowels ("sa-je+ ad-do" sings "je ad" on one note).
+        join_next = core.endswith("+") and len(core) > 1
+        if join_next:
+            core = core[:-1]
         # A word that ends in "-" carries on at the start of the next line;
         # the screen shows the hyphen ("Right-eous- / ness").
         split_word = core.endswith("-") and len(core) > 1
         if split_word:
             core = core[:-1]
-        sylls = []
+        sylls = lines[-1][-1] if joining else []
+        first = joining
         for part in core.split("-") if core else []:
             lead = len(part) - len(part.lstrip("|"))
             part = part.lstrip("|")
             marks.extend([len(seq)] * lead)
             if part == "_":
+                if first:
+                    fail(f"{where}: '{tok}' follows a '+', so it cannot start with '_'")
                 hold()
             elif not part:
                 fail(f"{where}: '{tok}' has an empty syllable")
+            elif first:
+                sylls[-1] += " " + part.upper()
+                first = False
             else:
                 if not sylls:
                     lines[-1].append(sylls)
@@ -625,6 +640,9 @@ def parse_words(song, vnum, text, notes, bar_lens):
                 fail(f"{where}: '{tok}' has nothing before its hyphen")
             sylls[-1] += "-"
         marks.extend([len(seq)] * trail)
+        joining = join_next
+    if joining:
+        fail(f"{where}: the words end with a '+'")
     if not lines[-1]:
         lines.pop()
 

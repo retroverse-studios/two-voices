@@ -344,3 +344,41 @@ The sixth volume: Daisy Bell, Oh! I Do Like to Be Beside the Seaside, In the Goo
 **Problems.** The first trial build failed as Marching's did, with the music past the end of memory; the compiler fix made for Marching (the trial run's music at $F000) cured it. The first tandem sprite read as two boxes; it was redrawn with wheels whose spokes turn, and drawn double width in the scene. The first bicycle scene had two suns, as the playfield mirrors each row; the sun now sits in the middle.
 
 **Checks.** `make preview` for Music Hall: 261 checks, 0 failures. Every screen and picture keeps every frame at 262 lines in the project's emulation and in the studio's checker, and a run of the checker by hand into SING on each of the first three songs (stage, pier, bicycle) kept 262 lines. The stack's deepest byte is $F3. The five other volumes' ROMs did not change (the same bytes as in the last commit, whose `make test` gave 0 failures on each).
+
+## 2026-12-21: Around the World built
+
+The seventh volume, WORLD SONGS on the title: Sur le Pont d'Avignon, Funiculì Funiculà, Sakura Sakura, Alouette, Molly Malone, Muss i denn, Santa Lucia, La Cucaracha and Loch Lomond. 32K F4, about 840 bytes free.
+
+**Where the tunes came from.** Every tune was read by eye from a scan of an old print on the Internet Archive. Granville Bantock's *One Hundred Folksongs of All Nations* (Ditson, 1911) gave Sur le Pont d'Avignon, Muss i denn, Santa Lucia and Sakura; Santa Lucia was checked against two Library of Congress prints of 1871 and 1872. Funiculì came from Schirmer's 1886 edition, Alouette from a McGill College song book of 1879, Molly Malone from *Carmina Collegensia* (1876), Loch Lomond from *Heart Songs* (1909). La Cucaracha's tune came from Sandburg's *American Songbag* (1927), the oldest print found, and its words from *El Laud Hispano-Americano* (Los Angeles, 1921). Molly Malone and La Cucaracha were transcribed by helper sessions; their readings were checked by compiling and by reading the fits bar by bar.
+
+**Two songs could not be found.** No print of Kalinka older than the Soviet songbooks turned up, and no print of the Arirang sung today (from the 1926 film) older than 1931. Muss i denn and Loch Lomond, from the reserves, took their places. Au clair de la lune, O Tannenbaum and Korobeiniki stayed out.
+
+**How the languages are written.** The font has A to Z and no accents, so accents are dropped (TETE, COSI, FUNICULI), German umlauts become AE (STAEDTELE, MAEDELE, WAER), and Sakura is in Hepburn. The 12-letter line suits French, Italian, German and Japanese well enough; long Neapolitan and German words are broken over two lines with a hyphen, as in English. Funiculì's words are Turco's own Neapolitan, not the Italian translation the Schirmer print sets.
+
+**A new mark in the song files.** Italian, Neapolitan and Spanish join two vowels across words and sing them on one note ("pla-ci-da e l'on-da"). A word ending in `+` now runs into the next one: `pla-ci-da+ e` sings "da e" on one note, and the screen still shows the space. The six older volumes do not use it, and their ROMs came out byte for byte the same.
+
+**Choices.**
+
+- Sur le Pont d'Avignon: the refrain, the gentlemen and ladies, then the abbots and soldiers. Bantock's third verse is about drinkers and is left out.
+- Alouette: the 1879 print is not cumulative; each of its six verses names one part (head, beak, nose, back, feet, neck). The print is in 2/4 with dotted sixteenths, so every note is written twice as long in 4/4. "Oh!" is shortened to make room for the D.C. pickup.
+- Santa Lucia has verses 1, 2 and 5, and Funiculì its first two verses: the full songs did not fit. Their choruses are sung once each time.
+- Molly Malone keeps all three verses, the last one ("She died of the fever") with it. It is how the song ends, and it is sad, not a joke. Verse 3 prints "faver"; it is sung as "fever".
+- La Cucaracha has the 1921 refrain ("ya no quiere caminar, porque no tiene dinero para gastar") and three of its verses. The marijuana refrain, the revolution verses, the verses about girls and old women, and the insult verse are left out.
+- Muss i denn has the two verses printed under the notes. The third is printed as a poem without the repeats the tune needs.
+- Chords are roots, one or two a bar, from the tune and the prints' piano parts. Funiculì's two B flat chords became D minor, and La Cucaracha's A became F: on the 2600's pitches the first B flat bass was 89 cents out and the A 61, wrong notes. Now no bass note is more than 57 cents out and no tune note more than 49.
+
+**Pictures.** Five scenes: the bridge at Avignon (arches over the river, towers and the chapel; three dancers dance on it and a lark flies past), Vesuvius at sunset over Naples and the bay (its crater glows with the tune, smoke rises, the funicular on its side), a cherry tree in blossom with petals falling, a globe on a stand under the stars whose bands change colour as it turns (a biplane and a lark fly past), and a Dublin street of brick houses where Molly wheels her barrow. Ten new sprites in `sprites/world.txt` (dancer, lark, Molly, barrow, boat, funicular, blossom, lantern, globe, biplane), falling petals in `sprites/scene.txt`, five icons. Four parades: three dancers and a lark, Molly and her barrow, three boats and the funicular, a biplane and three larks. The tag `world` was added to the sprite compiler and the chooser's headings (WORLD). The first build had the dancers standing above the bridge and a lark over the globe's stand; both moved.
+
+**Word fits that are guesses.** Only the first verse is set under the notes in most prints, and for Funiculì and La Cucaracha no verse is.
+
+- Funiculì: all of the Neapolitan fit is mine. "tu sa-je+ ad-do", "su-lo+ a guar-da", "io ve-co+ a tte" sing two words on one note; "sa-gliet-te _" and "spiet-to _" hold over the second dotted quarter.
+- Santa Lucia: "pro-spe-ro+ e+ il ven-to" joins three vowels on one note; "spi-ra+ un'-au-ret-ta" joins two.
+- Sakura: the print's slurs give "ra" three notes and "gi", "zu", "mi", "yu" two or three.
+- Muss i denn, verse 2: "mein' Lieb' vor-_-_" holds "vor" over three notes. "Wie-drum _ komm'" holds "drum" over the slurred pair, as the print's slur shows.
+- Loch Lomond: the print sets three verses under the notes with slurs for the second. "braes _", "shines _", "Where _ me _" in verse 1, "pur-_-ple _ hue _" in verse 2, and "heart _ it kens", "wae-_-fu'" in verse 3 are my readings of where the slurs fall.
+- La Cucaracha: "de no+ u-sar" joins two vowels; the held last syllables ("co-ra-zon _") and two split notes in verses 2 and 3 are the helper's choice.
+- Molly Malone: verse 1 bar 2 is untied so "'Twas" falls on the last F; verses 2 and 3 keep the tie. "But+ her" shares one note.
+
+**Bars to check by ear.** Molly Malone bar 3 (G, not F, at "met with"), bar 11 (an eighth where the print shows a sixteenth, to make the bar add up). Loch Lomond's pickup reads C and E, not C and D. Muss i denn bar 13: D sharp then C sharp on "an". La Cucaracha bar 11: C sharp, as printed.
+
+**Checks.** `make preview` for Around the World: 323 checks, 0 failures. Every screen and picture keeps every frame at 262 lines in the project's emulation and in the studio's checker; a run of the checker by hand through the title, the menu and SING kept 262 lines. The stack's deepest byte is $F3. The six older ROMs did not change (the same bytes as in the last commit).

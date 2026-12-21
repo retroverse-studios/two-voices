@@ -453,3 +453,77 @@ frame:
   X.X..X.X  black
   XXX..XXX  black
 end
+
+sprite: icon-bridge-scene
+name: BRIDGE
+tags: icon
+from: drawn for Two Voices
+colour: tan
+frame:
+  XXXXXXXX  tan
+  X..XX..X  tan
+  ...XX...  tan
+  ...XX...  tan
+  XXXXXXXX  blue
+  XX.XX.XX  cyan
+end
+
+sprite: icon-volcano-scene
+name: VESUVIUS
+tags: icon
+from: drawn for Two Voices
+colour: brown
+frame:
+  ..X..X..  grey
+  ...XX...  grey
+  ...XX...  red
+  ..XXXX..  brown
+  .XXXXXX.  brown
+  XXXXXXXX  olive
+  XXXXXXXX  blue
+end
+
+sprite: icon-blossom-scene
+name: CHERRY TREE
+tags: icon
+from: drawn for Two Voices
+colour: pink
+frame:
+  .XXXXXX.  pink
+  XXXXXXXX  pink
+  XXXXXXXX  pink
+  .XXXXXX.  pink
+  ...XX...  wood
+  ...XX...  wood
+  XXXXXXXX  green
+end
+
+sprite: icon-globe-scene
+name: WORLD
+tags: icon
+from: drawn for Two Voices
+colour: blue
+frame:
+  ..XXXX..  blue
+  .XX..XX.  green
+  XXX...XX  green
+  XX..XXXX  blue
+  X...XXXX  green
+  .XXX.XX.  blue
+  ..XXXX..  blue
+end
+
+sprite: icon-street-scene
+name: DUBLIN
+tags: icon
+from: drawn for Two Voices
+colour: red
+frame:
+  XXX..XXX  red
+  X.X..X.X  red
+  XXX..XXX  red
+  XXXXXXXX  red
+  X.XXXX.X  red
+  X.XXXX.X  red
+  XXXXXXXX  grey
+end
