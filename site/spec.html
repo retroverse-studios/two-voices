@@ -46,7 +46,7 @@
 </tr>
 <tr>
 <td>Volumes</td>
-<td>Christmas (seven songs), Sea Shanties (five songs), Birthday and Party (six songs) and Nursery Rhymes (nine songs), all 32K</td>
+<td>Christmas (seven songs), Sea Shanties (five songs), Birthday and Party (six songs), Nursery Rhymes (nine songs), Marching (six songs and three play-along pieces) and Music Hall (four songs), all 32K</td>
 </tr>
 <tr>
 <td>Cartridge</td>
@@ -62,7 +62,7 @@
 </tr>
 <tr>
 <td>Songs</td>
-<td>Public domain only, words and tune. Our own words (Deck the Den) are CC BY-NC-SA 4.0</td>
+<td>Public domain only, words and tune. Our own words (Deck the Den, and the Originals to come) are CC BY 4.0. A piece can be a tune with no words, to play along with (5.5)</td>
 </tr>
 <tr>
 <td>Modes</td>
@@ -240,11 +240,11 @@
 <td>Joystick left / right</td>
 <td></td>
 <td>SING / PLAY / LISTEN / OPTIONS (stops at the ends)</td>
-<td>Change LEVEL or AFTER</td>
+<td>Change LEVEL, AFTER or STICK</td>
 <td>Previous / next picture, on across pages (wraps); on the TILE / BIG line, TILE / BIG</td>
-<td></td>
-<td></td>
-<td>Choose lane</td>
+<td>Previous / next song, from its start (wraps)</td>
+<td>Previous / next song, title first (wraps)</td>
+<td>Move the catcher (STICK, section 3.1)</td>
 <td></td>
 </tr>
 <tr>
@@ -253,9 +253,9 @@
 <td>Start, or open the options</td>
 <td>On PICTURE, open the chooser; on any other line, back to the menu</td>
 <td>Choose, back to the options</td>
-<td></td>
+<td>Menu, the song stopped</td>
 <td>Menu</td>
-<td>Hit the note</td>
+<td>Hit the note. Held for about 2 seconds from a fresh press: menu</td>
 <td>Menu</td>
 </tr>
 <tr>
@@ -293,7 +293,8 @@
 </tr>
 </tbody>
 </table>
-<p>Inputs act once per press. After the last verse in SING the menu returns with the next song chosen. After PLAY the result stays until fire is pressed.</p>
+<p>Inputs act once per press; holding one down does not repeat it. A fire press that started a song does not also end it: SING and LISTEN act on a new press, and PLAY counts its 2 seconds from a new press. After the last verse in SING the menu returns with the next song chosen. After PLAY the result stays until fire is pressed.</p>
+<p>The joystick can do everything the console switches do (Michael's rule for all his games, added 21 December 2026). Game Reset is fire in SING and LISTEN, and fire held for 2 seconds in PLAY, where a short press is a hit. Game Select is right in SING and LISTEN (left goes the other way); on the menu it is down. The left difficulty switch is LEVEL on the options screen. The switches still work.</p>
 <h3 id="31-options">3.1 Options</h3>
 <table>
 <thead>
@@ -320,6 +321,11 @@
 <td>LOOP</td>
 </tr>
 <tr>
+<td>STICK</td>
+<td>How the catcher moves in PLAY. STEP: each new push left or right moves it one lane and it stays when the stick is let go; right from the high lane goes round to the low lane, left from the low lane to the high one; holding a push does not repeat it; each song starts in the middle lane. HOLD: it follows the stick, left low, centre middle, right high. Left and right on this line change it either way. At EASY there is one lane and the stick does nothing</td>
+<td>STEP</td>
+</tr>
+<tr>
 <td>BACK</td>
 <td>Fire goes back to the menu</td>
 <td></td>
@@ -327,7 +333,8 @@
 </tbody>
 </table>
 <ul>
-<li>The settings are one byte, <code>opts</code>: bits 0-1 the level, bits 2-3 AFTER, bit 6 the left difficulty switch as last read. They hold until the console is switched off.</li>
+<li>The settings are one byte, <code>opts</code>: bits 0-1 the level, bits 2-3 AFTER, bit 6 the left difficulty switch as last read, bit 7 STICK (0 STEP, 1 HOLD). They hold until the console is switched off.</li>
+<li>PLAY keeps its state in one byte, <code>oneLane</code>, as RAM has 3 bytes to spare: bit 7 is EASY (one lane), bits 0-2 the catcher's lane (1 low, 2 middle, 4 high), bits 3-6 how long fire has been held since a fresh press, in steps of 16 frames. A fresh press sets the count to 1; each 16th frame while fire stays down adds one; at 9 (8 steps, 113 to 128 frames) PLAY goes to the menu. <code>HOLD_STEPS</code> sets it.</li>
 <li>The switch is read by change. Each frame the program compares SWCHB bit 6 with bit 6 of <code>opts</code>; when it differs, B sets EASY and A sets NORMAL. The last change wins, the switch's or the options screen's. At power-on the reading is stored and LEVEL is NORMAL, so a console or an emulator that starts with the switch at B still plays three lanes. Stella starts with it at B.</li>
 <li>The left difficulty switch is the only console switch the cartridge reads besides Select and Reset; the right one and the colour switch do nothing.</li>
 </ul>
@@ -342,7 +349,7 @@
 <ul>
 <li>Every line of text, titles and words alike, is drawn by the compiler as a 48 x 5 pixel picture and stored in ROM; the cartridge copies the picture to the screen. The one exception is the name of the picture under the chooser's cursor, which the cartridge draws into RAM from a copy of the same font (section 18.4): a stored line for each of about 80 names would not fit.</li>
 <li>On screen a line is the usual 48-pixel display: both players set to three copies close together, with vertical delay, rewritten in a 76-cycle loop. Each of the five rows is two lines tall, so a line of words is 10 lines plus 2 to set up.</li>
-<li>The font is proportional: most letters 3 pixels wide, M and W 5, N 4, I and punctuation 1, with a 1-pixel gap and a 3-pixel gap between words. A line holds 48 pixels, about 12 letters. Characters: A to Z, 0 to 9 and <code>' , . ! ? - &amp;</code>.</li>
+<li>The font is proportional: most letters 3 pixels wide, M and W 5, N 4, I and punctuation 1, with a 1-pixel gap and a 3-pixel gap between words. A line holds 48 pixels, about 12 letters. Characters: A to Z, 0 to 9, <code>' , . ! ? - &amp;</code>, <code>&lt;</code> and <code>&gt;</code>, and <code>*</code>, a note sign for the pieces with no words (5.5).</li>
 <li>A word too long for a line can break at a syllable: it carries on at the start of the next line and the first part ends with a hyphen.</li>
 <li>A fallback font of six wide letters a line was drawn up and compared (<code>preview/christmas/font-compare.png</code>, made by <code>tools/font_compare.py</code>). The narrow font was chosen: it was readable in the emulators' pictures, and the wide font would need about twice as many lines and twice the ROM.</li>
 <li>Big digits (the score, the result) use a separate font of 8-pixel cells, six to a line.</li>
@@ -401,6 +408,10 @@ duration := w | h | q | e | s, optionally followed by &quot;.&quot;</code></pre>
 <tr>
 <td><code>~</code></td>
 <td>ties lengths into one note: <code>A5h~e</code> is 10</td>
+</tr>
+<tr>
+<td><code>~q</code> at the start of a bar</td>
+<td>ties the note before over the bar line: it sounds on, with no new note and no syllable (added for Marching: <code>F4q.~q</code> inside a bar, <code>| ~q D5e</code> across one)</td>
 </tr>
 </tbody>
 </table>
@@ -479,6 +490,7 @@ duration := w | h | q | e | s, optionally followed by &quot;.&quot;</code></pre>
 </tbody>
 </table>
 <p><code>words:</code> is the first verse; each <code>verse:</code> adds one more, sung to the melody again.</p>
+<p>A piece with no words (a play-along piece) has <code>words: none</code>. The compiler gives it one <code>*</code> for each note, eight to a line, a new line at a bar line, so SING shows a row of note signs and the ball hops from note to note; PLAY and LISTEN work as for any song. Marching's Pack Up Your Troubles, The Stars and Stripes Forever and Colonel Bogey are played this way.</p>
 <p>A verse can have a tune of its own: a <code>melody:</code> (and, if its bars differ, <code>chords:</code>) after the verse's words. It is for verses whose syllables do not fit the first tune, and keeps the same notes, split or joined: Jingle Bells' verses 2 to 4 turn some whole notes into a dotted half and a quarter for their extra syllables, Spanish Ladies' verse 4 starts with two eighth notes in place of a quarter. All of a song's tunes are tuned together (6.1), so they share one key. PLAY uses the first verse's tune.</p>
 <p>The compiler stops with a message naming the song, verse, bar and note when:</p>
 <ul>
@@ -778,7 +790,7 @@ duration := w | h | q | e | s, optionally followed by &quot;.&quot;</code></pre>
 <tr>
 <td><code>Catcher</code></td>
 <td>7</td>
-<td>The lane the joystick points at; bright for a moment after a hit</td>
+<td>The catcher's lane (<code>oneLane</code> bits 0-2); bright for a moment after a hit</td>
 </tr>
 <tr>
 <td><code>OptLine</code></td>
@@ -945,7 +957,7 @@ duration := w | h | q | e | s, optionally followed by &quot;.&quot;</code></pre>
 <li>Time is counted in 4-frame slots. <code>rows[s]</code> (32 slots, a ring) holds the lane bits of the notes due in slot s.</li>
 <li>A second reader of the melody (the lead) runs 112 frames (<code>LEAD</code>) ahead of the music and puts each note into its slot. The music starts after a count-in of 112 frames, so the first notes fall from the top.</li>
 <li>The field is 112 lines tall. The line d lines above the hit line shows the notes due d frames from now, so a note falls one line a frame.</li>
-<li>Fire looks for a note in the joystick's lane (left = low, centre = middle, right = high). At EASY and NORMAL it looks in the four slots from 6 frames ago onwards (<code>JEarly</code>, <code>JSlots</code>); at HARD in three slots from 4 frames ago. The tests measure the window on notes with no other note within 20 frames: at NORMAL a press from 6 frames early to 9 late hits; at HARD from 4 early to 7 late. A hit clears the note, adds to hits and streak, sets the misses in a row (<code>missRun</code>) to 0, and flashes the catcher.</li>
+<li>Fire looks for a note in the catcher's lane. <code>PlayLane</code> sets the lane each frame before fire is judged: at HOLD from where the stick points (left = low, centre = middle, right = high), at STEP by one lane for each new push left or right. At EASY and NORMAL it looks in the four slots from 6 frames ago onwards (<code>JEarly</code>, <code>JSlots</code>); at HARD in three slots from 4 frames ago. The tests measure the window on notes with no other note within 20 frames: at NORMAL a press from 6 frames early to 9 late hits; at HARD from 4 early to 7 late. A hit clears the note, adds to hits and streak, sets the misses in a row (<code>missRun</code>) to 0, and flashes the catcher.</li>
 <li>A note still there 10 frames after its slot started is a miss: the streak goes to 0 and <code>missRun</code> goes up by one. If a melody note starts and its slot was not hit, <code>mute</code> silences the melody for that note; the bass plays on.</li>
 <li>At NORMAL the song stops after 10 misses in a row, at HARD after 5 (<code>StopAt</code>), and the result shows STOPPED. EASY never stops early. A song played to the end shows FINISHED.</li>
 <li>From 3 misses before the limit (7 at NORMAL, 2 at HARD; <code>WarnAt</code>) the notes flash: red ($46) for 8 frames, their own colour for 8.</li>
@@ -1081,7 +1093,7 @@ duration := w | h | q | e | s, optionally followed by &quot;.&quot;</code></pre>
 </tr>
 <tr>
 <td>Options</td>
-<td>At power-on LEVEL is NORMAL and AFTER is LOOP. Every line and value: up and down move the line and stop at the ends; left and right change LEVEL (EASY, NORMAL, HARD) and AFTER (STOP, NEXT, LOOP) and stop at the ends, and do nothing on PICTURE; each time every line is drawn with its value and the marker is beside the chosen line only. Fire on LEVEL, AFTER or BACK goes to the menu; fire on PICTURE opens the chooser, and choosing comes back to PICTURE; the settings are kept; Select goes to the menu with the next song</td>
+<td>At power-on LEVEL is NORMAL, AFTER is LOOP and STICK is STEP. Every line and value: up and down move the line and stop at the ends; left and right change LEVEL (EASY, NORMAL, HARD) and AFTER (STOP, NEXT, LOOP) and stop at the ends, change STICK (STEP, HOLD) either way, and do nothing on PICTURE; each time every line is drawn with its value and the marker is beside the chosen line only. Fire on LEVEL, AFTER, STICK or BACK goes to the menu; fire on PICTURE opens the chooser, and choosing comes back to PICTURE; the settings are kept; Select goes to the menu with the next song</td>
 </tr>
 <tr>
 <td>Left difficulty switch</td>
@@ -1129,7 +1141,11 @@ duration := w | h | q | e | s, optionally followed by &quot;.&quot;</code></pre>
 </tr>
 <tr>
 <td>PLAY, perfect</td>
-<td>Fire at every note in the right lane scores 100%; the result says FINISHED</td>
+<td>At STEP, one push left or right 3 frames before each note whose lane differs from the last, and fire at every note, scores 100%; the result says FINISHED. At HOLD, the stick held to each note's lane and fire scores 100%</td>
+</tr>
+<tr>
+<td>Controls</td>
+<td>STEP: PLAY starts in the middle lane; right and left, each held 30 frames, move one lane and do not repeat, the catcher stays when let go, and both go round (high to low, low to high). HOLD: right high, centre middle, left low, middle when let go. EASY: the stick does not move the one lane. PLAY: twelve short presses and fire held 60 and 100 frames keep playing; fire held from a fresh press goes to the menu after 105 to 135 frames, and the menu does not act on it while it is still held; fire held over from the menu for 4 seconds does not end PLAY. SING and LISTEN: fire held over from the menu does not end them, a fresh press goes to the menu once; right, left, and left on song 1, each held 40 frames, start the next, previous and last song once; right on the last song gives song 1; Select and Reset still work. The studio's checker plays PLAY with pushes and fire held to the menu: 262 lines</td>
 </tr>
 <tr>
 <td>PLAY, windows</td>
@@ -1175,25 +1191,37 @@ duration := w | h | q | e | s, optionally followed by &quot;.&quot;</code></pre>
 <td>Christmas</td>
 <td>Jingle Bells, We Wish You a Merry Christmas, Deck the Halls, Good King Wenceslas, Silent Night, Hark! The Herald Angels Sing, Deck the Den</td>
 <td>Tree, log fire, snowman, house, Santa</td>
-<td>32K F4, about 570 bytes free (see the build report)</td>
+<td>32K F4, about 360 bytes free (see the build report)</td>
 </tr>
 <tr>
 <td>Sea Shanties</td>
 <td>Drunken Sailor, Spanish Ladies, Blow the Man Down, Leave Her Johnny, Shenandoah</td>
 <td>Ship, lighthouse</td>
-<td>32K F4, about 4,500 bytes free (see the build report)</td>
+<td>32K F4, about 4,300 bytes free (see the build report)</td>
 </tr>
 <tr>
 <td>Birthday and Party (Party Songs)</td>
 <td>Happy Birthday to You, For He's a Jolly Good Fellow, Auld Lang Syne, Pop Goes the Weasel, Here We Go Round the Mulberry Bush, When the Saints Go Marching In</td>
 <td>Cake, party, fireworks</td>
-<td>32K F4, about 8,600 bytes free (see the build report)</td>
+<td>32K F4, about 8,400 bytes free (see the build report)</td>
 </tr>
 <tr>
 <td>Nursery Rhymes (Nursery)</td>
 <td>Twinkle Twinkle Little Star, Mary Had a Little Lamb, Row Row Row Your Boat, Hickory Dickory Dock, Frere Jacques, Old MacDonald Had a Farm, London Bridge Is Falling Down, Humpty Dumpty, Baa Baa Black Sheep</td>
 <td>Night, farm, river, clock</td>
-<td>32K F4, about 4,900 bytes free (see the build report)</td>
+<td>32K F4, about 4,700 bytes free (see the build report)</td>
+</tr>
+<tr>
+<td>Marching</td>
+<td>When Johnny Comes Marching Home, The Grand Old Duke of York, The British Grenadiers, Yankee Doodle, It's a Long Way to Tipperary, Over There; play-along pieces with no words: Pack Up Your Troubles, The Stars and Stripes Forever, Colonel Bogey</td>
+<td>Parade, hill, bandstand, flags</td>
+<td>32K F4, about 1,750 bytes free (see the build report)</td>
+</tr>
+<tr>
+<td>Music Hall</td>
+<td>Daisy Bell, Oh! I Do Like to Be Beside the Seaside, In the Good Old Summer Time, Waiting at the Church</td>
+<td>Stage, pier, bicycle</td>
+<td>32K F4, about 2,600 bytes free (see the build report)</td>
 </tr>
 <tr>
 <td>Later</td>
@@ -1349,13 +1377,78 @@ duration := w | h | q | e | s, optionally followed by &quot;.&quot;</code></pre>
 <td>1</td>
 <td></td>
 </tr>
+<tr>
+<td>When Johnny Comes Marching Home</td>
+<td>4</td>
+<td>Gilmore's four, as in the <em>Army Song Book</em>, 1918</td>
+</tr>
+<tr>
+<td>The Grand Old Duke of York</td>
+<td>1</td>
+<td>The whole rhyme, sung to the tune twice; a few notes are split to fit the words</td>
+</tr>
+<tr>
+<td>The British Grenadiers</td>
+<td>2</td>
+<td>The first verse and the siege verse</td>
+</tr>
+<tr>
+<td>Yankee Doodle</td>
+<td>7, each with the chorus</td>
+<td>"Yankee Doodle came to town", then six of the camp ballad's. The verses that start on "And" or "But" have the pickup note; the last splits a note for "moth-er". Four tunes in all</td>
+</tr>
+<tr>
+<td>It's a Long Way to Tipperary</td>
+<td>3, each with the chorus</td>
+<td></td>
+</tr>
+<tr>
+<td>Over There</td>
+<td>1, with the chorus</td>
+<td>Verse 2 left out (SOURCES.md)</td>
+</tr>
+<tr>
+<td>Pack Up Your Troubles</td>
+<td>Play-along</td>
+<td>The refrain, twice, no words</td>
+</tr>
+<tr>
+<td>The Stars and Stripes Forever</td>
+<td>Play-along</td>
+<td>The trio, no words</td>
+</tr>
+<tr>
+<td>Colonel Bogey</td>
+<td>Play-along</td>
+<td>The first strain, no words; its second half an octave lower</td>
+</tr>
+<tr>
+<td>Daisy Bell</td>
+<td>3, each with the chorus</td>
+<td>All three of the 1892 print's verses</td>
+</tr>
+<tr>
+<td>Oh! I Do Like to Be Beside the Seaside</td>
+<td>2, each with the chorus</td>
+<td>Verses 1 and 3 (William Sykes the burglar); verse 3 has a tune of its own, adding a note in bar 12 and splitting one in bar 16. Verse 2 left out (SOURCES.md)</td>
+</tr>
+<tr>
+<td>In the Good Old Summer Time</td>
+<td>2, each with the chorus</td>
+<td>Both of the 1902 print's verses</td>
+</tr>
+<tr>
+<td>Waiting at the Church</td>
+<td>2, each with the chorus</td>
+<td>Verses 1 and 3; verse 3 has a tune of its own, splitting a note in bars 10 and 14. Verse 2 left out (SOURCES.md)</td>
+</tr>
 </tbody>
 </table>
 <p>Each song's MP3, rendered from the cartridge's own sound, is kept here with its cartridge: the cartridge is the music, so this repository holds the masters. Third Voice publishes copies in a Two Voices album, one section per volume, so Switchbox Radio can play them between songs: the Christmas ones only in season, the rest all year.</p>
 <hr />
 <h2 id="17-known-limits">17. Known limits</h2>
 <ul>
-<li><strong>Space.</strong> All four volumes are 32K F4. The pictures took most of Christmas's spare room, and the options, LISTEN and the taller bands about 1,100 bytes more on each volume: Christmas has about 570 bytes left. The build report gives what is left. The music engine reads tunes from another bank through <code>FetchMusic</code>, which costs about 20 cycles a byte; the checks show every frame still 262 lines. A volume larger than 32K would need a larger plain scheme, and a line list can only name 16 banks.</li>
+<li><strong>Space.</strong> All six volumes are 32K F4. The pictures took most of Christmas's spare room, and the options, LISTEN and the taller bands about 1,100 bytes more on each volume, and STICK with the joystick's switch controls about 200 more: Christmas has about 360 bytes left. The build report gives what is left. The music engine reads tunes from another bank through <code>FetchMusic</code>, which costs about 20 cycles a byte; the checks show every frame still 262 lines. A volume larger than 32K would need a larger plain scheme, and a line list can only name 16 banks.</li>
 <li><strong>We Wish You a Merry Christmas.</strong> The cartridge has the first verse and "Oh, bring us some figgy pudding". The other verses usually sung ("We won't go until we get some", "We all like our figgy pudding") were left out: the earliest known printing of the figgy-pudding verses is Arthur Warrell's arrangement of 1935, so their public-domain status is not certain everywhere. The second verse already on the cartridge has the same question.</li>
 <li><strong>Fitting new verses.</strong> Verses 2 to 4 of Jingle Bells, the scuppers verse of Drunken Sailor, verse 4 of Spanish Ladies, two couplets of Blow the Man Down, and the verses with tunes of their own on Party Songs and Nursery (section 16) split or join notes of the tune to fit their words. Holds (<code>_</code>) are used where a verse has fewer syllables. Other singers may fit them differently.</li>
 <li><strong>Tuning.</strong> A few notes sit 25 to 50 cents off, and some bass notes more than 50. That is the TIA's divider table.</li>
@@ -1369,10 +1462,10 @@ duration := w | h | q | e | s, optionally followed by &quot;.&quot;</code></pre>
 <h2 id="18-pictures">18. Pictures</h2>
 <p>Added 21 December 2026. The band at the top of the title and the menu, most of the screen in SING and the whole screen in LISTEN shows a picture the player chooses. The title also has a parade of sprites under its name.</p>
 <h3 id="181-the-sprite-library-spritestxt">18.1 The sprite library (<code>sprites/*.txt</code>)</h3>
-<p>The library holds 201 sprites in 18 files; <code>make sheet</code> draws them all in <code>preview/sprites.png</code>. A volume's cartridge holds the ones its scene file names (section 18.2): Christmas 53, Sea Shanties 70, Party Songs 62, Nursery 36. The whole library does not fit in one bank.</p>
+<p>The library holds 226 sprites in 20 files; <code>make sheet</code> draws them all in <code>preview/sprites.png</code>. A volume's cartridge holds the ones its scene file names (section 18.2): Christmas 53, Sea Shanties 70, Party Songs 62, Nursery 36, Marching 34, Music Hall 30. The whole library does not fit in one bank.</p>
 <pre><code>sprite: reindeer      an id, unique in the library
 name: REINDEER        its name on the chooser: A to Z, 0 to 9, space and &#39; . ! ? - &amp;; 48 pixels at most
-tags: christmas       one or more of christmas halloween sea party birthday nursery general arcade games icon scene
+tags: christmas       one or more of christmas halloween sea party birthday nursery marching music-hall general arcade games icon scene
 from: drawn for Two Voices      or the game it came from (SOURCES.md, Pictures)
 colour: brown         a colour name or $xx, for rows that name none
 frame:                up to 16 rows of 8 characters, X or ., each with a colour if it differs
@@ -1406,6 +1499,14 @@ end</code></pre>
 <tr>
 <td>Nursery</td>
 <td>Night (stars twinkle with the melody, a full moon, a lamb walks the hills), farm (a barn and fence, clouds drift, black sheep walk past, a hen), river (a stone bridge, the water shimmers, a rowing boat and ducks), clock (a clock tower on a brick wall, its hands tick with the tune, a mouse runs down it, Humpty Dumpty on the wall)</td>
+</tr>
+<tr>
+<td>Marching</td>
+<td>Parade (a street of houses under bunting that changes colour with the tune; a drum major leads three guardsmen past), hill (a green hill with a flag on top, clouds drift, soldiers march along the bottom), bandstand (its roof's stripes change with the tune; a bugler and a drummer play in it), flags (four flags wave on their poles; a drum major marks time and a pony trots past)</td>
+</tr>
+<tr>
+<td>Music Hall</td>
+<td>Stage (red curtains and a gold fringe, footlights that flicker with the melody; a singer in a big hat sings and a comic in a bowler strolls across), pier (a pier with a pavilion over rolling waves; a lady promenades and a gull flies past), bicycle (a country lane under a hedge, hills and the sun; a bicycle made for two rides by, its wheels turning)</td>
 </tr>
 </tbody>
 </table>
@@ -1473,7 +1574,7 @@ end</code></pre>
 </table>
 <p>Patterns are drawn in the playfield, mirrored, from tables: 17 disc profiles (one byte a row: the half-width) and a 72-entry rainbow. The mazes are made by the compiler (a depth-first maze on a 9 by 9 grid, from fixed seeds) in 8 steps each.</p>
 <h3 id="184-the-chooser">18.4 The chooser</h3>
-<p>Fire on the options screen's PICTURE line opens it; choosing goes back there. Each page has a heading, up to 18 pictures in three rows of six, a cursor under the one chosen, its name, and for a sprite TILE or BIG. Page 1 is PICTURES: AUTO, the scenes and the patterns, each with an icon sprite. The next pages are the volume's sprites, by tag (CHRISTMAS, PARTY, ARCADE; AT SEA, OUR GAMES, ARCADE; PARTY, BIRTHDAY, EVERYDAY, ARCADE; NURSERY, EVERYDAY), numbered when a tag needs two pages. Christmas has 65 items on 5 pages, Sea Shanties 79 on 6, Party Songs 72 on 6, Nursery 47 on 4.</p>
+<p>Fire on the options screen's PICTURE line opens it; choosing goes back there. Each page has a heading, up to 18 pictures in three rows of six, a cursor under the one chosen, its name, and for a sprite TILE or BIG. Page 1 is PICTURES: AUTO, the scenes and the patterns, each with an icon sprite. The next pages are the volume's sprites, by tag (CHRISTMAS, PARTY, ARCADE; AT SEA, OUR GAMES, ARCADE; PARTY, BIRTHDAY, EVERYDAY, ARCADE; NURSERY, EVERYDAY; MARCHING, PARTY, EVERYDAY; MUSIC HALL, EVERYDAY), numbered when a tag needs two pages. Christmas has 65 items on 5 pages, Sea Shanties 79 on 6, Party Songs 72 on 6, Nursery 47 on 4, Marching 45 on 5, Music Hall 40 on 4.</p>
 <ul>
 <li>The grid is the six-sprite display: both players at three copies 16 pixels apart, rewritten in a 76-cycle loop, so each row is six different sprites. Each row is 16 sprite rows of two lines plus the cursor: 39 lines.</li>
 <li>The name is drawn into 30 bytes of RAM, two letters a frame in overscan, from a copy of the words' font with <code>&amp;</code> added. It is the same picture the compiler would store: the tests compare them.</li>
@@ -1504,6 +1605,14 @@ end</code></pre>
 <tr>
 <td>Nursery</td>
 <td>Mary and her lamb following; a farmer and three pigs; a dog and three black sheep; a cat chasing a mouse</td>
+</tr>
+<tr>
+<td>Marching</td>
+<td>a drum major leading three guardsmen; a bugler and three drummers; a flag and three guardsmen; the Duke and three of his men</td>
+</tr>
+<tr>
+<td>Music Hall</td>
+<td>a singer and three comics; three bicycles made for two; four pierrots; a comic and three singers</td>
 </tr>
 </tbody>
 </table>

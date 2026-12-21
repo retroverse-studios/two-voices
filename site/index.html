@@ -28,7 +28,7 @@
     <p class="over">Singalong cartridges for the Atari 2600</p>
     <h1>Two Voices<span>Sing along</span></h1>
     <p class="lede">Songs everyone knows, on the console's two sound channels: the tune on one, the bass on the other. Sing along with the words on screen and a ball that bounces from syllable to syllable, or play the tune yourself as the notes fall.</p>
-    <p class="sub">Four cartridges so far: Christmas, Sea Shanties, Party Songs and Nursery, every song complete with all its verses. Open source, with songs from the public domain.</p>
+    <p class="sub">Six cartridges so far: Christmas, Sea Shanties, Party Songs, Nursery, Marching and Music Hall, every song complete with all its verses. Open source, with songs from the public domain.</p>
     <div class="buttons">
       <a class="btn go" href="#play">Play it in your browser</a>
       <a class="btn" href="#listen">Listen</a>
@@ -47,6 +47,8 @@
       <button class="btn" type="button" data-vol="sea-shanties" aria-pressed="false">Sea Shanties</button>
       <button class="btn" type="button" data-vol="birthday-party" aria-pressed="false">Party Songs</button>
       <button class="btn" type="button" data-vol="nursery-rhymes" aria-pressed="false">Nursery</button>
+      <button class="btn" type="button" data-vol="marching" aria-pressed="false">Marching</button>
+      <button class="btn" type="button" data-vol="music-hall" aria-pressed="false">Music Hall</button>
     </div>
     <div class="screen" id="screen" tabindex="0" aria-label="The Atari 2600 screen. Click it, then use the arrow keys and Space.">
       <canvas id="tv"></canvas>
@@ -69,16 +71,17 @@
     <table>
       <tr><th>Joystick or switch</th><th>What it does</th></tr>
       <tr><td>Up and down</td><td>Choose the song, on the menu</td></tr>
-      <tr><td>Left and right</td><td>SING, PLAY, LISTEN or OPTIONS, on the menu. On OPTIONS: change the setting. In PLAY: the low, middle or high lane</td></tr>
-      <tr><td>Fire</td><td>Start, or open OPTIONS. In PLAY, hit the note</td></tr>
-      <tr><td>SELECT</td><td>The next song, from anywhere</td></tr>
-      <tr><td>RESET</td><td>Back to the menu, from anywhere</td></tr>
+      <tr><td>Left and right</td><td>SING, PLAY, LISTEN or OPTIONS, on the menu. On OPTIONS: change the setting. In SING and LISTEN: the previous or next song. In PLAY: move between the lanes</td></tr>
+      <tr><td>Fire</td><td>Start, or open OPTIONS. In PLAY, hit the note. In SING and LISTEN, back to the menu</td></tr>
+      <tr><td>Hold fire (2 seconds)</td><td>In PLAY, back to the menu</td></tr>
+      <tr><td>SELECT</td><td>The next song, from anywhere (or push right in SING and LISTEN)</td></tr>
+      <tr><td>RESET</td><td>Back to the menu, from anywhere (or fire, as above)</td></tr>
       <tr><td>Level (left difficulty)</td><td>Flip to A for NORMAL, to B for EASY. The same setting is on the OPTIONS screen</td></tr>
     </table>
     <p><b>SING.</b> The picture fills the top of the screen, and the words come two lines at a time below it: the line being sung is bright, the next one waits below it. The ball hops along and lands on each syllable as it is sung, through every verse.</p>
-    <p><b>PLAY.</b> The tune's notes fall in three lanes by pitch. Point the joystick at the lane and press fire as a note reaches the line. A note you miss stays silent while the bass plays on, so you hear the tune only as well as you play it. The notes change colour as your streak grows, every ten hits. Miss ten in a row and the song stops, and the notes flash red as a warning first. At the end you get your hits, your score, your longest streak, and whether you finished.</p>
+    <p><b>PLAY.</b> The tune's notes fall in three lanes by pitch. Move the catcher to the lane and press fire as a note reaches the line. A push moves it one lane and it stays there, wrapping round at the ends; STICK on the OPTIONS screen switches to HOLD, where it follows the stick and springs back to the middle. A note you miss stays silent while the bass plays on, so you hear the tune only as well as you play it. The notes change colour as your streak grows, every ten hits. Miss ten in a row and the song stops, and the notes flash red as a warning first. At the end you get your hits, your score, your longest streak, and whether you finished.</p>
     <p><b>LISTEN.</b> The picture fills the whole screen and the song plays through, then the next one, round the cartridge for as long as you like.</p>
-    <p><b>OPTIONS.</b> LEVEL is EASY (one lane, fire alone, never stops), NORMAL (three lanes) or HARD (a tighter timing window, and five misses in a row end the song). PICTURE chooses what shows: a scene, a moving pattern, or any sprite on the cartridge as tiles or one big one (<a href="#pictures">more below</a>). AFTER sets what LISTEN does when a song ends: STOP, NEXT or LOOP.</p>
+    <p><b>OPTIONS.</b> LEVEL is EASY (one lane, fire alone, never stops), NORMAL (three lanes) or HARD (a tighter timing window, and five misses in a row end the song). PICTURE chooses what shows: a scene, a moving pattern, or any sprite on the cartridge as tiles or one big one (<a href="#pictures">more below</a>). AFTER sets what LISTEN does when a song ends: STOP, NEXT or LOOP. STICK is STEP or HOLD, as in PLAY above.</p>
     <p>The 2600 can't play every note exactly, so the song compiler tries every key and a little sharp or flat, and keeps the version closest to true. A few notes still land off. That is part of how 2600 music sounds.</p>
   </div>
 </div></section>
@@ -90,7 +93,7 @@
     <figure><img src="img/christmas/title.png" width="640" height="424" loading="lazy" alt="The Christmas title: a tree with a star in falling snow, TWO VOICES CHRISTMAS, a parade of reindeer and a sleigh, PRESS FIRE."><figcaption>Title</figcaption></figure>
     <figure><img src="img/christmas/sing.png" width="640" height="424" loading="lazy" alt="SING: a tall Christmas tree in falling snow, and below it the words with the ball."><figcaption>SING</figcaption></figure>
     <figure><img src="img/christmas/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the Christmas tree in the snow, filling the screen."><figcaption>LISTEN</figcaption></figure>
-    <figure><img src="img/christmas/options.png" width="640" height="424" loading="lazy" alt="OPTIONS: LEVEL NORMAL, PICTURE, AFTER LOOP and BACK."><figcaption>Options</figcaption></figure>
+    <figure><img src="img/christmas/options.png" width="640" height="424" loading="lazy" alt="OPTIONS: LEVEL NORMAL, PICTURE, AFTER LOOP, STICK STEP and BACK."><figcaption>Options</figcaption></figure>
   </div>
   <h3 class="vol-head">Sea Shanties <small>· a ship on the waves</small></h3>
   <div class="shots">
@@ -112,6 +115,18 @@
     <figure><img src="img/nursery-rhymes/sing.png" width="640" height="424" loading="lazy" alt="SING: the starry night above the words of Twinkle, Twinkle, Little Star."><figcaption>SING</figcaption></figure>
     <figure><img src="img/nursery-rhymes/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the starry night with a lamb on the hill, filling the screen."><figcaption>LISTEN</figcaption></figure>
     <figure><img src="img/nursery-rhymes/listen-scene.png" width="640" height="424" loading="lazy" alt="LISTEN with another of the volume's scenes."><figcaption>Another scene</figcaption></figure>
+  </div>
+  <h3 class="vol-head">Marching <small>· a parade down a town street</small></h3>
+  <div class="shots">
+    <figure><img src="img/marching/title.png" width="640" height="424" loading="lazy" alt="The Marching title: soldiers marching past town houses under bunting, TWO VOICES MARCHING, a parade of drummers, PRESS FIRE."><figcaption>Title</figcaption></figure>
+    <figure><img src="img/marching/sing.png" width="640" height="424" loading="lazy" alt="SING: the parade above the words of When Johnny Comes Marching Home."><figcaption>SING</figcaption></figure>
+    <figure><img src="img/marching/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: soldiers marching down the street, filling the screen."><figcaption>LISTEN</figcaption></figure>
+  </div>
+  <h3 class="vol-head">Music Hall <small>· a stage with curtains and footlights</small></h3>
+  <div class="shots">
+    <figure><img src="img/music-hall/title.png" width="640" height="424" loading="lazy" alt="The Music Hall title: singers on a stage between red curtains, TWO VOICES MUSIC HALL, PRESS FIRE."><figcaption>Title</figcaption></figure>
+    <figure><img src="img/music-hall/sing.png" width="640" height="424" loading="lazy" alt="SING: the stage above the words of Daisy Bell."><figcaption>SING</figcaption></figure>
+    <figure><img src="img/music-hall/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: a singer on the stage with footlights, filling the screen."><figcaption>LISTEN</figcaption></figure>
   </div>
   <h3 class="vol-head">PLAY <small>· the same on every cartridge</small></h3>
   <div class="shots">
@@ -153,7 +168,7 @@
     <p class="sub">They are going on <a href="https://third-voice.retroverse.studio/">Third Voice</a> too, beside the studio's songs about the 2600, to play on its radio station between the songs.</p>
     <div id="download">
       <h3 class="vol-head">Download the ROMs</h3>
-      <p><a class="btn" href="two-voices-christmas.bin" download>Christmas&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-sea-shanties.bin" download>Sea Shanties&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-birthday-party.bin" download>Party Songs&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-nursery-rhymes.bin" download>Nursery&nbsp;<small>32K</small></a></p>
+      <p><a class="btn" href="two-voices-christmas.bin" download>Christmas&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-sea-shanties.bin" download>Sea Shanties&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-birthday-party.bin" download>Party Songs&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-nursery-rhymes.bin" download>Nursery&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-marching.bin" download>Marching&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-music-hall.bin" download>Music Hall&nbsp;<small>32K</small></a></p>
       <p class="sub">NTSC, F4 bank switching, no extra chips. They run in <a href="https://stella-emu.github.io/">Stella</a> or on a 2600 from a flash cartridge. In Stella: arrow keys and Space, F1 for SELECT, F2 for RESET, F5 and F6 for the left difficulty switch, which is also LEVEL on the OPTIONS screen.</p>
     </div>
   </div>
@@ -197,6 +212,25 @@
       <li><b>Humpty Dumpty</b><span>Words 1797; tune by J. W. Elliott, 1870</span><audio controls preload="none" src="audio/nursery-rhymes/08-humpty-dumpty.mp3"></audio></li>
       <li><b>Baa, Baa, Black Sheep</b><span>Words 1744, to the French air of Twinkle Twinkle</span><audio controls preload="none" src="audio/nursery-rhymes/09-baa-baa-black-sheep.mp3"></audio></li>
     </ol>
+    <h3 class="vol-head">Marching</h3>
+    <ol class="songs">
+      <li><b>When Johnny Comes Marching Home</b><span>Patrick Gilmore, 1863 · four verses</span><audio controls preload="none" src="audio/marching/01-when-johnny-comes-marching-home.mp3"></audio></li>
+      <li><b>The Grand Old Duke of York</b><span>Traditional rhyme, to "A-Hunting We Will Go"</span><audio controls preload="none" src="audio/marching/02-the-grand-old-duke-of-york.mp3"></audio></li>
+      <li><b>The British Grenadiers</b><span>Traditional march · two verses</span><audio controls preload="none" src="audio/marching/03-the-british-grenadiers.mp3"></audio></li>
+      <li><b>Yankee Doodle</b><span>Traditional · seven verses</span><audio controls preload="none" src="audio/marching/04-yankee-doodle.mp3"></audio></li>
+      <li><b>It's a Long Way to Tipperary</b><span>Jack Judge and Harry Williams, 1912</span><audio controls preload="none" src="audio/marching/05-it-s-a-long-way-to-tipperary.mp3"></audio></li>
+      <li><b>Over There</b><span>George M. Cohan, 1917</span><audio controls preload="none" src="audio/marching/06-over-there.mp3"></audio></li>
+      <li><b>Pack Up Your Troubles</b><span>Felix Powell, 1915 · to play along with</span><audio controls preload="none" src="audio/marching/07-pack-up-your-troubles.mp3"></audio></li>
+      <li><b>The Stars and Stripes Forever</b><span>John Philip Sousa, 1896 · to play along with</span><audio controls preload="none" src="audio/marching/08-the-stars-and-stripes-forever.mp3"></audio></li>
+      <li><b>Colonel Bogey</b><span>Kenneth Alford, 1914 · to play along with</span><audio controls preload="none" src="audio/marching/09-colonel-bogey.mp3"></audio></li>
+    </ol>
+    <h3 class="vol-head">Music Hall</h3>
+    <ol class="songs">
+      <li><b>Daisy Bell</b><span>Harry Dacre, 1892 · three verses</span><audio controls preload="none" src="audio/music-hall/01-daisy-bell.mp3"></audio></li>
+      <li><b>Oh! I Do Like to Be Beside the Seaside</b><span>John Glover-Kind, 1907</span><audio controls preload="none" src="audio/music-hall/02-oh-i-do-like-to-be-beside-the-seaside.mp3"></audio></li>
+      <li><b>In the Good Old Summer Time</b><span>George Evans and Ren Shields, 1902</span><audio controls preload="none" src="audio/music-hall/03-in-the-good-old-summer-time.mp3"></audio></li>
+      <li><b>Waiting at the Church</b><span>Henry Pether and Fred W. Leigh, 1906</span><audio controls preload="none" src="audio/music-hall/04-waiting-at-the-church.mp3"></audio></li>
+    </ol>
   </div>
 </div></section>
 
@@ -228,8 +262,8 @@
     <p>Each volume is a cartridge of its own, a series that grows to a full set of singalong songs. Plain bank switching, no extra chips. <a href="volumes.html">The volumes</a> lists them all.</p>
   </div>
   <div class="cards">
-    <div class="card"><span class="tag soon">NEXT</span><h3>Marching</h3><p>When Johnny Comes Marching Home, The Grand Old Duke of York, Yankee Doodle, It's a Long Way to Tipperary. The Stars and Stripes Forever and Colonel Bogey to play along with.</p></div>
-    <div class="card"><span class="tag soon">PLANNED</span><h3>Music Hall, Around the World, Campfire</h3><p>Daisy Bell and Beside the Seaside; Alouette, Santa Lucia, Sakura Sakura and Arirang in their own languages; Clementine, Home on the Range and Red River Valley.</p></div>
+    <div class="card"><span class="tag soon">NEXT</span><h3>Around the World</h3><p>Alouette, Sur le Pont d'Avignon, Santa Lucia, Kalinka, Sakura Sakura, Arirang and Molly Malone, each in its own language.</p></div>
+    <div class="card"><span class="tag soon">PLANNED</span><h3>Campfire and Folk</h3><p>Clementine, Home on the Range, She'll Be Coming Round the Mountain, Red River Valley and The Erie Canal, round a fire that flickers with the tune.</p></div>
     <div class="card"><span class="tag soon">PLANNED</span><h3>Hymns and Spirituals, and Originals</h3><p>Amazing Grace and Swing Low on a cartridge of their own, for those who want it. Then new songs written for Two Voices: a nursery rhyme, a march, a round.</p></div>
   </div>
 </div></section>
