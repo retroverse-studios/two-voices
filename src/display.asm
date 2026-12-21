@@ -36,13 +36,12 @@ KernelEntry
 ; Screens
 ; ===========================================================================
 
-; Title: the picture, the series and volume names, "PRESS FIRE".
+; Title: the picture, the series and volume names, the parade, "PRESS FIRE".
 KTitle
-    ldy #8
+    ldy #4
     jsr Blank
-    lda #TITLE_LPR
-    jsr Picture
-    ldy #6
+    jsr PicBand
+    ldy #4
     jsr Blank
     ldx #CL_SERIES
     lda #SERIESCOL
@@ -50,7 +49,10 @@ KTitle
     ldx #CL_VOLUME
     lda #VOLUMECOL
     jsr TextC
-    ldy #8
+    ldy #4
+    jsr Blank
+    jsr Parade
+    ldy #4
     jsr Blank
     ldx #CL_PRESSFIRE
     lda #HINTCOL
@@ -58,14 +60,13 @@ KTitle
     ldy #TITLE_REST
     jsr Blank
     rts
-TITLE_REST = 192 - 8 - (1 + PIC_ROWS * TITLE_LPR) - 6 - 12 - 12 - 8 - 12
+TITLE_REST = 192 - 4 - (BAND_BIG + 8) - 4 - 12 - 12 - 4 - (PARADE_H + 14) - 4 - 12
 
-; Menu: small picture, "SONG 3 OF 7", the title, SING or PLAY, a hint.
+; Menu: small picture, "SONG 3 OF 7", the title, SING or PLAY, PICTURE, a hint.
 KMenu
     ldy #6
     jsr Blank
-    lda #MENU_LPR
-    jsr Picture
+    jsr PicBand
     ldy #6
     jsr Blank
     ldx #0
@@ -84,29 +85,33 @@ KMenu
     jsr Text
     ldy #6
     jsr Blank
-    lda mode
-    clc
-    adc #CL_SING
-    tax
+    ldy mode
+    ldx ModeLine1,y
+    lda #MODECOL
+    jsr TextC
+    ldy #2
+    jsr Blank
+    ldy mode
+    ldx ModeLine2,y
     lda #MODECOL
     jsr TextC
     ldy #4
     jsr Blank
-    ldx #CL_FIRESTART
+    ldy mode
+    ldx ModeHint,y
     lda #HINTCOL
     jsr TextC
     ldy #MENU_REST
     jsr Blank
     rts
-MENU_REST = 192 - 6 - (1 + PIC_ROWS * MENU_LPR) - 6 - 12 - 4 - 36 - 6 - 12 - 4 - 12
+MENU_REST = 192 - 6 - (BAND_MENU + 8) - 6 - 12 - 4 - 36 - 6 - 12 - 2 - 12 - 4 - 12
 
 ; Sing: the picture, then two lines of words, each with the ball's band
 ; above it, then the song's title, dim.
 KSing
     ldy #2
     jsr Blank
-    lda #SING_LPR
-    jsr Picture
+    jsr PicBand
     ldy #2
     jsr Blank
     ldx #0
@@ -127,7 +132,7 @@ KSing
     ldy #SING_REST
     jsr Blank
     rts
-SING_REST = 192 - 2 - (1 + PIC_ROWS * SING_LPR) - 2 - 17 - 12 - 17 - 12 - 8 - 12
+SING_REST = 192 - 2 - (BAND_BIG + 8) - 2 - 17 - 12 - 17 - 12 - 8 - 12
 
 ; Play: the score line, the falling notes, the hit line and the catcher.
 KPlay
@@ -201,6 +206,203 @@ KResult
     rts
 RESULT_REST = 192 - 6 - 12 - 8 - 4 * 24 - 3 * 3 - 8 - 12
 
+; The picture chooser: the page's name, three rows of six pictures with a
+; cursor under one, then the name of the one under the cursor, TILE or BIG,
+; and a hint.
+KPick
+    ldy #3
+    jsr Blank
+    ldx pkHead
+    lda #NUMCOL
+    jsr TextC
+    ldy #2
+    jsr Blank
+    lda #GRIDX
+    sta ktmp
+    lda #GRIDX+16
+    sta ktmp+1
+    jsr Repo
+    lda #0              ; three grid rows (unrolled: each must start in
+    sta pkGR            ; the line the one before returned in)
+    ldx #SPRBANK
+    ldy #K_GRID
+    jsr PicCall
+    inc pkGR
+    ldx #SPRBANK
+    ldy #K_GRID
+    jsr PicCall
+    inc pkGR
+    ldx #SPRBANK
+    ldy #K_GRID
+    jsr PicCall
+    jsr RepoText
+    ldy #2
+    jsr Blank
+    ldx #0
+    lda #TITLECOL
+    jsr Text
+    ldy #2
+    jsr Blank
+    ldx pkOptL
+    lda #MODECOL
+    ldy pkRow
+    bne KPickOpt
+    lda #HINTCOL
+KPickOpt
+    jsr TextC
+    ldy #2
+    jsr Blank
+    ldx #CL_FIRECHOOSE
+    lda #HINTCOL
+    jsr TextC
+    ldy #PICK_REST
+    jsr Blank
+    rts
+PICK_REST = 192 - 3 - 12 - 2 - 4 - 3 * GRID_H - 6 - 2 - 12 - 2 - 12 - 2 - 12
+
+; ---------------------------------------------------------------------------
+; Pictures. The picture kernels are in the picture banks (PicCall, in
+; common.inc). Before and after them the players are moved: the text needs
+; them at TEXTX, three copies close, with vertical delay.
+; ---------------------------------------------------------------------------
+
+; PicBand: the picture band (set up in vertical blank: picBank, picKern).
+; Uses the band's lines + 2, then 6 to put the players back for text.
+PicBand
+    ldx picBank
+    ldy picKern
+    jsr PicCall
+    jmp RepoText
+
+; Parade: the title's parade. Its set-up (parade, in the union) is copied
+; to the pair kernel's bytes; then the players are moved, the parade drawn
+; and the players moved back. Uses 2 + 4 + 2 + PARADE_H + 6 lines.
+Parade
+    lda parade+0
+    sta PKA+0
+    lda parade+1
+    sta PKA+1
+    lda parade+2
+    sta PKA+2
+    lda parade+3
+    sta PKA+3
+    lda parade+4
+    sta PKA+4
+    lda parade+5
+    sta PKA+5
+    lda parade+6
+    sta PKA+6
+    lda parade+7
+    sta PKA+7
+    lda parade+8
+    sta PKA+8
+    lda parade+9
+    sta PKA+9
+    lda parade+10
+    sta PKA+10
+    lda parade+11
+    sta PKA+11
+    lda parade+12
+    sta PKA+12
+    lda parade+13
+    sta PKA+13
+    lda parade+14
+    sta PKA+14
+    lda #0
+    sta ppre
+    sta ppost
+    lda parN0
+    sta bandN0
+    lda parN1
+    sta bandN1
+    lda #SKYCOL
+    sta bandBk
+    lda parX0
+    sta ktmp
+    lda parX1
+    sta ktmp+1
+    sta WSYNC           ; the copy ends in the second line
+    jsr Repo
+    ldx #SPRBANK
+    ldy #K_PARADE
+    jsr PicCall
+    jmp RepoText
+
+; RepoText: everything back as the text expects it. Called early in a
+; line; ends it and 5 more (6 lines), returning early in the next.
+RepoText
+    sta WSYNC
+    lda #3              ; three copies close, not turned round
+    sta NUSIZ0
+    sta NUSIZ1
+    lda #0
+    sta ENABL           ; (the chooser's cursor)
+    sta REFP0
+    sta REFP1
+    sta GRP0
+    sta GRP1
+    sta GRP0
+    sta PF0
+    sta PF1
+    sta PF2
+    lda #1
+    sta VDELP0
+    sta VDELP1
+    lda #$21
+    sta CTRLPF
+    lda #SKYCOL
+    sta COLUBK
+    sta WSYNC
+    lda #P0X
+    sta ktmp
+    lda #P0X+8
+    sta ktmp+1
+    ; fall through
+
+; Repo: player 0 to x ktmp, player 1 to x ktmp+1; the ball stays where it
+; is. Called early in a line; ends it and 3 more (4 lines). Each player
+; has a line of its own to be placed in, so any x (0-159) takes the same
+; number of lines. The divide loop starts at cycle 0 of the line, as
+; PosObject's does in the logic bank, with stores that take as long as
+; its (5 cycles to HMP0, 4 to RESP0), so the same x puts a player at the
+; same place.
+Repo
+    sta HMCLR
+    lda ktmp
+    sec
+    sta WSYNC
+PG_REPO_START
+RepoDiv0
+    sbc #15
+    bcs RepoDiv0
+    eor #7
+    asl
+    asl
+    asl
+    asl
+    sta HMP0
+    nop
+    sta.w RESP0         ; 71 at most (x 159)
+    sta WSYNC
+    lda ktmp+1
+    sec
+    sta WSYNC
+RepoDiv1
+    sbc #15
+    bcs RepoDiv1
+    eor #7
+    asl
+    asl
+    asl
+    asl
+    sta HMP1
+    nop
+    sta.w RESP1
+PG_REPO_END
+    sta WSYNC
+    sta HMOVE
+    rts
+
 ; ===========================================================================
 ; Sections
 ; ===========================================================================
@@ -223,53 +425,6 @@ WordColour
     rts
 WCNow
     lda #WORDCOL
-    rts
-
-; Picture: the volume's picture in the playfield, mirrored about the
-; centre, A lines per row. Uses 1 + PIC_ROWS * A lines. Rows whose colour
-; is $FF are strings of lights: their colour follows the melody's note.
-Picture
-    sta ktmp+2
-    ldy #0
-PicRow
-    lda PicCol,y
-    cmp #$FF
-    bne PicSolid
-    tya
-    clc
-    adc tone
-    and #7
-    tax
-    lda LightCol,x
-PicSolid
-    sta ktmp
-    lda PicPF2,y
-    sta ktmp+1
-    ldx PicPF1,y
-    lda PicPF0,y
-    sta WSYNC
-    sta PF0             ; 3
-    stx PF1             ; 6
-    lda ktmp+1          ; 9
-    sta PF2             ; 12
-    lda ktmp            ; 15
-    sta COLUPF          ; 18
-    ldx ktmp+2
-    dex
-    beq PicNext
-PicLine
-    sta WSYNC
-    dex
-    bne PicLine
-PicNext
-    iny
-    cpy #PIC_ROWS
-    bne PicRow
-    sta WSYNC
-    lda #0
-    sta PF0
-    sta PF1
-    sta PF2
     rts
 
 ; Band: the band above the words in slot X, with the ball in it if the
@@ -539,9 +694,14 @@ CatchDraw
 ; ===========================================================================
 
 KernLo
-    .byte <(KTitle-1), <(KMenu-1), <(KSing-1), <(KPlay-1), <(KResult-1)
+    .byte <(KTitle-1), <(KMenu-1), <(KSing-1), <(KPlay-1), <(KResult-1), <(KPick-1)
 KernHi
-    .byte >(KTitle-1), >(KMenu-1), >(KSing-1), >(KPlay-1), >(KResult-1)
+    .byte >(KTitle-1), >(KMenu-1), >(KSing-1), >(KPlay-1), >(KResult-1), >(KPick-1)
+
+; The menu's two mode lines and its hint, by mode (SING, PLAY, PICTURE)
+ModeLine1   .byte CL_SING, CL_PLAY, CL_MODENONE
+ModeLine2   .byte CL_PICOFF, CL_PICOFF, CL_PICON
+ModeHint    .byte CL_FIRESTART, CL_FIRESTART, CL_FIRECHOOSE
 
 ; Playfield values for lane masks 0-7 (bit 0 low, 1 middle, 2 high)
     align 32

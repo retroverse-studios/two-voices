@@ -1,0 +1,307 @@
+# Halloween sprites, drawn for Two Voices.
+
+sprite: pumpkin
+name: PUMPKIN
+tags: halloween
+from: drawn for Two Voices
+colour: $3A
+frame:
+  ...XX...  green
+  .XXXXXX.  $3A
+  X..XX..X  $3A
+  XX.XX.XX  $3A
+  XXXXXXXX  $3A
+  X......X  $3A
+  XX.XX.XX  $3A
+  .XXXXXX.  $3A
+end
+
+sprite: skeleton
+name: SKELETON
+tags: halloween
+from: drawn for Two Voices
+colour: white
+frame:
+  ..XXXX..
+  .XXXXXX.
+  .X..X..X
+  .XXXXXX.
+  ..X.XX..
+  X..XX..X
+  .XXXXXX.
+  ..X..X..
+  ..XXXX..
+  ...XX...
+  ..XXXX..
+  ..X..X..
+  .X....X.
+  XX....XX
+frame:
+  ..XXXX..
+  .XXXXXX.
+  X..X..X.
+  .XXXXXX.
+  ..XX.X..
+  ...XX...
+  .XXXXXX.
+  X.X..X.X
+  X.XXXX.X
+  ...XX...
+  ..XXXX..
+  ..X..X..
+  ..X...X.
+  .XX...XX
+end
+
+sprite: bat
+name: BAT
+tags: halloween
+from: drawn for Two Voices
+colour: purple
+frame:
+  X......X
+  XX.XX.XX
+  XXXXXXXX
+  .XXXXXX.
+  ..XXXX..
+  ...XX...
+frame:
+  ........
+  ..X..X..
+  ..XXXX..
+  XXXXXXXX
+  XX.XX.XX
+  X......X
+end
+
+sprite: ghost
+name: GHOST
+tags: halloween
+from: drawn for Two Voices
+colour: white
+frame:
+  ..XXXX..
+  .XXXXXX.
+  .X.XX.X.
+  .XXXXXX.
+  .XX..XX.
+  XXXXXXXX
+  X.XXXX.X
+  ..XXXX..
+  ..XXXXX.
+  ...XXXX.
+  ....XXX.
+  .....XX.
+frame:
+  ..XXXX..
+  .XXXXXX.
+  .X.XX.X.
+  XXXXXXXX
+  XXX..XXX
+  .XXXXXX.
+  ..XXXX..
+  ..XXXX..
+  .XXXXX..
+  .XXXX...
+  .XXX....
+  .XX.....
+end
+
+sprite: witch-hat
+name: WITCH HAT
+tags: halloween
+from: drawn for Two Voices
+colour: purple
+frame:
+  ......XX  purple
+  .....XX.  purple
+  ....XX..  purple
+  ...XXX..  purple
+  ...XXX..  purple
+  ..XXXX..  purple
+  ..XXXX..  purple
+  ..XXXXX.  orange
+  .XXXXXX.  purple
+  XXXXXXXX  purple
+end
+
+sprite: black-cat
+name: BLACK CAT
+tags: halloween
+from: drawn for Two Voices
+colour: darkgrey
+frame:
+  X...X...  grey
+  XX.XX...  grey
+  XXXXX...  grey
+  X.X.X...  grey
+  XXXXX...  grey
+  .XXX....  darkgrey
+  .XXXX...  darkgrey
+  XXXXXX..  darkgrey
+  XXXXXX.X  darkgrey
+  XXXXXX.X  darkgrey
+  XXXXXXX.  darkgrey
+  XX.XXX..  darkgrey
+end
+
+sprite: spider
+name: SPIDER
+tags: halloween
+from: drawn for Two Voices
+colour: grey
+frame:
+  ...X....  silver
+  ...X....  silver
+  .X.X..X.  grey
+  X.XXXX.X  grey
+  .XXXXXX.  grey
+  XXXXXXXX  grey
+  .XXXXXX.  grey
+  X.XXXX.X  grey
+  .X....X.  grey
+frame:
+  ...X....
+  ...X....
+  X..X...X
+  .XXXXXX.
+  X.XXXX.X
+  .XXXXXX.
+  X.XXXX.X
+  .XXXXXX.
+  X......X
+end
+
+sprite: moon
+name: MOON
+tags: halloween
+from: drawn for Two Voices
+colour: yellow
+frame:
+  ..XXXX..
+  .XXXX...
+  XXXX....
+  XXX.....
+  XXX.....
+  XXX.....
+  XXXX....
+  .XXXX...
+  ..XXXX..
+end
+
+sprite: tombstone
+name: TOMBSTONE
+tags: halloween
+from: drawn for Two Voices
+colour: grey
+frame:
+  ..XXXX..  grey
+  .XXXXXX.  grey
+  XXXXXXXX  grey
+  XXX..XXX  grey
+  X......X  grey
+  XXX..XXX  grey
+  XXX..XXX  grey
+  XXXXXXXX  grey
+  XXXXXXXX  grey
+  X.XX.X.X  green
+  XXXXXXXX  darkgreen
+end
+
+sprite: cauldron
+name: CAULDRON
+tags: halloween
+from: drawn for Two Voices
+colour: grey
+frame:
+  ..X...X.  lime
+  .X..X...  lime
+  .XXXXXX.  lime
+  XXXXXXXX  grey
+  .XXXXXX.  grey
+  XXXXXXXX  grey
+  XXXXXXXX  grey
+  .XXXXXX.  grey
+  .X.XX.X.  orange
+  X.XXXX.X  yellow
+end
+
+sprite: candy-corn
+name: CANDY CORN
+tags: halloween
+from: drawn for Two Voices
+colour: $38
+frame:
+  ...XX...  white
+  ..XXXX..  white
+  ..XXXX..  $38
+  .XXXXXX.  $38
+  .XXXXXX.  $38
+  XXXXXXXX  yellow
+  XXXXXXXX  yellow
+  .XXXXXX.  yellow
+end
+
+sprite: owl
+name: OWL
+tags: halloween
+from: drawn for Two Voices
+colour: wood
+frame:
+  X......X  wood
+  XXXXXXXX  wood
+  .XX..XX.  yellow
+  .XX..XX.  yellow
+  ...XX...  orange
+  .XXXXXX.  wood
+  XXXXXXXX  tan
+  XX.XX.XX  tan
+  XXXXXXXX  tan
+  .XXXXXX.  wood
+  ..X..X..  orange
+end
+
+sprite: eyeball
+name: EYEBALL
+tags: halloween
+from: drawn for Two Voices
+colour: white
+frame:
+  ..XXXX..
+  .XXXXXX.
+  XXXXXXXX
+  XXX..XXX
+  XXX..XXX
+  XXXXXXXX
+  .XXXXXX.
+  ..XXXX..
+frame:
+  ..XXXX..
+  .XXXXXX.
+  XXXXXXXX
+  X..XXXXX
+  X..XXXXX
+  XXXXXXXX
+  .XXXXXX.
+  ..XXXX..
+end
+
+sprite: haunted-house
+name: HAUNTED
+tags: halloween
+from: drawn for Two Voices
+colour: purple
+frame:
+  .X......  purple
+  .X...X..  purple
+  XXX..X..  purple
+  XXX.XXX.  purple
+  X.X.XXX.  yellow
+  XXXXXXXX  purple
+  XX.XX.XX  purple
+  XXXXXXXX  purple
+  XX.XX.XX  purple
+  XXXXXXXX  purple
+  XXX..XXX  purple
+  XXX..XXX  purple
+end

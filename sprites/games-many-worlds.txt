@@ -1,0 +1,28 @@
+# Sprites from Many Worlds (retroverse/many-worlds): its stat icons, drawn
+# in tools/icons.py 7 dots wide and 5 rows tall. They are small here too.
+
+sprite: mw-crown
+name: CROWN
+tags: games
+from: many-worlds (tools/icons.py, ICONS "crown")
+colour: gold
+frame:
+  X..X..X.
+  X.XXX.X.
+  XXXXXXX.
+  XXXXXXX.
+  XXXXXXX.
+end
+
+sprite: mw-rocket
+name: ROCKET
+tags: games
+from: many-worlds (tools/icons.py, ICONS "rocket")
+colour: white
+frame:
+  ...X....
+  ..XXX...
+  ..XXX...
+  .XXXXX..
+  .X.X.X..  orange
+end

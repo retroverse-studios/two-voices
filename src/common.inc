@@ -78,4 +78,22 @@ FetchMusic
     sta LOGIC_HOT
     rts
 
+; ---------------------------------------------------------------------------
+; PicCall: bank 0's screen kernel draws a picture with a kernel in picture
+; bank X (Y = which kernel), then comes back to bank 0.
+; ---------------------------------------------------------------------------
+PicCall
+    lda HOTBASE,x
+    jsr PIC_ENTRY
+    lda HOTBASE
+    rts
+
+; PicLogic: the program runs routine Y in picture bank X and comes back to
+; the logic bank. A comes back as the routine left it.
+PicLogic
+    lda HOTBASE,x
+    jsr PIC_LOGIC
+    sta LOGIC_HOT
+    rts
+
 CORE_END

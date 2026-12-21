@@ -1,0 +1,30 @@
+# Sprites from Stella's Evolution (retroverse/stellas-evolution).
+
+sprite: stella
+name: STELLA
+tags: games
+from: stellas-evolution (games/03-stellas-journey/src/proto4.asm, StellaL and StellaR with EYES_L and EYES_R; colour from games/01-stella-was-alone, ColP0Tbl)
+colour: $38
+frame:
+  XXXXXXXX
+  X.X.XXXX
+  XXXXXXXX
+  XXXXXXXX
+  XXXXXXXX
+  XXXXXXXX
+  XXXXXXXX
+  XXXXXXXX
+  XXXXXXXX
+  XXXXXXXX
+frame:
+  XXXXXXXX
+  XXXX.X.X
+  XXXXXXXX
+  XXXXXXXX
+  XXXXXXXX
+  XXXXXXXX
+  XXXXXXXX
+  XXXXXXXX
+  XXXXXXXX
+  XXXXXXXX
+end

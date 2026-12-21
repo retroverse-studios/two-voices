@@ -1,0 +1,219 @@
+# Sprites from the Deep Six games (retroverse/deep-six/games). Their picture
+# tables are stored bottom row first; they are turned the right way up here.
+# Blank rows above and below a picture are left out.
+
+sprite: climber
+name: CLIMBER
+tags: games
+from: deep-six (games/04-piton/src/gfx.inc, Climber and ClimberStride: the series' figure, also in Downclimb and Undercut)
+colour: orange
+frame:
+  ...XX...  skin
+  ..X..X..
+  ..X..X..
+  ...XX...  skin
+  ..XXXX..
+  ...XX...
+  ...XX...
+  ..X..X..  blue
+  ..X..X..  blue
+  .XX..XX.  brown
+frame:
+  ...XX...
+  ..X..X..
+  ..X..X..
+  ...XX...
+  ..XXXX..
+  ...XX...
+  ...XX...
+  ...XX...
+  ...XX...
+  ...XX...
+end
+
+sprite: miner
+name: MINER
+tags: games
+from: deep-six (games/03-undercut/src/main.asm, DigUp and DigDown: the figure swinging the pick, boots on the same row as in the game)
+colour: orange
+frame:
+  .....XXX  silver
+  .....XXX  silver
+  ....X...  wood
+  ...XX...
+  ..X..X..
+  ..X..X..
+  ...XX...
+  ..XXXX..
+  ...XX...
+  ...XX...
+  ..X..X..
+  ..X..X..
+  .XX..XX.
+frame:
+  ........
+  ........
+  ........
+  ........
+  ........
+  ........
+  ...XX...
+  ..XXXX..
+  ...XXXX.
+  ...XX.X.
+  ..X..X.X
+  ..X..XXX
+  .XX..XXX
+end
+
+sprite: mine-cart
+name: MINE CART
+tags: games
+from: deep-six (games/05-rail-ghost/src/gfx.inc, CartRide and CartDuck: the rider stands, then ducks)
+colour: grey
+frame:
+  .XXX....  orange
+  XXXXX...  orange
+  XX..X...  skin
+  .XXX....  skin
+  XXXXX.XX  yellow
+  .XXX..XX  yellow
+  XXXXXXXX
+  XXXXXXXX
+  .XXXXXX.
+  ..X..X..  silver
+frame:
+  ........
+  ........
+  .XXX....
+  XXXXX...
+  XX..X.XX
+  .XXX..XX
+  XXXXXXXX
+  XXXXXXXX
+  .XXXXXX.
+  ..X..X..
+end
+
+sprite: miners-lantern
+name: LANTERN
+tags: games
+from: deep-six (games/04-piton/src/gfx.inc, RailLantern)
+colour: yellow
+frame:
+  ...XX...  silver
+  ...XX...  silver
+  ..XXXX..  grey
+  .XX..XX.  grey
+  ..X..X..  grey
+  .XXXXXX.
+  .X.XX.X.
+  .X.XX.X.
+  .XXXXXX.
+  ..XXXX..  grey
+end
+
+sprite: gem
+name: GEM
+tags: games
+from: deep-six (games/03-undercut/src/main.asm, Gem)
+colour: cyan
+frame:
+  ...XX...  white
+  ..XXXX..
+  .XXXXXX.
+  XXXXXXXX
+  XXXXXXXX
+  .XXXXXX.
+  ..XXXX..
+  ...XX...
+end
+
+sprite: sea-mine
+name: SEA MINE
+tags: games
+from: deep-six (games/01-soundings/src/main.asm, SMine)
+colour: grey
+frame:
+  ...XX...
+  ..X..X..
+  .XXXXXX.
+  XXXXXXXX
+  .XXXXXX.
+  XXXXXXXX
+  .XXXXXX.
+  ..X..X..
+end
+
+sprite: jellyfish
+name: JELLYFISH
+tags: games
+from: deep-six (games/01-soundings/src/main.asm, SJelly)
+colour: pink
+frame:
+  ..XXXX..
+  .XXXXXX.
+  XX.XX.XX
+  XXXXXXXX
+  XXXXXXXX
+  .X.X.X.X  violet
+  X.X.X.X.  violet
+  .X.X.X.X  violet
+end
+
+sprite: sunken-wreck
+name: WRECK
+tags: games
+from: deep-six (games/01-soundings/src/main.asm, SWreck)
+colour: wood
+frame:
+  ...X....
+  ...X....
+  ..XXX...
+  ...X....
+  ...X....
+  .XXXXXX.
+  XXXXXXXX
+end
+
+sprite: hang-glider
+name: HANG GLIDER
+tags: games
+from: deep-six (games/06-cloudbase/tools/make_gfx.py, WING_LEVEL and WING_TILT)
+colour: red
+frame:
+  ..XXXX..
+  .XXXXXX.
+  XXXXXXXX
+  X......X  silver
+  .X....X.  silver
+  ..X..X..  silver
+  ...XX...  yellow
+  ...XX...  yellow
+frame:
+  .XXX....
+  XXXXXX..
+  XXXXXXXX
+  X.....XX
+  .X....X.
+  ..X..X..
+  ...XX...
+  ...XX...
+end
+
+sprite: soaring-bird
+name: BIRD
+tags: games
+from: deep-six (games/06-cloudbase/tools/make_gfx.py, THINGS "bird, wings up" and "bird, wings level")
+colour: white
+frame:
+  X......X
+  .X....X.
+  ..X..X..
+  ...XX...
+frame:
+  ........
+  ...XX...
+  .XXXXXX.
+  X......X
+end

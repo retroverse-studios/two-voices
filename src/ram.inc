@@ -28,13 +28,17 @@ frame     ds 1
 now       ds 1         ; PLAY's clock: 0 when the music starts
 screen    ds 1         ; SC_TITLE ... SC_RESULT
 song      ds 1         ; chosen song, 0-based
-mode      ds 1         ; 0 = SING, 1 = PLAY
+mode      ds 1         ; the menu: 0 = SING, 1 = PLAY, 2 = PICTURE
 verse     ds 1         ; verse being sung, 0-based
 vIndex    ds 1         ; the same verse in the volume's verse tables
 joyPrev   ds 1         ; joystick bits last frame (1 = pressed)
 btnPrev   ds 1         ; fire, Reset, Select last frame
 joyNow    ds 1         ; joystick bits this frame
 newBtn    ds 1         ; buttons newly pressed this frame
+picSel    ds 1         ; the chosen picture: an item of the chooser (0 = AUTO);
+                       ; bit 7 = a sprite shown BIG rather than as tiles
+beat      ds 1         ; frames since a melody note started (stops at 255)
+frameHi   ds 1         ; counts each time frame wraps (every 256 frames)
 tmp       ds 4         ; scratch
 fptr      ds 2         ; pointer for FetchByte
 
@@ -94,3 +98,99 @@ hdrBuf    = U+48       ; 6 wide-font codes: the score line at the top (48-53)
 
 ; RESULT: four lines of big digits (24 codes), after PLAY's rows are done
 wideBuf   = U+12       ; U+12 to U+35; hits, streak and best stay put
+
+; ---- pictures ----
+; The picture kernels' working bytes. Block A (PKA) is tmp to ktmp+2, 22
+; bytes the program and the text kernel use at other times: the picture band
+; is drawn first, before any text, and set up last in vertical blank. Block
+; B (PKB) is U+29 to U+54, which the title, the menu and SING leave free.
+PKA       = tmp
+PKB       = U+29
+
+; the scene kernel (scene bank)
+sp0       = PKA        ; pointers to the scene's PF0, PF1 and PF2 columns
+sp1       = PKA+2
+sp2       = PKA+4
+scp       = PKA+6      ; pointer to its colour column (also the patterns')
+g0p       = PKA+8      ; the two sprites' pictures
+g1p       = PKA+10
+o0        = PKA+12     ; sprite 0: row offset, mask and height
+o1        = PKA+13
+m0        = PKA+14
+m1        = PKA+15
+h0        = PKA+16
+h1        = PKA+17
+stp       = PKA+18     ; steps (two lines each) left in the band
+rsel      = PKA+19     ; 0: a row a step (menu), 64: a row every two steps
+npf0      = PKA+20     ; the next step's playfield, colour and sprites
+npf1      = PKA+21
+npf2      = PKB
+ncol      = PKB+1
+nxt0      = PKB+2
+nxt1      = PKB+3
+; the pattern kernel (scene bank) also uses scp, stp, rsel, npf0-2, ncol
+prof      = PKA+8      ; pointer to the circle's widths, one a step
+phase     = PKA+10     ; added to the step to read the colours
+tint      = PKA+11     ; ORed into every colour
+; the pair kernel (sprite bank)
+pa        = PKA        ; player 0's picture, player 1's, and their colours
+pb        = PKA+2
+ca        = PKA+4
+cb        = PKA+6
+pk        = PKA+8      ; the next row to read, counting down (0-15)
+pg0       = PKA+9      ; the next row's pictures and colours
+pg1       = PKA+10
+pc0       = PKA+11
+pc1       = PKA+12
+prep      = PKA+13     ; lines a row
+plines    = PKA+14     ; lines of rows
+prc       = PKA+15     ; lines left in this row
+ppre      = PKA+16     ; blank lines before the rows and after them
+ppost     = PKA+17
+; set up in vertical blank for every band
+bandBk    = PKB+4      ; background colour behind the band
+bandC0    = PKB+5      ; sprite colours, for the scene kernel
+bandC1    = PKB+6
+bandN0    = PKB+7      ; NUSIZ0 and NUSIZ1
+bandN1    = PKB+8
+picX0     = PKB+9      ; where players 0 and 1 go for the band
+picX1     = PKB+10
+picBank   = PKB+11     ; which bank and kernel draw the band
+picKern   = PKB+12
+; scratch for the set-up routines in the picture banks
+ScIdx     = PKB+13     ; scene bank
+Steps     = PKB+14
+PropWho   = PKB+15
+pscr      = PKB+15     ; sprite bank (2 bytes)
+spt       = PKB+17     ; sprite bank: a slot's address (2 bytes)
+sfa       = PKB+19     ; sprite bank: frame A's address (2 bytes)
+picItem   = fetchX     ; the item the picture routines set up (fetchX is
+                       ; free outside FetchMusic)
+
+; the title's parade (the title uses no other union bytes): the pair
+; kernel's first 15 bytes, copied to PKA just before the parade is drawn
+parade    = U
+parN0     = U+15
+parN1     = U+16
+parX0     = U+17
+parX1     = U+18
+parSub    = U+19       ; eighths of a pixel
+
+; the chooser (SC_PICK). Text slot 0 shows the name (drawn into nameBuf,
+; in RAM), slot 1 the page's name; the chooser's bytes fill the gaps.
+pkHead    = U+1        ; the page's name (a fixed line, CL_...)
+pkCur     = U+2        ; item under the cursor
+pkPage    = U+3        ; page shown
+pkCell    = U+6        ; the cursor's place on the page (0-17)
+pkRow     = U+7        ; 0: in the grid, 1: on the TILE / BIG line
+pkOpt     = U+10       ; 0 = TILE, 1 = BIG
+pkGR      = U+11       ; the grid row being drawn
+pkCRow    = U+12       ; the grid row with the cursor
+pkBase    = U+13       ; the page x 18: where its pictures are in PageLo/Hi
+pkCount   = U+14       ; items on the page
+pkX       = U+15       ; the cursor's x
+pkOptL    = U+16       ; the TILE / BIG line to show (a fixed line, CL_...)
+nameBuf   = U+17       ; 30 bytes: the name, as a line of text (to U+46)
+nmI       = U+47       ; the name's next letter ($FF: all drawn)
+nmX       = U+48       ; where it goes, in pixels from the left
+nmP       = U+49       ; the name's letters (2 bytes)

@@ -1,0 +1,373 @@
+# Arcade-style sprites, drawn fresh for Two Voices (none copied from a game).
+
+sprite: chalice
+name: CHALICE
+tags: arcade
+from: drawn for Two Voices
+colour: gold
+frame:
+  XXXXXXXX  yellow
+  X.XXXX.X  yellow
+  .XXXXXX.  magenta
+  .XXXXXX.  yellow
+  ..XXXX..  yellow
+  ...XX...  gold
+  ...XX...  gold
+  ..XXXX..  gold
+  .XXXXXX.  yellow
+end
+
+sprite: tank
+name: TANK
+tags: arcade
+from: drawn for Two Voices
+colour: olive
+frame:
+  ..XXX...  olive
+  ..XXXXXX  olive
+  XXXXXXXX  olive
+  XXXXXXXX  green
+  .XXXXXX.  grey
+  .X.XX.X.  grey
+end
+
+sprite: alien
+name: ALIEN
+tags: arcade
+from: drawn for Two Voices
+colour: lime
+frame:
+  X......X
+  .X....X.
+  ..XXXX..
+  .XXXXXX.
+  X..XX..X
+  X..XX..X
+  .XXXXXX.
+  ..XXXX..
+  ...XX...
+  .XXXXXX.
+  X.XXXX.X
+  ..X..X..
+frame:
+  .X....X.
+  .X....X.
+  ..XXXX..
+  .XXXXXX.
+  X..XX..X
+  X..XX..X
+  .XXXXXX.
+  ..XXXX..
+  ...XX...
+  XXXXXXXX
+  ..XXXX..
+  .X....X.
+end
+
+sprite: robot
+name: ROBOT
+tags: arcade
+from: drawn for Two Voices
+colour: silver
+frame:
+  ...XX...  red
+  ...XX...  grey
+  .XXXXXX.  silver
+  .X.XX.X.  silver
+  .XXXXXX.  silver
+  .X.X.XX.  silver
+  ...XX...  grey
+  XXXXXXXX  silver
+  X.XXXX.X  silver
+  X.XXXX.X  silver
+  ..XXXX..  grey
+  ..X..X..  grey
+  .XX..XX.  grey
+frame:
+  ...XX...
+  ...XX...
+  .XXXXXX.
+  .X.XX.X.
+  .XXXXXX.
+  .XX.X.X.
+  ...XX...
+  XXXXXXXX
+  X.XXXX.X
+  ..XXXX.X
+  ..XXXX..
+  .X....X.
+  XX....XX
+end
+
+sprite: plane
+name: PLANE
+tags: arcade
+from: drawn for Two Voices
+colour: silver
+frame:
+  .XXXXXX.  grey
+  ...XX...  $46
+  ...XX...  silver
+  XXXXXXXX  silver
+  .XXXXXX.  $46
+  ...XX...  silver
+  ...XX...  silver
+  ...XX...  silver
+  ..XXXX..  silver
+frame:
+  ...XX...
+  ...XX...
+  ...XX...
+  XXXXXXXX
+  .XXXXXX.
+  ...XX...
+  ...XX...
+  ...XX...
+  ..XXXX..
+end
+
+sprite: chopper
+name: CHOPPER
+tags: arcade
+from: drawn for Two Voices
+colour: olive
+frame:
+  XXXXXXX.  silver
+  ....X...  grey
+  X..XXXX.  olive
+  XXXXXX.X  olive
+  ...XXXX.  olive
+  ...X..X.  grey
+  ..XXXXX.  grey
+frame:
+  ..XXX...
+  ....X...
+  ...XXXX.
+  XXXXXX.X
+  X..XXXX.
+  ...X..X.
+  ..XXXXX.
+end
+
+sprite: rocket
+name: ROCKET
+tags: arcade
+from: drawn for Two Voices
+colour: white
+frame:
+  ...XX...  red
+  ..XXXX..  white
+  ..XXXX..  white
+  ..X..X..  white
+  ..XXXX..  white
+  ..XXXX..  white
+  .XXXXXX.  white
+  XX.XX.XX  red
+  X..XX..X  red
+  ...XX...  yellow
+  ..XXXX..  orange
+  ...XX...  red
+frame:
+  ...XX...
+  ..XXXX..
+  ..XXXX..
+  ..X..X..
+  ..XXXX..
+  ..XXXX..
+  .XXXXXX.
+  XX.XX.XX
+  X..XX..X
+  ..XXXX..
+  ...XX...
+  ..X..X..
+end
+
+sprite: ufo
+name: UFO
+tags: arcade
+from: drawn for Two Voices
+colour: silver
+frame:
+  ...XX...  cyan
+  ..XXXX..  cyan
+  .XXXXXX.  silver
+  XXXXXXXX  silver
+  X.X.X.X.  yellow
+  .XXXXXX.  silver
+  ..X..X..  grey
+frame:
+  ...XX...
+  ..XXXX..
+  .XXXXXX.
+  XXXXXXXX
+  .X.X.X.X
+  .XXXXXX.
+  ..X..X..
+end
+
+sprite: joystick
+name: JOYSTICK
+tags: arcade
+from: drawn for Two Voices
+colour: grey
+frame:
+  ...XX...  red
+  ...XX...  red
+  ....X...  grey
+  ....X...  grey
+  ....X...  grey
+  XX.XXX..  orange
+  XXXXXXXX  grey
+  XXXXXXXX  grey
+  XXXXXXXX  darkgrey
+end
+
+sprite: spaceship
+name: SPACESHIP
+tags: arcade
+from: drawn for Two Voices
+colour: white
+frame:
+  ...XX...  white
+  ...XX...  white
+  ..XXXX..  cyan
+  ..XXXX..  white
+  .XXXXXX.  white
+  XXXXXXXX  white
+  XX.XX.XX  red
+  X..XX..X  red
+  ..X..X..  orange
+end
+
+sprite: dragon
+name: DRAGON
+tags: arcade
+from: drawn for Two Voices
+colour: green
+frame:
+  .X......  lime
+  XXX..X..  green
+  X.XX.XX.  green
+  XXXX.XXX  green
+  X....XXX  green
+  ..X..XX.  green
+  ..XXXXX.  green
+  ..XXXXXX  green
+  ..XXXX.X  green
+  ..X..X.X  green
+  .XX.XX..  green
+end
+
+sprite: knight
+name: KNIGHT
+tags: arcade
+from: drawn for Two Voices
+colour: silver
+frame:
+  ...XX...  red
+  ..XXXX..  silver
+  .XXXXXX.  silver
+  .X....X.  silver
+  .XXXXXX.  silver
+  ..XXXX.X  silver
+  XXXXXX.X  blue
+  XXXXXXXX  blue
+  XXXXXX.X  blue
+  .XXXX...  silver
+  .X..X...  silver
+  XX..XX..  grey
+end
+
+sprite: sword
+name: SWORD
+tags: arcade
+from: drawn for Two Voices
+colour: silver
+frame:
+  ...X....  white
+  ...XX...  silver
+  ...XX...  silver
+  ...XX...  silver
+  ...XX...  silver
+  ...XX...  silver
+  ...XX...  silver
+  ...XX...  silver
+  XXXXXXXX  gold
+  ...XX...  brown
+  ...XX...  brown
+  ..XXXX..  gold
+end
+
+sprite: shield
+name: SHIELD
+tags: arcade
+from: drawn for Two Voices
+colour: red
+frame:
+  XXXXXXXX  silver
+  XXX..XXX  red
+  XXX..XXX  red
+  X......X  red
+  XXX..XXX  red
+  .XX..XX.  red
+  .XX..XX.  red
+  ..XXXX..  red
+  ...XX...  red
+end
+
+sprite: castle
+name: CASTLE
+tags: arcade
+from: drawn for Two Voices
+colour: grey
+frame:
+  ...X....  red
+  ...XX...  red
+  X.XX.X.X  silver
+  XXX..XXX  silver
+  XXXXXXXX  silver
+  X.XXXX.X  silver
+  XXXXXXXX  silver
+  XXX..XXX  silver
+  XXX..XXX  silver
+end
+
+sprite: coin
+name: COIN
+tags: arcade
+from: drawn for Two Voices
+colour: yellow
+frame:
+  ..XXXX..
+  .XXXXXX.
+  XXX..XXX
+  XXX.XXXX
+  XXX..XXX
+  .XXXXXX.
+  ..XXXX..
+frame:
+  ...XX...
+  ..XXXX..
+  ..X..X..
+  ..X.XX..
+  ..X..X..
+  ..XXXX..
+  ...XX...
+end
+
+sprite: jet
+name: JET
+tags: arcade
+from: drawn for Two Voices
+colour: silver
+frame:
+  ...XX...  white
+  ...XX...  silver
+  ..XXXX..  lightblue
+  .XXXXXX.  silver
+  XXXXXXXX  silver
+  XX.XX.XX  silver
+  ...XX...  silver
+  ..XXXX..  silver
+  .X.XX.X.  orange
+end

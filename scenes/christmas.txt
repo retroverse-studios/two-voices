@@ -1,0 +1,189 @@
+# Two Voices: the Christmas volume's pictures. tools/picc.py reads this.
+#
+# sprites:  which of the library's sprites go in the cartridge: a tag
+#           brings all its sprites, a sprite's id just that one. The
+#           chooser's pages follow the order the tags first appear. The
+#           whole library does not fit in one cartridge's sprite bank.
+# parade:   the title's parades, taking turns about every 8 seconds:
+#           <sprite> <copies 1-3> <sprite> <copies 1-3> gap <pixels>
+#           speed <eighths of a pixel a frame>, "flip" after a sprite
+#           turns it round (the parade walks right)
+#
+# scene:    a picture for the band at the top of the screen
+#   name:     its name on the chooser
+#   icon:     the sprite that stands for it on the chooser
+#   sky:      the colour behind it
+#   frames:   how its frames take turns: still, note (the melody's note),
+#             8, 16 or 32 (every so many frames), flicker (both)
+#   colours:  how its colour lists take turns, the same words, or
+#             "frames" (each frame has its own colours)
+#   prop:     up to two sprites over it:
+#             <sprite> x <0-159> y <step from the top, 2 lines each>
+#             colour <colour> copies <NUSIZ value 0-7>
+#             and any of: move (drifts right), fall (falls and repeats,
+#             like snow), anim <8, 16 or 32> (its frames take turns)
+#   frame:    20 rows of 20 characters, . or #, then a colour or a list
+#             of colours a/b/c/d (or "lights"). The playfield mirrors each
+#             row, so the right-hand character is the middle of the screen.
+
+sprites: christmas party arcade
+
+parade: reindeer 3 flip sleigh 1 flip gap 52 speed 6
+parade: penguin 3 snowman 1 gap 56 speed 4
+parade: santa-dog 1 santa 1 gap 40 speed 5
+parade: gingerbread 3 present 3 gap 64 speed 5
+
+scene: tree
+name: TREE
+icon: icon-tree-scene
+sky: $80
+frames: still
+colours: note
+prop: snowfall x 8 y 0 colour white copies 6 fall
+prop: snowfall x 88 y 0 colour silver copies 6 fall
+frame:
+  ...................# yellow
+  ..................## yellow
+  ...................# yellow
+  ...................# green
+  ..................## lights
+  .................### green
+  ................#### lights
+  .................### green
+  ...............##### lights
+  ..............###### green
+  .............####### lights
+  ...............##### green
+  .............####### lights
+  ...........######### green
+  ..........########## lights
+  .........########### green
+  ........############ lights
+  ..................## brown
+  ..................## brown
+  #################### snow
+end
+
+scene: fire
+name: LOG FIRE
+icon: icon-fire-scene
+sky: $00
+frames: still
+colours: flicker
+prop: log-fire x 64 y 23 colour $2A copies 7 anim 8
+prop: stocking x 44 y 8 colour red copies 4
+frame:
+  ....................
+  ....................
+  .################### wood
+  ..################## brown
+  ...################# $42
+  ...#####............ $40
+  ...#####............ $42
+  ...#####............ $40
+  ...#####............ $42
+  ...#####............ $40
+  ...#####............ $42
+  ...#####............ $40
+  ...#####............ $42
+  ...#####............ $40
+  ...#####............ $42
+  ...#####............ $40/$42/$44/$42
+  ..################## $36/$34/$38/$32
+  .################### grey
+  ....................
+  ....................
+end
+
+scene: snowman
+name: SNOWMAN
+icon: icon-snowman-scene
+sky: $82
+frames: still
+colours: still
+prop: snowfall x 8 y 0 colour white copies 6 fall
+prop: snowfall x 88 y 0 colour white copies 6 fall
+frame:
+  ....................
+  ................#### $02
+  ................#### $02
+  ..............###### $02
+  ...............##### white
+  ...............##.## white
+  ...............##### white
+  ................#### white
+  ..............###### red
+  .............####### white
+  ............######## white
+  ............###.#### white
+  ...........######### white
+  ...........######### white
+  ...........###.##### white
+  ...........######### white
+  ............######## white
+  #################### snow
+  #################### $0A
+  #################### snow
+end
+
+scene: house
+name: HOUSE
+icon: icon-house-scene
+sky: $80
+frames: still
+colours: still
+prop: window x 44 y 24 colour yellow copies 4
+prop: smoke x 76 y -4 colour grey anim 16
+frame:
+  ....................
+  ....................
+  ....................
+  ....................
+  ..................## $42
+  ..................## $42
+  ................#### white
+  ..............###### red
+  ............######## red
+  ..........########## red
+  ......############## white
+  ........############ tan
+  ........############ tan
+  ........############ tan
+  ........############ tan
+  ........##########.. tan
+  ........##########.. tan
+  ........##########.. tan
+  #################### white
+  #################### snow
+end
+
+scene: santa
+name: SANTA
+icon: icon-santa-scene
+sky: $80
+frames: still
+colours: still
+prop: snowfall x 8 y 0 colour white copies 6 fall
+prop: snowfall x 88 y 0 colour white copies 6 fall
+frame:
+  ...................# white
+  ..................## white
+  .................### red
+  ...............##### red
+  .............####### red
+  ...........######### red
+  .........########### white
+  .........########### white
+  ..........########## skin
+  ..........###.###### skin
+  ..........########## skin
+  .........########### pink
+  ........############ white
+  ........#########... white
+  .........########### white
+  ..........########## white
+  ...........######### white
+  .............####### white
+  ...............##### white
+  .................### white
+end

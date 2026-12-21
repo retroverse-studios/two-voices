@@ -4,17 +4,20 @@
   python3 tools/build.py christmas          -> build/two-voices-christmas.bin
 
 Steps:
-  1. Compile songs/<volume>.txt with songc.py as a dry run, and assemble, to
-     measure the program: where the kernels end in bank 0, where the program
-     and music end in the last bank.
-  2. Compile again with the space that is left in each bank, so the music
-     and words fill it: 8K (F8) if they fit, else 16K (F6), else 32K (F4).
+  1. Compile songs/<volume>.txt (songc.py) and scenes/<volume>.txt
+     (picc.py) as a dry run, and assemble, to measure the program: where
+     the code ends in each bank that has some.
+  2. Lay the pictures out after the picture banks' code, then compile the
+     songs again with the space left in each bank, so the music and words
+     fill it. The cartridge is 32K (F4), eight banks of 4K.
   3. Assemble each bank (dasm if installed, else tools/asm2600.py), join
      them, and check the layout.
 
-Bank 0: the screen kernels (src/display.asm). Last bank: the program
-(src/logic.asm). The bank before it holds the music, then words; the others
-hold only words. Every bank starts with src/common.inc.
+Bank 0: the screen kernels (src/display.asm). Bank 1: the sprites and
+their kernels (src/sprites.asm). Bank 2: the scenes and patterns
+(src/scenes.asm). Bank 3: the picture chooser (src/chooser.asm). Last bank:
+the program (src/logic.asm). The bank before it holds the music. Words
+fill the rest of every bank. Every bank starts with src/common.inc.
 """
 import argparse
 import json
@@ -28,6 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import songc  # noqa: E402
+import picc  # noqa: E402
 
 SHARED_TIMED = 96       # WideFont (60) and the Const tables (36) must share a page
 
@@ -79,6 +83,8 @@ def write_sources(work, nbanks):
             body = '    include "display.asm"\n'
         elif b == nbanks - 1:
             body = '    include "logic.asm"\n'
+        elif b in CODE_BANKS:
+            body = f'    include "{CODE_BANKS[b]}"\n'
         else:
             body = ('    processor 6502\n    include "hw.inc"\n    include "layout.inc"\n'
                     '    include "config.inc"\n    include "ram.inc"\n    seg Code\n'
@@ -106,20 +112,24 @@ def need(syms, name, where):
     return syms[name]
 
 
-def check_layout(images, syms, layout):
+def check_layout(images, syms, layout, nconst):
     k, lg = syms[0], syms[-1]
-    for a, b in (("PG_TEXT_START", "PG_TEXT_END"), ("PG_FIELD_START", "PG_FIELD_END"),
-                 ("PG_LANE_START", "PG_LANE_END")):
-        if need(k, a, "bank 0") >> 8 != need(k, b, "bank 0") >> 8:
-            fail(f"bank 0: the {a[3:-6].lower()} loop crosses a page (${k[a]:04X}-${k[b]:04X}); "
+    for bank, a, b in ((0, "PG_TEXT_START", "PG_TEXT_END"), (0, "PG_FIELD_START", "PG_FIELD_END"),
+                       (0, "PG_LANE_START", "PG_LANE_END"), (0, "PG_REPO_START", "PG_REPO_END"),
+                       (SPRBANK, "PG_GRID_START", "PG_GRID_END"),
+                       (SCNBANK, "PG_SCENE_START", "PG_SCENE_END"),
+                       (SCNBANK, "PG_PAT_START", "PG_PAT_END")):
+        sy = syms[bank]
+        if need(sy, a, f"bank {bank}") >> 8 != need(sy, b, f"bank {bank}") >> 8:
+            fail(f"bank {bank}: the {a[3:-6].lower()} loop crosses a page (${sy[a]:04X}-${sy[b]:04X}); "
                  f"its timing would be one cycle out. Move code so it fits in one page")
-    for t, n in (("CONSTB", 12), ("CONSTL", 12), ("CONSTH", 12), ("WIDEFONT", 60),
+    for t, n in (("CONSTB", nconst), ("CONSTL", nconst), ("CONSTH", nconst), ("WIDEFONT", 60),
                  ("LANEL1", 8), ("LANEL2", 8), ("LANER0", 8), ("LANER1", 8)):
         if need(k, t, "bank 0") >> 8 != (k[t] + n - 1) >> 8:
             fail(f"bank 0: table {t} crosses a page, which would upset the timing")
     if need(k, "CORE_END", "bank 0") > need(k, "KERNEL_ENTRY", "bank 0"):
         fail(f"common.inc runs past ${k['KERNEL_ENTRY']:04X}; move KERNEL_ENTRY in layout.inc")
-    if need(k, "SHARED_END", "bank 0") > layout["F8"][0][0]:
+    if need(k, "SHARED_END", "bank 0") > layout["F4"][0][0]:
         fail("the shared data runs into the words in bank 0")
     if need(lg, "LOGIC_END", "logic bank") > songc.DATA_END:
         fail(f"the logic bank is full: it ends at ${lg['LOGIC_END']:04X}")
@@ -172,6 +182,11 @@ def detection_problems(rom):
     return problems
 
 
+CODE_BANKS = {1: "sprites.asm", 2: "scenes.asm", 3: "chooser.asm"}
+SPRBANK, SCNBANK, PKBANK = 1, 2, 3
+PIC_ENDS = ((SPRBANK, "spr", "SPRITES"), (SCNBANK, "scn", "SCENES"), (PKBANK, "pick", "PICK"))
+
+
 def build(volume, use_dasm=None, scheme=None):
     songs = os.path.join(ROOT, "songs", f"{volume}.txt")
     if not os.path.exists(songs):
@@ -186,36 +201,41 @@ def build(volume, use_dasm=None, scheme=None):
     for f in os.listdir(work):
         if re.fullmatch(r"bank\d+(_main\.asm|\.inc|\.bin|\.lst|\.sym)", f):
             os.remove(os.path.join(work, f))
-    songc.compile_volume(vol, work, None)
-    _, syms = assemble_all(work, 2, use_dasm)
+    songc.compile_volume(vol, work, None, picc.compile_pictures(volume, work, None))
+    _, syms = assemble_all(work, 8, use_dasm)
     kernel_end = need(syms[0], "KERNEL_END", "bank 0")
     shared_len = need(syms[0], "SHARED_END", "bank 0") - songc.DRY_SHARED
     core_end = need(syms[0], "CORE_END", "bank 0")
-    logic_end = need(syms[1], "LOGIC_END", "logic bank")
+    logic_end = need(syms[7], "LOGIC_END", "logic bank")
+    code_ends = {key: need(syms[b], f"{lab}_CODE_END", f"bank {b}") for b, key, lab in PIC_ENDS}
     shared_org = kernel_end
     if (shared_org & 0xFF) + SHARED_TIMED > 256:
         shared_org = (shared_org | 0xFF) + 1
     first = shared_org + shared_len
     end = songc.DATA_END
-    layout = {"shared_org": shared_org}
-    for name, nb in (("F8", 2), ("F6", 4), ("F4", 8)):
-        layout[name] = [(first, end)] + [(core_end, end)] * (nb - 2) + [(logic_end, end)]
-    if scheme:
-        layout["scheme"] = scheme
+
+    # 2. the pictures after their banks' code, then the words everywhere
+    pics = picc.compile_pictures(volume, work, code_ends)
+    layout = {"shared_org": shared_org, "scheme": "F4"}
+    layout["F4"] = ([(first, end)] + [(pics["ends"][key], end) for _, key, _ in PIC_ENDS] +
+                    [(core_end, end)] * 3 + [(logic_end, end)])
 
     # 2. for real
     for f in os.listdir(work):
         if re.fullmatch(r"bank\d+(_main\.asm|\.inc|\.bin|\.lst|\.sym)", f):
             os.remove(os.path.join(work, f))
-    report = songc.compile_volume(vol, work, layout)
+    report = songc.compile_volume(vol, work, layout, pics)
     meta = json.load(open(os.path.join(work, "meta.json")))
     nbanks = meta["nbanks"]
     images, syms = assemble_all(work, nbanks, use_dasm)
-    for name, b, want in (("KERNEL_END", 0, kernel_end), ("CORE_END", 0, core_end),
-                          ("LOGIC_END", nbanks - 1, logic_end)):
+    checks = [("KERNEL_END", 0, kernel_end), ("CORE_END", 0, core_end),
+              ("LOGIC_END", nbanks - 1, logic_end)]
+    for b, key, lab in PIC_ENDS:
+        checks += [(f"{lab}_CODE_END", b, code_ends[key]), (f"{lab}_END", b, pics["ends"][key])]
+    for name, b, want in checks:
         if syms[b][name] != want:
             fail(f"{name} moved between the two passes (${want:04X} -> ${syms[b][name]:04X})")
-    check_layout(images, syms, layout)
+    check_layout(images, syms, layout, len(meta["consts"]))
     rom = b"".join(images)
     problems = detection_problems(rom)
     if problems:
@@ -232,12 +252,18 @@ def build(volume, use_dasm=None, scheme=None):
              f"${shared_org:04X}-${k['SHARED_END'] - 1:04X}; words from ${first:04X}.",
              f"Logic bank: program and tables end at ${logic_end:04X}; words from there. "
              f"Music: bank {meta['music_bank']}, ${meta['music_addr']:04X}, {meta['music_bytes']} bytes.",
+             f"Pictures: {len(pics['meta']['sprites'])} sprites ({pics['meta']['slots'] - 1} frames), "
+             f"{pics['meta']['nscenes']} scenes, {len(pics['meta']['items'])} items on "
+             f"{len(pics['meta']['pages'])} chooser pages. "
+             + "; ".join(f"bank {b}: code ${0xF0A0:04X}-${code_ends[key] - 1:04X}, data to "
+                         f"${pics['ends'][key] - 1:04X}" for b, key, _ in PIC_ENDS) + ".",
              f"RAM: variables end at ${ram_end:04X}; {0x100 - ram_end} bytes left for the stack.",
              f"ROM: build/two-voices-{volume}.bin, {len(rom)} bytes ({meta['scheme']}); "
              f"about {free_total} bytes free in all."]
     text = "\n".join(lines) + "\n"
     open(os.path.join(work, "report.md"), "w").write(text)
-    json.dump({"bank0": k, "logic": lg, "layout": layout}, open(os.path.join(work, "symbols.json"), "w"))
+    json.dump({"bank0": k, "logic": lg, "layout": layout, "banks": syms},
+              open(os.path.join(work, "symbols.json"), "w"))
     print(text)
     return out
 

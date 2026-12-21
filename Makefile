@@ -2,6 +2,7 @@
 #   make              build every volume: build/two-voices-<volume>.bin
 #   make test         check every volume in two emulators (vcsemu and 6502.ts)
 #   make preview      test, then MP3s and screenshots into preview/<volume>/
+#   make sheet        the sprite library's contact sheet: preview/sprites.png
 #   make stella       build and open one volume in Stella (VOL=christmas)
 #   make VOLUMES=sea-shanties test     work on one volume
 # Builds with dasm if it is installed, else tools/asm2600.py.
@@ -9,11 +10,12 @@
 VOLUMES ?= christmas sea-shanties
 VOL     ?= christmas
 PYTHON  ?= python3
-SOURCES := $(wildcard src/*.asm src/*.inc) tools/songc.py tools/build.py
+SOURCES := $(wildcard src/*.asm src/*.inc sprites/*.txt) tools/songc.py tools/build.py \
+           tools/picc.py tools/spritec.py
 
 all: $(VOLUMES:%=build/two-voices-%.bin)
 
-build/two-voices-%.bin: songs/%.txt $(SOURCES)
+build/two-voices-%.bin: songs/%.txt scenes/%.txt $(SOURCES)
 	$(PYTHON) tools/build.py $*
 	cp build/$*/report.md build/two-voices-$*.md
 
@@ -30,7 +32,10 @@ preview: test
 		cp build/$$v/screens/*.png preview/$$v/; \
 	done
 
+sheet:
+	$(PYTHON) tools/spritec.py --sheet preview/sprites.png
+
 stella: build/two-voices-$(VOL).bin
 	stella build/two-voices-$(VOL).bin
 
-.PHONY: all test preview stella
+.PHONY: all test preview sheet stella

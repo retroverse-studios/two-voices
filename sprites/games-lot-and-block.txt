@@ -1,0 +1,49 @@
+# Sprites from Lot & Block (retroverse/lot-and-block). The town's lots are
+# drawn as text in grow-test/tools/town.py (PICS), 8 by 8.
+
+sprite: town-house
+name: HOUSE
+tags: games
+from: lot-and-block (grow-test/tools/town.py, PICS "house"; the blank top row left out)
+colour: white
+frame:
+  ...XX...  red
+  ..XXXX..  red
+  .XXXXXX.  red
+  .X....X.
+  .X.XX.X.
+  .X.XX.X.
+  .XXXXXX.
+end
+
+sprite: schoolhouse
+name: SCHOOL
+tags: games
+from: lot-and-block (grow-test/tools/town.py, PICS "school")
+colour: yellow
+frame:
+  ...X....  red
+  ..XXX...  red
+  .XXXXX..  red
+  XXXXXXX.  red
+  .X.X.X..
+  .XXXXX..
+  .X.X.X..
+  .XXXXX..
+end
+
+sprite: fire-station
+name: FIRE HOUSE
+tags: games
+from: lot-and-block (grow-test/tools/town.py, PICS "fire")
+colour: red
+frame:
+  ...XX...
+  ..XXXX..
+  .XXXXXX.
+  .X.XX.X.  white
+  .XXXXXX.
+  .XX..XX.
+  .XX..XX.
+  XXXXXXXX  grey
+end

@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """songc: compile a Two Voices volume (songs/<volume>.txt) into cartridge data.
 
+The volume's pictures are in scenes/<volume>.txt (tools/picc.py); the
+song file's old picture: block, if any, is read and ignored.
+
 For each song it fits the tune to the TIA's pitches (the tuning search from
 version 1: transposition, global detune and bass octave), matches the words'
 syllables to the melody's notes, renders every line of text to a 48-pixel
@@ -10,7 +13,7 @@ the cartridge's banks.
 Outputs (all in the output folder):
   config.inc   constants for every bank: bank scheme, colours, fixed lines
   music.inc    the logic bank's data: tunes and per-song tables
-  shared.inc   the display banks' common data: picture, fixed-line table, big digits
+  shared.inc   bank 0's data: big digits, the fixed lines' table
   bank<N>.inc  the words and text pictures in display bank N
   meta.json    what the tests need to know
   report.md    tuning and words report
@@ -35,7 +38,7 @@ DRY_ADDR = 0xF800            # a dry run's stand-in address for every piece of d
 DRY_SHARED = 0xFC00          # and for the shared data
 LINE_BYTES = 30              # 6 columns x 5 rows
 # Bank-switching schemes, smallest first: the build takes the first that fits.
-SCHEMES = ("F8", "F6", "F4")                 # 8K, 16K, 32K
+SCHEMES = ("F4",)                            # 32K: the pictures need its banks
 SCHEME_OF = {2: "F8", 4: "F6", 8: "F4"}
 MAX_LINE_PX = 48
 
@@ -613,10 +616,11 @@ def word_text(lines, entry):
 
 # ------------------------------------------------------------------ compile
 
-def compile_volume(vol, outdir, layout=None):
+def compile_volume(vol, outdir, layout=None, pics=None):
     """Compile a volume. layout gives the free space in each bank:
-    {"shared_org": address, "F8": [(start, end), ...], "F6": [...]}, with
-    optionally "scheme" to force one. None means a dry run (see below)."""
+    {"shared_org": address, "F4": [(start, end), ...]}. None means a dry
+    run (see below). pics is tools/picc.py's result for the volume: the
+    constants and lines of text the pictures need."""
     songs = vol["songs"]
     if not 1 <= len(songs) <= 9:
         fail("a volume holds 1 to 9 songs")
@@ -733,6 +737,20 @@ def compile_volume(vol, outdir, layout=None):
     consts["BEST"] = add_plain("BEST STREAK", "best streak")
     const_order = ["BLANK", "SERIES", "VOLUME", "PRESSFIRE", "SING", "PLAY", "FIRESTART",
                    "HEADER", "NOTESHIT", "OUTOF", "SCORE", "BEST"]
+    # the pictures: the menu's third choice, the chooser's lines and page names
+    if pics is not None:
+        made = {"MODENONE": render_placed([("SING", 12), ("PLAY", 36)], "mode"),
+                "PICOFF": render_line("PICTURE", "mode")[0],
+                "PICON": render_line("<PICTURE>", "mode")[0],
+                "OPTTILE": render_placed([("<TILE>", 12), ("BIG", 36)], "option"),
+                "OPTBIG": render_placed([("TILE", 12), ("<BIG>", 36)], "option")}
+        pic_base = len(const_order)
+        for name, text in pics["lines"]:
+            if name in made:
+                consts[name] = add_text(made[name], name.lower())
+            else:
+                consts[name] = add_plain(text, name.lower())
+            const_order.append(name)
 
     for i, r in enumerate(compiled):
         s = r["song"]
@@ -864,7 +882,7 @@ def compile_volume(vol, outdir, layout=None):
     if layout is None:
         # A dry run: every address is a stand-in. It gives the program's
         # size, so the build knows how much room is left for the words.
-        nbanks = 2
+        nbanks = 8
         where = {blob["name"]: (0, DRY_ADDR) for blob in blobs}
         banks = [{"cursor": 0, "end": 0, "gaps": [], "items": []} for _ in range(nbanks)]
         shared_org = DRY_SHARED
@@ -918,14 +936,6 @@ def compile_volume(vol, outdir, layout=None):
     os.makedirs(outdir, exist_ok=True)
     total_cart = 4096 * nbanks
     hotbase = {2: 0x1FF8, 4: 0x1FF6, 8: 0x1FF4}[nbanks]
-    rows_pic = vol["picture"]
-    if not rows_pic:
-        fail("the volume needs a picture")
-    if len(rows_pic) > 24:
-        fail("a picture has at most 24 rows")
-    R = len(rows_pic)
-    lpr = {"TITLE": max(1, min(6, 110 // R)), "MENU": max(1, min(3, 44 // R)),
-           "SING": max(1, min(5, 84 // R))}
     col = vol["colours"]
 
     wide_addr = shared_org
@@ -936,10 +946,6 @@ def compile_volume(vol, outdir, layout=None):
            f"HOTBASE    = ${hotbase:04X}      ; reading here + n selects bank n",
            f"LOGIC_HOT  = ${hotbase + nbanks - 1:04X}      ; selects the logic bank, the last",
            f"CART_BYTES = {total_cart}", "",
-           f"PIC_ROWS   = {R}",
-           f"TITLE_LPR  = {lpr['TITLE']}",
-           f"MENU_LPR   = {lpr['MENU']}",
-           f"SING_LPR   = {lpr['SING']}", "",
            f"WIDEHI     = ${wide_addr >> 8:02X}"]
     for name, key in (("SKYCOL", "sky"), ("BALLCOL", "ball"), ("WORDCOL", "words"),
                       ("NEXTCOL", "next"), ("DIMCOL", "dim"), ("TITLECOL", "title"),
@@ -954,6 +960,9 @@ def compile_volume(vol, outdir, layout=None):
     bb, bl, bh = desc(blank_key)
     cfg += ["", f"BLANK_B    = {bb}", f"BLANK_L    = ${bl:02X}", f"BLANK_H    = ${bh:02X}",
             f"INTRO_FRAMES = {compiled[0]['intro']}"]
+    if pics is not None:
+        cfg += pics["cfg"]
+        pics["finish"](pic_base)
     open(os.path.join(outdir, "config.inc"), "w").write("\n".join(cfg) + "\n")
 
     # shared.inc: in every display bank
@@ -966,18 +975,7 @@ def compile_volume(vol, outdir, layout=None):
     for tbl, k in (("ConstB", 0), ("ConstL", 1), ("ConstH", 2)):
         sh.append(tbl)
         sh.append("    .byte " + ", ".join(f"${desc(consts[n])[k]:02X}" for n in const_order))
-    pf0, pf1, pf2, pc = [], [], [], []
-    for pat, c in rows_pic:
-        px = [ch == "#" for ch in pat]
-        pf0.append(sum((1 << (4 + i)) for i in range(4) if px[i]))
-        pf1.append(sum((0x80 >> (i - 4)) for i in range(4, 12) if px[i]))
-        pf2.append(sum((1 << (i - 12)) for i in range(12, 20) if px[i]))
-        pc.append(c)
-    sh += ["", f"; the picture: {R} rows, mirrored about the centre; colour $FF = lights"]
-    for tbl, vals in (("PicPF0", pf0), ("PicPF1", pf1), ("PicPF2", pf2), ("PicCol", pc)):
-        sh.append(tbl)
-        sh.append("    .byte " + ", ".join(f"${v:02X}" for v in vals))
-    sh += ["LightCol", "    .byte " + ", ".join(f"${v:02X}" for v in LIGHTS), "SHARED_END"]
+    sh += ["SHARED_END"]
     open(os.path.join(outdir, "shared.inc"), "w").write("\n".join(sh) + "\n")
 
     for bi, bank in enumerate(banks):
@@ -1053,7 +1051,7 @@ def compile_volume(vol, outdir, layout=None):
             "music_addr": music_addr, "music_bytes": len(music),
             "hotbase": hotbase, "consts": {n: list(desc(consts[n])) for n in const_order},
             "const_rows": {n: texts[consts[n]]["rows"] for n in const_order},
-            "picture_rows": R, "lpr": lpr, "songs": []}
+            "pictures": pics["meta"] if pics is not None else None, "songs": []}
     for i, r in enumerate(compiled):
         s = r["song"]
         meta["songs"].append({
@@ -1111,7 +1109,9 @@ def main():
     ap.add_argument("-o", "--out", required=True, help="output folder")
     args = ap.parse_args()
     vol = parse_file(args.songs)
-    print(compile_volume(vol, args.out))
+    import picc
+    volume = os.path.splitext(os.path.basename(args.songs))[0]
+    print(compile_volume(vol, args.out, None, picc.compile_pictures(volume, args.out, None)))
 
 
 if __name__ == "__main__":

@@ -133,6 +133,7 @@ class VCS:
         return v
 
     def push(self, v):
+        self.low_sp = min(getattr(self, "low_sp", 0xFF), self.sp)   # deepest stack byte written
         self.write(0x100 | self.sp, v)
         self.sp = (self.sp - 1) & 0xFF
 
@@ -332,7 +333,8 @@ COPIES = {0: (0,), 1: (0, 16), 2: (0, 32), 3: (0, 16, 32), 4: (0, 64), 5: (0,),
 
 
 class TIAState:
-    """The parts of the TIA's picture state this cartridge uses."""
+    """The parts of the TIA's picture state this cartridge uses (players with
+    copies, sizes, vertical delay and reflection; the ball; the playfield)."""
 
     def __init__(self):
         self.regs = {k: 0 for k in range(0x40)}
@@ -377,7 +379,8 @@ class TIAState:
                 size = {5: 2, 7: 4}.get(mode, 1)
                 for c in COPIES[mode]:
                     dx = (x - self.pos[i] - c) % 160
-                    if dx < 8 * size and (g >> (7 - dx // size)) & 1:
+                    k = dx // size if r[0x0B + i] & 8 else 7 - dx // size
+                    if dx < 8 * size and (g >> k) & 1:
                         return r[0x06 + i]
         en = self.bl_old if r[0x27] & 1 else self.bl_new
         if en & 2:

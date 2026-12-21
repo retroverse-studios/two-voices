@@ -1,0 +1,150 @@
+# Sprites from Wake Diver (retroverse/wake-diver). Its pictures are drawn as
+# text in tools/views.py and laid into a bitmap whose rows are about two TV
+# lines tall, like this cart's, so most are taken row for row. The wreck
+# overlays come in three sizes; where the near one is wider than 8 dots it is
+# redrawn to 8 wide ("adapted from"), keeping its shape.
+
+sprite: diver
+name: DIVER
+tags: games
+from: wake-diver (tools/views.py, DIVER: going down the line)
+colour: yellow
+frame:
+  ...XX...  grey
+  ..XXXX..  lightblue
+  ..XXXX..  lightblue
+  ...XX...  grey
+  .XXXXXX.
+  X.XXXX.X
+  ...XX...
+  ..XXXX..
+  ..X..X..  orange
+  .X....X.  orange
+frame:
+  ...XX...
+  ..XXXX..
+  ..XXXX..
+  ...XX...
+  ..XXXX..
+  .X.XX.X.
+  ...XX...
+  ...XX...
+  ..X..X..
+  ..X..X..
+end
+
+sprite: seabed-walker
+name: SEABED WALK
+tags: games
+from: wake-diver (tools/views.py, WALKER: side on, a tank on the back)
+colour: yellow
+frame:
+  ...XXX..  grey
+  ..XXXXX.  grey
+  ..XXX.X.  lightblue
+  ...XXX..  grey
+  XXXXXX..
+  XX.XX.X.
+  ...XX...
+  ..XXXX..
+  .XX..XX.  orange
+  .X....XX  orange
+frame:
+  ...XXX..
+  ..XXXXX.
+  ..XXX.X.
+  ...XXX..
+  XXXXXX..
+  XX.XXX..
+  ...XX...
+  ...XX...
+  ...XX...
+  ...XXX..
+end
+
+sprite: dive-tank
+name: AIR TANK
+tags: games
+from: wake-diver (tools/views.py, TANK_ART, the middle size, 6 wide, centred)
+colour: yellow
+frame:
+  ...XX...  silver
+  ...XX...  silver
+  ..XXXX..
+  .XXXXXX.
+  .X.XXXX.
+  .X.XXXX.
+  .XXXXXX.
+  .X.XXXX.
+  .X.XXXX.
+  ..XXXX..
+end
+
+sprite: wreck-shark
+name: SHARK
+tags: games
+from: adapted from wake-diver (tools/views.py, SHARK, head on, middle size, 14 wide redrawn to 8)
+colour: silver
+frame:
+  ...XX...
+  ...XX...
+  ..XXXX..
+  .XXXXXX.
+  .XXXXXX.
+  X.XXXX.X
+  XXXXXXXX
+  X.X..X.X  white
+  X......X
+  .X.XX.X.  white
+  ..XXXX..
+end
+
+sprite: anglerfish
+name: ANGLERFISH
+tags: games
+from: adapted from wake-diver (tools/views.py, ANGLER, the Wick's hunter, middle size, 14 wide redrawn to 8)
+colour: teal
+frame:
+  ...XX...  yellow
+  ..XXXX..  yellow
+  ...X....  grey
+  ....X...  grey
+  .XXXXXX.
+  XX.XX.XX
+  XXXXXXXX
+  X.X.X.X.  white
+  X......X
+  .X.X.X.X  white
+  .XXXXXX.
+end
+
+sprite: treasure-chest
+name: CHEST
+tags: games
+from: wake-diver (tools/views.py, CHEST, the middle size)
+colour: gold
+frame:
+  .XXXXXX.  wood
+  XXXXXXXX  wood
+  X..XX..X
+  X..XX..X
+  XXXXXXXX
+end
+
+sprite: ships-bell
+name: SHIP'S BELL
+tags: games
+from: adapted from wake-diver (tools/views.py, BELL_ART, middle size, 10 wide redrawn to 8)
+colour: gold
+frame:
+  ...XX...
+  ..XXXX..
+  ..XXXX..
+  .X.XXXX.
+  .X.XXXX.
+  .X.XXXX.
+  XX.XXXXX
+  XXXXXXXX
+  XXXXXXXX
+  ...XX...
+end

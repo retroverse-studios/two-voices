@@ -9,9 +9,7 @@
 #
 # Volume settings (before the first song):
 #   volume:   the name on the title screen
-#   picture:  20 characters a row, . or #, then a colour. The playfield
-#             mirrors each row, so the right-hand character is the centre.
-#             The colour "lights" makes the row change colour with the tune.
+#   (the pictures are in scenes/<volume>.txt)
 #   sky, ball, words, next, ...: colours, by name or as $hex
 #
 # Song settings:
@@ -51,27 +49,6 @@ words: $0E
 next: $06
 dim: $86
 
-picture:
-  ...................# yellow
-  ..................## yellow
-  ...................# yellow
-  ...................# green
-  ..................## lights
-  .................### green
-  ................#### lights
-  .................### green
-  ...............##### lights
-  ..............###### green
-  .............####### lights
-  ...............##### green
-  .............####### lights
-  ...........######### green
-  ..........########## lights
-  .........########### green
-  ........############ lights
-  ..................## brown
-  ..................## brown
-  #################### snow
 
 song: Jingle Bells
 title: JINGLE / BELLS

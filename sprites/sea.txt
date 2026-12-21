@@ -1,0 +1,318 @@
+# Sea sprites, drawn for Two Voices.
+
+sprite: ship
+name: SHIP
+tags: sea
+from: drawn for Two Voices
+colour: sail
+frame:
+  ...XX...  red
+  ...X....  wood
+  ..XXX...  sail
+  .XXXXX..  sail
+  XXXXXXX.  sail
+  ...X....  wood
+  .XXXXX..  sail
+  XXXXXXX.  sail
+  XXXXXXX.  sail
+  ...X...X  wood
+  XXXXXXXX  wood
+  XXXXXXXX  brown
+  .XXXXXX.  brown
+  X.XX.XX.  lightblue
+end
+
+sprite: anchor
+name: ANCHOR
+tags: sea
+from: drawn for Two Voices
+colour: silver
+frame:
+  ..XXXX..
+  ..X..X..
+  ..XXXX..
+  .XXXXXX.
+  ...XX...
+  ...XX...
+  ...XX...
+  X..XX..X
+  XX.XX.XX
+  .XXXXXX.
+  ..XXXX..
+end
+
+sprite: lighthouse
+name: LIGHTHOUSE
+tags: sea
+from: drawn for Two Voices
+colour: white
+frame:
+  ...XX...  red
+  ..XXXX..  red
+  XXXXXXXX  yellow
+  .XXXXXX.  grey
+  ..XXXX..  red
+  ..XXXX..  red
+  ..XXXX..  white
+  ..XXXX..  white
+  .XXXXXX.  red
+  .XXXXXX.  red
+  .XXXXXX.  white
+  .XX..XX.  white
+  .XX..XX.  white
+  XXXXXXXX  grey
+frame:
+  ...XX...
+  ..XXXX..
+  ..XXXX..
+  .XXXXXX.
+  ..XXXX..
+  ..XXXX..
+  ..XXXX..
+  ..XXXX..
+  .XXXXXX.
+  .XXXXXX.
+  .XXXXXX.
+  .XX..XX.
+  .XX..XX.
+  XXXXXXXX
+end
+
+sprite: fish
+name: FISH
+tags: sea
+from: drawn for Two Voices
+colour: $38
+frame:
+  ..XXX...  $38
+  .XXXXX.X  $38
+  X.XXXXXX  yellow
+  XXXXXXXX  $38
+  .XXXXX.X  $38
+  ..XXX...  $38
+frame:
+  ..XXX...
+  .XXXXX..
+  X.XXXXXX
+  XXXXXXXX
+  .XXXXX..
+  ..XXX...
+end
+
+sprite: whale
+name: WHALE
+tags: sea
+from: drawn for Two Voices
+colour: lightblue
+frame:
+  .X.X....  cyan
+  ..X.....  cyan
+  .XXXX.XX  lightblue
+  XXXXXXX.  lightblue
+  X.XXXXX.  lightblue
+  XXXXXXX.  lightblue
+  .XXXXX..  white
+end
+
+sprite: gull
+name: GULL
+tags: sea
+from: drawn for Two Voices
+colour: white
+frame:
+  X......X
+  XX....XX
+  .XX..XX.
+  ..XXXX..
+  ...XX...
+frame:
+  ........
+  ........
+  XXX..XXX
+  X.XXXX.X
+  ...XX...
+end
+
+sprite: octopus
+name: OCTOPUS
+tags: sea
+from: drawn for Two Voices
+colour: magenta
+frame:
+  ..XXXX..
+  .XXXXXX.
+  XXXXXXXX
+  XX.XX.XX
+  XXXXXXXX
+  .XXXXXX.
+  X.X..X.X
+  X.X..X.X
+  .X.XX.X.
+frame:
+  ..XXXX..
+  .XXXXXX.
+  XXXXXXXX
+  XX.XX.XX
+  XXXXXXXX
+  .XXXXXX.
+  .X.XX.X.
+  X.X..X.X
+  X..XX..X
+end
+
+sprite: ships-wheel
+name: SHIPS WHEEL
+tags: sea
+from: drawn for Two Voices
+colour: wood
+frame:
+  ...XX...
+  .XXXXXX.
+  .XX..XX.
+  XX.XX.XX
+  XX.XX.XX
+  .XX..XX.
+  .XXXXXX.
+  ...XX...
+end
+
+sprite: bottle
+name: BOTTLE
+tags: sea
+from: drawn for Two Voices
+colour: lightgreen
+frame:
+  ...XX...  wood
+  ...XX...  lightgreen
+  ...XX...  lightgreen
+  ..XXXX..  lightgreen
+  .XXXXXX.  lightgreen
+  .XXXXXX.  tan
+  .XXXXXX.  tan
+  .XXXXXX.  tan
+  .XXXXXX.  lightgreen
+  .XXXXXX.  lightgreen
+end
+
+sprite: parrot
+name: PARROT
+tags: sea
+from: drawn for Two Voices
+colour: red
+frame:
+  ..XXX...  red
+  .XX.XX..  red
+  XXXXXX..  red
+  X.XXXX..  red
+  ..XXXX..  yellow
+  ..XXXXX.  green
+  ..XXXXX.  green
+  ...XXXX.  green
+  XXXXXXXX  wood
+  .....XX.  cyan
+  .....X..  cyan
+end
+
+sprite: crab
+name: CRAB
+tags: sea
+from: drawn for Two Voices
+colour: red
+frame:
+  X.X..X.X
+  XXX..XXX
+  .X.XX.X.
+  .XXXXXX.
+  XXXXXXXX
+  .XXXXXX.
+  X.X..X.X
+frame:
+  XX....XX
+  XX....XX
+  .X.XX.X.
+  .XXXXXX.
+  XXXXXXXX
+  .XXXXXX.
+  .X.XX.X.
+end
+
+sprite: starfish
+name: STARFISH
+tags: sea
+from: drawn for Two Voices
+colour: pink
+frame:
+  ...XX...
+  ...XX...
+  ..XXXX..
+  XXXXXXXX
+  .XXXXXX.
+  ..XXXX..
+  .XXXXXX.
+  .XX..XX.
+  XX....XX
+end
+
+sprite: treasure
+name: TREASURE
+tags: sea
+from: drawn for Two Voices
+colour: wood
+frame:
+  .XXXXXX.  wood
+  XXXXXXXX  wood
+  .XXXXXX.  yellow
+  XXXXXXXX  gold
+  XXX..XXX  wood
+  XXXXXXXX  wood
+  XXXXXXXX  wood
+end
+
+sprite: shell
+name: SHELL
+tags: sea
+from: drawn for Two Voices
+colour: pink
+frame:
+  ....XX..
+  ...XXXX.
+  ..XX..XX
+  .XX.XX.X
+  XX.X.X.X
+  XX.XX..X
+  .XX..XX.
+  ..XXXX..
+end
+
+sprite: sea-wave
+name: WAVE
+tags: sea
+from: drawn for Two Voices
+colour: cyan
+frame:
+  ..XXXX..  white
+  .XXXXXX.  white
+  XXX..XX.  cyan
+  XX...X..  cyan
+  XX......  cyan
+  XXX....X  lightblue
+  XXXXXXXX  lightblue
+  XXXXXXXX  blue
+end
+
+sprite: whale-tail
+name: WHALE TAIL
+tags: sea
+from: drawn for Two Voices
+colour: lightblue
+frame:
+  XX....XX  lightblue
+  XXX..XXX  lightblue
+  .XXXXXX.  lightblue
+  ..XXXX..  lightblue
+  ...XX...  lightblue
+  ...XX...  lightblue
+  ...XX...  lightblue
+  X.XXXX.X  white
+  XXXXXXXX  cyan
+end

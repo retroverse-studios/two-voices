@@ -1,0 +1,224 @@
+# Menu icons, drawn for Two Voices. Tag "icon": not in the chooser's sprite pages.
+
+sprite: icon-auto
+name: AUTO
+tags: icon
+from: drawn for Two Voices
+colour: white
+frame:
+  ...XX...
+  ..XXXX..
+  .XX..XX.
+  .XX..XX.
+  .XXXXXX.
+  .XX..XX.
+  .XX..XX.
+end
+
+sprite: icon-rainbow
+name: RAINBOW
+tags: icon
+from: drawn for Two Voices
+colour: red
+frame:
+  .XXXXXX.  red
+  XXXXXXXX  orange
+  XXXXXXXX  yellow
+  XXXXXXXX  lime
+  XXXXXXXX  cyan
+  XXXXXXXX  lightblue
+  .XXXXXX.  violet
+end
+
+sprite: icon-circle-out
+name: CIRCLE OUT
+tags: icon
+from: drawn for Two Voices
+colour: cyan
+frame:
+  XX....XX
+  X......X
+  ..XXXX..
+  ..X..X..
+  ..X..X..
+  ..XXXX..
+  X......X
+  XX....XX
+end
+
+sprite: icon-circle-in
+name: CIRCLE IN
+tags: icon
+from: drawn for Two Voices
+colour: magenta
+frame:
+  ..XXXX..
+  .X....X.
+  X......X
+  X..XX..X
+  X..XX..X
+  X......X
+  .X....X.
+  ..XXXX..
+end
+
+sprite: icon-flash
+name: FLASH
+tags: icon
+from: drawn for Two Voices
+colour: yellow
+frame:
+  ....XXX.
+  ...XXX..
+  ..XXX...
+  .XXXXXX.
+  ...XXX..
+  ..XXX...
+  .XX.....
+  X.......
+end
+
+sprite: icon-maze
+name: MAZE
+tags: icon
+from: drawn for Two Voices
+colour: lime
+frame:
+  XXXXXXXX
+  X...X..X
+  X.X.X.XX
+  X.X....X
+  X.XXXX.X
+  X...X..X
+  XXX.X.XX
+  X......X
+  XXXXXXXX
+end
+
+sprite: icon-pulse
+name: PULSE
+tags: icon
+from: drawn for Two Voices
+colour: pink
+frame:
+  ..XXXX..  magenta
+  .X....X.  magenta
+  X.XXXX.X  pink
+  X.X..X.X  white
+  X.X..X.X  white
+  X.XXXX.X  pink
+  .X....X.  magenta
+  ..XXXX..  magenta
+end
+
+sprite: icon-fire-scene
+name: FIRESIDE
+tags: icon
+from: drawn for Two Voices
+colour: red
+frame:
+  XXXXXXXX  wood
+  XXXXXXXX  red
+  XX....XX  red
+  X...X..X  yellow
+  X..XX.XX  orange
+  X.XXXX.X  darkorange
+  XXXXXXXX  brown
+  XXXXXXXX  grey
+end
+
+sprite: icon-house-scene
+name: SNOWY HOUSE
+tags: icon
+from: drawn for Two Voices
+colour: wood
+frame:
+  .....X..  silver
+  ......X.  silver
+  ...XXXX.  white
+  ..XXXXX.  red
+  .XXXXXX.  white
+  .X.XX.X.  yellow
+  .XXXX.X.  wood
+  XXXXXXXX  white
+end
+
+sprite: icon-snowman-scene
+name: SNOWMAN
+tags: icon
+from: drawn for Two Voices
+colour: white
+frame:
+  X..XX..X  grey
+  ..XXXX..  grey
+  X.XXXX..  white
+  ..XXXX.X  white
+  .XXXXXX.  $46
+  .XXXXXX.  white
+  XXXXXXXX  white
+  .XXXXXX.  white
+end
+
+sprite: icon-ship-scene
+name: SHIP
+tags: icon
+from: drawn for Two Voices
+colour: sail
+frame:
+  ...X....  red
+  ..XX....  sail
+  .XXX....  sail
+  XXXX....  sail
+  ...X....  wood
+  XXXXXXX.  wood
+  .XXXXX..  brown
+  X.XX.XX.  cyan
+end
+
+sprite: icon-lighthouse-scene
+name: LIGHTHOUSE
+tags: icon
+from: drawn for Two Voices
+colour: white
+frame:
+  .....X..  red
+  XXXXXXX.  yellow
+  ....XXX.  red
+  ....XXX.  white
+  ....XXX.  red
+  ....XXX.  white
+  ...XXXXX  grey
+  X.XX.XX.  cyan
+end
+
+sprite: icon-tree-scene
+name: TREE
+tags: icon
+from: drawn for Two Voices
+colour: green
+frame:
+  ...XX...  yellow
+  ...XX...  green
+  ..XXXX..  red
+  ..XXXX..  green
+  .XXXXXX.  cyan
+  .XXXXXX.  green
+  XXXXXXXX  yellow
+  ...XX...  brown
+end
+
+sprite: icon-santa-scene
+name: SANTA
+tags: icon
+from: drawn for Two Voices
+colour: white
+frame:
+  ...XXX.X  red
+  ..XXXXX.  red
+  XXXXXXXX  white
+  .X.XX.X.  skin
+  .XXXXXX.  skin
+  XXXXXXXX  white
+  .XXXXXX.  white
+  ..XXXX..  white
+end

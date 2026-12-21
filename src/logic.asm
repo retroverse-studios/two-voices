@@ -63,7 +63,15 @@ MainLoop
     sta TIM64T
 
     inc frame
+    bne MLNoHi
+    inc frameHi         ; the pictures' slow clock
+MLNoHi
     inc now
+    lda beat            ; frames since a melody note started
+    cmp #$FF
+    beq MLBeat
+    inc beat
+MLBeat
     lda hitFlash
     beq MLNoFlash
     lda screen
@@ -138,23 +146,77 @@ SetupFrame
     sta CTRLPF
     lda #SKYCOL
     sta COLUBK
+    ldx screen
+    cpx #SC_PLAY        ; the title, the menu and SING start with the
+    bcs SFText          ; picture band: set it up, players where it wants
+    jsr PicSetup
+    ldx #0
+    lda picX0
+    jsr PosObject
+    ldx #1
+    lda picX1
+    jsr PosObject
+    jmp SFBallX
+SFText
     ldx #0
     lda #P0X
     jsr PosObject
     ldx #1
     lda #P0X+8
     jsr PosObject
+SFBallX
     lda #0
     ldx screen
     cpx #SC_SING
-    bne SFBall
+    bne SFNotSing
     lda ballPos
+SFNotSing
+    cpx #SC_PICK
+    bne SFBall
+    lda pkX             ; the chooser's cursor
 SFBall
     ldx #4
     jsr PosObject
     sta WSYNC
     sta HMOVE
     rts
+
+; PicSetup: the picture band for this frame. picSel 0 is AUTO: the
+; volume's first scene on the title; on the menu and in SING, a scene for
+; each song in turn. The title also sets up its parade.
+PicSetup
+    lda screen
+    bne PSNotTitle
+    ldx #SPRBANK
+    ldy #L_PARADE
+    jsr PicLogic
+    lda screen
+PSNotTitle
+    lda picSel
+    and #$7F
+    bne PSItem
+    lda screen
+    beq PSFirst
+    lda song
+PSMod
+    cmp #NSCENES
+    bcc PSScene
+    sbc #NSCENES
+    bcs PSMod
+PSFirst
+    lda #0
+PSScene
+    clc
+    adc #1
+PSItem
+    sta picItem
+    ldx #SCNBANK
+    cmp #FIRSTSPR
+    bcc PSBank
+    ldx #SPRBANK
+PSBank
+    ldy #L_PREP
+    jmp PicLogic
 
 ; PosObject: A = x (0-159), X = object (0 = P0, 1 = P1, 4 = ball).
 ; Divide by 15 for the coarse position, the remainder for HMOVE. Cycle
@@ -232,7 +294,15 @@ SINoSelect
     beq SIPlay
     cpx #SC_RESULT
     beq SIResult
+    cpx #SC_PICK
+    beq SIPick
     rts
+SIPick
+    ldx #PKBANK
+    ldy #L_PICKIN
+    jsr PicLogic
+    beq SIDone
+    jmp GoMenu
 SITitle
 SIResult
     lda newBtn
@@ -250,21 +320,29 @@ SIMenu
     bpl SIMNoFire
     lda mode
     beq SIMSing
+    cmp #2
+    beq SIMPick
     jmp GoPlay
 SIMSing
     jmp GoSing
+SIMPick
+    jmp GoPick
 SIMNoFire
     lda tmp+2
     asl
     bcc SIMNoRight
-    lda #1
-    sta mode
+    lda mode            ; SING, PLAY, PICTURE
+    cmp #2
+    bcs SIMSame
+    inc mode
+SIMSame
     rts
 SIMNoRight
     asl
     bcc SIMNoLeft
-    lda #0
-    sta mode
+    lda mode
+    beq SIMSame
+    dec mode
     rts
 SIMNoLeft
     asl
@@ -333,6 +411,14 @@ GoMenu
     lda SPrevH,x
     sta prevHi
     rts
+
+; The picture chooser (bank 3 has its controls).
+GoPick
+    lda #SC_PICK
+    sta screen
+    ldx #PKBANK
+    ldy #L_PICKGO
+    jmp PicLogic
 
 ; TitleSlots: slots 1-3 = the song's title lines.
 TitleSlots
@@ -634,6 +720,8 @@ SEStop
 ; NoteOn: a melody note has just started. tmp points at its event; cnt is
 ; its length.
 NoteOn
+    lda #0
+    sta beat
     lda screen
     cmp #SC_SING
     beq LyricNoteOn

@@ -1,0 +1,110 @@
+# Sprites from Last Spur (retroverse/last-spur). The pictures are drawn as
+# text in rom/tools/gen_tables.py. The blank rows above and below each
+# picture are left out.
+
+sprite: spur-horse
+name: HORSE
+tags: games
+from: last-spur (rom/tools/gen_tables.py, write_street_tables: horse_body with horse_legs_trot 0 and 1)
+colour: wood
+frame:
+  ......X.
+  .....XXX
+  .....XX.
+  ....XXX.
+  .XXXXXX.
+  XXXXXXX.
+  XXXXXXX.
+  X.XXXXX.
+  X.XX.XX.
+  .XX...XX  brown
+  .X.....X  brown
+  X......X  brown
+  X......X  brown
+  X.......  brown
+frame:
+  ......X.
+  .....XXX
+  .....XX.
+  ....XXX.
+  .XXXXXX.
+  XXXXXXX.
+  XXXXXXX.
+  X.XXXXX.
+  X.XX.XX.
+  ..XX.XX.
+  ..X...X.
+  ...X.X..
+  ...X.X..
+  ...X.X..
+end
+
+sprite: cowboy
+name: COWBOY
+tags: games
+from: last-spur (rom/tools/gen_tables.py, write_street_tables: walk_top with walk_legs 0 and 1)
+colour: red
+frame:
+  ...XX...  wood
+  .XXXXXX.  wood
+  ...XX...  skin
+  ..XXXX..
+  ..XXXX..
+  ..XXXX..
+  ..XXXX..
+  ..XXXX..  tan
+  ...XX...  blue
+  ...XX...  blue
+  ...XX...  blue
+  ...XX...  blue
+  ...XX...  blue
+  ...XXX..  brown
+frame:
+  ...XX...
+  .XXXXXX.
+  ...XX...
+  ..XXXX..
+  ..XXXX..
+  ..XXXX..
+  ..XXXX..
+  ..XXXX..
+  ..XXXX..
+  ..X..X..
+  .X....X.
+  .X....X.
+  .X....XX
+  ........
+end
+
+sprite: campfire
+name: CAMPFIRE
+tags: games
+from: last-spur (rom/tools/gen_tables.py, camp_fire_a and camp_fire_b with camp_fire_col; the bottom two rows coloured as logs here)
+colour: orange
+frame:
+  ........  $36
+  ....X...  $38
+  ...XX...  $2A
+  ...XXX..  $2C
+  ..XXXX..  $1E
+  ..XXXXX.  $1E
+  .XXXXXX.  $1C
+  .XXXXXX.  $2C
+  ..XXXX..  $3A
+  .XXXXXX.  $38
+  XXXXXXXX  wood
+  XXXXXXXX  brown
+frame:
+  ...X....
+  ...XX...
+  ..XXXX..
+  ..XXXX..
+  .XXXXX..
+  ..XXXXX.
+  .XXXXXX.
+  .XXXXXX.
+  ..XXXX..
+  .XXXXXX.
+  XXXXXXXX
+  XXXXXXXX
+end

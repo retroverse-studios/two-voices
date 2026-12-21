@@ -1,0 +1,391 @@
+# Sprites from the Keepers games (retroverse/keepers). Each game draws its
+# pictures as text in games/NN-name/tools/make_tables.py. Their kernels draw a
+# picture one TV line a row, and this cart draws two, so the taller pictures
+# have some rows left out (noted on each); the small figures keep every row.
+# Colours given as $xx are the games' own.
+
+sprite: keeper
+name: KEEPER
+tags: games
+from: keepers (games/03-paddock/tools/make_tables.py, KEEPER and DRESS; the same figure as the arcade's attendant)
+colour: white
+frame:
+  ..XXXX..  $F4
+  .XXXXXX.  $F4
+  ..XXXX..  $3C
+  ..XXXX..  $3C
+  .XXXXXX.  $0E
+  X.XXXX.X  $0E
+  X.XXXX.X  $0E
+  ..XXXX..  $86
+  ..X..X..  $86
+  .XX..XX.  $04
+frame:
+  ..XXXX..
+  .XXXXXX.
+  ..XXXX..
+  ..XXXX..
+  .XXXXXX.
+  .XXXXXX.
+  ..XXXX..
+  ..XXXX..
+  ...XX...
+  ..XXX...
+end
+
+# CABINET with the parts of two of the arcade's games put in, as the game
+# does: frame 1 MAZE MOUSE, frame 2 ROCK STORM. 24 rows cut to 16: the
+# marquee, screen and panel rows are all kept; rows 1, 12, 16, 18, 19, 20,
+# 21 and 23 (counting from 0) of the body and legs are left out.
+sprite: arcade-cabinet
+name: ARCADE
+tags: games
+from: keepers (games/01-arcade/tools/make_tables.py, CABINET with PARTS "MAZE MOUSE" and "ROCK STORM")
+colour: violet
+frame:
+  ..XXXX..
+  .XXX.XX.  yellow
+  .XXXXXX.
+  XXXXXXXX
+  XXXXXXXX  lime
+  XX....XX  lime
+  XX.XX.XX  lime
+  XX.X..XX  lime
+  XX...XXX  lime
+  XXXX.XXX  lime
+  XXXXXXXX
+  XXX..XXX  red
+  XXXXXXXX
+  .XXXXXX.
+  .XX..XX.
+  XXXXXXXX
+frame:
+  ..XXXX..
+  .XX.X.X.
+  .XXXXXX.
+  XXXXXXXX
+  XX...X.X
+  X...X..X
+  X.X....X
+  X....XXX
+  XX.....X
+  X..XX..X
+  XXXXXXXX
+  XX.XX.XX
+  XXXXXXXX
+  .XXXXXX.
+  .XX..XX.
+  XXXXXXXX
+end
+
+# The paddock's animals face left and are drawn twice as wide there, one TV
+# line a row. Here they are 8 dots wide and two lines a row, so they stand
+# taller and thinner than in the game. Every row is kept.
+sprite: iguanodon
+name: IGUANODON
+tags: games
+from: keepers (games/03-paddock/tools/make_tables.py, ANIMALS "IGUANODON")
+colour: $C8
+frame:
+  .XX.....
+  X.XX....
+  XXXX....
+  .XXX....
+  ..XXX...
+  ..XXXX..
+  .XXXXXX.
+  X.XXXXXX
+  ..XXXXXX
+  ..XXXXX.
+  ..XX.XX.
+  ..XX.XX.
+  ..X...X.
+  .XX..XX.
+end
+
+sprite: stegosaur
+name: STEGOSAUR
+tags: games
+from: keepers (games/03-paddock/tools/make_tables.py, ANIMALS "STEGOSAUR")
+colour: $DA
+frame:
+  ...X.X..
+  ..XXXXX.
+  .X.XXX.X
+  ..XXXXX.
+  .XXXXXXX
+  X.XXXXXX
+  XXXXXXXX
+  .XXXXXX.
+  .XX..XX.
+  .XX..XX.
+  .XX..XX.
+end
+
+sprite: triceratops
+name: TRICERATOPS
+tags: games
+from: keepers (games/03-paddock/tools/make_tables.py, ANIMALS "TRICERATOPS")
+colour: $2A
+frame:
+  .XX.....
+  XX.X....
+  .XXXXXX.
+  X.XXXXXX
+  XXXXXXXX
+  .XXXXXXX
+  .XXXXXXX
+  .XX..XX.
+  .XX..XX.
+  .XX..XX.
+end
+
+sprite: brachiosaur
+name: BRACHIOSAUR
+tags: games
+from: keepers (games/03-paddock/tools/make_tables.py, ANIMALS "BRACHIOSAUR")
+colour: $9A
+frame:
+  XX......
+  X.X.....
+  .XX.....
+  .XX.....
+  .XX.....
+  .XX.....
+  .XXX....
+  .XXXXX..
+  .XXXXXX.
+  .XXXXXXX
+  .XXXXXXX
+  .XXXXXXX
+  .XX..XX.
+  .XX..XX.
+  .XX..XX.
+  .XX..XX.
+end
+
+sprite: allosaur
+name: ALLOSAUR
+tags: games
+from: keepers (games/03-paddock/tools/make_tables.py, ANIMALS "ALLOSAUR")
+colour: $38
+frame:
+  XXX.....
+  XX.X....
+  X.XX....
+  .XXX....
+  .XXXX...
+  X.XXXX..
+  ..XXXXXX
+  ..XXXXXX
+  ..XXXX..
+  ..XX.X..
+  ..XX.X..
+  ..X..X..
+  .XX.XX..
+end
+
+sprite: tyrannosaur
+name: T. REX
+tags: games
+from: keepers (games/03-paddock/tools/make_tables.py, ANIMALS "TYRANNOSAUR")
+colour: $46
+frame:
+  .XXXX...
+  XX.XX...
+  XXXXX...
+  X.X.X...
+  XXXX....
+  ..XXX...
+  ..XXXX..
+  .XXXXXX.
+  X.XXXXXX
+  ..XXXXXX
+  ..XXXXXX
+  ..XXXXX.
+  ..XX.XX.
+  ..XX.XX.
+  ..XX.XX.
+  .XXX.XX.
+end
+
+sprite: tank-engine
+name: TANK ENGINE
+tags: games
+from: keepers (games/02-junction/tools/make_tables.py, TRAINS "TANK")
+colour: green
+frame:
+  ..X.....  grey
+  ..X.XXX.
+  XXXXX.X.
+  XXXXXXX.
+  XXXXXXXX
+  XXXXXXXX
+  .XX..XX.  red
+  .XX..XX.  red
+end
+
+sprite: goods-engine
+name: GOODS LOCO
+tags: games
+from: keepers (games/02-junction/tools/make_tables.py, TRAINS "GOODS")
+colour: $46
+frame:
+  .X......  grey
+  .X...XXX
+  XXXXXX.X
+  XXXXXXXX
+  XXXXXXXX
+  XXXXXXXX
+  XX.XX.XX  silver
+  XX.XX.XX  silver
+end
+
+sprite: roadside-car
+name: CAR
+tags: games
+from: keepers (games/04-roadside/tools/make_tables.py, CAR; 12 rows thinned to 8)
+colour: $46
+frame:
+  ..XXXX..  $46
+  .XXXXXX.  $46
+  .X....X.  $9E
+  XXXXXXXX  $46
+  X.XXXX.X  $1E
+  XXXXXXXX  $46
+  .XXXXXX.  $0A
+  XX....XX  $08
+end
+
+sprite: gas-station
+name: GAS STATION
+tags: games
+from: keepers (games/04-roadside/tools/make_tables.py, ART "GAS"; 17 rows cut to 16, one of the pump rows left out)
+colour: white
+frame:
+  ..XXXX..  red
+  .X.XX.X.  red
+  .X.XX.X.  red
+  ..XXXX..  red
+  ...XX...  silver
+  ...XX...  silver
+  XXXXXXXX  red
+  XXXXXXXX  red
+  .X....X.
+  .X....X.
+  .X.XX.X.  yellow
+  .X.XX.X.  yellow
+  .X.XX.X.  yellow
+  .X.XX.X.  yellow
+  .X.XX.X.  yellow
+  XXXXXXXX  grey
+end
+
+sprite: island-boat
+name: SAILBOAT
+tags: games
+from: keepers (games/05-island/tools/make_tables.py, ART "BOAT"; rows 8 and 11 left out)
+colour: white
+frame:
+  ...X....
+  ...XX...
+  ...XXX..
+  ...XXXX.
+  ...XXXXX
+  ...X....  wood
+  XXXXXXXX  wood
+  .XXXXXX.  wood
+  ..XXXX..  wood
+  X.XX.XX.  cyan
+  .X..X..X  cyan
+end
+
+sprite: rain-cloud
+name: RAIN CLOUD
+tags: games
+from: keepers (games/05-island/tools/make_tables.py, RAINCLOUD)
+colour: silver
+frame:
+  ..XXX...
+  .XXXXXX.
+  XXXXXXXX
+  XXXXXXXX
+  .XXXXXX.
+  X..X..X.  lightblue
+  ..X..X..  lightblue
+  .X..X..X  lightblue
+  X..X..X.  lightblue
+end
+
+sprite: storm-cloud
+name: STORM CLOUD
+tags: games
+from: keepers (games/05-island/tools/make_tables.py, STORMCLOUD)
+colour: grey
+frame:
+  ..XXX...
+  .XXXXXX.
+  XXXXXXXX
+  XXXXXXXX
+  .XXXXXX.
+  ...XX...  yellow
+  ..XX....  yellow
+  .XXXX...  yellow
+  ..XX....  yellow
+end
+
+sprite: airliner
+name: AIRLINER
+tags: games
+from: keepers (games/06-airfield/tools/make_tables.py, ART "LINER", parked, seen from above)
+colour: white
+frame:
+  ...XX...
+  ..XXXX..
+  ..XXXX..
+  ..XXXX..
+  .XXXXXX.
+  XXXXXXXX
+  XXXXXXXX
+  X.XXXX.X
+  ..XXXX..
+  ..XXXX..
+  .XXXXXX.
+  XXXXXXXX
+  ...XX...
+end
+
+sprite: light-plane
+name: LIGHT PLANE
+tags: games
+from: keepers (games/06-airfield/tools/make_tables.py, ART "TWIN", parked, seen from above; top and bottom blank rows left out)
+colour: yellow
+frame:
+  ...XX...
+  ...XX...
+  .X.XX.X.
+  XXXXXXXX
+  XXXXXXXX
+  .X.XX.X.
+  ...XX...
+  ...XX...
+  ...XX...
+  .XXXXXX.
+  ..XXXX..
+end
+
+# AIR is drawn twice as wide and one line a row in the game; here it is half
+# as wide, so its 9 drawn rows are cut to 6 to keep it long and low.
+sprite: plane-in-flight
+name: IN FLIGHT
+tags: games
+from: keepers (games/06-airfield/tools/make_tables.py, AIR picture 3, flying left; rows 2, 5 and 8 (from 0) left out)
+colour: silver
+frame:
+  .......X  red
+  ......XX  red
+  .XXXXXXX
+  XXXXXXXX
+  .XXXXXXX
+  ...XXX..
+end

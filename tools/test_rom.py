@@ -64,10 +64,12 @@ def riot_timer_check():
 
 class Cart:
     """One run of the cartridge in vcsemu, with inputs set frame by frame."""
+    made = []                  # every emulation run, for the stack check
 
     def __init__(self, ctx, swchb=DIFF_A, bank=0):
         self.ctx = ctx
         self.vcs = vcsemu.VCS(ctx.rom, bank)
+        Cart.made.append(self.vcs)
         self.script = {}
         self.swchb = swchb
         self.vcs.inputs = lambda f: self.script.get(f, (CENTRE, 0x80, self.swchb))
@@ -88,6 +90,8 @@ class Cart:
     def _on_frame(self, v, i):
         fr = v.frames[i]
         self.screens.append(self.ram("SCREEN"))
+        if i == 0:
+            v.low_sp = 0xFF            # the start-up clears RAM through the stack
         if i >= 2:
             n = vcsemu.frame_lines(fr)
             spans = vcsemu.visible_range(fr)
@@ -123,6 +127,7 @@ class Ctx:
         self.meta = json.load(open(os.path.join(work, "meta.json")))
         syms = json.load(open(os.path.join(work, "symbols.json")))
         self.sym = syms["logic"]
+        self.banks = syms.get("banks", [])
         self.layout = syms["layout"]
         self.screens_dir = os.path.join(work, "screens")
         self.audio_dir = os.path.join(work, "audio")
@@ -144,7 +149,7 @@ class Ctx:
         return self.sym[name]
 
 
-SCREEN_NAMES = ["title", "menu", "sing", "play", "result"]
+SCREEN_NAMES = ["title", "menu", "sing", "play", "result", "pick"]
 
 
 def tally(ctx, cart, label):
@@ -191,7 +196,9 @@ def test_menu(ctx):
             (DOWN, 1, 0, "down: next song"), (DOWN, 2 % n, 0, "down again"),
             (UP, 1, 0, "up: previous song"), (UP, 0, 0, "up again"), (UP, n - 1, 0, "up from song 1 wraps to the last"),
             (DOWN, 0, 0, "down from the last wraps to song 1"),
-            (RIGHT, 0, 1, "right: PLAY"), (LEFT, 0, 0, "left: SING")):
+            (RIGHT, 0, 1, "right: PLAY"), (RIGHT, 0, 2, "right again: PICTURE"),
+            (RIGHT, 0, 2, "right on PICTURE stays"), (LEFT, 0, 1, "left: PLAY"),
+            (LEFT, 0, 0, "left: SING"), (LEFT, 0, 0, "left on SING stays")):
         cart.tap(swcha)
         steps.append(check(cart.ram("SONG") == want_song and cart.ram("MODE") == want_mode,
                            f"menu, {label} (song {cart.ram('SONG') + 1}, mode {cart.ram('MODE')})"))
@@ -434,6 +441,147 @@ def test_play(ctx, k):
     tally(ctx, cart, f"PLAY {title} (no input)")
 
 
+# ------------------------------------------------------------ pictures
+
+def poke(cart, name, value, off=0):
+    cart.vcs.ram[cart.ctx.sym[name] + off - 0x80] = value
+
+
+def rom_byte(ctx, bank, label, idx=0):
+    addr = ctx.banks[bank][label] + idx
+    return ctx.rom[4096 * bank + addr - 0xF000]
+
+
+def name_shown(cart):
+    return [cart.ram("NAMEBUF", k) for k in range(30)]
+
+
+def name_wanted(text):
+    if "&" in text:
+        return None             # the words' font has no &; the chooser's has
+    return songc.line_bytes(songc.render_line(text, "")[0])
+
+
+def open_chooser(ctx):
+    cart = to_menu(ctx)
+    cart.tap(RIGHT, wait=4)
+    cart.tap(RIGHT, wait=4)
+    cart.tap(fire=True, wait=10)
+    return cart
+
+
+def test_pictures(ctx):
+    pm = ctx.meta["pictures"]
+    items, pages = pm["items"], pm["pages"]
+    n = len(items)
+    cart = open_chooser(ctx)
+    want = name_wanted("AUTO")
+    check(cart.ram("SCREEN") == ctx.c("SC_PICK") and cart.ram("PKCUR") == 0 and name_shown(cart) == want,
+          "fire on PICTURE opens the chooser at AUTO, with its name drawn")
+    vcsemu.render(cart.vcs.frames, cart.frame() - 1, os.path.join(ctx.screens_dir, "vcsemu-pick-0.png"))
+
+    # RIGHT through every item, page by page, and round to AUTO again
+    bad, shot_pages = [], {0}
+    for k in range(1, n + 1):
+        cart.tap(RIGHT, wait=8)
+        w = k % n
+        pg = max(p for p in range(len(pages)) if pages[p]["first"] <= w)
+        nm = name_wanted(items[w]["name"])
+        got = (cart.ram("PKCUR"), cart.ram("PKPAGE"), cart.ram("PKCELL"))
+        if got != (w, pg, w - pages[pg]["first"]) or (nm is not None and name_shown(cart) != nm):
+            bad.append((w, items[w]["name"], got))
+        if pg not in shot_pages:
+            shot_pages.add(pg)
+            vcsemu.render(cart.vcs.frames, cart.frame() - 1,
+                          os.path.join(ctx.screens_dir, f"vcsemu-pick-{pg}.png"))
+    check(not bad, f"chooser: RIGHT steps through all {n} pictures on {len(pages)} pages and back "
+          f"to AUTO, each with its page, place and name ({bad[:3]})")
+    cart.tap(LEFT, wait=8)
+    check(cart.ram("PKCUR") == n - 1, "chooser: LEFT from AUTO goes to the last picture")
+    cart.tap(RIGHT, wait=4)
+
+    # a scene: RIGHT once, fire
+    cart.tap(RIGHT, wait=4)
+    cart.tap(fire=True, wait=4)
+    check(cart.ram("SCREEN") == ctx.c("SC_MENU") and cart.ram("PICSEL") == 1 and
+          cart.ram("PICBANK") == ctx.c("SCNBANK") and cart.ram("PICKERN") == ctx.c("K_SCENE"),
+          f"chooser: fire on {items[1]['name']} chooses it and goes back to the menu, which shows it")
+
+    # a sprite, BIG: to the first sprite, down to the TILE / BIG line, right, fire
+    first = pm["first_spr"]
+    cart.tap(RIGHT, wait=4)
+    cart.tap(RIGHT, wait=4)
+    cart.tap(fire=True, wait=10)
+    check(cart.ram("PKCUR") == 1 and cart.ram("PKROW") == 0,
+          "chooser: opens again at the picture chosen")
+    for _ in range(first - 1):
+        cart.tap(RIGHT, wait=4)
+    for _ in range(4):                  # down the rows, then to the TILE / BIG line
+        if cart.ram("PKROW"):
+            break
+        cart.tap(DOWN, wait=4)
+    cur = cart.ram("PKCUR")
+    at_opt = cart.ram("PKROW") == 1 and cart.ram("PKOPTL") == ctx.c("CL_OPTTILE") and cur >= first
+    cart.tap(RIGHT, wait=4)
+    big = cart.ram("PKOPTL") == ctx.c("CL_OPTBIG") and cart.ram("PKOPT") == 1
+    cart.tap(UP, wait=4)
+    back = cart.ram("PKROW") == 0 and cart.ram("PKCUR") == cur
+    cart.tap(DOWN, wait=4)
+    big = big and cart.ram("PKROW") == 1 and cart.ram("PKOPTL") == ctx.c("CL_OPTBIG")
+    cart.tap(fire=True, wait=4)
+    check(at_opt and big and back and cart.ram("PICSEL") == cur | 0x80 and
+          cart.ram("SCREEN") == ctx.c("SC_MENU") and
+          cart.ram("PICBANK") == ctx.c("SPRBANK") and cart.ram("PICKERN") == ctx.c("K_PAIR"),
+          f"chooser: DOWN to the TILE / BIG line, RIGHT for BIG, UP and back, fire: "
+          f"{items[cur]['name']} shown BIG (picSel ${cart.ram('PICSEL'):02X})")
+    tally(ctx, cart, "the chooser, every picture by RIGHT, a scene and a BIG sprite chosen")
+
+    # every picture on the title, the menu and in SING: lines a frame
+    plain = [k for k in range(n)]
+    sel = plain + [k | 0x80 for k in range(first, n)]
+    shots = {"vcsemu-band-auto": 0}
+    for k in range(1, first):
+        shots[f"vcsemu-band-{items[k]['name'].lower().replace(' ', '-')}"] = k
+    shots["vcsemu-band-tile"] = first
+    shots["vcsemu-band-big"] = first | 0x80
+    for where in ("title", "menu", "sing"):
+        cart = Cart(ctx)
+        cart.run(30)
+        if where != "title":
+            cart.tap(fire=True, wait=6)
+        if where == "sing":
+            cart.tap(fire=True, wait=6)
+        for v in sel:
+            poke(cart, "PICSEL", v)
+            cart.run(3)
+            if where == "sing":
+                for name, sv in shots.items():
+                    if sv == v:
+                        vcsemu.render(cart.vcs.frames, cart.frame() - 1,
+                                      os.path.join(ctx.screens_dir, f"{name}.png"))
+        tally(ctx, cart, f"every picture ({len(sel)}, sprites as tiles and BIG) on the {where} screen")
+
+    # the title's parades take turns; each sets up its own sprites
+    cart = Cart(ctx)
+    cart.run(20)
+    ok = []
+    for p, par in enumerate(pm["parades"]):
+        poke(cart, "FRAMEHI", 2 * p)
+        cart.run(2)
+        a = pm["sprites"].index(par["a"])
+        nus = {1: 0, 2: 1, 3: 3}[par["na"]]
+        ok.append(cart.ram("PARADE", 4) == rom_byte(ctx, 1, "SPRCL", a) and
+                  cart.ram("PARADE", 5) == rom_byte(ctx, 1, "SPRCH", a) and
+                  cart.ram("PARN0") & 7 == nus)
+        x0 = cart.ram("PARX0")
+        cart.run(16)
+        ok[-1] = ok[-1] and cart.ram("PARX0") != x0
+        vcsemu.render(cart.vcs.frames, cart.frame() - 1,
+                      os.path.join(ctx.screens_dir, f"vcsemu-parade-{p + 1}.png"))
+    check(all(ok), f"title: each of the {len(ok)} parades shows its own sprites and moves ({ok})")
+    tally(ctx, cart, "the title's parades")
+
+
 # ------------------------------------------------------------ the checker
 
 def run_checker(ctx, args, name, frames):
@@ -495,6 +643,33 @@ def independent(ctx, k_play):
     taps, f = taps_to(ctx, k_play, 1)
     run_checker(ctx, [a for t in taps for a in ("--tap", t)], "result",
                 f + 3 + ctx.c("LEAD") + song["length"] + 45 + 60)
+
+    # the pictures in 6502.ts: the chooser, then a choice of each kind in SING
+    pm = ctx.meta["pictures"]
+    base = ["fire@40-42", "right@70-72", "right@82-84", "fire@94-96"]
+    run_checker(ctx, [a for t in base for a in ("--tap", t)], "pick", 200)
+    picks = [("scene", 1, False), ("pattern-rainbow", pm["first_pat"], False),
+             ("pattern-maze", pm["first_pat"] + 5, False), ("pattern-flash", pm["first_pat"] + 4, False),
+             ("sprite-tile", pm["first_spr"], False), ("sprite-big", pm["first_spr"], True)]
+    for label, item, big in picks:
+        taps, f = list(base), 130
+        for _ in range(item):
+            taps.append(f"right@{f}-{f + 2}")
+            f += 10
+        if big:
+            for _ in range(3):
+                taps.append(f"down@{f}-{f + 2}")
+                f += 10
+            taps.append(f"right@{f}-{f + 2}")
+            f += 10
+        taps.append(f"fire@{f}-{f + 2}")     # chosen: back to the menu (mode PICTURE)
+        f += 12
+        taps.append(f"left@{f}-{f + 2}")
+        f += 12
+        taps.append(f"left@{f}-{f + 2}")
+        f += 12
+        taps.append(f"fire@{f}-{f + 2}")     # SING
+        run_checker(ctx, [a for t in taps for a in ("--tap", t)], f"sing-{label}", f + 150)
 
     # the harness: every screen, the console switches, the ball's landing
     peek = [ctx.c(n) for n in ("SCREEN", "SONG", "MODE", "ONELANE", "LYRL", "BALLPOS", "HITS")]
@@ -594,12 +769,16 @@ def main():
     print(f"Testing {ctx.rom_path} ({len(ctx.rom)} bytes, {ctx.meta['scheme']}, {ctx.nsongs} songs)")
     riot_timer_check()
     test_menu(ctx)
+    test_pictures(ctx)
     songs = range(1) if args.quick else range(ctx.nsongs)
     for k in songs:
         sing_song(ctx, k)
     shortest = min(range(ctx.nsongs), key=lambda k: ctx.meta["songs"][k]["length"])
     test_play(ctx, shortest)
     independent(ctx, shortest)
+    low = min(getattr(c, "low_sp", 0xFF) for c in Cart.made)
+    check(low >= ctx.c("U") + 55, f"vcsemu: the stack stays above the variables "
+          f"(deepest byte ${low:02X}, variables end at ${ctx.c('U') + 55:02X})")
     print("\nLines a frame by screen:")
     for name in SCREEN_NAMES:
         t = ctx.timing.get(name, [0, 0, 0, 0])

@@ -1,0 +1,393 @@
+# General sprites, drawn for Two Voices.
+
+sprite: heart
+name: HEART
+tags: general
+from: drawn for Two Voices
+colour: $46
+frame:
+  .XX..XX.
+  XXXXXXXX
+  XXXXXXXX
+  XXXXXXXX
+  .XXXXXX.
+  ..XXXX..
+  ...XX...
+frame:
+  ........
+  .XX..XX.
+  .XXXXXX.
+  .XXXXXX.
+  ..XXXX..
+  ...XX...
+  ........
+end
+
+sprite: smiley
+name: SMILEY
+tags: general
+from: drawn for Two Voices
+colour: yellow
+frame:
+  ..XXXX..
+  .XXXXXX.
+  XX.XX.XX
+  XXXXXXXX
+  X.XXXX.X
+  XX....XX
+  .XXXXXX.
+  ..XXXX..
+end
+
+sprite: sun
+name: SUN
+tags: general
+from: drawn for Two Voices
+colour: yellow
+frame:
+  ...XX...  yellow
+  .X....X.  yellow
+  ..XXXX..  yellow
+  X.XXXX.X  yellow
+  X.XXXX.X  gold
+  ..XXXX..  gold
+  .X....X.  yellow
+  ...XX...  yellow
+end
+
+sprite: cloud
+name: CLOUD
+tags: general
+from: drawn for Two Voices
+colour: white
+frame:
+  ..XX.XX.  white
+  .XXXXXXX  white
+  XXXXXXXX  white
+  .XXXXXX.  silver
+end
+
+sprite: flower
+name: FLOWER
+tags: general
+from: drawn for Two Voices
+colour: red
+frame:
+  .X.XX.X.  red
+  .XXXXXX.  red
+  .XXXXXX.  red
+  ..XXXX..  red
+  ...XX...  green
+  XX.XX...  green
+  .XXXX.XX  green
+  ...XXXX.  green
+  ...XX...  green
+end
+
+sprite: butterfly
+name: BUTTERFLY
+tags: general
+from: drawn for Two Voices
+colour: orange
+frame:
+  .X....X.  grey
+  ..X..X..  grey
+  XX.XX.XX  $38
+  XXXXXXXX  $38
+  XX.XX.XX  $38
+  .X.XX.X.  magenta
+  XX.XX.XX  magenta
+  .X....X.  magenta
+frame:
+  .X....X.
+  ..X..X..
+  ...XX...
+  ..XXXX..
+  ...XX...
+  ..XXXX..
+  ...XX...
+  ........
+end
+
+sprite: dog
+name: DOG
+tags: general
+from: drawn for Two Voices
+colour: tan
+frame:
+  X....XX.
+  X...XXXX
+  .XXXXXX.
+  .XXXXX..
+  .X...X..
+  .X...X..
+frame:
+  X....XX.
+  X...XXXX
+  .XXXXXX.
+  .XXXXX..
+  ..X.X...
+  .X...X..
+end
+
+sprite: cat
+name: CAT
+tags: general
+from: drawn for Two Voices
+colour: orange
+frame:
+  X.X.....
+  XXX....X
+  XXX....X
+  .XXXXXX.
+  .XXXXXX.
+  .X.X.X.X
+  .X.X.X.X
+end
+
+sprite: bird
+name: BIRD
+tags: general
+from: drawn for Two Voices
+colour: lightblue
+frame:
+  ..X.....
+  ..XX....
+  ..XXX.XX
+  XXXXXXX.
+  .XXXXX..
+  ........
+frame:
+  ........
+  ........
+  ......XX
+  XXXXXXX.
+  .XXXXX..
+  ..XX....
+end
+
+sprite: duck
+name: DUCK
+tags: general
+from: drawn for Two Voices
+colour: yellow
+frame:
+  .XXX....  yellow
+  .X.XX...  yellow
+  XXXXX...  orange
+  ..XX...X  yellow
+  .XXXXXXX  yellow
+  .XXXXXXX  yellow
+  ..XXXXX.  yellow
+  ..X..X..  orange
+end
+
+sprite: rabbit
+name: RABBIT
+tags: general
+from: drawn for Two Voices
+colour: white
+frame:
+  ....X.X.
+  ....X.X.
+  ....X.X.
+  ...XXXX.
+  ...XX.XX
+  ...XXXX.
+  .XXXXXX.
+  XXXXXXX.
+  XXXXXXX.
+  .XXXXXX.
+  ..XX.XX.
+end
+
+sprite: frog
+name: FROG
+tags: general
+from: drawn for Two Voices
+colour: lime
+frame:
+  .XX..XX.
+  X.XXXX.X
+  XXXXXXXX
+  XXXXXXXX
+  .XXXXXX.
+  XX.XX.XX
+  XX....XX
+frame:
+  .XX..XX.
+  X.XXXX.X
+  XXXXXXXX
+  XXXXXXXX
+  .XXXXXX.
+  .X.XX.X.
+  X......X
+end
+
+sprite: mushroom
+name: MUSHROOM
+tags: general
+from: drawn for Two Voices
+colour: red
+frame:
+  ..XXXX..  red
+  .X.XXXX.  red
+  XXXXX.XX  red
+  XX.XXXXX  red
+  XXXXXXXX  red
+  ..XXXX..  white
+  ..XXXX..  white
+  .XXXXXX.  white
+end
+
+sprite: rainbow-arc
+name: RAINBOW
+tags: general
+from: drawn for Two Voices
+colour: red
+frame:
+  ..XXXX..  red
+  .XXXXXX.  orange
+  XXXXXXXX  yellow
+  XXX..XXX  lime
+  XX....XX  cyan
+  XX....XX  lightblue
+  X......X  violet
+end
+
+sprite: car
+name: CAR
+tags: general
+from: drawn for Two Voices
+colour: $46
+frame:
+  ..XXXX..  $46
+  .X.XX.X.  lightblue
+  XXXXXXXX  $46
+  XXXXXXXX  $46
+  .XX..XX.  grey
+end
+
+sprite: train
+name: TRAIN
+tags: general
+from: drawn for Two Voices
+colour: $46
+frame:
+  .XX.....  silver
+  XX......  silver
+  .XX..XXX  grey
+  .XX..X.X  $46
+  XXXXXXXX  $46
+  XXXXXXXX  $46
+  XXXXXXXX  gold
+  .XX..XX.  grey
+frame:
+  XX......
+  .XX.....
+  .XX..XXX
+  .XX..X.X
+  XXXXXXXX
+  XXXXXXXX
+  XXXXXXXX
+  .XX..XX.
+end
+
+sprite: guitar
+name: GUITAR
+tags: general
+from: drawn for Two Voices
+colour: orange
+frame:
+  ..XXXX..  brown
+  ..XXXX..  brown
+  ...XX...  wood
+  ...XX...  wood
+  ...XX...  wood
+  ..XXXX..  orange
+  .XXXXXX.  orange
+  ..XXXX..  orange
+  .XX..XX.  orange
+  XXXXXXXX  orange
+  XXXXXXXX  orange
+  .XXXXXX.  orange
+end
+
+sprite: crown
+name: CROWN
+tags: general
+from: drawn for Two Voices
+colour: yellow
+frame:
+  X..XX..X  yellow
+  X..XX..X  yellow
+  XX.XX.XX  yellow
+  XXXXXXXX  yellow
+  XXXXXXXX  red
+  XXXXXXXX  yellow
+end
+
+sprite: key
+name: KEY
+tags: general
+from: drawn for Two Voices
+colour: gold
+frame:
+  ..XXXX..
+  .XX..XX.
+  .XX..XX.
+  ..XXXX..
+  ...XX...
+  ...XX...
+  ...XXXX.
+  ...XX...
+  ...XXX..
+  ...XX...
+end
+
+sprite: umbrella
+name: UMBRELLA
+tags: general
+from: drawn for Two Voices
+colour: red
+frame:
+  ...XX...  red
+  .XXXXXX.  red
+  XXXXXXXX  red
+  X.X..X.X  red
+  ...X....  wood
+  ...X....  wood
+  ...X..X.  wood
+  ....XX..  wood
+end
+
+sprite: tree-green
+name: OAK TREE
+tags: general
+from: drawn for Two Voices
+colour: green
+frame:
+  ..XXXX..  lightgreen
+  .XXXXXX.  green
+  XXXXXXXX  green
+  XXXXXXXX  lightgreen
+  XXXXXXXX  green
+  .XXXXXX.  green
+  ...XX...  wood
+  ...XX...  wood
+  ..XXXX..  wood
+end
+
+sprite: snail
+name: SNAIL
+tags: general
+from: drawn for Two Voices
+colour: tan
+frame:
+  .....X.X  tan
+  ..XXXX.X  wood
+  .XX..XXX  wood
+  .X.XX.XX  wood
+  .XX..XX.  wood
+  XXXXXXXX  tan
+end

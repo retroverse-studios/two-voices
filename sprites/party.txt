@@ -1,0 +1,223 @@
+# Party sprites, drawn for Two Voices.
+
+sprite: cake
+name: CAKE
+tags: party
+from: drawn for Two Voices
+colour: pink
+frame:
+  ..X..X..  yellow
+  ..X..X..  orange
+  ..X..X..  lightblue
+  ..X..X..  lightblue
+  .XXXXXX.  white
+  .XXXXXX.  pink
+  .XXXXXX.  pink
+  .XXXXXX.  white
+  .XXXXXX.  pink
+  .XXXXXX.  pink
+  XXXXXXXX  silver
+end
+
+sprite: balloon
+name: BALLOON
+tags: party
+from: drawn for Two Voices
+colour: magenta
+frame:
+  ..XXXX..  magenta
+  .XXXXXX.  magenta
+  .XXXXXX.  magenta
+  .XXXXXX.  magenta
+  ..XXXX..  magenta
+  ...XX...  magenta
+  ...X....  white
+  ....X...  white
+  ...X....  white
+  ....X...  white
+frame:
+  ...XXXX.
+  ..XXXXXX
+  ..XXXXXX
+  ..XXXXXX
+  ...XXXX.
+  ....XX..
+  ....X...
+  ...X....
+  ....X...
+  ...X....
+end
+
+sprite: party-hat
+name: PARTY HAT
+tags: party
+from: drawn for Two Voices
+colour: magenta
+frame:
+  ..XXXX..  white
+  ...XX...  white
+  ...XX...  magenta
+  ...XX...  yellow
+  ..XXXX..  magenta
+  ..XXXX..  yellow
+  .XXXXXX.  magenta
+  .XXXXXX.  yellow
+  XXXXXXXX  magenta
+  XXXXXXXX  lime
+end
+
+sprite: gift
+name: GIFT
+tags: party
+from: drawn for Two Voices
+colour: cyan
+frame:
+  .XX..XX.  yellow
+  XX.XX.XX  yellow
+  ...XX...  yellow
+  XXXXXXXX  magenta
+  XXXXXXXX  magenta
+  .XXXXXX.  cyan
+  .XXXXXX.  cyan
+  .XXXXXX.  yellow
+  .XXXXXX.  cyan
+  .XXXXXX.  cyan
+end
+
+sprite: music-note
+name: NOTE
+tags: party
+from: drawn for Two Voices
+colour: lime
+frame:
+  ...XXX..
+  ...X.XX.
+  ...X..X.
+  ...X....
+  ...X....
+  ...X....
+  .XXX....
+  XXXX....
+  XXXX....
+  .XX.....
+end
+
+sprite: two-notes
+name: TWO NOTES
+tags: party
+from: drawn for Two Voices
+colour: cyan
+frame:
+  ..XXXXXX
+  ..XXXXXX
+  ..X....X
+  ..X....X
+  ..X....X
+  ..X....X
+  XXX..XXX
+  XXX..XXX
+end
+
+sprite: cupcake
+name: CUPCAKE
+tags: party
+from: drawn for Two Voices
+colour: pink
+frame:
+  ...XX...  $46
+  ..XXXX..  pink
+  .XXXXXX.  white
+  XXXXXXXX  pink
+  XXXXXXXX  pink
+  .XXXXXX.  cyan
+  .XXXXXX.  teal
+  .XXXXXX.  cyan
+  ..XXXX..  teal
+end
+
+sprite: ice-cream
+name: ICE CREAM
+tags: party
+from: drawn for Two Voices
+colour: tan
+frame:
+  ...XX...  red
+  ..XXXX..  pink
+  .XXXXXX.  pink
+  .XXXXXX.  pink
+  .XXXXXX.  lime
+  XXXXXXXX  lime
+  .XXXXXX.  tan
+  .X.XX.X.  tan
+  ..XXXX..  tan
+  ..XXXX..  tan
+  ...XX...  tan
+  ...XX...  tan
+end
+
+sprite: party-popper
+name: POPPER
+tags: party
+from: drawn for Two Voices
+colour: gold
+frame:
+  X...X..X  yellow
+  ..X...X.  magenta
+  X...X...  lime
+  ...X..X.  cyan
+  .....XX.  red
+  ....XXX.  magenta
+  ...XXX..  yellow
+  ..XXX...  magenta
+  .XXX....  yellow
+  XX......  magenta
+end
+
+sprite: trumpet
+name: TRUMPET
+tags: party
+from: drawn for Two Voices
+colour: gold
+frame:
+  .......X
+  .X.X..XX
+  XXXXXXXX
+  XXXXXXXX
+  ......XX
+  .......X
+end
+
+sprite: drum
+name: DRUM
+tags: party
+from: drawn for Two Voices
+colour: red
+frame:
+  X......X  wood
+  .X....X.  wood
+  ..XXXX..  white
+  XXXXXXXX  white
+  XXXXXXXX  red
+  X.X.X.XX  yellow
+  XX.X.X.X  yellow
+  XXXXXXXX  red
+  XXXXXXXX  white
+end
+
+sprite: microphone
+name: MICROPHONE
+tags: party
+from: drawn for Two Voices
+colour: silver
+frame:
+  ..XXXX..  silver
+  .XXXXXX.  silver
+  .X.XX.X.  silver
+  .XXXXXX.  silver
+  ..XXXX..  grey
+  ...XX...  grey
+  ...XX...  grey
+  ...XX...  grey
+  ...XX...  grey
+  ..XXXX..  red
+end

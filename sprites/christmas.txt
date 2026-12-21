@@ -1,0 +1,519 @@
+# Christmas sprites, drawn for Two Voices.
+
+sprite: tree
+name: TREE
+tags: christmas
+from: drawn for Two Voices
+colour: green
+frame:
+  ...XX...  yellow
+  .XXXXXX.  yellow
+  ..X..X..  gold
+  ...XX...  green
+  ..XXXX..  green
+  .XXXXXX.  lightgreen
+  ..XXXX..  green
+  .XXXXXX.  green
+  XXXXXXXX  lightgreen
+  ..XXXX..  green
+  .XXXXXX.  green
+  XXXXXXXX  green
+  XXXXXXXX  lightgreen
+  ...XX...  brown
+  ..XXXX..  red
+  ..XXXX..  red
+end
+
+sprite: santa
+name: SANTA
+tags: christmas
+from: drawn for Two Voices
+colour: red
+frame:
+  ......XX  white
+  ....XXX.  red
+  ...XXX..  red
+  ..XXXX..  red
+  .XXXXXX.  white
+  .XXXXXX.  skin
+  .X.XX.X.  skin
+  XXXXXXXX  white
+  .XXXXXX.  white
+  X.XXXX.X  red
+  XXXXXXXX  red
+  XXXXXXXX  black
+  .XXXXXX.  red
+  .XX..XX.  red
+  .XX..XX.  black
+  XXX..XXX  black
+end
+
+sprite: santa-face
+name: SANTA FACE
+tags: christmas
+from: drawn for Two Voices
+colour: white
+frame:
+  ......XX  white
+  ....XXX.  red
+  ..XXXXX.  red
+  .XXXXXX.  red
+  XXXXXXXX  white
+  .XXXXXX.  skin
+  .X.XX.X.  skin
+  .XXXXXX.  pink
+  XXXXXXXX  white
+  XXX..XXX  white
+  XXXXXXXX  white
+  .XXXXXX.  white
+  ..XXXX..  white
+  ...XX...  white
+end
+
+sprite: reindeer
+name: REINDEER
+tags: christmas
+from: drawn for Two Voices
+colour: brown
+frame:
+  X.X.....  tan
+  X.X.X...  tan
+  .XXX....  tan
+  ..XX....  tan
+  .XXX....  wood
+  XXXX....  wood
+  X.XX....  wood
+  ..XXXXXX  wood
+  ..XXXXXX  wood
+  ..XXXXX.  wood
+  ..X.X.X.  wood
+  ..X.X.X.  wood
+  .XX.XXX.  darkgrey
+end
+
+sprite: santa-dog
+name: SANTA DOG
+tags: christmas
+from: drawn for Two Voices
+colour: wood
+frame:
+  ......XX  white
+  ....XXX.  red
+  ...XXX..  red
+  ..XXXX..  red
+  .XXXXXX.  white
+  XXXXXXXX  wood
+  XX.XX.XX  wood
+  XXXXXXXX  tan
+  X.XXXX.X  tan
+  X..XX..X  darkgrey
+  ..XXXX..  tan
+  ...XX...  pink
+end
+
+sprite: snowman
+name: SNOWMAN
+tags: christmas
+from: drawn for Two Voices
+colour: white
+frame:
+  ..XXXX..  grey
+  ..XXXX..  grey
+  .XXXXXX.  grey
+  .XXXXXX.  white
+  .X.XX.X.  white
+  ...XXX..  orange
+  .XXXXXX.  white
+  XXXXXXXX  red
+  .XXXXX.X  red
+  XXXXXXXX  white
+  XXX..XXX  white
+  XXXXXXXX  white
+  XXX..XXX  white
+  XXXXXXXX  white
+  .XXXXXX.  white
+end
+
+sprite: snowflake
+name: SNOWFLAKE
+tags: christmas
+from: drawn for Two Voices
+colour: white
+frame:
+  X..X..X.  white
+  .X.X.X..  lightblue
+  ..XXX...  white
+  XXXXXXX.  white
+  ..XXX...  white
+  .X.X.X..  lightblue
+  X..X..X.  white
+frame:
+  ...X....
+  .X.X.X..
+  ..X.X...
+  XX.X.XX.
+  ..X.X...
+  .X.X.X..
+  ...X....
+end
+
+sprite: star
+name: STAR
+tags: christmas
+from: drawn for Two Voices
+colour: yellow
+frame:
+  ...XX...
+  ...XX...
+  XXXXXXXX
+  .XXXXXX.
+  ..XXXX..
+  .XXXXXX.
+  .XX..XX.
+  XX....XX
+frame:
+  ........
+  ...XX...
+  .XXXXXX.
+  ..XXXX..
+  ..XXXX..
+  .XX..XX.
+  .X....X.
+  ........
+end
+
+sprite: bell
+name: BELL
+tags: christmas
+from: drawn for Two Voices
+colour: gold
+frame:
+  ...XX...  red
+  ..XXXX..  gold
+  .XXXXXX.  gold
+  .XXXXXX.  gold
+  .XXXXXX.  gold
+  XXXXXXXX  gold
+  XXXXXXXX  yellow
+  ...XX...  silver
+frame:
+  ...XX...
+  ...XXXX.
+  ..XXXXXX
+  ..XXXXXX
+  .XXXXXX.
+  XXXXXXX.
+  XXXXX...
+  .XX.....
+end
+
+sprite: candle
+name: CANDLE
+tags: christmas
+from: drawn for Two Voices
+colour: red
+frame:
+  ....X...  yellow
+  ...XX...  yellow
+  ...XXX..  orange
+  ...XX...  orange
+  ..XXXX..  white
+  ..XXXX..  red
+  ..XXXX..  red
+  ..XXXX..  red
+  ..XXXX..  red
+  ..XXXX..  red
+  .XXXXXX.  gold
+  XXXXXXXX  gold
+frame:
+  ...X....
+  ...XX...
+  ..XXX...
+  ...XX...
+  ..XXXX..
+  ..XXXX..
+  ..XXXX..
+  ..XXXX..
+  ..XXXX..
+  ..XXXX..
+  .XXXXXX.
+  XXXXXXXX
+end
+
+sprite: present
+name: PRESENT
+tags: christmas
+from: drawn for Two Voices
+colour: green
+frame:
+  .XX..XX.  red
+  X..XX..X  red
+  .XX..XX.  red
+  XXXXXXXX  green
+  XXX..XXX  green
+  XXXXXXXX  red
+  XXX..XXX  green
+  XXX..XXX  green
+  XXX..XXX  green
+  XXXXXXXX  green
+end
+
+sprite: stocking
+name: STOCKING
+tags: christmas
+from: drawn for Two Voices
+colour: red
+frame:
+  ..XXXXXX  white
+  ..XXXXXX  white
+  ...XXXX.  red
+  ...XXXX.  red
+  ...XXXX.  red
+  ...XXXX.  red
+  ..XXXXX.  red
+  XXXXXXX.  red
+  XXXXXXX.  red
+  XXXXXX..  green
+  .XXXX...  green
+end
+
+sprite: holly
+name: HOLLY
+tags: christmas
+from: drawn for Two Voices
+colour: green
+frame:
+  ...XX...  $46
+  ..XXXX..  $46
+  ...XX...  $46
+  XX.XX.XX  green
+  XXX..XXX  green
+  .XXX.XXX  green
+  XXX..XX.  green
+  .X....X.  green
+end
+
+sprite: sleigh
+name: SLEIGH
+tags: christmas
+from: drawn for Two Voices
+colour: red
+frame:
+  X.....XX  $46
+  XX...X.X  $46
+  XXX..XX.  $46
+  XXXXXXX.  $46
+  XXXXXX..  $46
+  .X...X.X  gold
+  XXXXXXX.  gold
+end
+
+sprite: gingerbread
+name: GINGERBREAD
+tags: christmas
+from: drawn for Two Voices
+colour: wood
+frame:
+  ..XXXX..  wood
+  .X.XX.X.  wood
+  .XXXXXX.  wood
+  ..XXXX..  wood
+  XXXXXXXX  wood
+  XXXXXXXX  white
+  .XXX.XX.  wood
+  ..XXXX..  wood
+  ..XX.X..  wood
+  .XX..XX.  wood
+  XX....XX  white
+end
+
+sprite: candy-cane
+name: CANDY CANE
+tags: christmas
+from: drawn for Two Voices
+colour: red
+frame:
+  ..XXXX..  red
+  .XXXXXX.  white
+  XXX..XXX  red
+  XX....XX  white
+  XX....XX  red
+  ......XX  white
+  ......XX  red
+  ......XX  white
+  ......XX  red
+  ......XX  white
+  ......XX  red
+  ......XX  white
+  ......XX  red
+end
+
+sprite: bauble
+name: BAUBLE
+tags: christmas
+from: drawn for Two Voices
+colour: red
+frame:
+  ...XX...  silver
+  ..XXXX..  gold
+  .XXXXXX.  red
+  XXXXXXXX  red
+  XXXXXXXX  white
+  XXXXXXXX  red
+  XXXXXXXX  red
+  .XXXXXX.  red
+  ..XXXX..  red
+end
+
+sprite: angel
+name: ANGEL
+tags: christmas
+from: drawn for Two Voices
+colour: white
+frame:
+  ..XXXX..  yellow
+  ........  yellow
+  ...XX...  skin
+  ..XXXX..  skin
+  ..XXXX..  skin
+  XX.XX.XX  white
+  XXXXXXXX  white
+  XXXXXXXX  white
+  .X.XX.X.  white
+  ..XXXX..  white
+  .XXXXXX.  white
+  .XXXXXX.  white
+  XXXXXXXX  white
+end
+
+sprite: wreath
+name: WREATH
+tags: christmas
+from: drawn for Two Voices
+colour: green
+frame:
+  ..XXXX..  green
+  .XXXXXX.  lightgreen
+  XXX..XXX  green
+  XX....XX  green
+  XX....XX  green
+  XXX..XXX  green
+  .XXXXXX.  lightgreen
+  ..XXXX..  red
+  .XX..XX.  red
+end
+
+sprite: mitten
+name: MITTEN
+tags: christmas
+from: drawn for Two Voices
+colour: red
+frame:
+  ..XXX...  red
+  .XXXXX..  red
+  .XXXXX..  red
+  .XXXXX.X  red
+  .XXXXXXX  red
+  .XXXXXX.  red
+  .XXXXX..  red
+  .XXXXX..  red
+  .XXXXX..  white
+  .XXXXX..  white
+end
+
+sprite: penguin
+name: PENGUIN
+tags: christmas
+from: drawn for Two Voices
+colour: grey
+frame:
+  ..XXXX..  grey
+  .XXXXXX.  grey
+  .X.XX.X.  grey
+  ...XX...  orange
+  XXXXXXXX  grey
+  X.XXXX.X  white
+  X.XXXX.X  white
+  ..XXXX..  white
+  ..XXXX..  white
+  .XX..XX.  orange
+end
+
+sprite: robin
+name: ROBIN
+tags: christmas
+from: drawn for Two Voices
+colour: brown
+frame:
+  ..XXX...  wood
+  .XX.XX..  wood
+  XXXXXX.X  wood
+  .XXXXXXX  red
+  .XXXXXX.  red
+  ..XXXXX.  wood
+  ...X.X..  orange
+end
+
+sprite: log-fire
+name: LOG FIRE
+tags: christmas
+from: drawn for Two Voices
+colour: orange
+frame:
+  ...X....  yellow
+  ...X..X.  yellow
+  ..XX..X.  yellow
+  ..XXX.X.  orange
+  .XXXXXX.  orange
+  .XXXXXX.  darkorange
+  ..XXXX..  red
+  XXXXXXX.  wood
+  .XXXXXXX  brown
+frame:
+  ....X...
+  .X..X...
+  .X..XX..
+  .X.XXX..
+  .XXXXXX.
+  .XXXXXX.
+  ..XXXX..
+  XXXXXXX.
+  .XXXXXXX
+end
+
+sprite: house-snow
+name: SNOWY HOUSE
+tags: christmas
+from: drawn for Two Voices
+colour: wood
+frame:
+  .....X..  silver
+  ......X.  silver
+  .....X..  silver
+  .....XX.  red
+  ...XXXX.  white
+  ..XXXXX.  red
+  .XXXXXX.  red
+  XXXXXXXX  white
+  .XXXXXX.  wood
+  .X.XX.X.  yellow
+  .X.XX.X.  yellow
+  .XXXXXX.  wood
+  .XXXX.X.  wood
+  XXXXXXXX  white
+frame:
+  ......X.
+  .....X..
+  ......X.
+  .....XX.
+  ...XXXX.
+  ..XXXXX.
+  .XXXXXX.
+  XXXXXXXX
+  .XXXXXX.
+  .X.XX.X.
+  .X.XX.X.
+  .XXXXXX.
+  .XXXX.X.
+  XXXXXXXX
+end

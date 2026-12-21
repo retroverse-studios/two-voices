@@ -1,0 +1,46 @@
+# Sprites from Dot & Dash (retroverse/dot-and-dash). The open world's
+# picture tables in open-world/src/openworld.asm are stored bottom row first;
+# they are turned the right way up here. Its kernel draws two TV lines a row,
+# like this cart's, so every row is kept.
+
+sprite: courier
+name: COURIER
+tags: games
+from: dot-and-dash (open-world/src/openworld.asm, Man0 and Man1: the courier with a parcel)
+colour: yellow
+frame:
+  ...XX...  skin
+  ...XX...  skin
+  ..XXXX..
+  ..XXX.XX
+  ...XX.XX
+  ...XX...  blue
+  ...XX...  blue
+  ..X..X..  blue
+  ..X..X..  blue
+frame:
+  ...XX...
+  ...XX...
+  ..XXXX..
+  ..XXX.XX
+  ...XX.XX
+  ...XX...
+  ...XX...
+  ...XX...
+  ...XX...
+end
+
+sprite: courier-van
+name: VAN
+tags: games
+from: dot-and-dash (open-world/src/openworld.asm, VanG: the van side on; 13 rows thinned to 7, and the second colour the game lays over its back, VanC, left out)
+colour: orange
+frame:
+  XXXXXXX.
+  XXXXX..X
+  XXXXX..X
+  XXXXXXXX
+  XXXXXXXX
+  XXXXXXXX
+  .XX..XX.  grey
+end
