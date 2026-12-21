@@ -768,13 +768,16 @@ def compile_volume(vol, outdir, layout=None, pics=None):
                     fail(f"{t['title']}: two melody notes start {b - a} frames apart; PLAY needs "
                          f"at least 4. Raise the tempo value")
         base = tunes[0]
+        # PLAY plays the first verse, so its notes and lanes come from the
+        # first verse's tune when it has one of its own
+        play = next((t for t in tunes if t["verse"] == 1), base)
         res["song"] = s
         res["tunes"] = tunes
-        res["notes"] = notes = base["notes"]
+        res["notes"] = notes = play["notes"]
         res["bar_lens"] = bar_lens = base["bar_lens"]
         res["fpu"] = fpu
-        res["starts"] = starts = base["starts"]
-        res["length"] = base["length"]
+        res["starts"] = starts = play["starts"]
+        res["length"] = play["length"]
         if len(starts) > 255:
             fail(f"{s['title']}: {len(starts)} notes; PLAY counts up to 255")
         # lanes by pitch within the song's range
@@ -849,13 +852,14 @@ def compile_volume(vol, outdir, layout=None, pics=None):
     for name, label, value in (("LVEASY", "LEVEL", "EASY"), ("LVNORM", "LEVEL", "NORMAL"),
                                ("LVHARD", "LEVEL", "HARD"), ("AFSTOP", "AFTER", "STOP"),
                                ("AFNEXT", "AFTER", "NEXT"), ("AFLOOP", "AFTER", "LOOP"),
-                               ("STSTEP", "STICK", "STEP"), ("STHOLD", "STICK", "HOLD")):
+                               ("STSTEP", "STICK", "STEP"), ("STHOLD", "STICK", "HOLD"),
+                               ("STCATCH", "STICK", "CATCH")):
         consts[name] = add_text(render_placed([(label, 9), (value, 35)], "option"), name.lower())
     consts["BACK"] = add_plain("BACK", "back")
     const_order = ["BLANK", "SERIES", "VOLUME", "PRESSFIRE", "MSING", "MPLAY", "MLISTEN", "MOPTS",
                    "HEADER", "NOTESHIT", "OUTOF", "SCORE", "BEST", "FINISHED", "STOPPED",
                    "OPTIONS", "LVEASY", "LVNORM", "LVHARD", "AFSTOP", "AFNEXT", "AFLOOP",
-                   "STSTEP", "STHOLD", "BACK"]
+                   "STSTEP", "STHOLD", "STCATCH", "BACK"]
     # the pictures: the chooser's lines and page names, and PICTURE
     if pics is not None:
         made = {"OPTTILE": render_placed([("<TILE>", 12), ("BIG", 36)], "option"),

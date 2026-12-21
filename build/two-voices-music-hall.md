@@ -13,24 +13,24 @@ Length is the whole song in SING, every verse. Notes are the first verse's (PLAY
 Tunes: a verse can have a tune of its own, the same notes split or joined to fit its words.
 
 Distinct TIA tones: 36. Music data: 2920 bytes.
-Distinct text lines: 406 (12180 bytes).
+Distinct text lines: 407 (12210 bytes).
 
-Bank 0: 2364 of the 2389 bytes left after the code used; 25 free.
+Bank 0: 2382 of the 2386 bytes left after the code used; 4 free.
 Bank 1: 1482 of the 1501 bytes left after the code used; 19 free.
 Bank 2: 633 of the 637 bytes left after the code used; 4 free.
-Bank 3: 2823 of the 2846 bytes left after the code used; 23 free.
+Bank 3: 2805 of the 2846 bytes left after the code used; 41 free.
 Bank 4: 3690 of the 3946 bytes left after the code used; 256 free.
 Bank 5: 3690 of the 3946 bytes left after the code used; 256 free.
-Bank 6: 2950 of the 3946 bytes left after the code used; 996 free.
-Bank 7: 0 of the 1034 bytes left after the code used; 1034 free.
+Bank 6: 2980 of the 3946 bytes left after the code used; 966 free.
+Bank 7: 0 of the 973 bytes left after the code used; 973 free.
 
 Error is measured after the detune, so it is how far each note sits from
 the song's own (slightly shifted) tuning: what your ear actually judges.
 Under about 25 cents sounds in tune; 25 to 50 sounds sour; above 50 is a wrong note.
 
 Common code (every bank): $F000-$F089.
-Bank 0: kernels end at $F5A0; digits, picture and tables $F600-$F69E; words from $F69F.
-Logic bank: program and tables end at $FBEA; words from there. Music: bank 6, $F08A, 2920 bytes.
+Bank 0: kernels end at $F5C0; digits, picture and tables $F600-$F6A1; words from $F6A2.
+Logic bank: program and tables end at $FC27; words from there. Music: bank 6, $F08A, 2920 bytes.
 Pictures: 30 sprites (50 frames), 3 scenes, 40 items on 4 chooser pages. bank 1: code $F0A0-$F3ED, data to $FA16; bank 2: code $F0A0-$F4B1, data to $FD76; bank 3: code $F0A0-$F268, data to $F4D5.
 RAM: variables end at $00F0; 16 bytes left for the stack.
-ROM: build/two-voices-music-hall.bin, 32768 bytes (F4); about 2613 bytes free in all.
+ROM: build/two-voices-music-hall.bin, 32768 bytes (F4); about 2519 bytes free in all.

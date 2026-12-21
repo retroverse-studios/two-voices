@@ -40,10 +40,12 @@ M_OPTS    = 3
 ; opts: the settings, kept until the console is switched off.
 ;   bits 0-1  LEVEL: 0 EASY, 1 NORMAL, 2 HARD
 ;   bits 2-3  AFTER (what LISTEN does when a song ends): 0 STOP, 1 NEXT, 2 LOOP
+;   bit 5     STICK is CATCH: the catcher moves as in STEP, and a note in
+;             its lane plays by itself as it reaches the line (no fire)
 ;   bit 6     the left difficulty switch as last read (1 = A)
 ;   bit 7     STICK (PLAY's catcher): 0 STEP (a push moves it a lane and it
 ;             stays), 1 HOLD (it follows the stick: left low, centre middle,
-;             right high)
+;             right high). Bits 5 and 7 are never both set.
 LV_EASY   = 0
 LV_NORMAL = 1
 LV_HARD   = 2
@@ -51,6 +53,7 @@ AF_STOP   = 0
 AF_NEXT   = 4
 AF_LOOP   = 8
 ST_HOLD   = $80
+ST_CATCH  = $20
 OPT_START = LV_NORMAL | AF_LOOP     ; STICK starts at STEP
 ; PLAY: fire held this many steps of 16 frames, from a fresh press, goes
 ; back to the menu (about 2 seconds; the joystick's Reset)

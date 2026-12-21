@@ -381,16 +381,21 @@ SIPlayOn
     and #$87
     ora #$08
     sta oneLane
+    bmi SIPFire         ; EASY: fire plays, whatever STICK says
+    lda opts
+    and #ST_CATCH
+    bne SIPAuto         ; CATCH: fire does not play
+SIPFire
     jmp Judge
 SIPHeld
     lda btnPrev
-    bpl SIDone          ; fire not held
+    bpl SIPAuto         ; fire not held
     lda oneLane
     and #$78
-    beq SIDone          ; not held since a fresh press
+    beq SIPAuto         ; not held since a fresh press
     lda frame
     and #15
-    bne SIDone
+    bne SIPAuto
     lda oneLane         ; a step every 16 frames
     clc
     adc #$08
@@ -398,6 +403,16 @@ SIPHeld
     and #$78
     cmp #(HOLD_STEPS+1)*8
     bcs SIMenuGo
+SIPAuto
+    ; CATCH (not at EASY): a note in the catcher's lane plays by itself
+    ; when it reaches the line, the middle of NORMAL's window
+    bit oneLane
+    bmi SIDone
+    lda opts
+    and #ST_CATCH
+    beq SIDone
+    ldx #3
+    jmp JudgeX
 SIDone
     rts
 
@@ -480,8 +495,30 @@ SIOChange
     beq SIOLevel
     cmp #OR_STICK
     bne SIONotStick
-    lda opts            ; STICK: STEP or HOLD, either way
-    eor #ST_HOLD
+    ldy #0              ; STICK: 0 STEP, 1 HOLD, 2 CATCH
+    lda opts
+    bpl SIOSNotHold
+    iny
+SIOSNotHold
+    and #ST_CATCH
+    beq SIOSNotCatch
+    ldy #2
+SIOSNotCatch
+    tya                 ; moved by X (1 or -1), round from CATCH to STEP
+    stx tmp
+    clc
+    adc tmp
+    bpl SIOSNotLow
+    lda #2
+SIOSNotLow
+    cmp #3
+    bcc SIOSSet
+    lda #0
+SIOSSet
+    tay
+    lda opts
+    and #~(ST_HOLD | ST_CATCH)
+    ora StickBits,y
     sta opts
     rts
 SIONotStick
@@ -1390,8 +1427,13 @@ EXDone
     rts
 
 ; Judge: fire was pressed. Look for a note in the joystick's lane in the
-; four slots from 6 frames ago onwards; at HARD, three from 5 frames ago.
+; four slots from 6 frames ago onwards; at HARD, three from 4 frames ago.
+; JudgeX with X = 3 (CATCH): only the slot from 2 frames ago.
 Judge
+    lda opts
+    and #3
+    tax
+JudgeX
     lda #7              ; beginner: any note
     bit oneLane
     bmi JMask
@@ -1399,9 +1441,6 @@ Judge
     and #7
 JMask
     sta tmp
-    lda opts
-    and #3
-    tax
     lda now
     sec
     sbc JEarly,x
@@ -1671,8 +1710,9 @@ LaneBit     .byte 1, 2, 4, 2
 
 ; By LEVEL (EASY, NORMAL, HARD): the hit window, misses in a row that stop
 ; the song and that start the warning (EASY never stops)
-JEarly      .byte 6, 6, 4
-JSlots      .byte 4, 4, 3
+JEarly      .byte 6, 6, 4, 2
+JSlots      .byte 4, 4, 3, 1
+StickBits   .byte 0, ST_HOLD, ST_CATCH
 StopAt      .byte 0, 10, 5
 WarnAt      .byte 0, 7, 2
 

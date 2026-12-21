@@ -739,9 +739,13 @@ KOpts
     ldy #8
     jsr Blank
     ldx #CL_STSTEP
-    bit opts
-    bpl KOStep
+    lda opts
+    bpl KONotHold
     ldx #CL_STHOLD
+KONotHold
+    and #ST_CATCH
+    beq KOStep
+    ldx #CL_STCATCH
 KOStep
     ldy #OR_STICK
     jsr OptLine
