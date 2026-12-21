@@ -1,0 +1,308 @@
+# Two Voices: Music Hall
+#
+# Every tune and every set of words here is in the public domain: each
+# writer died in 1955 or earlier. Each song says which printed copy its
+# tune and words were transcribed from on its source: line. Verses with
+# drink in them are left out; SOURCES.md says which and why.
+# The format is described at the top of songs/christmas.txt.
+#
+# Notes are written in the key of the print. Chords are roots only, one
+# per bar, chosen from the melody and the print's bass line: mostly I, IV
+# and V. Daisy Bell's bar 29 and Waiting at the Church's G sharp bars use
+# V of V; the Seaside uses D minor where the print's bass has a D, which
+# also keeps its bass in tune.
+
+volume: MUSIC HALL
+sky: $40
+ball: $1E
+words: $0E
+next: $06
+dim: $46
+
+
+song: Daisy Bell
+title: DAISY BELL
+source: Harry Dacre (1857-1922), 1892. Tune and words transcribed from the
+  T. B. Harms & Co. print, New York, 1892 (archive.org daisybell00harr,
+  pages 3 to 5). Three verses, each with the chorus.
+time: 3/4
+tempo: 22
+melody:
+  D5q C#5q D5q | B4q A4q G4q | A4h F#4q | D4h Rq | A4h. | D4h. | D5h. | B4h Rq |
+  D5q C#5q D5q | B4q A4q G4q | A4h F#4q | D4h Rq | G4q D5q G4q | F#4q D4q A4q | G4h. | ~q Rq Rq |
+  B4q C5q B4q | A4q G4q F#4q | B4h G4q | D4h Rq | D5q C5q B4q | A4h A#4q | B4h. | ~q Rq Rq |
+  B4q C5q B4q | A4q G4q F#4q | B4h G4q | D4h B4q | A4q E5q C#5q | B4h A4q | D5h. | ~h. |
+  D5h. | B4h. | G4h. | D4h Rq | E4q F#4q G4q | E4h G4q | D4h. | ~h Rq |
+  A4h. | D5h. | B4h. | G4h Rq | E4q F#4q G4q | A4h B4q | A4h. | ~q Rq B4q |
+  C5q B4q A4q | D5h B4q | A4q G4h | ~h A4q | B4h G4q | E4h G4q | E4q D4h | ~q Rq D4q |
+  G4h B4q | A4q Rq Rq | G4h B4q | A4q Rq B4e C5e | D5q B4q G4q | A4h D4q | G4h. | ~q Rq Rq
+chords:
+  G | G | D | D | D | D | G | G |
+  G | G | D | D | G | D | G | G |
+  G | D | G | G | G | D | G | G |
+  G | D | G | G | A | D | D | D |
+  G | G | G | G | C | C | D | D |
+  D | D | G | G | C | D | D | D |
+  D | G | G | G | G | C | D | D |
+  G | D | G | D | G | D | G | G
+words:
+  There is a | / flow-er / with-|in my | / heart, | /
+  Dai-|sy, | Dai-|sy! | /
+  Plant-ed one | / day by a | / glanc-ing | / dart, | /
+  Plant-ed by | / Dai-_-sy | Bell! | | /
+  Wheth-er she | / loves me or | / loves me | / not, | /
+  Some-times / it's | hard to | / tell, | | /
+  Yet I am | / long-ing to | / share the | / lot of | /
+  beau-ti-ful | / Dai-sy | Bell! | | /
+  Dai-|sy, | Dai-|sy, | / give me your | / an-swer, | do! | | /
+  I'm | half | / cra-|zy, | / all for the | / love of | you! | /
+  It | won't be a | / styl-ish | / mar-riage, | /
+  I | can't / af-|ford a | / car-riage, | /
+  But | / you'll look | / sweet | / on the | / seat of a | /
+  bi-cy-cle | / built for | / two! |
+verse:
+  We will go | / tan-dem as | / man and | / wife, | /
+  Dai-|sy, | Dai-|sy! | /
+  Ped-ling a-| / way down the | / road of | / life, | /
+  I and my | / Dai-_-sy | Bell! | | /
+  When the / road's | dark / we can | / both de-|spise | /
+  p'lice-men / and | / lamps as | / well, | | /
+  There are / bright | lights / in the | / daz-zling | / eyes of | /
+  beau-ti-ful | / Dai-sy | Bell! | | /
+  Dai-|sy, | Dai-|sy, | / give me your | / an-swer, | do! | | /
+  I'm | half | / cra-|zy, | / all for the | / love of | you! | /
+  It | won't be a | / styl-ish | / mar-riage, | /
+  I | can't / af-|ford a | / car-riage, | /
+  But | / you'll look | / sweet | / on the | / seat of a | /
+  bi-cy-cle | / built for | / two! |
+verse:
+  I will stand | / by you in | / wheel or | / woe, | /
+  Dai-|sy, | Dai-|sy! | /
+  You'll be the | / belle which / I'll | ring, / you | know! | /
+  Sweet lit-tle | / Dai-_-sy | Bell! | | /
+  You'll take / the | lead / in each | / trip we | / take, | /
+  Then, if I | / don't do | / well, | | /
+  I will per-| / mit you to | / use the | / brake, my | /
+  beau-ti-ful | / Dai-sy | Bell! | | /
+  Dai-|sy, | Dai-|sy, | / give me your | / an-swer, | do! | | /
+  I'm | half | / cra-|zy, | / all for the | / love of | you! | /
+  It | won't be a | / styl-ish | / mar-riage, | /
+  I | can't / af-|ford a | / car-riage, | /
+  But | / you'll look | / sweet | / on the | / seat of a | /
+  bi-cy-cle | / built for | / two! |
+end
+
+
+song: Oh! I Do Like to Be Beside the Seaside
+title: OH! I DO LIKE / TO BE BESIDE / THE SEASIDE
+source: John H. Glover-Kind (died 1918), 1907. Tune and words transcribed
+  from the Stanley Mullen sixpenny edition of the Feldman song, Melbourne,
+  about 1910 (National Library of Australia nla.obj-689407430, pages 3 to
+  7). Verses 1 and 3, each with the chorus; verse 2 is left out (drink).
+  Verse 3 adds one note in bar 12 and splits one in bar 16 for its words.
+time: 6/8
+tempo: 24
+melody:
+  F4e F4e G4e A4q Bb4e | C5q A4e C5q A4e | D5q A4e D5q A4e | D5q.~q Re |
+  C5q A4e C5q A4e | C5e Bb4e A4e G4e A4e G4e | F4h. | ~q Rq Rq |
+  F4e F4e G4e A4q Bb4e | C5q A4e C5q A4e | D5q A4e D5q A4e | D5q.~q Re |
+  C5q A4e C5e A4e A4e | C5e Bb4e A4e G4e A4e G4e | F4h. | ~q Re Rq C5e |
+  C5q B4e Bb4q G4e | D4e E4e F4e E4q A4e | G4q F4e E4q F4e | C5q.~q F4e |
+  F4q E4e D#4q E4e | C5q.~q G4e | G4q F4e E4q F4e | C5q.~q C5e |
+  C5q B4e Bb4q G4e | D4e E4e F4e E4q A4e | G4q F4e E4q F4e | C5q.~q A4s B4s |
+  C5q A4e C5q A4s B4s | C5q A4e C5q B4s A4s | G4q G4e A4q G4e | C5q. C5q C#5e |
+  D5q. C5q A4e | G4q F4e E4q F4e | C5q. C5q. | ~q Re C5q. |
+  D5q. C5q A4e | G4q F4e E4q F4e | D5h. | ~q Re D5q. |
+  E5q. D5q Bb4e | A4q G4e F#4q G4e | D5q. C5q. | Bb4q. A4q F#4e |
+  A4q. G4q. | A4q. G4e F#4e G4e | A4q. G4q. | E4q. C5q. |
+  D5q. C5q A4e | G4q F4e E4q F4e | C5q. C5q. | ~q Re Rq Re |
+  D5q. C5q A4e | G4q F4e E4q F4e | D5h. | ~q Re C#5q D5e |
+  E5q D#5e E5q D#5e | E5q. D5q B4e | D5q C5e D5q C5e | D5q C5e Bb4q A4e |
+  G4q. D5q. | Rq A4e G4q A4e | F4h. | ~q Re Rq Re
+chords:
+  F | F | Dm | Dm | F | C | F | F |
+  F | F | Dm | Dm | F | C | F | F |
+  C | C | C | F | C | F | C | F |
+  C | C | C | F | F | F | C | F |
+  Dm | C | F | F | Dm | C | Dm | Dm |
+  C | C | Dm | C | F | C | F | C |
+  Dm | C | F | F | Dm | C | Dm | Dm |
+  C | C | C | C | C | C | F | F
+words:
+  Ev-er-y-one / de-|lights to / spend their | / sum-mer's / hol-i-|day | /
+  down be-/ side the | side / of the / sil-ver-y | sea. | | /
+  I'm no / ex-cep-tion | / to the / rule, in | / fact, if I'd / my | way | /
+  I'd re-side / by the | side / of the / sil-ver-y | sea. | / But | /
+  when you're / just the | / com-mon or / gar-den | / Smith or / Jones or | / Brown, / at | /
+  bus-'ness / up in | town, / you've | / got to / set-tle | down. / You | /
+  save up / all the | / mon-ey / you can till | / sum-mer / comes / a-|round, / then a-| /
+  way you go / to a | spot / you know, / where the | / cock-le / shells are | / found. / Oh! I | /
+  do like to | / be be-side / the | sea-side, | I | /
+  do like to | / be be-side / the | sea, | I | /
+  do like to | / stroll up-/ on the | Prom, / Prom, | / Prom, / where the | /
+  brass bands | / play tid-/ de-ly-|om-pom-| / pom! / So | /
+  just let me | / be be-side / the | sea-side, | | /
+  I'll be / be-|side my-/ self / with | glee, | / and there's | /
+  lots of / girls be-|side, / I should | / like to / be be-|side, / be-side the | /
+  sea-side! | / be-side the | / sea! |
+verse:
+  Wil-_-liam / Sykes the | / bur-glar, / he'd been | / out to / work one | / night, | /
+  filled his / bag / with | jew-_-els / cash _ and | / plate. | | /
+  Con-sta-ble / Brown felt | / quite sur-/ prised when | / Wil-liam / hove in | sight. / Said | /
+  he, the / hours _ you're | / keep-ing / are far _ / too | late! | / So he | /
+  grabbed him / by the | col-lar / and lodged / him | safe and / sound in | jail. / Next | /
+  morn-ing / look-ing | pale, / Bill | / told a / tear-ful | tale. / The | /
+  judge said, / For a | cou-ple / of months / I'm | send-ing / you a-|way! / Said _ | /
+  Bill! / How kind! / Well! If | / you don't / mind, / where I | / spend my / hol-i-|day, / Oh! I | /
+  do like to | / be be-side / the | sea-side, | I | /
+  do like to | / be be-side / the | sea, | I | /
+  do like to | / stroll up-/ on the | Prom, / Prom, | / Prom, / where the | /
+  brass bands | / play tid-/ de-ly-|om-pom-| / pom! / So | /
+  just let me | / be be-side / the | sea-side, | | /
+  I'll be / be-|side my-/ self / with | glee, | / and there's | /
+  lots of / girls be-|side, / I should | / like to / be be-|side, / be-side the | /
+  sea-side! | / be-side the | / sea! |
+melody:
+  F4e F4e G4e A4q Bb4e | C5q A4e C5q A4e | D5q A4e D5q A4e | D5q.~q Re |
+  C5q A4e C5q A4e | C5e Bb4e A4e G4e A4e G4e | F4h. | ~q Rq Rq |
+  F4e F4e G4e A4q Bb4e | C5q A4e C5q A4e | D5q A4e D5q A4e | D5q.~q A4e |
+  C5q A4e C5e A4e A4e | C5e Bb4e A4e G4e A4e G4e | F4h. | ~q Re Rq C5s C5s |
+  C5q B4e Bb4q G4e | D4e E4e F4e E4q A4e | G4q F4e E4q F4e | C5q.~q F4e |
+  F4q E4e D#4q E4e | C5q.~q G4e | G4q F4e E4q F4e | C5q.~q C5e |
+  C5q B4e Bb4q G4e | D4e E4e F4e E4q A4e | G4q F4e E4q F4e | C5q.~q A4s B4s |
+  C5q A4e C5q A4s B4s | C5q A4e C5q B4s A4s | G4q G4e A4q G4e | C5q. C5q C#5e |
+  D5q. C5q A4e | G4q F4e E4q F4e | C5q. C5q. | ~q Re C5q. |
+  D5q. C5q A4e | G4q F4e E4q F4e | D5h. | ~q Re D5q. |
+  E5q. D5q Bb4e | A4q G4e F#4q G4e | D5q. C5q. | Bb4q. A4q F#4e |
+  A4q. G4q. | A4q. G4e F#4e G4e | A4q. G4q. | E4q. C5q. |
+  D5q. C5q A4e | G4q F4e E4q F4e | C5q. C5q. | ~q Re Rq Re |
+  D5q. C5q A4e | G4q F4e E4q F4e | D5h. | ~q Re C#5q D5e |
+  E5q D#5e E5q D#5e | E5q. D5q B4e | D5q C5e D5q C5e | D5q C5e Bb4q A4e |
+  G4q. D5q. | Rq A4e G4q A4e | F4h. | ~q Re Rq Re
+end
+
+
+song: In the Good Old Summer Time
+title: IN THE GOOD / OLD SUMMER / TIME
+source: George Evans (1870-1915) and Ren Shields (1868-1913), 1902. Tune
+  and words transcribed from the Howley, Haviland & Dresser print, New
+  York, 1902 (Levy Sheet Music Collection, box 147 item 102, pages 2 to
+  4). Both verses, each with the chorus.
+time: 3/4
+tempo: 22
+melody:
+  F4e F4e |
+  F4q D4q G4q | F4h F4e G4e | F4q D4q G4q | F4h. | Bb4q C5h | Bb4q G4h | F4h. | ~h F4e F4e |
+  F4q D4q G4q | F4q D4q G4q | F4q D4q Eb4q | F4q G4q Rq | A4q A4h | A4h G4q | C5h. | ~q Rq F4e F4e |
+  F4q D4q G4q | F4q D4q G4q | F4q D4q G4q | F4q D4q F4q | G4q. F#4e G4q | Bb4q G4q Bb4q | F4h. | ~q Rq F4q |
+  G4q A4q G4q | F4q D4q F4q | G4q A4q Bb4q | G4q F4q G4q | A4q A4h | Bb4q G4h | C5h. | ~q Rq F4e G4e |
+  F4q D4h | F4h Bb4q | D5h. | ~q C5q Bb4q | Bb4q C5h | Bb4h G4q | F4h. | ~q Rq Rq |
+  D4h F4q | Bb4h C5q | D5h C5q | Bb4h. | C5h D5q | C5h D5q | C5h. | ~q Rq F4q |
+  D4h F4q | Bb4h C5q | D5h C5q | Bb4h Bb4q | Bb4h C5q | Bb4q G4q Bb4q | F4h. | ~q Rq F4q |
+  D4h F4q | Bb4h C5q | D5h C5q | Bb4h F4q | G4q Bb4h | Bb4h C5q | Bb4h. | ~q Rq
+chords:
+  - |
+  Bb | F | Bb | F | Eb | Eb | Bb | F |
+  Bb | F | F | Bb | F | F | F | F |
+  Bb | F | Bb | F | Eb | Eb | Bb | Bb |
+  F | Bb | Eb | Bb | F | Eb | F | F |
+  Bb | Bb | Bb | Bb | Eb | Eb | Bb | F |
+  Bb | Bb | Bb | Bb | F | F | F | F |
+  Bb | Bb | Bb | Bb | Eb | Eb | Bb | F |
+  Bb | Bb | Bb | Eb | Bb | F | Bb | Bb
+words:
+  There's a | / time in each | / year that we | / al-ways / hold | dear, | /
+  good old | / sum-mer | time, | / with the | / birds and the | / trees-es and | /
+  sweet / scent-ed | / breez-es, | / good old | / sum-mer | time, | / when your | /
+  day's work is | / o-ver then | / you are in | / clov-er, and | /
+  life is one | / beau-ti-ful | / rhyme, | / no | trou-ble / an-|noy-ing, / each | /
+  one is / en-|joy-ing, / the | / good old | / sum-mer | time. | / In the | /
+  good old | / sum-mer | time, | / in the | / good old | / sum-mer | time, | | /
+  stroll-ing | / thro' the | / sha-dy | / lanes, | / with your | / ba-by | / mine, | you | /
+  hold her | / hand and | / she holds | / yours, and | / that's a | / ve-ry good | / sign, | / that | /
+  she's your | / toot-sey | / woot-sey | / in the | / good old | / sum-mer | time. |
+verse:
+  To _ | / swim in the | / pool, / you'd play | / hook-y from | / school, | /
+  good old | / sum-mer | time, | / you'd _ | / play ring a | / ro-sie with | / Jim, Kate and | / Jo-sie, | /
+  good old | / sum-mer | time, | / those _ | / days full of | / pleas-ure we | / now fond-ly | / treas-ure, / when | /
+  we nev-er | / thought it a | / crime | / to | / go steal-ing | / cher-ries, / with | / face brown / as | / ber-ries, _ | /
+  good old | / sum-mer | time. | / In the | /
+  good old | / sum-mer | time, | / in the | / good old | / sum-mer | time, | | /
+  stroll-ing | / thro' the | / sha-dy | / lanes, | / with your | / ba-by | / mine, | you | /
+  hold her | / hand and | / she holds | / yours, and | / that's a | / ve-ry good | / sign, | / that | /
+  she's your | / toot-sey | / woot-sey | / in the | / good old | / sum-mer | time. |
+end
+
+
+song: Waiting at the Church
+title: WAITING AT / THE CHURCH
+source: Henry E. Pether (1867-1932) and Fred W. Leigh (1871-1924), 1906.
+  Tune and words transcribed from Allan's Sixpenny Edition, Melbourne, 1906
+  (National Library of Australia nla.obj-689472037, music pages 1 to 3 and
+  the words page). Verses 1 and 3, each with the chorus; verse 2 is left
+  out (port, and a squeeze till she was black and blue). Verse 3 splits two
+  notes for its words.
+time: 4/4
+tempo: 28
+melody:
+  A4q D5e. B4s A4q F#4e. G4s | A4e. B4s A4e. G4s E4q Rq |
+  F#4e. A4s A4e. B4s F#4e. G4s E4e. F#4s | D4q Rq Rh |
+  A4q D5e. B4s A4q F#4e. G4s | A4e. B4s A4e. F#4s A4q A4e. B4s |
+  C#5q C#5e. A4s B4e. A4s B4e. C#5s | A4q Rq Rh |
+  C#5q E4e. F#4s G4q A4e. B4s | C#5e. C5s C#5e. B4s C#5q Rq |
+  B4e. A4s F#4e. A4s B4e. A4s F#4e. A4s | B4q Rq Rh |
+  G#4e. G4s G#4e. F#4s G#4e. A4s B4e. E4s | A4e. G#4s A4e. B4s C#5q Re E4e |
+  F#4e. F#4s G#4e. A4s B4e. A#4s B4e. C#5s | A4q Rq Rh |
+  F#4q. G4e A4h | G4e. F#4s G4e. A4s B4q Rq | G#4e. G4s G#4e. A4s B4q Rq | A4e. G#4s A4e. B4s C#5q Rq |
+  D5q. B4e A4q. B4e | C#5e D5e C#5e. B4s A4q Rq | E5q D5e. C#5s B4q E5q | C#5q A4q Rh |
+  F#4q. G4e A4q. F#4e | G4e. F#4s G4e. A4s B4q Rq | G#4e. G4s G#4e. A4s B4q Rq | A4e. G#4s A4e. B4s C#5q Rq |
+  D5q A4e. B4s A4q F#4q | G4e. A4s B4e. G4s E4q Rq | A4q D5q Rq F#4q | E4q D4q Rh
+chords:
+  D | A | D | D | D | D | A | A |
+  A | A | D | D | E | A | A | A |
+  D | G | E | A | D | A | A | A |
+  D | G | E | A | D | A | D | D
+words:
+  I'm in a / nice bit of | / trou-ble, / I con-fess, | /
+  some-bo-dy / with me has / had a | game. | /
+  I should by / now be a | / proud and / hap-py bride, / but I've | /
+  still got to / keep my / sin-gle | name. | /
+  I was pro-/ posed to by | / O-ba-di-ah / Binks | /
+  in a ve-ry / gen-tle-man-ly | / way, | /
+  lent him all / my mon-ey / so that | / he could buy / the home, / and | /
+  punc-tual-ly / at twelve / o'-clock / to-|day, | /
+  There was I, | / wait-ing at / the church, | / wait-ing at / the church, | /
+  wait-ing at / the church, | / when I found / he'd | / left me in / the lurch, | /
+  Lor, how it / did up-|set me! | /
+  All at once / he | sent me / round a note, | / here's the / ve-ry note, | /
+  this is what / he wrote, | / can't get / a-way to | / mar-ry you / to-day, | /
+  my wife / won't | let me!
+verse:
+  Just think / of how / dis-ap-|point-ed / I must feel, | /
+  I'll be off / my crum-pet / ve-ry | soon. | /
+  I've lost my / hus-band, the | / one I nev-er / had! And I | /
+  dreamed so / a-bout the / hon-ey-|moon. | /
+  I'm look-ing / out for / an-|oth-er / O-ba-di-ah, | /
+  I've al-/ read-y bought / the wed-ding | / ring, | /
+  there's all / my lit-tle / fal-the-/ rid-|dles / packed up / in my box, / yes, | /
+  ab-so-lute-ly / two of / ev'-ry-|thing. | /
+  There was I, | / wait-ing at / the church, | / wait-ing at / the church, | /
+  wait-ing at / the church, | / when I found / he'd | / left me in / the lurch, | /
+  Lor, how it / did up-|set me! | /
+  All at once / he | sent me / round a note, | / here's the / ve-ry note, | /
+  this is what / he wrote, | / can't get / a-way to | / mar-ry you / to-day, | /
+  my wife / won't | let me!
+melody:
+  A4q D5e. B4s A4q F#4e. G4s | A4e. B4s A4e. G4s E4q Rq |
+  F#4e. A4s A4e. B4s F#4e. G4s E4e. F#4s | D4q Rq Rh |
+  A4q D5e. B4s A4q F#4e. G4s | A4e. B4s A4e. F#4s A4q A4e. B4s |
+  C#5q C#5e. A4s B4e. A4s B4e. C#5s | A4q Rq Rh |
+  C#5q E4e. F#4s G4q A4e. B4s | C#5e. C5s C#5e. B4s C#5e C#5e Rq |
+  B4e. A4s F#4e. A4s B4e. A4s F#4e. A4s | B4q Rq Rh |
+  G#4e. G4s G#4e. F#4s G#4e. A4s B4e. E4s | A4e. G#4s A4e. B4s C#5e C#5e Re E4e |
+  F#4e. F#4s G#4e. A4s B4e. A#4s B4e. C#5s | A4q Rq Rh |
+  F#4q. G4e A4h | G4e. F#4s G4e. A4s B4q Rq | G#4e. G4s G#4e. A4s B4q Rq | A4e. G#4s A4e. B4s C#5q Rq |
+  D5q. B4e A4q. B4e | C#5e D5e C#5e. B4s A4q Rq | E5q D5e. C#5s B4q E5q | C#5q A4q Rh |
+  F#4q. G4e A4q. F#4e | G4e. F#4s G4e. A4s B4q Rq | G#4e. G4s G#4e. A4s B4q Rq | A4e. G#4s A4e. B4s C#5q Rq |
+  D5q A4e. B4s A4q F#4q | G4e. A4s B4e. G4s E4q Rq | A4q D5q Rq F#4q | E4q D4q Rh
+end

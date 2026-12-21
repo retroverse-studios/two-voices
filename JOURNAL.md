@@ -312,3 +312,35 @@ The fifth volume: When Johnny Comes Marching Home, The Grand Old Duke of York, T
 **What did not work at first.** The first build stopped with "the field loop crosses a page": the options screen's code grew by a few bytes and pushed PLAY's falling-notes loop over a 256-byte boundary, which would make it one cycle late on every line. The options screen's code now sits after PLAY's, and the loop fits in one page again. One new test failed on Sea Shanties: while the test moved the catcher about, the first song's notes were all missed and the song stopped after 10, so the last push landed on the result screen. The test now keeps the misses-in-a-row count at 0 while it moves the catcher.
 
 **Checks.** New checks in `tools/test_rom.py`, on every volume: STICK's line and its two values on the options screen; STEP moving one lane a push, holding the lane when let go, going round both ways, and not repeating while held; HOLD following the stick as before; EASY not moving; every song played perfectly at STEP (one push before each note whose lane changes) and at HOLD; fire in SING and LISTEN going to the menu on a new press only; right, left and left from song 1 in SING and LISTEN; fire held in PLAY going to the menu after 105 to 135 frames while short presses and holds of 1 and 1.7 seconds do not; fire held over from the menu not ending PLAY; Select and Reset still working. The studio's checker plays PLAY with pushes and fire held to the menu: 262 lines every frame. `make test`: Christmas 296 checks, Sea Shanties 275, Party Songs 284, Nursery Rhymes 312, Marching 302, and 0 failures.
+
+## 2026-12-21: Music Hall built
+
+The sixth volume: Daisy Bell, Oh! I Do Like to Be Beside the Seaside, In the Good Old Summer Time and Waiting at the Church. 32K F4, about 2,600 bytes free.
+
+**Where the tunes came from.** Each tune was read by eye, a bar at a time, from a scan of its sheet music: Daisy Bell from the 1892 T. B. Harms print (Internet Archive); the Seaside from Stanley Mullen's sixpenny edition of the Feldman song, Melbourne, about 1910, whose tonic sol-fa line was used to check every pitch (National Library of Australia); In the Good Old Summer Time from the 1902 Howley, Haviland & Dresser print (Levy Sheet Music Collection, Johns Hopkins), its chorus checked against a second copy; Waiting at the Church from Allan's Sixpenny Edition, Melbourne, 1906 (National Library of Australia). The keys are the prints' keys; the chords are roots, one a bar, from the tune and the prints' bass lines.
+
+**Five songs left out.**
+
+- **I'm Henery the Eighth, I Am and Boiled Beef and Carrots.** Both are partly Fred Murray's. His death year has to be 1955 or earlier for the songs to be free in the UK, the EU and Australia. The only date found was "1922" on one web page, with no source; IMSLP, Wikidata, the Library of Congress and the discographies give no dates. They stay out until a death record is found.
+- **My Old Man (Said Follow the Van), Let's All Go Down the Strand and Oh! Mr Porter.** All are free, but no old print of the music could be fetched to read the tune from. The copies online are modern arrangements, which are not a source; one library copy of Mr Porter turned out to be scanned pages of another song. Several sheet-music libraries turn away automated downloads, and nothing was done to get round them. A person with a browser could look for pre-1927 prints in the Levy collection or the British Library, and the songs could then be added.
+
+**Choices.**
+
+- **Verses.** Daisy Bell has all three of the 1892 verses. The "Michael, Michael" answer verses are later parodies, not in the print. The Seaside has verses 1 and 3 (William Sykes the burglar, who gets "a couple of months" by the sea); verse 2 is about drink and is left out. The print gives one chorus for every verse, so the different verse-3 chorus some books give is not used. Summer Time has both of its verses; "to go stealing cherries" in verse 2 is childhood mischief and is kept. Waiting at the Church has verses 1 and 3; verse 2 has port and "he used to squeeze me till I was black and blue", and is left out.
+- **Choruses** are sung once, with the second ending, where the prints repeat them.
+- **Pictures.** Three scenes: a stage (red curtains with a gold fringe, footlights that flicker with the tune, a singer in a big hat and a comic in a bowler hat strolling across), a pier (a pavilion, the waves rolling, a lady promenading and a gull) and a bicycle made for two riding down a country lane. Eight new sprites in `sprites/music-hall.txt` (singer, comic, tandem, pierrot, parasol, bathing hut, bouquet, boater) and three icons. Four parades: a singer and three comics, three tandems, four pierrots, a comic and three singers. The tag `music-hall` was added to the sprite compiler and the chooser's heading list.
+
+**Word fits that are guesses.** The prints set only the first verse under the notes.
+
+- Daisy Bell: "Dai-_-sy" in bar 14 follows the print's slur. In the chorus the small optional notes on "mar-riage" are left out.
+- The Seaside, verse 3: "Wil-_-liam", "jew-_-els", "cash _ and", "hours _ you're", "far _ too" and "Said _" are fitted by ear. Bar 12 sings "Said" on one of the two small cue notes the print gives there; bar 16 splits a note for "So he".
+- Summer Time, verse 2: "To _", "you'd _" and "those _" hold over two eighth notes; "ber-ries, _" holds over the slur. "Ring-a-rosie" is written RING A ROSIE.
+- Waiting at the Church, verse 3: two notes are split, in bars 10 and 14, for "an-oth-er O-ba-di-ah" and "fal-the-rid-dles".
+
+**Bars to check by ear.** Waiting at the Church, bar 15 ("punc-tual-ly at twelve o'clock to-"): the note heads are close together in the scan. In bar 10 a B sharp is written as C, and in bar 13 an F double sharp as G. Summer Time, bar 20 ("clov-er, and"): the first note is faint, read as F.
+
+**Tuning.** No tune note is more than 32 cents out. Three bass notes are just over 50 cents out: Daisy Bell's A (53) and Summer Time's F (54), which cannot be avoided in those keys on the 2600's dividers, and the Seaside's F, avoided by using D minor where the print's bass has a D.
+
+**Problems.** The first trial build failed as Marching's did, with the music past the end of memory; the compiler fix made for Marching (the trial run's music at $F000) cured it. The first tandem sprite read as two boxes; it was redrawn with wheels whose spokes turn, and drawn double width in the scene. The first bicycle scene had two suns, as the playfield mirrors each row; the sun now sits in the middle.
+
+**Checks.** `make preview` for Music Hall: 261 checks, 0 failures. Every screen and picture keeps every frame at 262 lines in the project's emulation and in the studio's checker, and a run of the checker by hand into SING on each of the first three songs (stage, pier, bicycle) kept 262 lines. The stack's deepest byte is $F3. The five other volumes' ROMs did not change (the same bytes as in the last commit, whose `make test` gave 0 failures on each).

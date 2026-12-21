@@ -11,7 +11,7 @@ This document describes version 2 as built, 20 December 2026, with the full song
 | Decision | Choice |
 | --- | --- |
 | Series | One engine, one song file per volume (`songs/<volume>.txt`), one ROM per volume (`build/two-voices-<volume>.bin`) |
-| Volumes | Christmas (seven songs), Sea Shanties (five songs), Birthday and Party (six songs), Nursery Rhymes (nine songs) and Marching (six songs and three play-along pieces), all 32K |
+| Volumes | Christmas (seven songs), Sea Shanties (five songs), Birthday and Party (six songs), Nursery Rhymes (nine songs), Marching (six songs and three play-along pieces) and Music Hall (four songs), all 32K |
 | Cartridge | 32K (F4), eight banks of 4K. No ARM chip, no extra RAM. (Before the pictures a volume took the smallest of 8K, 16K and 32K that held it; the pictures need three banks of their own) |
 | Verses | Every traditional verse of every song. A verse whose words do not fit the tune can have a tune of its own: the same notes, split or joined |
 | TV | NTSC, exactly 262 lines a frame, checked in two emulators |
@@ -498,6 +498,7 @@ It writes the screenshots to `build/<volume>/screens/`, one WAV a song to `build
 | Birthday and Party (Party Songs) | Happy Birthday to You, For He's a Jolly Good Fellow, Auld Lang Syne, Pop Goes the Weasel, Here We Go Round the Mulberry Bush, When the Saints Go Marching In | Cake, party, fireworks | 32K F4, about 8,400 bytes free (see the build report) |
 | Nursery Rhymes (Nursery) | Twinkle Twinkle Little Star, Mary Had a Little Lamb, Row Row Row Your Boat, Hickory Dickory Dock, Frere Jacques, Old MacDonald Had a Farm, London Bridge Is Falling Down, Humpty Dumpty, Baa Baa Black Sheep | Night, farm, river, clock | 32K F4, about 4,700 bytes free (see the build report) |
 | Marching | When Johnny Comes Marching Home, The Grand Old Duke of York, The British Grenadiers, Yankee Doodle, It's a Long Way to Tipperary, Over There; play-along pieces with no words: Pack Up Your Troubles, The Stars and Stripes Forever, Colonel Bogey | Parade, hill, bandstand, flags | 32K F4, about 1,750 bytes free (see the build report) |
+| Music Hall | Daisy Bell, Oh! I Do Like to Be Beside the Seaside, In the Good Old Summer Time, Waiting at the Church | Stage, pier, bicycle | 32K F4, about 2,600 bytes free (see the build report) |
 | Later | Western and campfire (Home on the Range, Red River Valley, Clementine, Streets of Laredo); classics with words (Ode to Joy); instrumental classics and ragtime | | |
 
 A song goes in only when both its tune and its words are in the public domain, with the source noted in the song file. Every traditional verse goes in.
@@ -542,6 +543,10 @@ Verses on the cartridges:
 | Pack Up Your Troubles | Play-along | The refrain, twice, no words |
 | The Stars and Stripes Forever | Play-along | The trio, no words |
 | Colonel Bogey | Play-along | The first strain, no words; its second half an octave lower |
+| Daisy Bell | 3, each with the chorus | All three of the 1892 print's verses |
+| Oh! I Do Like to Be Beside the Seaside | 2, each with the chorus | Verses 1 and 3 (William Sykes the burglar); verse 3 has a tune of its own, adding a note in bar 12 and splitting one in bar 16. Verse 2 left out (SOURCES.md) |
+| In the Good Old Summer Time | 2, each with the chorus | Both of the 1902 print's verses |
+| Waiting at the Church | 2, each with the chorus | Verses 1 and 3; verse 3 has a tune of its own, splitting a note in bars 10 and 14. Verse 2 left out (SOURCES.md) |
 
 
 Each song's MP3, rendered from the cartridge's own sound, is kept here with its cartridge: the cartridge is the music, so this repository holds the masters. Third Voice publishes copies in a Two Voices album, one section per volume, so Switchbox Radio can play them between songs: the Christmas ones only in season, the rest all year.
@@ -550,7 +555,7 @@ Each song's MP3, rendered from the cartridge's own sound, is kept here with its 
 
 ## 17. Known limits
 
-- **Space.** All five volumes are 32K F4. The pictures took most of Christmas's spare room, and the options, LISTEN and the taller bands about 1,100 bytes more on each volume, and STICK with the joystick's switch controls about 200 more: Christmas has about 360 bytes left. The build report gives what is left. The music engine reads tunes from another bank through `FetchMusic`, which costs about 20 cycles a byte; the checks show every frame still 262 lines. A volume larger than 32K would need a larger plain scheme, and a line list can only name 16 banks.
+- **Space.** All six volumes are 32K F4. The pictures took most of Christmas's spare room, and the options, LISTEN and the taller bands about 1,100 bytes more on each volume, and STICK with the joystick's switch controls about 200 more: Christmas has about 360 bytes left. The build report gives what is left. The music engine reads tunes from another bank through `FetchMusic`, which costs about 20 cycles a byte; the checks show every frame still 262 lines. A volume larger than 32K would need a larger plain scheme, and a line list can only name 16 banks.
 - **We Wish You a Merry Christmas.** The cartridge has the first verse and "Oh, bring us some figgy pudding". The other verses usually sung ("We won't go until we get some", "We all like our figgy pudding") were left out: the earliest known printing of the figgy-pudding verses is Arthur Warrell's arrangement of 1935, so their public-domain status is not certain everywhere. The second verse already on the cartridge has the same question.
 - **Fitting new verses.** Verses 2 to 4 of Jingle Bells, the scuppers verse of Drunken Sailor, verse 4 of Spanish Ladies, two couplets of Blow the Man Down, and the verses with tunes of their own on Party Songs and Nursery (section 16) split or join notes of the tune to fit their words. Holds (`_`) are used where a verse has fewer syllables. Other singers may fit them differently.
 - **Tuning.** A few notes sit 25 to 50 cents off, and some bass notes more than 50. That is the TIA's divider table.
@@ -568,12 +573,12 @@ Added 21 December 2026. The band at the top of the title and the menu, most of t
 
 ### 18.1 The sprite library (`sprites/*.txt`)
 
-The library holds 215 sprites in 19 files; `make sheet` draws them all in `preview/sprites.png`. A volume's cartridge holds the ones its scene file names (section 18.2): Christmas 53, Sea Shanties 70, Party Songs 62, Nursery 36, Marching 34. The whole library does not fit in one bank.
+The library holds 226 sprites in 20 files; `make sheet` draws them all in `preview/sprites.png`. A volume's cartridge holds the ones its scene file names (section 18.2): Christmas 53, Sea Shanties 70, Party Songs 62, Nursery 36, Marching 34, Music Hall 30. The whole library does not fit in one bank.
 
 ```
 sprite: reindeer      an id, unique in the library
 name: REINDEER        its name on the chooser: A to Z, 0 to 9, space and ' . ! ? - &; 48 pixels at most
-tags: christmas       one or more of christmas halloween sea party birthday nursery marching general arcade games icon scene
+tags: christmas       one or more of christmas halloween sea party birthday nursery marching music-hall general arcade games icon scene
 from: drawn for Two Voices      or the game it came from (SOURCES.md, Pictures)
 colour: brown         a colour name or $xx, for rows that name none
 frame:                up to 16 rows of 8 characters, X or ., each with a colour if it differs
@@ -596,6 +601,7 @@ The comments at the top of `scenes/christmas.txt` give the format. It names the 
 | Party Songs | Cake (the candle flames flicker with the music, balloons drift, confetti falls), party (a table with presents under swaying bunting, party hats, balloons), fireworks (bursts over a town at night, their colours follow the melody) |
 | Nursery | Night (stars twinkle with the melody, a full moon, a lamb walks the hills), farm (a barn and fence, clouds drift, black sheep walk past, a hen), river (a stone bridge, the water shimmers, a rowing boat and ducks), clock (a clock tower on a brick wall, its hands tick with the tune, a mouse runs down it, Humpty Dumpty on the wall) |
 | Marching | Parade (a street of houses under bunting that changes colour with the tune; a drum major leads three guardsmen past), hill (a green hill with a flag on top, clouds drift, soldiers march along the bottom), bandstand (its roof's stripes change with the tune; a bugler and a drummer play in it), flags (four flags wave on their poles; a drum major marks time and a pony trots past) |
+| Music Hall | Stage (red curtains and a gold fringe, footlights that flicker with the melody; a singer in a big hat sings and a comic in a bowler strolls across), pier (a pier with a pavilion over rolling waves; a lady promenades and a gull flies past), bicycle (a country lane under a hedge, hills and the sun; a bicycle made for two rides by, its wheels turning) |
 
 ### 18.3 Picture modes
 
@@ -616,7 +622,7 @@ Patterns are drawn in the playfield, mirrored, from tables: 17 disc profiles (on
 
 ### 18.4 The chooser
 
-Fire on the options screen's PICTURE line opens it; choosing goes back there. Each page has a heading, up to 18 pictures in three rows of six, a cursor under the one chosen, its name, and for a sprite TILE or BIG. Page 1 is PICTURES: AUTO, the scenes and the patterns, each with an icon sprite. The next pages are the volume's sprites, by tag (CHRISTMAS, PARTY, ARCADE; AT SEA, OUR GAMES, ARCADE; PARTY, BIRTHDAY, EVERYDAY, ARCADE; NURSERY, EVERYDAY; MARCHING, PARTY, EVERYDAY), numbered when a tag needs two pages. Christmas has 65 items on 5 pages, Sea Shanties 79 on 6, Party Songs 72 on 6, Nursery 47 on 4, Marching 45 on 5.
+Fire on the options screen's PICTURE line opens it; choosing goes back there. Each page has a heading, up to 18 pictures in three rows of six, a cursor under the one chosen, its name, and for a sprite TILE or BIG. Page 1 is PICTURES: AUTO, the scenes and the patterns, each with an icon sprite. The next pages are the volume's sprites, by tag (CHRISTMAS, PARTY, ARCADE; AT SEA, OUR GAMES, ARCADE; PARTY, BIRTHDAY, EVERYDAY, ARCADE; NURSERY, EVERYDAY; MARCHING, PARTY, EVERYDAY; MUSIC HALL, EVERYDAY), numbered when a tag needs two pages. Christmas has 65 items on 5 pages, Sea Shanties 79 on 6, Party Songs 72 on 6, Nursery 47 on 4, Marching 45 on 5, Music Hall 40 on 4.
 
 - The grid is the six-sprite display: both players at three copies 16 pixels apart, rewritten in a 76-cycle loop, so each row is six different sprites. Each row is 16 sprite rows of two lines plus the cursor: 39 lines.
 - The name is drawn into 30 bytes of RAM, two letters a frame in overscan, from a copy of the words' font with `&` added. It is the same picture the compiler would store: the tests compare them.
@@ -633,6 +639,7 @@ Two sprites (one to three copies each, either turned round) walk right across th
 | Party Songs | a monkey chasing a weasel; a teddy and three balloons; cupcakes and ice creams; a jack-in-the-box and presents |
 | Nursery | Mary and her lamb following; a farmer and three pigs; a dog and three black sheep; a cat chasing a mouse |
 | Marching | a drum major leading three guardsmen; a bugler and three drummers; a flag and three guardsmen; the Duke and three of his men |
+| Music Hall | a singer and three comics; three bicycles made for two; four pierrots; a comic and three singers |
 
 ### 18.6 Code and RAM
 

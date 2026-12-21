@@ -405,3 +405,51 @@ frame:
   X...X...  wood
   XXXXXXXX  green
 end
+
+sprite: icon-stage-scene
+name: STAGE
+tags: icon
+from: drawn for Two Voices
+colour: red
+frame:
+  XXXXXXXX  darkred
+  XX....XX  red
+  XX....XX  red
+  XX....XX  red
+  XX....XX  red
+  XXXXXXXX  wood
+  X.X.X.X.  yellow
+  XXXXXXXX  wood
+end
+
+sprite: icon-pier-scene
+name: PIER
+tags: icon
+from: drawn for Two Voices
+colour: wood
+frame:
+  ...XX...  white
+  ..XXXX..  white
+  XXXXXXXX  wood
+  X..X..X.  wood
+  X..X..X.  wood
+  XXXXXXXX  sea
+  .XX..XX.  sea
+  XXXXXXXX  blue
+end
+
+sprite: icon-tandem-scene
+name: BICYCLE
+tags: icon
+from: drawn for Two Voices
+colour: silver
+frame:
+  .X...X..  skin
+  .XX..XX.  red
+  .X.X.X.X  red
+  XXXXXXXX  silver
+  .X.XX.X.  silver
+  XXX..XXX  black
+  X.X..X.X  black
+  XXX..XXX  black
+end

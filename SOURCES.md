@@ -108,6 +108,26 @@ All nine are free everywhere: every writer named here died before 1955, and ever
 
 The last three are play-along pieces: tunes with no words, for PLAY and LISTEN. SING shows a row of note signs, one for each note, with the ball hopping along.
 
+### Music Hall
+
+| Song | Tune | Words |
+| --- | --- | --- |
+| Daisy Bell | Harry Dacre (died 1922), T. B. Harms & Co., New York, 1892 | Dacre: all three verses, each with the chorus |
+| Oh! I Do Like to Be Beside the Seaside | John H. Glover-Kind (died 1918), B. Feldman, London, 1907 | Glover-Kind: verses 1 and 3, each with the chorus (verse 2 is left out) |
+| In the Good Old Summer Time | George Evans (died 1915), Howley, Haviland & Dresser, New York, 1902 | Ren Shields (died 1913): both verses, each with the chorus |
+| Waiting at the Church | Henry E. Pether (died 1932), Francis, Day & Hunter, London, 1906 (US copyright 1905) | Fred W. Leigh (died 1924): verses 1 and 3, each with the chorus (verse 2 is left out) |
+
+The tunes were transcribed for this cartridge, note by note, from scans of the first editions or of editions printed within a few years of them:
+
+- "Daisy Bell", T. B. Harms & Co., New York, 1892, pages 3 to 5 ([scan](https://archive.org/details/daisybell00harr)).
+- "Oh! I Do Like to Be Beside the Seaside", Stanley Mullen's sixpenny edition of the Feldman song, Melbourne, about 1910, pages 3 to 7, with the tune also in tonic sol-fa, which was used to check every pitch ([National Library of Australia](https://nla.gov.au/nla.obj-689407430)).
+- "In the Good Old Summer Time", Howley, Haviland & Dresser, New York, 1902 ([Levy Sheet Music Collection, Johns Hopkins, box 147 item 102](https://levysheetmusic.mse.jhu.edu/collection/147/102)); the chorus was checked against a second copy of the 1902 printing ([scan](https://archive.org/details/sm_inthegoodoldsummertime)).
+- "Waiting at the Church", Allan's Sixpenny Edition, Melbourne, 1906, the music and the words page ([National Library of Australia](https://nla.gov.au/nla.obj-689472037)).
+
+The words are as those prints give them. All four are free everywhere: every writer named here died before 1955, and every song was published before 1930. The prints are old editions, not modern arrangements.
+
+Five of the nine songs planned for Music Hall are not on the cartridge (see Songs left out).
+
 ## Songs left out, and why
 
 | Song | Why |
@@ -145,27 +165,29 @@ The last three are play-along pieces: tunes with no words, for PLAY and LISTEN. 
 | Anchors Aweigh: the words | Marching. The 1906 lyricist Alfred Miles died in 1972, so the words are still in copyright outside the US |
 | There's a Long, Long Trail | Marching. Composer Zo Elliott died in 1964 |
 | Bless 'Em All | Marching. Published 1940, with later claimed writers |
+| I'm Henery the Eighth, I Am | Music Hall. Fred Murray and R. P. Weston, 1910. No death year for Fred Murray could be found in a source that can be checked (one page gives 1922 with no source), so the song cannot be shown to be free in the UK, the EU and Australia. It can come back if his death year is found |
+| Boiled Beef and Carrots | Music Hall. Charles Collins and Fred Murray, 1909. The same reason |
+| My Old Man (Said Follow the Van) | Music Hall. Free (Charles Collins died 1923, Fred W. Leigh 1924), but no public-domain print of the 1919 music could be fetched to transcribe from. The copies found online are modern arrangements. A candidate for a later build |
+| Let's All Go Down the Strand | Music Hall. Free (Harry Castling died 1933, C. W. Murphy 1913), but no print of the 1909 music could be fetched; only a cover was found |
+| Oh! Mr Porter | Music Hall. Free (George Le Brunn died 1905, Thomas Le Brunn 1936), but no print of the 1892 music could be fetched. The one library copy found is digitised wrongly: its pages are another song |
+| Oh! I Do Like to Be Beside the Seaside: verse 2 | Music Hall. About drink: Timothy calls for a "wine" at the Wine Lodge "till his nose began to shine" |
+| Waiting at the Church: verse 2 | Music Hall. He treats her to port, and "used to squeeze me till I was black and blue" |
+| Daisy Bell: the answer verses ("Michael, Michael") | Music Hall. Later parodies, not in the 1892 print |
+| Ta-ra-ra Boom-de-ay | Music Hall. First published for George Thatcher's Minstrels' 1891 show *Tuxedo* (a "minstrel farce"). Authorship is tangled. |
+| Any Old Iron | Music Hall. 1911. No death years were found for Fred E. Terry or E. A. Sheppard. Its title is also old slang used as an insult. |
+| Two Lovely Black Eyes | Music Hall. Charles Coborn (died 1945) to William J. Scanlan's tune (Scanlan died 1898). Free, but the joke is being punched for one's politics. |
+| Lily of Laguna | Music Hall. 1898, Leslie Stuart. A "coon song" in fake dialect, sung in blackface. |
+| Burlington Bertie from Bow | Music Hall. 1915. William Hargreaves died in 1961, so it is still in copyright outside the US. |
+| Knees Up Mother Brown | Music Hall. Published 1938, credited to Bert Lee, Harris Weston and I. Taylor. Not all their death years were found, and the US 1938 date is too late. |
+| Has Anybody Here Seen Kelly? | Music Hall. 1908–09. Will Letters' death year was not found. |
+| Where Did You Get That Hat? | Music Hall. 1888. Joseph J. Sullivan's and James Rolmaz's death years were not found. |
+| I Love a Lassie | Music Hall. 1905. Harry Lauder died in 1950, but co-writer Gerald Grafton's dates were not confirmed. |
+| Who Were You With Last Night? | Music Hall. 1912. The writers are free (Mark Sheridan died 1918, Fred Godfrey died 1953), but the song is suggestive. |
+| The Man Who Broke the Bank at Monte Carlo | Music Hall. Free (Fred Gilbert died 1903), but it is about a gambler and fraudster. |
 
 ### For the next volumes
 
-Checked in December 2026 for the Music Hall, Around the World and Campfire and Folk cartridges, before they were built. A song or verse is left out when it is still in copyright somewhere, when its source could not be found, when it comes from the minstrel stage, when its words are openly religious, or when it does not suit a family singalong.
-
-**Music Hall**
-
-| Song | Why |
-| --- | --- |
-| Ta-ra-ra Boom-de-ay | First published for George Thatcher's Minstrels' 1891 show *Tuxedo* (a "minstrel farce"). Authorship is tangled. |
-| Any Old Iron | 1911. No death years were found for Fred E. Terry or E. A. Sheppard. Its title is also old slang used as an insult. |
-| Two Lovely Black Eyes | Charles Coborn (died 1945) to William J. Scanlan's tune (Scanlan died 1898). Free, but the joke is being punched for one's politics. |
-| Lily of Laguna | 1898, Leslie Stuart. A "coon song" in fake dialect, sung in blackface. |
-| Burlington Bertie from Bow | 1915. William Hargreaves died in 1961, so it is still in copyright outside the US. |
-| Knees Up Mother Brown | Published 1938, credited to Bert Lee, Harris Weston and I. Taylor. Not all their death years were found, and the US 1938 date is too late. |
-| Has Anybody Here Seen Kelly? | 1908–09. Will Letters' death year was not found. |
-| Where Did You Get That Hat? | 1888. Joseph J. Sullivan's and James Rolmaz's death years were not found. |
-| I Love a Lassie | 1905. Harry Lauder died in 1950, but co-writer Gerald Grafton's dates were not confirmed. |
-| Who Were You With Last Night? | 1912. The writers are free (Mark Sheridan died 1918, Fred Godfrey died 1953), but the song is suggestive. |
-| The Man Who Broke the Bank at Monte Carlo | Free (Fred Gilbert died 1903), but it is about a gambler and fraudster. |
-| Take Me Out to the Ball Game | Already left out (Norworth died 1959). |
+Checked in December 2026 for the Around the World and Campfire and Folk cartridges, before they were built. A song or verse is left out when it is still in copyright somewhere, when its source could not be found, when it comes from the minstrel stage, when its words are openly religious, or when it does not suit a family singalong.
 
 **Around the World**
 
@@ -217,9 +239,9 @@ Happy Birthday to You was once on this list. It is now in the public domain: a U
 
 ## Pictures
 
-The sprite library (`sprites/*.txt`, 201 sprites, all shown in `preview/sprites.png`) has two kinds of sprite. Each sprite's `from:` line says which.
+The sprite library (`sprites/*.txt`, 226 sprites, all shown in `preview/sprites.png`) has two kinds of sprite. Each sprite's `from:` line says which.
 
-- **Drawn for Two Voices (155).** Drawn by generative AI models for this project: the Christmas, Halloween, sea, party, birthday, nursery, everyday and arcade sprites, the chooser's icons and the scenes' props. The arcade sprites (a tank, an alien, a chalice, a robot and the rest) are new drawings in the spirit of the early games, not copies of any game's graphics.
+- **Drawn for Two Voices (180).** Drawn by generative AI models for this project: the Christmas, Halloween, sea, party, birthday, nursery, marching, music hall, everyday and arcade sprites, the chooser's icons and the scenes' props. The arcade sprites (a tank, an alien, a chalice, a robot and the rest) are new drawings in the spirit of the early games, not copies of any game's graphics.
 - **Taken from the studio's own games (46).** Sprites from RetroVerse Studios' earlier 2600 games, copied from their source and, where a sprite was wider than 8 pixels or taller than 16 rows, redrawn to fit. The `from:` line gives the file and table each came from and what was changed.
 
 | Game | Sprites | Which |

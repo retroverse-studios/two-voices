@@ -1,0 +1,210 @@
+# Music Hall sprites, drawn for Two Voices: the Music Hall volume.
+
+sprite: singer
+name: SINGER
+tags: music-hall
+from: drawn for Two Voices
+colour: pink
+frame:
+  ..XXXX..  purple
+  XXXXXXXX  purple
+  ..XXX...  skin
+  ..XXX...  skin
+  ...X....  skin
+  .XXXXX..  pink
+  X.XXX.X.  pink
+  X.XXX.X.  skin
+  ..XXX...  pink
+  .XXXXX..  pink
+  .XXXXX..  pink
+  XXXXXXX.  pink
+  XXXXXXX.  pink
+  XXXXXXX.  pink
+  .X...X..  black
+frame:
+  ..XXXX..
+  XXXXXXXX
+  ..XXX...
+  ..XXX..X
+  ...X..X.
+  .XXXXXX.
+  X.XXX...
+  X.XXX...
+  ..XXX...
+  .XXXXX..
+  .XXXXX..
+  XXXXXXX.
+  XXXXXXX.
+  XXXXXXX.
+  .X...X..
+end
+
+sprite: comic
+name: COMIC
+tags: music-hall
+from: drawn for Two Voices
+colour: tan
+frame:
+  ..XXX...  black
+  .XXXXX..  black
+  ..XXX...  skin
+  ..XXX...  skin
+  .XXXXX..  tan
+  X.XXX.X.  tan
+  X.XXX.X.  tan
+  X.XXX..X  skin
+  ..XXX..X  tan
+  ..X.X..X  grey
+  ..X.X..X  grey
+  ..X.X..X  grey
+  .XX.XX.X  black
+frame:
+  ..XXX...
+  .XXXXX..
+  ..XXX...
+  ..XXX...
+  .XXXXX..
+  X.XXX.X.
+  X.XXX.X.
+  X.XXX..X
+  ..XXX..X
+  .X...X.X
+  .X...X.X
+  X.....XX
+  XX....XX
+end
+
+sprite: tandem
+name: TANDEM
+tags: music-hall
+from: drawn for Two Voices
+colour: silver
+frame:
+  .XX..XX.  gold
+  .X...X..  skin
+  .XX..XX.  red
+  .XXX.XXX  red
+  .X...X..  blue
+  ..X...X.  blue
+  XXXXXXXX  silver
+  .X....X.  silver
+  .X....X.  black
+  XXX..XXX  black
+  .X....X.  black
+frame:
+  .XX..XX.
+  .X...X..
+  .XX..XX.
+  .XXX.XXX
+  .X...X..
+  .X...X..
+  XXXXXXXX
+  .X....X.
+  X.X..X.X
+  .X....X.
+  X.X..X.X
+end
+
+sprite: pierrot
+name: PIERROT
+tags: music-hall
+from: drawn for Two Voices
+colour: white
+frame:
+  ...X....  white
+  ..XXX...  white
+  ..XXX...  skin
+  ..XXX...  skin
+  XXXXXXX.  white
+  .XXXXX..  white
+  X.XXX.X.  white
+  X..X..X.  black
+  X.XXX.X.  white
+  ..XXX...  white
+  ..XXX...  black
+  .XX.XX..  white
+  .XX.XX..  white
+  .XX.XX..  black
+frame:
+  ...X....
+  ..XXX...
+  ..XXX...
+  X.XXX.X.
+  XXXXXXX.
+  .XXXXX..
+  ..XXX...
+  ...X....
+  ..XXX...
+  ..XXX...
+  ..XXX...
+  .XX.XX..
+  XX...XX.
+  XX...XX.
+end
+
+sprite: parasol
+name: PARASOL
+tags: music-hall
+from: drawn for Two Voices
+colour: pink
+frame:
+  ...XX...  pink
+  .XXXXXX.  pink
+  XXXXXXXX  pink
+  X.X..X.X  white
+  ....X...  wood
+  ....X...  wood
+  ....X...  wood
+  ....X...  wood
+  ...XX...  wood
+end
+
+sprite: bathing-hut
+name: BATHING HUT
+tags: music-hall
+from: drawn for Two Voices
+colour: red
+frame:
+  ..XXXX..  white
+  .XXXXXX.  red
+  XXXXXXXX  white
+  XXXXXXXX  red
+  XX.XX.XX  white
+  XX.XX.XX  red
+  XXXXXXXX  white
+  XXXXXXXX  red
+  .X....X.  wood
+  X.X..X.X  black
+  .X....X.  black
+end
+
+sprite: bouquet
+name: BOUQUET
+tags: music-hall
+from: drawn for Two Voices
+colour: pink
+frame:
+  .X.X.X..  red
+  X.X.X.X.  pink
+  .XXXXX..  red
+  XX.X.XX.  pink
+  .XXXXX..  green
+  ..XXX...  green
+  ..XXX...  green
+  .X...X..  white
+  ..XXX...  green
+  ...X....  green
+end
+
+sprite: boater
+name: BOATER
+tags: music-hall
+from: drawn for Two Voices
+colour: gold
+frame:
+  ..XXXX..  gold
+  ..XXXX..  gold
+  ..XXXX..  red
+  XXXXXXXX  gold
+  .XXXXXX.  tan
+end
