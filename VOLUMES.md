@@ -1,6 +1,6 @@
 # The volumes
 
-All the volumes go on one Two Voices cartridge: choose a volume, then a song. The cartridge grows as volumes are added, with plain bank switching and no ARM chip, as Wake Diver grew to 256K. Songs are complete: every traditional verse goes in. Until the combined cartridge is built, each volume is built as a cartridge of its own.
+Each volume is a cartridge of its own, so Two Voices is a series of cartridges. Each one is as big as its songs and pictures need, with plain bank switching and no ARM chip. Songs are complete: every traditional verse goes in. The aim is a full set of singalong songs, volume by volume.
 
 Every tune and every word must be in the public domain, or under a free licence that allows any use (CC0 or CC BY). Nothing under a non-commercial or no-changes licence, because the cartridges are open source. Where each song comes from, and the songs left out and why, are in [SOURCES.md](SOURCES.md).
 

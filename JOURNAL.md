@@ -109,3 +109,7 @@ Michael asked for pictures to choose, like screen savers: Christmas scenes (a tr
 **Timing.** The hard part was keeping every frame at 262 lines. Moving a player took a different number of lines at different places on the screen, so it was rewritten to take the same time anywhere; the scene loop ran four cycles over the line; and the chooser's grid rows were two lines long each. The tests now put every picture on every screen and count the lines in both emulators.
 
 **Not settled.** Which sprites each volume carries is a first choice, made to fit. Some of the drawn sprites are weaker than others (the sleigh, the butterfly, the trumpet). The plane and the jet are seen from above while the tank is side on.
+
+## 2026-12-21: a series of cartridges
+
+Michael played the carts in Stella and decided each volume stays a cartridge of its own: Two Voices is a series, not one big cartridge. The plan to combine the volumes is dropped. The aim now is a full set of singalong songs, volume by volume, starting with Birthday and Party.
