@@ -11,7 +11,7 @@ This document describes version 2 as built, 20 December 2026, with the full song
 | Decision | Choice |
 | --- | --- |
 | Series | One engine, one song file per volume (`songs/<volume>.txt`), one ROM per volume (`build/two-voices-<volume>.bin`) |
-| Volumes | Christmas (seven songs), Sea Shanties (five songs), Birthday and Party (six songs), Nursery Rhymes (nine songs), Marching (six songs and three play-along pieces), Music Hall (four songs) and Around the World (nine songs, WORLD SONGS on the title), all 32K |
+| Volumes | Christmas (seven songs), Sea Shanties (five songs), Birthday and Party (six songs), Nursery Rhymes (nine songs), Marching (six songs and three play-along pieces), Music Hall (four songs), Around the World (nine songs, WORLD SONGS on the title) and Campfire and Folk (eight songs, CAMPFIRE on the title), all 32K |
 | Cartridge | 32K (F4), eight banks of 4K. No ARM chip, no extra RAM. (Before the pictures a volume took the smallest of 8K, 16K and 32K that held it; the pictures need three banks of their own) |
 | Verses | Every traditional verse of every song. A verse whose words do not fit the tune can have a tune of its own: the same notes, split or joined |
 | TV | NTSC, exactly 262 lines a frame, checked in two emulators |
@@ -477,7 +477,7 @@ Source code uses only unique global labels, so it assembles the same with both a
 | Next song | After the last verse, the menu has the next song chosen |
 | PLAY, perfect | At STEP, one push left or right 3 frames before each note whose lane differs from the last, and fire at every note, scores 100%; the result says FINISHED. At HOLD, the stick held to each note's lane and fire scores 100%. At CATCH, on every song, one push left or right as each note starts whose lane differs from the last, and no fire, scores 100% |
 | Controls | STEP: PLAY starts in the middle lane; right and left, each held 30 frames, move one lane and do not repeat, the catcher stays when let go, and both go round (high to low, low to high). HOLD: right high, centre middle, left low, middle when let go. CATCH: the catcher moves as at STEP; with it left in the middle, with or without fire on every note, only the middle lane's notes play; fire pressed every 5 frames changes nothing; a note whose lane the catcher is not moved to is missed; at EASY, fire on every note scores 100% and no fire scores nothing; fire held goes to the menu after 105 to 135 frames. EASY: the stick does not move the one lane. PLAY: twelve short presses and fire held 60 and 100 frames keep playing; fire held from a fresh press goes to the menu after 105 to 135 frames, and the menu does not act on it while it is still held; fire held over from the menu for 4 seconds does not end PLAY. SING and LISTEN: fire held over from the menu does not end them, a fresh press goes to the menu once; right, left, and left on song 1, each held 40 frames, start the next, previous and last song once; right on the last song gives song 1; Select and Reset still work. The studio's checker plays PLAY with pushes and fire held to the menu, and PLAY at CATCH with pushes and fire: 262 lines |
-| PLAY, windows | On up to 8 notes with no other note within 20 frames, played off time while the rest are played on time: NORMAL hits 5 frames early and 8 late and misses 8 early and 11 late; HARD hits 3 early and 6 late and misses 6 early and 9 late |
+| PLAY, windows | On up to 8 notes that start at the start of a 4-frame slot, with no other note within 20 frames, no two of them next to each other, played off time while the rest are played on time: NORMAL hits 5 frames early and 8 late and misses 8 early and 11 late; HARD hits 3 early and 6 late and misses 6 early and 9 late |
 | PLAY, lanes | With the joystick centred only the middle-lane notes are hit (or, where the song has 10 or more notes in a row outside the middle lane, it stops there) |
 | PLAY, EASY | Fire alone scores 100% |
 | PLAY, misses in a row | No input: NORMAL stops after 10 misses and HARD after 5, before the song's end, and the result says STOPPED; the notes flash from 7 (NORMAL) and 2 (HARD) misses in a row and not before. EASY plays to the end, scores 0%, says FINISHED and never flashes; the melody is silent and the bass plays |
@@ -501,7 +501,8 @@ It writes the screenshots to `build/<volume>/screens/`, one WAV a song to `build
 | Marching | When Johnny Comes Marching Home, The Grand Old Duke of York, The British Grenadiers, Yankee Doodle, It's a Long Way to Tipperary, Over There; play-along pieces with no words: Pack Up Your Troubles, The Stars and Stripes Forever, Colonel Bogey | Parade, hill, bandstand, flags | 32K F4, about 1,650 bytes free (see the build report) |
 | Music Hall | Daisy Bell, Oh! I Do Like to Be Beside the Seaside, In the Good Old Summer Time, Waiting at the Church | Stage, pier, bicycle | 32K F4, about 2,500 bytes free (see the build report) |
 | Around the World (World Songs) | Sur le Pont d'Avignon, Funiculì Funiculà, Sakura Sakura, Alouette, Molly Malone, Muss i denn, Santa Lucia, La Cucaracha, Loch Lomond, each in its own language in plain capitals | Bridge, Vesuvius, cherry tree, world, Dublin | 32K F4, about 750 bytes free (see the build report) |
-| Later | Western and campfire (Home on the Range, Red River Valley, Clementine, Streets of Laredo); classics with words (Ode to Joy); instrumental classics and ragtime | | |
+| Campfire and Folk (Campfire) | Clementine, Home on the Range, Low Bridge (the Erie Canal), On Top of Old Smoky, Red River Valley, Down in the Valley, This Old Man, She'll Be Coming Round the Mountain | Campfire, prairie, canal, mountain | 32K F4, about 230 bytes free (see the build report) |
+| Later | Western and campfire (Streets of Laredo, The Fox); classics with words (Ode to Joy); instrumental classics and ragtime | | |
 
 A song goes in only when both its tune and its words are in the public domain, with the source noted in the song file. Every traditional verse goes in.
 
@@ -575,12 +576,12 @@ Added 21 December 2026. The band at the top of the title and the menu, most of t
 
 ### 18.1 The sprite library (`sprites/*.txt`)
 
-The library holds 242 sprites in 21 files; `make sheet` draws them all in `preview/sprites.png`. A volume's cartridge holds the ones its scene file names (section 18.2): Christmas 53, Sea Shanties 70, Party Songs 62, Nursery 36, Marching 34, Music Hall 30, World Songs 32. The whole library does not fit in one bank.
+The library holds 253 sprites in 22 files; `make sheet` draws them all in `preview/sprites.png`. A volume's cartridge holds the ones its scene file names (section 18.2): Christmas 53, Sea Shanties 70, Party Songs 62, Nursery 36, Marching 34, Music Hall 30, World Songs 32, Campfire 32. The whole library does not fit in one bank.
 
 ```
 sprite: reindeer      an id, unique in the library
 name: REINDEER        its name on the chooser: A to Z, 0 to 9, space and ' . ! ? - &; 48 pixels at most
-tags: christmas       one or more of christmas halloween sea party birthday nursery marching music-hall world general arcade games icon scene
+tags: christmas       one or more of christmas halloween sea party birthday nursery marching music-hall world folk general arcade games icon scene
 from: drawn for Two Voices      or the game it came from (SOURCES.md, Pictures)
 colour: brown         a colour name or $xx, for rows that name none
 frame:                up to 16 rows of 8 characters, X or ., each with a colour if it differs
@@ -605,6 +606,7 @@ The comments at the top of `scenes/christmas.txt` give the format. It names the 
 | Marching | Parade (a street of houses under bunting that changes colour with the tune; a drum major leads three guardsmen past), hill (a green hill with a flag on top, clouds drift, soldiers march along the bottom), bandstand (its roof's stripes change with the tune; a bugler and a drummer play in it), flags (four flags wave on their poles; a drum major marks time and a pony trots past) |
 | Music Hall | Stage (red curtains and a gold fringe, footlights that flicker with the melody; a singer in a big hat sings and a comic in a bowler strolls across), pier (a pier with a pavilion over rolling waves; a lady promenades and a gull flies past), bicycle (a country lane under a hedge, hills and the sun; a bicycle made for two rides by, its wheels turning) |
 | World Songs | Bridge (the Pont d'Avignon with its arches over the river, towers and a chapel; three dancers dance on it and a lark flies past), Vesuvius (the volcano at sunset over Naples and the bay, its crater glowing with the melody, smoke rising, the funicular on its side), cherry tree (a tree in blossom with petals falling), world (a globe on a stand under the stars, its bands of land and sea changing colour as it turns; a biplane and a lark fly past), Dublin (a terrace of brick houses over a cobbled street; Molly Malone wheels her barrow by) |
+| Campfire | Campfire (a fire under the stars, its glow changing with each note of the tune and the flames flickering, two cowboys beside it; the stars twinkle with the tune), prairie (the prairie at night under a moon, purple hills, two buffalo and a covered wagon drifting by), canal (a canal under a low stone bridge; a mule walks the towpath and a canal boat drifts under the bridge; the water ripples), mountain (a snow-capped mountain over green hills; a train runs along the line with its smoke) |
 
 ### 18.3 Picture modes
 
@@ -625,7 +627,7 @@ Patterns are drawn in the playfield, mirrored, from tables: 17 disc profiles (on
 
 ### 18.4 The chooser
 
-Fire on the options screen's PICTURE line opens it; choosing goes back there. Each page has a heading, up to 18 pictures in three rows of six, a cursor under the one chosen, its name, and for a sprite TILE or BIG. Page 1 is PICTURES: AUTO, the scenes and the patterns, each with an icon sprite. The next pages are the volume's sprites, by tag (CHRISTMAS, PARTY, ARCADE; AT SEA, OUR GAMES, ARCADE; PARTY, BIRTHDAY, EVERYDAY, ARCADE; NURSERY, EVERYDAY; MARCHING, PARTY, EVERYDAY; MUSIC HALL, EVERYDAY; WORLD, EVERYDAY), numbered when a tag needs two pages. Christmas has 65 items on 5 pages, Sea Shanties 79 on 6, Party Songs 72 on 6, Nursery 47 on 4, Marching 45 on 5, Music Hall 40 on 4, World Songs 44 on 4.
+Fire on the options screen's PICTURE line opens it; choosing goes back there. Each page has a heading, up to 18 pictures in three rows of six, a cursor under the one chosen, its name, and for a sprite TILE or BIG. Page 1 is PICTURES: AUTO, the scenes and the patterns, each with an icon sprite. The next pages are the volume's sprites, by tag (CHRISTMAS, PARTY, ARCADE; AT SEA, OUR GAMES, ARCADE; PARTY, BIRTHDAY, EVERYDAY, ARCADE; NURSERY, EVERYDAY; MARCHING, PARTY, EVERYDAY; MUSIC HALL, EVERYDAY; WORLD, EVERYDAY; FOLK, EVERYDAY, OUR GAMES), numbered when a tag needs two pages. Christmas has 65 items on 5 pages, Sea Shanties 79 on 6, Party Songs 72 on 6, Nursery 47 on 4, Marching 45 on 5, Music Hall 40 on 4, World Songs 44 on 4, Campfire 43 on 5.
 
 - The grid is the six-sprite display: both players at three copies 16 pixels apart, rewritten in a 76-cycle loop, so each row is six different sprites. Each row is 16 sprite rows of two lines plus the cursor: 39 lines.
 - The name is drawn into 30 bytes of RAM, two letters a frame in overscan, from a copy of the words' font with `&` added. It is the same picture the compiler would store: the tests compare them.
@@ -644,6 +646,7 @@ Two sprites (one to three copies each, either turned round) walk right across th
 | Marching | a drum major leading three guardsmen; a bugler and three drummers; a flag and three guardsmen; the Duke and three of his men |
 | Music Hall | a singer and three comics; three bicycles made for two; four pierrots; a comic and three singers |
 | World Songs | three dancers and a lark; Molly Malone and her barrow; three boats and the funicular; a biplane and three larks |
+| Campfire | a cowboy and his horse; a mule and a canal boat; three geese and a fox; a wagon and two buffalo |
 
 ### 18.6 Code and RAM
 

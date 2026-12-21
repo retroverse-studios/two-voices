@@ -156,6 +156,29 @@ The tunes were transcribed for this cartridge, note by note, from scans of these
 
 Kalinka and Arirang were planned but are not on the cartridge: no print of either tune old enough to be free could be found (see Songs left out). Muss i denn and Loch Lomond, from the planned reserves, took their places.
 
+### Campfire and Folk
+
+| Song | Tune | Words |
+| --- | --- | --- |
+| Oh My Darling, Clementine | Credited to Percy Montrose, Oliver Ditson, Boston, 1884; H. R. Waite, *College Songs*, Ditson, about 1887, pp. 16-17, which prints Ditson's 1884 setting | From the same print: verses 1 to 4 of seven, each with the chorus. Spellings as printed ("canon" for canyon, "drefful") |
+| Home on the Range | Daniel E. Kelley (died 1905); John A. Lomax, *Cowboy Songs and Other Frontier Ballads*, Sturgis & Walton, New York, 1910, pp. 41-43, the voice line only | Brewster M. Higley (died 1911); Lomax, pp. 39-40: verses 1, 2, 4 and 5 of seven, each with the refrain |
+| Low Bridge, Everybody Down | Thomas S. Allen (died 1919), 1912; Carl Sandburg, *The American Songbag*, Harcourt, Brace, New York, 1927, pp. 171-173, as "The Erie Canal", the voice line only | Allen, in the folk-sung form Sandburg prints: both verses, each with the refrain |
+| On Top of Old Smoky | Appalachian, traditional, as sung by Memory Shelton in 1916; Olive Dame Campbell and Cecil J. Sharp, *English Folk Songs from the Southern Appalachians*, Putnam, New York, 1917, no. 64 ("The Wagoner's Lad") | From the same print: verses 1, 2, 6, 7, 8, 11 and 12 of twelve |
+| Red River Valley | Traditional; Sandburg, 1927, pp. 130-131, the voice line only | From the same print: verses 1 to 4 of nine, each with the refrain |
+| Down in the Valley | Traditional; Sandburg, 1927, p. 148, the voice line only | From the same print: verses 1 to 5 of nine |
+| This Old Man | Traditional; S. Baring-Gould and Cecil J. Sharp, *English Folk-Songs for Schools*, Curwen, London, 1906, no. 46 | From the same print: all ten verses |
+| She'll Be Coming Round the Mountain | Traditional; Sandburg, 1927, pp. 372-373, the voice line only | From the same print: all three verses |
+
+The tunes were transcribed for this cartridge, note by note, from scans of these prints on the Internet Archive:
+
+- Waite, *College Songs*, about 1887 ([scan](https://archive.org/details/collegesongscoll00wait)): Clementine. The song was copyrighted by Ditson in 1884 under the name Percy Montrose. Nothing is known of him, and the name may be a pen name. The song was published 142 years ago, and it is free in the US. In the UK, the EU and Australia a work whose author cannot be identified is free 70 years after publication.
+- Lomax, *Cowboy Songs*, 1910 ([scan](https://archive.org/details/cowboysongsother00lomauoft)): Home on the Range. Lomax (died 1948) prints it without names; Higley and Kelley are named by later research. The arrangements by Oscar Fox and David Guion are not used.
+- Campbell and Sharp, 1917 ([scan](https://archive.org/details/englishfolksongs00camp)): On Top of Old Smoky. Campbell died in 1954 and Sharp in 1924. It is not the 1951 text or tune.
+- Baring-Gould and Sharp, 1906 ([scan](https://archive.org/details/englishfolksongs00bari)): This Old Man ("seven ... up in Devon").
+- *The American Songbag*, 1927 ([scan](https://archive.org/details/in.ernet.dli.2015.215057)): Low Bridge, Red River Valley, Down in the Valley and She'll Be Coming Round the Mountain. Only the traditional voice lines and words were used, not the piano settings. As with La Cucaracha (Around the World), the book is free in the US (published 1927), and the tunes and words taken from it are traditional, or Allen's (died 1919). For Low Bridge, the 1913 sheet music could not be found; Sandburg's folk form was used. For She'll Be Coming Round the Mountain, the spiritual "When the Chariot Comes" (William E. Barton, *Old Plantation Hymns*, 1899) was checked; its tune is a different one, so Sandburg's notes were used.
+
+The Fox was transcribed too (Baring-Gould and Sharp, 1906, no. 31, the English tune) but is not on the cartridge: its seven verses needed more than 4,000 bytes, and there was no room.
+
 ## Songs left out, and why
 
 | Song | Why |
@@ -230,30 +253,24 @@ Kalinka and Arirang were planned but are not on the cartridge: no print of eithe
 | Bella Ciao | Around the World. Origin unclear, first recorded after 1945, and politically charged |
 | Guantanamera | Around the World. Joseíto Fernández died 1979 |
 | Waltzing Matilda | Belongs on the Australian Bush Songs volume |
-
-### For the next volumes
-
-Checked in December 2026 for the Campfire and Folk cartridge, before it was built. The Around the World rows are in the table above. A song or verse is left out when it is still in copyright somewhere, when its source could not be found, when it comes from the minstrel stage, when its words are openly religious, or when it does not suit a family singalong.
-
-**Campfire and Folk**
-
-| Song | Why |
-| --- | --- |
-| Polly Wolly Doodle | Minstrel song (Virginia Minstrels, 1843). |
-| Oh! Susanna | Minstrel song in dialect. Verse 2 has a racial slur, and verse 4 (to be checked against the 1848 print) another. Verses 1 and 3 alone would make a short song, but the minstrel rule applies. |
-| I've Been Working on the Railroad | First printed as "Levee Song", Princeton, 1894, in minstrel dialect; "Someone's in the kitchen with Dinah" is from the minstrel stage. |
-| Michael, Row the Boat Ashore | Openly religious (a spiritual); kept for a Hymns and Spirituals cartridge. |
-| Kumbaya | A prayer ("Come by here, my Lord"); kept for a Hymns and Spirituals cartridge. |
-| The Ants Go Marching | No source before 1990 found (see Marching). |
-| Clementine: the churchyard and father verses | Corpse and suicide jokes. |
-| Home on the Range: "The red man was pressed…" | Celebrates removal of Native people. |
-| Red River Valley: the "dark maiden's prayer" and "half breed" verses | Religious and racial framing. |
-| On Top of Old Smoky: the 1951 Weavers text, and "On Top of Spaghetti" | In copyright (Seeger; Glazer 1963). |
-| Down in the Valley: the "Birmingham Jail" verses | From Darby and Tarlton's 1927 song (Tarlton died 1979). |
-| Streets of Laredo | Free (printed 1910), but it is a dying cowboy's funeral. |
-| Goober Peas | A Confederate soldiers' song. |
-| Swing Low, Sweet Chariot | Openly religious; kept for a Hymns and Spirituals cartridge. |
-| Buffalo Gals, Shoo Fly, Old Dan Tucker | Minstrel songs. |
+| Polly Wolly Doodle | Campfire and Folk. Minstrel song (Virginia Minstrels, 1843). |
+| Oh! Susanna | Campfire and Folk. Minstrel song in dialect. Verse 2 has a racial slur, and verse 4 (to be checked against the 1848 print) another. Verses 1 and 3 alone would make a short song, but the minstrel rule applies. |
+| I've Been Working on the Railroad | Campfire and Folk. First printed as "Levee Song", Princeton, 1894, in minstrel dialect; "Someone's in the kitchen with Dinah" is from the minstrel stage. |
+| Michael, Row the Boat Ashore | Campfire and Folk. Openly religious (a spiritual); kept for a Hymns and Spirituals cartridge. |
+| Kumbaya | Campfire and Folk. A prayer ("Come by here, my Lord"); kept for a Hymns and Spirituals cartridge. |
+| The Ants Go Marching | Campfire and Folk. No source before 1990 found (see Marching). |
+| Clementine: the churchyard and father verses | Campfire and Folk. Corpse and suicide jokes. |
+| Home on the Range: "The red man was pressed…" | Campfire and Folk. Celebrates removal of Native people. |
+| Red River Valley: the "dark maiden's prayer" and "half breed" verses | Campfire and Folk. Religious and racial framing. |
+| On Top of Old Smoky: the 1951 Weavers text, and "On Top of Spaghetti" | Campfire and Folk. In copyright (Seeger; Glazer 1963). |
+| Down in the Valley: the "Birmingham Jail" verses | Campfire and Folk. From Darby and Tarlton's 1927 song (Tarlton died 1979). |
+| Streets of Laredo | Campfire and Folk. Free (printed 1910), but it is a dying cowboy's funeral. |
+| Goober Peas | Campfire and Folk. A Confederate soldiers' song. |
+| Swing Low, Sweet Chariot | Campfire and Folk. Openly religious; kept for a Hymns and Spirituals cartridge. |
+| Buffalo Gals, Shoo Fly, Old Dan Tucker | Campfire and Folk. Minstrel songs. |
+| The Fox | Campfire and Folk. Free (Baring-Gould and Sharp, 1906) and transcribed, but its seven verses needed more than 4,000 bytes and there was no room |
+| Home on the Range, verses 6 and 7; Red River Valley, verses 5 to 8; Down in the Valley, verses 6 to 9; On Top of Old Smoky, verses 5, 9 and 10 | Campfire and Folk. No room |
+| On Top of Old Smoky, verses 3 and 4 | Campfire and Folk. The thief and the grave: too dark for a family singalong |
 
 ### Still being checked
 
@@ -268,9 +285,9 @@ Happy Birthday to You was once on this list. It is now in the public domain: a U
 
 ## Pictures
 
-The sprite library (`sprites/*.txt`, 242 sprites, all shown in `preview/sprites.png`) has two kinds of sprite. Each sprite's `from:` line says which.
+The sprite library (`sprites/*.txt`, 253 sprites, all shown in `preview/sprites.png`) has two kinds of sprite. Each sprite's `from:` line says which.
 
-- **Drawn for Two Voices (196).** Drawn by generative AI models for this project: the Christmas, Halloween, sea, party, birthday, nursery, marching, music hall, world, everyday and arcade sprites, the chooser's icons and the scenes' props. The arcade sprites (a tank, an alien, a chalice, a robot and the rest) are new drawings in the spirit of the early games, not copies of any game's graphics.
+- **Drawn for Two Voices (207).** Drawn by generative AI models for this project: the Christmas, Halloween, sea, party, birthday, nursery, marching, music hall, world, folk, everyday and arcade sprites, the chooser's icons and the scenes' props. The arcade sprites (a tank, an alien, a chalice, a robot and the rest) are new drawings in the spirit of the early games, not copies of any game's graphics.
 - **Taken from the studio's own games (46).** Sprites from RetroVerse Studios' earlier 2600 games, copied from their source and, where a sprite was wider than 8 pixels or taller than 16 rows, redrawn to fit. The `from:` line gives the file and table each came from and what was changed.
 
 | Game | Sprites | Which |

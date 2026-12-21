@@ -1,0 +1,388 @@
+# Two Voices: Campfire and Folk
+#
+# Every tune and every set of words here is in the public domain in the
+# United States, the United Kingdom and the EU, and Australia. Each song
+# says on its source: line which old print its tune and words were read
+# from. The format is described at the top of songs/christmas.txt.
+
+volume: CAMPFIRE
+sky: $80
+ball: $1E
+words: $0E
+next: $06
+dim: $86
+
+song: Oh My Darling, Clementine
+title: CLEMENTINE
+source: Words and music by Percy Montrose; copyright 1884 by Oliver Ditson
+  & Co. Tune (the soprano line) and words read from H. R. Waite, College
+  Songs (Ditson, Boston, c1887), pp. 16-17 (archive.org
+  collegesongscoll00wait, PDF pages 22-23), which prints Ditson's 1884
+  setting. Verses 1 to 4 with the chorus after each; verses 5 to 7 are left
+  out. Spellings as printed ("can-on", "Dref-ful").
+time: 3/4
+tempo: 24
+melody:
+  G4e. G4s |
+  G4q D4q B4e. B4s | B4q G4q G4e B4e | D5q D5q C5e B4e | A4h A4e. B4s |
+  C5q C5q B4e. A4s | B4q G4q G4e. B4s | A4q D4q F#4e. A4s | G4h G4e. G4s |
+  G4q D4q B4e. B4s | B4q G4q G4e. B4s | D5q D5q C5e B4e | A4h A4e. B4s |
+  C5q C5q B4e. A4s | B4q G4q G4e. B4s | A4q D4q F#4e. A4s | G4h
+chords:
+  - |
+  G | G | G | D |
+  D | G | D | G |
+  G | G | G | D |
+  D | G | D | G
+words:
+  In a cav-ern, / in a can-on, / Ex-ca-vat-ing / for a mine, / Dwelt a /
+  min-er, / for-ty-nin-er, / And his / daugh-ter, / Cle-men-tine. / Oh my /
+  dar-ling, / Oh my / dar-ling, / Oh my / dar-ling / Cle-men-tine, /
+  You are lost / and gone / for-ev-er, / Dref-ful / sor-ry, / Cle-men-tine.
+verse:
+  Light she / was, and like / a fai-ry, / And her / shoes were /
+  num-ber nine, / Her-ring / box-es, / with-out / top-ses, / San-dals /
+  were for / Cle-men-tine. / Oh my / dar-ling, / Oh my / dar-ling, / Oh my /
+  dar-ling / Cle-men-tine, / You are lost / and gone / for-ev-er, / Dref-ful /
+  sor-ry, / Cle-men-tine.
+verse:
+  Drove she / duck-lings / to the wa-ter, / Ev-'ry / morn-ing /
+  just at nine, / Hit her foot / a-gainst a / splin-ter, / Fell in-to /
+  the foam-ing / brine. / Oh my / dar-ling, / Oh my / dar-ling, / Oh my /
+  dar-ling / Cle-men-tine, / You are lost / and gone / for-ev-er, / Dref-ful /
+  sor-ry, / Cle-men-tine.
+verse:
+  Ru-by lips / a-bove the / wa-ter, / Blow-ing / bub-bles / soft and / fine, /
+  A-las,+ for me! / I was no / swim-mer, / So I lost my / Cle-men-tine. /
+  Oh my / dar-ling, / Oh my / dar-ling, / Oh my / dar-ling / Cle-men-tine, /
+  You are lost / and gone / for-ev-er, / Dref-ful / sor-ry, / Cle-men-tine.
+end
+
+song: Home on the Range
+title: HOME ON / THE RANGE
+source: Words by Brewster M. Higley (died 1911), music by Daniel E. Kelley
+  (died 1905), Kansas, 1870s. Tune and words read from John A. Lomax,
+  Cowboy Songs and Other Frontier Ballads (Sturgis & Walton, New York,
+  1910), pp. 39-43 (archive.org cowboysongsother00lomauoft, PDF pages
+  71-75), "A Home on the Range": the voice line only. Verses 1, 2, 4
+  and 5 of its seven, each with the refrain.
+time: 6/8
+tempo: 28
+melody:
+  Bb3e |
+  Bb3e Eb4e F4e G4q Eb4s D4s | C4e. Ab4s Ab4e Ab4q Ab4s Ab4s | Bb4q Eb4s Eb4s Eb4e. D4s Eb4e | F4q.~q Bb3e |
+  Bb3e Eb4e F4e G4q Eb4s D4s | C4e. Ab4s Ab4e Ab4q Ab4s Ab4s | G4e. F4s Eb4e D4e. Eb4s F4e | Eb4h. |
+  Bb4q. Ab4e G4e. F4s | G4q. G4q Bb3s Bb3s | Bb3e Eb4e. Eb4s Eb4e D4e Eb4e | F4q.~q F4e |
+  Bb3e Eb4e F4e G4q Eb4s D4s | C4e. Ab4s Ab4e Ab4q Ab4s Ab4s | G4e. F4s Eb4e D4e. Eb4s F4e | Eb4h.
+chords:
+  - |
+  Eb | Ab | Eb | Bb | Eb | Ab | Bb | Eb |
+  Bb | Eb | Eb | Bb | Eb | Ab | Bb | Eb
+words:
+  Oh, give me / a home / where the / buf-fa-lo / roam, / Where the / deer and the /
+  an-te-lope / play, / Where / sel-dom is / heard a / dis-cour- / ag-ing / word, /
+  And the / skies are / not cloud-y / all day. /
+  Home, home / on the / range, _ / Where the / deer and the / an-te-lope /
+  play, / Where / sel-dom is / heard a / dis-cour- / ag-ing / word, / And the /
+  skies are / not cloud-y / all day.
+verse:
+  Where the air / is so pure, / the zeph-yrs / so free, / The _ / breez-es so /
+  balm-y and / light, / That / I would not / ex-change / my home / on the range, /
+  For _ all / of the / cit-ies so / bright. /
+  Home, home / on the / range, _ / Where the / deer and the / an-te-lope /
+  play, / Where / sel-dom is / heard a / dis-cour- / ag-ing / word, / And the /
+  skies are / not cloud-y / all day.
+verse:
+  How of-ten / at night / when the / heav-ens / are bright / With the / light from /
+  the glit- / ter-ing / stars, / Have / I stood here / a-mazed / and asked / as I gazed /
+  If their / glo-ry ex- / ceeds that / of ours. /
+  Home, home / on the / range, _ / Where the / deer and the / an-te-lope /
+  play, / Where / sel-dom is / heard a / dis-cour- / ag-ing / word, / And the /
+  skies are / not cloud-y / all day.
+verse:
+  Oh,+ I love / these wild / flowers / in this / dear land / of ours, / The _ cur- /
+  lew I love / to hear / scream, / And+ I / love the / white rocks / and the /
+  an-te-lope / flocks / That _ / graze on the / moun-tain- / tops green. /
+  Home, home / on the / range, _ / Where the / deer and the / an-te-lope /
+  play, / Where / sel-dom is / heard a / dis-cour- / ag-ing / word, / And the /
+  skies are / not cloud-y / all day.
+end
+
+song: Low Bridge, Everybody Down
+title: LOW BRIDGE / THE ERIE / CANAL
+source: Words and music by Thomas S. Allen (died 1919), 1912. Tune and
+  both verses read from Carl Sandburg, The American Songbag (Harcourt,
+  Brace, 1927), pp. 171-173 (archive.org in.ernet.dli.2015.215057, PDF
+  pages 199-201), as "The Erie Canal": the voice line only, not the
+  piano setting by "A. G. W.". Each verse with the refrain.
+time: 4/4
+tempo: 24
+melody:
+  A4q |
+  D4e D4q. F4q F4q | G4e G4q. A4h | A4e A4q. A4q D4e E4e | F4e D4e E4e D4e D4q A4e. A4s |
+  D4e D4q. F4e F4e F4e F4e | G4e G4q. A4h | A4e A4q. A4q D4e E4e | F4e D4e E4e D4e D4q A4q |
+  C5q A4e C5e C5q A4q | C5e A4q. G4h | A4q. F4e A4e A4q E4e | A4q F4q E4q A4q |
+  D4e D4q. F4q F4q | G4q F4e G4e A4q A4q | A4q G4e A4e A4q D4e D4e | F4e D4e E4e D4e D4q C4q |
+  A4h A4h | A4e. G4s A4e. F4s G4h | A4h A4q F4e. G4s | A4e. F4s G4e. E4s F4q A4e. Bb4s |
+  C5e. A4s C5e. A4s Bb4e Bb4q G4e | C5e. Bb4s C5e. A4s Bb4q Bb4e. Bb4s |
+  A4e. G4s A4e. F4s Bb4e. A4s Bb4e. G4s | A4e F4e G4q F4q
+chords:
+  - |
+  D | A | D | A:2 D:2 |
+  D | A | D | A:2 D:2 |
+  F | C | F:2 C:2 | A |
+  D | G | A | D |
+  F | C | F | C:2 F:2 |
+  F:2 G:2 | F:2 G:2 | F:2 C:2 | F
+words:
+  I've got a / mule, her / name is Sal, / Fif-teen miles / on the /
+  Er-ie / Can-al _ / She's a / good old / work-er / and a / good old pal, /
+  Fif-teen miles / on the / Er-ie / Can-al _ / We've haul'd / some barg-_-es /
+  in our day, / Fill'd with / lum-_-ber, / coal and hay, / And we know /
+  ev-'ry inch / of the way / From Al- / ban-y _ / to _ / Buf-_-fa- / lo _ _ /
+  Low bridge, / ev-'ry- / bod-y down! / Low bridge, / for we're / go-ing / thro' a / town, /
+  And you'll / al-ways / know your / neigh-bor, / You'll al- / ways know / your pal, /
+  If you / ev-er / nav-i- / gat-ed / on the / Er-ie / Can-al.
+verse:
+  We bet-ter / get a-long / on our / way, old gal, / Fif-teen miles / on the /
+  Er-ie / Can-al _ / Cause you / bet your / life I'd / nev-er / part with / Sal, /
+  Fif-teen miles / on the / Er-ie / Can-al _ / Git up / there, mule, _ /
+  here comes / a lock, / We'll make / Rome _ 'bout / six / o'-clock, _ /
+  One more / trip and / back we'll / go _ Right / back home _ _ / to _ / Buf-_-fa- / lo _ _ /
+  Low bridge, / ev-'ry- / bod-y down! / Low bridge, / for we're / go-ing / thro' a / town, /
+  And you'll / al-ways / know your / neigh-bor, / You'll al- / ways know / your pal, /
+  If you / ev-er / nav-i- / gat-ed / on the / Er-ie / Can-al.
+melody:
+  A4e A4s A4s |
+  D4e D4q. F4q F4e F4e | G4e G4q. A4h | A4e A4q. A4q D4e E4e | F4e D4e E4e D4e D4q A4e. A4s |
+  D4e D4q. F4e F4e F4e F4e | G4e G4q. A4h | A4e A4q. A4q D4e E4e | F4e D4e E4e D4e D4q A4q |
+  C5q A4e C5e C5q A4q | C5e A4q. G4h | A4q. F4e A4e A4q E4e | A4q F4q E4q A4q |
+  D4e D4q. F4q F4q | G4q F4e G4e A4q A4q | A4q G4e A4e A4q D4e D4e | F4e D4e E4e D4e D4q C4q |
+  A4h A4h | A4e. G4s A4e. F4s G4h | A4h A4q F4e. G4s | A4e. F4s G4e. E4s F4q A4e. Bb4s |
+  C5e. A4s C5e. A4s Bb4e Bb4q G4e | C5e. Bb4s C5e. A4s Bb4q Bb4e. Bb4s |
+  A4e. G4s A4e. F4s Bb4e. A4s Bb4e. G4s | A4e F4e G4q F4q
+end
+
+song: On Top of Old Smoky
+title: ON TOP OF / OLD SMOKY
+source: Traditional (Appalachian). Tune and words as sung by Memory
+  Shelton at Alleghany, N.C., 29 July 1916, printed as "The Wagoner's
+  Lad" (version A) in Olive Dame Campbell and Cecil J. Sharp, English Folk
+  Songs from the Southern Appalachians (Putnam, New York, 1917), no. 64,
+  pp. 215-216 (archive.org englishfolksongs00camp, PDF pages 253-254). Not
+  the 1951 text or tune. The print is in 3/4 with two bars of 4/4; every
+  note keeps its printed length here, but the bar lines after the first
+  4/4 bar fall one beat later. Seven of the twelve verses: 1, 2, 6, 7,
+  8, 11 and 12. Some verses split or join notes to fit their words.
+time: 3/4
+tempo: 28
+melody:
+  F#4q |
+  D4q F#4q A4q | D5q B4h | B4q G4q B4q | D5q A4h |
+  F#4q D4q D4q | F#4q A4q E4q | ~q F#4q G4q | F#4q E4q D4q | ~q
+chords:
+  - |
+  D | G | G | D |
+  D | D:2 A:1 | A | A:2 D:1 | D
+words:
+  On top of / old Smo-key, / All cov-ered / in snow, / I lost my /
+  true lov-er / By spark-ing / too slow.
+verse:
+  Spark-_-ing / is plea-sure, / Part-_-ing / is grief, / And+ a / false-heart-ed /
+  lov-er / Is worse / than a thief.
+verse:
+  It's+ a rain-ing, / it's+ a hail-ing, / The moon / it+ gives no / light, /
+  Your hor-ses / can't trav-el / This dark, / lone-some / night.
+verse:
+  Go put up / your hor-ses, / Feed _ them / some hay, / Come+ sit / down here /
+  by me, love, / As long / as you stay.
+verse:
+  My hor-ses / are+ not / hun-gry, / Won't eat _ / your hay, /
+  So+ fare-well, / my+ lit-tle / dar-ling, / I'll feed / on my way.
+verse:
+  I+ go up-on / old Smo-key / On+ the / moun-tain / so high, / Where the /
+  wild birds / and the / tur-tle doves / Can hear / my sad cries.
+melody:
+  F#4q |
+  D4q F#4q A4q | D5q B4h | B4q G4q B4q | D5q A4h |
+  F#4e F#4e D4q D4q | F#4e F#4e A4q E4q | E4q F#4q G4q | F#4q E4q D4q | ~q
+verse:
+  As soon as / the dew-drops / Grow on the / green grass. / Last night / she was /
+  with me, / But+ to-night / she is gone.
+end
+
+song: Red River Valley
+title: RED RIVER / VALLEY
+source: Traditional; known by 1879 and printed as "In the Bright Mohawk
+  Valley" in 1896. Tune and words read from Carl Sandburg, The American
+  Songbag (Harcourt, Brace, 1927), pp. 130-131 (archive.org
+  in.ernet.dli.2015.215057, PDF pages 158-159), "from Gilbert R. Combs
+  as he heard it on Pine Mountain": the voice line only, not the piano
+  setting by "H. F. P.". Verses 1 to 4, each with the refrain.
+time: 4/4
+tempo: 30
+melody:
+  C4e F4e |
+  A4q A4e G4e F4q G4e F4e | D4e F4q.~e Re C4e F4e | A4q A4e A4e C5q Bb4e A4e | G4h. C4e F4e |
+  A4q A4e G4e F4q G4e A4e | C5e Bb4q.~e Re D4e D4e | C4q F4e G4e A4q G4e G4e | F4h~e Re C4e F4e |
+  A4q A4e G4e F4q G4e F4e | D4e F4q.~e Re C4e F4e | A4q A4e A4e C5q Bb4e A4e | G4h. C4e F4e |
+  A4q A4e G4e F4q G4e A4e | C5e Bb4q.~e Re D4e D4e | C4q F4e G4e A4q G4e G4e | F4h~e Re
+chords:
+  - |
+  F | F | F | C | F | Bb | C | F |
+  F | F | F | C | F | Bb | C | F
+words:
+  From this / val-ley they / say you are / go-ing, / We will miss / your bright / eyes and / sweet smile, /
+  For they say / you are / tak-ing the / sun-shine / That _ bright- / ens our / path-way / a-while. /
+  Come and sit / by my side / if you / love me, / Do not / has-ten to / bid me / a-dieu, /
+  But re- / mem-ber the / Red Riv-er / Val-ley, / And the girl / that has / loved you / so true.
+verse:
+  For a / long _ time / I have been / wait-ing / For those / dear words / you nev-er / would say, /
+  But at last / all my fond / hopes have / van-ished, / For they / say you are / go-ing / a-way. /
+  Come and sit / by my side / if you / love me, / Do not / has-ten to / bid me / a-dieu, /
+  But re- / mem-ber the / Red Riv-er / Val-ley, / And the girl / that has / loved you / so true.
+verse:
+  Won't you / think of / the val-ley / you're / leav-ing? / Oh how / lone-ly, how / sad it / will be. /
+  Oh _ think / of the fond / heart you're / break-ing, / And the grief / you are / caus-ing / me+ to see? /
+  Come and sit / by my side / if you / love me, / Do not / has-ten to / bid me / a-dieu, /
+  But re- / mem-ber the / Red Riv-er / Val-ley, / And the girl / that has / loved you / so true.
+verse:
+  From this / val-ley they / say you are / go-ing, / When you go, / may your / dar-ling / go too? /
+  Would you / leave her / be-hind / un-pro- / tect-ed / When she / loves no _ / oth-er / but you? /
+  Come and sit / by my side / if you / love me, / Do not / has-ten to / bid me / a-dieu, /
+  But re- / mem-ber the / Red Riv-er / Val-ley, / And the girl / that has / loved you / so true.
+end
+
+song: Down in the Valley
+title: DOWN IN / THE VALLEY
+source: Traditional; collected in Missouri by 1909. Tune and verses 1
+  to 5 of nine read from Carl Sandburg, The American Songbag (Harcourt, Brace,
+  1927), p. 148 (archive.org in.ernet.dli.2015.215057, PDF page 176),
+  "from Frances Ries of Batavia, Ohio": the voice line only, not the
+  piano setting by "A. G. W.".
+time: 3/8
+tempo: 36
+melody:
+  D4e G4e A4e |
+  B4q. | B4q B4e | B4e D5e D5e | F#4q. | ~q. | D4e F#4e A4e |
+  D5q. | D5q. | C5e B4e A4e | G4q. | ~q.
+chords:
+  - |
+  G | G | G | D | D | D |
+  D | D | D | G | G
+words:
+  Down in the / val-ley, / the val-ley / so low, /
+  Hang your / head o-ver, / hear the / wind blow.
+verse:
+  Hear the wind / blow, _ dear, / hear the / wind blow, /
+  Hang your / head o-ver, / hear the / wind blow.
+verse:
+  If you don't / love me, / love _ whom / you please, /
+  Throw your / arms / 'round me, / give my / heart ease.
+verse:
+  Throw your / arms / 'round me, / be-fore / it's too late, /
+  Throw _ yours / 'round me, / feel my / heart break.
+verse:
+  Writ-ing this / let-ter, / con-tain-ing / three lines, /
+  An-swer my / ques-tion, / will you / be mine?
+end
+
+song: This Old Man
+title: THIS OLD / MAN
+source: Traditional. Tune and words read from S. Baring-Gould and Cecil
+  J. Sharp, English Folk-Songs for Schools (Curwen, London, 1906), no. 46,
+  pp. 94-95 (archive.org englishfolksongs00bari, PDF pages 110-111). All
+  ten verses as printed there, with "seven ... my Devon".
+time: 2/4
+tempo: 28
+melody:
+  C5e A4e C5q | C5e A4e C5q | D5e C5e Bb4e A4e | G4e A4e Bb4q |
+  C5e F4e F4s F4s F4e | F4s G4s A4s Bb4s C5q | C5e G4e G4e Bb4e | A4e G4e F4q
+chords:
+  F | F | Bb | C |
+  F | C:1 F:1 | C | C:1 F:1
+words:
+  This old / man, he / played one, / He played / nick nack / on my drum, /
+  Nick nack / pad-dy whack, / give a dog / a bone, / This old man /
+  came roll-ing / home.
+verse:
+  This old / man, he / played two, / He played / nick nack / on my shoe, /
+  Nick nack / pad-dy whack, / give a dog / a bone, / This old man /
+  came roll-ing / home.
+verse:
+  This old / man, he / played three, / He played / nick nack / on my tree, /
+  Nick nack / pad-dy whack, / give a dog / a bone, / This old man /
+  came roll-ing / home.
+verse:
+  This old / man, he / played four, / He played / nick nack / on my door, /
+  Nick nack / pad-dy whack, / give a dog / a bone, / This old man /
+  came roll-ing / home.
+verse:
+  This old / man, he / played five, / He played / nick nack / on my hive, /
+  Nick nack / pad-dy whack, / give a dog / a bone, / This old man /
+  came roll-ing / home.
+verse:
+  This old / man, he / played six, / He played / nick nack / on my sticks, /
+  Nick nack / pad-dy whack, / give a dog / a bone, / This old man /
+  came roll-ing / home.
+verse:
+  This old / man, he / played sev-en, / He played / nick nack /
+  on my Dev-on, / Nick nack / pad-dy whack, / give a dog / a bone, /
+  This old man / came roll-ing / home.
+melody:
+  C5e A4e C5q | C5e A4e C5e C5e | D5e C5e Bb4e A4e | G4e A4e Bb4e Bb4e |
+  C5e F4e F4s F4s F4e | F4s G4s A4s Bb4s C5q | C5e G4e G4e Bb4e | A4e G4e F4q
+verse:
+  This old / man, he / played eight, / He played / nick nack / on my gate, /
+  Nick nack / pad-dy whack, / give a dog / a bone, / This old man /
+  came roll-ing / home.
+verse:
+  This old / man, he / played nine, / He played / nick nack / on my line, /
+  Nick nack / pad-dy whack, / give a dog / a bone, / This old man /
+  came roll-ing / home.
+verse:
+  This old / man, he / played ten, / He played / nick nack / on my hen, /
+  Nick nack / pad-dy whack, / give a dog / a bone, / This old man /
+  came roll-ing / home.
+end
+
+song: She'll Be Coming Round the Mountain
+title: SHE'LL BE / COMING ROUND / THE MOUNTAIN
+source: Traditional; a mountain form of the spiritual "When the Chariot
+  Comes", sung on railroad work gangs in the 1890s. Tune and all three
+  verses read from Carl Sandburg, The American Songbag (Harcourt, Brace,
+  1927), pp. 372-373 (archive.org in.ernet.dli.2015.215057, PDF pages
+  400-401): the voice line only, not the piano setting by "H. F.".
+time: 2/4
+tempo: 26
+melody:
+  E4e F#4e |
+  A4e A4e A4e A4e | F#4e E4e C#4e E4e | A4h | Rq A4e B4e |
+  C#5e C#5e C#5e C#5e | E5e C#5e B4e A4e | B4h | Rq E5e E5e |
+  C#5e C#5e C#5e C#5e | B4e A4e A4e A4e | D4e D4e D4e D4e | B4e A4e G#4e F#4e |
+  E4e E4e E4e E4e | C#5e B4e F#4e G#4e | A4h | ~q
+chords:
+  - |
+  A | A | A | A |
+  A | A | E | E |
+  A | A | D | D |
+  A | E | A | A
+words:
+  She'll be / com-in' / round the / moun-tain, / when she / comes. /
+  She'll be / com-in' / round the / moun-tain, / when she / comes. /
+  She'll be / com-in' / round the / moun-tain, / She'll be / com-in' /
+  round the / moun-tain, / She'll be / com-in' / round the / moun-tain, /
+  when she / comes.
+verse:
+  She'll be / driv-in' six / white hors-es / when she / comes. /
+  She'll be / driv-in' six / white hors-es / when she / comes. /
+  She'll be / driv-in' six / white hors-es, / She'll be / driv-in' six /
+  white hors-es, / She'll be / driv-in' six / white hors-es / when she /
+  comes.
+verse:
+  Oh we'll / all go / to meet / her, _ / when she / comes. /
+  Oh we'll / all go / to meet / her, _ / when she / comes. /
+  We will / kill the / old red / roost-er, / We will / kill the /
+  old red / roost-er, / And we'll / all have / chick-en+ and / dump-lin', /
+  when she / comes.
+end

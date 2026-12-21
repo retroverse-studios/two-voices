@@ -1,0 +1,153 @@
+# Campfire and Folk sprites, drawn for Two Voices: the Campfire and Folk volume.
+
+sprite: mule
+name: MULE
+tags: folk
+from: drawn for Two Voices
+colour: grey
+frame:
+  .....X.X  grey
+  .....XXX  grey
+  ....XXXX  grey
+  XXXXX.XX  grey
+  XXXXX...  grey
+  XXXXX...  grey
+  X...X...  grey
+  X...X...  darkgrey
+frame:
+  .....X.X
+  .....XXX
+  ....XXXX
+  XXXXX.XX
+  XXXXX...
+  XXXXX...
+  .X...X..
+  X.....X.
+end
+
+sprite: canal-boat
+name: CANAL BOAT
+tags: folk
+from: drawn for Two Voices
+colour: red
+frame:
+  ....XX..  wood
+  ..XXXXXX  red
+  ..X.X.XX  yellow
+  XXXXXXXX  green
+  XXXXXXXX  red
+  .XXXXXX.  brown
+end
+
+sprite: fox
+name: FOX
+tags: folk
+from: drawn for Two Voices
+colour: orange
+frame:
+  .....X.X  orange
+  .....XXX  orange
+  ....XXXX  orange
+  .XXXXXX.  orange
+  XXXXXX..  orange
+  .XXXXX..  white
+  ..X..X..  black
+frame:
+  .....X.X
+  .....XXX
+  ....XXXX
+  .XXXXXX.
+  XXXXXX..
+  .XXXXX..
+  .X....X.
+end
+
+sprite: goose
+name: GOOSE
+tags: folk
+from: drawn for Two Voices
+colour: grey
+frame:
+  .....XX.  grey
+  .....XXX  orange
+  .....XX.  grey
+  .....XX.  grey
+  .XXXXXX.  grey
+  XXXXXXX.  grey
+  .XXXXX..  silver
+  ..X..X..  orange
+frame:
+  .....XX.
+  .....XXX
+  .....XX.
+  .....XX.
+  .XXXXXX.
+  XXXXXXX.
+  .XXXXX..
+  ...XX...
+end
+
+sprite: wagon
+name: WAGON
+tags: folk
+from: drawn for Two Voices
+colour: white
+frame:
+  ..XXXXX.  white
+  .XXXXXXX  white
+  .XXXXXXX  white
+  .XXXXXXX  white
+  XXXXXXXX  wood
+  .X....X.  black
+  X.X..X.X  black
+  .X....X.  black
+frame:
+  ..XXXXX.
+  .XXXXXXX
+  .XXXXXXX
+  .XXXXXXX
+  XXXXXXXX
+  .X....X.
+  XXX..XXX
+  .X....X.
+end
+
+sprite: banjo
+name: BANJO
+tags: folk
+from: drawn for Two Voices
+colour: wood
+frame:
+  ......XX  brown
+  .....XX.  wood
+  ....XX..  wood
+  ...XX...  wood
+  .XXXX...  tan
+  XXXXXX..  white
+  XXXXXX..  white
+  XXXXXX..  white
+  .XXXX...  tan
+end
+
+sprite: buffalo
+name: BUFFALO
+tags: folk
+from: drawn for Two Voices
+colour: brown
+frame:
+  .....XX.  brown
+  .XXXXXXX  brown
+  XXXXXXXX  brown
+  XXXXXXXX  brown
+  XXXXXX.X  brown
+  XX..XX..  brown
+  .X...X..  darkgrey
+frame:
+  .....XX.
+  .XXXXXXX
+  XXXXXXXX
+  XXXXXXXX
+  XXXXXX.X
+  XX..XX..
+  ..X...X.
+end

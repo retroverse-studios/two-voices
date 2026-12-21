@@ -1,0 +1,176 @@
+# Two Voices: the Campfire and Folk volume's pictures. tools/picc.py
+# reads this; scenes/christmas.txt explains the format. AUTO shows the
+# scenes in turn by song: campfire, prairie, canal, mountain, then again.
+
+sprites: folk general cowboy spur-horse campfire
+
+parade: cowboy 1 spur-horse 1 gap 8 speed 4
+parade: mule 1 canal-boat 1 gap 24 speed 3
+parade: goose 3 fox 1 gap 40 speed 5
+parade: wagon 1 buffalo 2 gap 32 speed 4
+
+scene: campfire
+name: CAMPFIRE
+icon: icon-campfire-scene
+sky: $80
+frames: note
+colours: note
+prop: campfire x 72 y 22 colour $1C copies 5 anim 8
+prop: cowboy x 36 y 24 colour red copies 4 anim 32
+frame:
+  .#........#......#.. white/silver
+  ....#.........#..... silver/white
+  ..........#......... white
+  .#..................
+  ......#.........#... silver
+  ....................
+  ..#................. white
+  ..........#......... silver
+  ....................
+  ....................
+  ....................
+  ....................
+  ....................
+  ....................
+  ....................
+  ....................
+  ..............###### $42/$36/$2A/$46
+  #################### darkgreen
+  #.#.#.#.#.#.#.#.#.#. green
+  #################### darkgreen
+frame:
+  .#........#......#..
+  ....#.........#.....
+  ..........#.........
+  .#..................
+  ......#.........#...
+  ....................
+  ..#.................
+  ..........#.........
+  ....................
+  ....................
+  ....................
+  ....................
+  ....................
+  ....................
+  ....................
+  ....................
+  ..............######
+  ####################
+  .#.#.#.#.#.#.#.#.#.#
+  ####################
+end
+
+scene: prairie
+name: PRAIRIE
+icon: icon-prairie-scene
+sky: $80
+frames: still
+colours: 32
+prop: buffalo x 0 y 34 colour brown copies 2 move anim 16
+prop: wagon x 72 y 31 colour white move anim 16
+frame:
+  .#........#......#.. white/silver/grey/white
+  ....#.........#..... silver/white/white/grey
+  #.................## yellow
+  .......#.........### yellow
+  ..................## yellow
+  ...#......#......... silver/grey/white/white
+  .........#.......#.. white/white/silver/grey
+  ....................
+  ..#####..........### purple
+  .#######.......##### purple
+  #################### olive
+  #################### olive
+  #.#.#.#.#.#.#.#.#.#. green
+  #################### green
+  #################### green
+  ##.####.####.####.## lightgreen
+  #################### green
+  #################### darkgreen
+  #.#.#.#.#.#.#.#.#.#. green
+  #################### darkgreen
+end
+
+scene: canal
+name: CANAL
+icon: icon-canal-scene
+sky: $9A
+frames: 16
+colours: still
+prop: mule x 0 y 8 colour grey move anim 16
+prop: canal-boat x 0 y 24 colour red copies 5 move
+frame:
+  ....................
+  ..##..........##.... white
+  .####........####... white
+  ....................
+  ....................
+  #.##.###..##.###.#.# darkgreen
+  #################### green
+  #################### lightgreen
+  #################### tan
+  ..............###### grey
+  .............####### grey
+  .............####... grey
+  .............###.... grey
+  #################### blue
+  #.###.###.###.###.## cyan
+  #################### sea
+  #################### tan
+  #################### green
+  #.#.#.#.#.#.#.#.#.#. lightgreen
+  #################### green
+frame:
+  ....................
+  ...##..........##...
+  ..####........####..
+  ....................
+  ....................
+  #.##.###..##.###.#.#
+  ####################
+  ####################
+  ####################
+  ..............######
+  .............#######
+  .............####...
+  .............###....
+  ####################
+  ###.###.###.###.###.
+  ####################
+  ####################
+  ####################
+  #.#.#.#.#.#.#.#.#.#.
+  ####################
+end
+
+scene: mountain
+name: MOUNTAIN
+icon: icon-mountain-scene
+sky: $9A
+frames: still
+colours: still
+prop: smoke x 12 y 16 colour silver move anim 16
+prop: train x 0 y 24 colour red copies 5 move anim 8
+frame:
+  .##................. white
+  ####................ white
+  ..................## white
+  .................### white
+  ................#### white
+  ...............##### silver
+  ..............###### grey
+  .............####### grey
+  ...##.......######## darkgrey
+  ..####.....######### olive
+  .######...########## olive
+  #################### green
+  #.##.##.##.##.##.##. darkgreen
+  #################### darkgreen
+  #################### tan
+  #.#.#.#.#.#.#.#.#.#. wood
+  #################### grey
+  #################### green
+  #.#.#.#.#.#.#.#.#.#. lightgreen
+  #################### darkgreen
+end

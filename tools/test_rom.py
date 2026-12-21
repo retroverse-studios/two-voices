@@ -817,9 +817,19 @@ def window_notes(ctx):
     frames, and up to 8 of those notes."""
     def alone(k):
         st = ctx.meta["songs"][k]["starts"]
-        return [j for j, s in enumerate(st) if all(not 0 < abs(t - s) < 20 for t in st)]
-    kw = max(range(ctx.nsongs), key=lambda k: (min(8, len(alone(k))), -ctx.meta["songs"][k]["length"]))
-    return kw, alone(kw)[:8]
+        # PLAY sorts notes into 4-frame slots, so the window is measured on
+        # notes that start at the start of a slot
+        return [j for j, s in enumerate(st) if s % 4 == 0 and all(not 0 < abs(t - s) < 20 for t in st)]
+    def spaced(js):
+        # no two next to each other, so that missing them all never makes
+        # a run of misses that stops the song at HARD
+        out = []
+        for j in js:
+            if not out or j > out[-1] + 1:
+                out.append(j)
+        return out
+    kw = max(range(ctx.nsongs), key=lambda k: (min(8, len(spaced(alone(k)))), -ctx.meta["songs"][k]["length"]))
+    return kw, spaced(alone(kw))[:8]
 
 
 def result_line(ctx, cart):
@@ -1505,7 +1515,8 @@ def independent(ctx, k_play):
 
 def check_shot_ball(ctx, path, sing, ballpos):
     """In 6502.ts's picture, is the ball's centre over the syllable's centre?
-    The ball is the only thing drawn as a single 4-pixel run on its lines."""
+    The ball is the only thing drawn as a single 4-pixel run on its lines
+    from 20 lines above the words down."""
     from PIL import Image
     im = Image.open(path).convert("RGB")
     w, h = im.size
@@ -1527,6 +1538,8 @@ def check_shot_ball(ctx, path, sing, ballpos):
     x0 = at[0]
     ball = []
     for y, r in enumerate(mask):
+        if y < at[1] - 20:
+            continue            # the ball is among the words, not in the picture
         runs = []
         for x, v in enumerate(r):
             if v and (x == 0 or not r[x - 1]):

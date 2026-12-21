@@ -527,3 +527,62 @@ frame:
   X.XXXX.X  red
   XXXXXXXX  grey
 end
+
+sprite: icon-campfire-scene
+name: CAMPFIRE
+tags: icon
+from: drawn for Two Voices
+colour: orange
+frame:
+  ...X....  yellow
+  ...XX...  yellow
+  ..XXX...  orange
+  ..XXXX..  orange
+  .XXXXXX.  red
+  XX.XX.XX  wood
+  .XX..XX.  wood
+end
+
+sprite: icon-prairie-scene
+name: PRAIRIE
+tags: icon
+from: drawn for Two Voices
+colour: green
+frame:
+  X.....XX  yellow
+  ......XX  yellow
+  ..X.....  white
+  .XXX..XX  purple
+  XXXXXXXX  olive
+  X.X.X.X.  green
+  XXXXXXXX  green
+end
+
+sprite: icon-canal-scene
+name: CANAL
+tags: icon
+from: drawn for Two Voices
+colour: grey
+frame:
+  XXXXXXXX  grey
+  XX....XX  grey
+  X......X  grey
+  XXXXXXXX  blue
+  X.XX.XX.  cyan
+  XXXXXXXX  green
+end
+
+sprite: icon-mountain-scene
+name: MOUNTAIN
+tags: icon
+from: drawn for Two Voices
+colour: grey
+frame:
+  ...XX...  white
+  ..XXXX..  white
+  .XXXXXX.  grey
+  XXXXXXXX  grey
+  XXXXXXXX  green
+  X.X.X.X.  darkgreen
+  XXXXXXXX  wood
+end
