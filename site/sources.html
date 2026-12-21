@@ -31,7 +31,7 @@
 <p>Where the songs come from, what was looked at before building, and how Two Voices is made. Kept up to date as volumes are added.</p>
 <h2 id="how-two-voices-is-made">How Two Voices is made</h2>
 <ul>
-<li><strong>Clean room.</strong> The music engine, the song compiler, the text display and every screen were written for this project. No code from other 2600 cartridges was copied or adapted. What is known about the console's sound and display comes from the scene's public documentation, starting with the Stella Programmer's Guide; <a href="ai-use.html">AI-USE.md</a> names it and the tools.</li>
+<li><strong>Clean room.</strong> The music engine, the song compiler, the text display, the pictures' code and every screen were written for this project. No code from other 2600 cartridges was copied or adapted. What is known about the console's sound and display comes from the scene's public documentation, starting with the Stella Programmer's Guide; <a href="ai-use.html">AI-USE.md</a> names it and the tools.</li>
 <li><strong>Open source.</strong> The code, the ROMs and the song files are under the MIT licence (<a href="https://github.com/retroverse-studios/two-voices/blob/main/LICENSE">LICENSE</a>). The documents are under CC BY-NC-SA 4.0 (<a href="https://github.com/retroverse-studios/two-voices/blob/main/LICENSE-DOCS">LICENSE-DOCS</a>).</li>
 <li><strong>Free music only.</strong> Every tune and every word is in the public domain, or under a licence that allows any use (CC0 or CC BY). The tune is taken from an old printed source or a plain transcription of one, not from a recent arrangement or recording, which can carry its own copyright. Each song's <code>source:</code> line in <code>songs/&lt;volume&gt;.txt</code> says where it came from.</li>
 </ul>
@@ -153,6 +153,64 @@
 </tbody>
 </table>
 <p>Happy Birthday to You was once on this list. It is now in the public domain: a US court declared so in 2016 (<a href="https://www.wipo.int/en/web/wipo-magazine/articles/in-the-courts-court-confirms-legal-status-of-happy-birthday-to-you-55581">WIPO Magazine</a>, <a href="https://ipwatchdog.com/2016/07/28/happy-birthday-to-you-settlement/">IPWatchdog</a>), and in the European Union its term ended at the start of 2017, 70 years after Patty Hill's death in 1946.</p>
+<h2 id="pictures">Pictures</h2>
+<p>The sprite library (<code>sprites/*.txt</code>, 168 sprites, all shown in <code>preview/sprites.png</code>) has two kinds of sprite. Each sprite's <code>from:</code> line says which.</p>
+<ul>
+<li><strong>Drawn for Two Voices (122).</strong> Drawn by generative AI models for this project: the Christmas, Halloween, sea, party, everyday and arcade sprites, the chooser's icons and the scenes' props. The arcade sprites (a tank, an alien, a chalice, a robot and the rest) are new drawings in the spirit of the early games, not copies of any game's graphics.</li>
+<li><strong>Taken from the studio's own games (46).</strong> Sprites from RetroVerse Studios' earlier 2600 games, copied from their source and, where a sprite was wider than 8 pixels or taller than 16 rows, redrawn to fit. The <code>from:</code> line gives the file and table each came from and what was changed.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Game</th>
+<th>Sprites</th>
+<th>Which</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wake Diver (<code>wake-diver</code>)</td>
+<td>7</td>
+<td>Diver, Seabed walk, Air tank, Shark, Anglerfish, Chest, Ship's bell</td>
+</tr>
+<tr>
+<td>Keepers (<code>keepers</code>)</td>
+<td>18</td>
+<td>Keeper, Arcade, Iguanodon, Stegosaur, Triceratops, Brachiosaur, Allosaur, T. rex, Tank engine, Goods loco, Car, Gas station, Sailboat, Rain cloud, Storm cloud, Airliner, Light plane, In flight</td>
+</tr>
+<tr>
+<td>Deep Six (<code>deep-six</code>)</td>
+<td>10</td>
+<td>Climber, Miner, Mine cart, Lantern, Gem, Sea mine, Jellyfish, Wreck, Hang glider, Bird</td>
+</tr>
+<tr>
+<td>Last Spur (<code>last-spur</code>)</td>
+<td>3</td>
+<td>Horse, Cowboy, Campfire</td>
+</tr>
+<tr>
+<td>Dot &amp; Dash (<code>dot-and-dash</code>)</td>
+<td>2</td>
+<td>Courier, Van</td>
+</tr>
+<tr>
+<td>Lot &amp; Block (<code>lot-and-block</code>)</td>
+<td>3</td>
+<td>House, School, Fire house</td>
+</tr>
+<tr>
+<td>Stella's Evolution (<code>stellas-evolution</code>)</td>
+<td>1</td>
+<td>Stella</td>
+</tr>
+<tr>
+<td>Many Worlds (<code>many-worlds</code>)</td>
+<td>2</td>
+<td>Crown, Rocket</td>
+</tr>
+</tbody>
+</table>
+<p>The scenes (<code>scenes/&lt;volume&gt;.txt</code>) were drawn for Two Voices: the Christmas tree and the ship come from version 1's pictures, the rest are new. The mazes are made by the picture compiler.</p>
 <h2 id="other-cartridges-with-songs">Other cartridges with songs</h2>
 <p>Carols on the 2600 have been done before. These were found in a search in December 2026, after version 1 was built; none of their code was looked at or used. As far as the search found, none shows the words with a bouncing ball, and none has a play-along mode.</p>
 <table>
