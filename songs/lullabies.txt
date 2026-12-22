@@ -1,0 +1,323 @@
+# Two Voices: Lullabies
+#
+# Songs to sing quietly at bedtime. Every tune and every set of words here
+# is in the public domain in the United States, the United Kingdom and the
+# EU, and Australia. Each song says on its source: line which old print
+# its tune and words were read from. The format is described at the top of
+# songs/christmas.txt. The tempos are slow, for a darkened room.
+
+volume: LULLABIES
+sky: $70
+ball: $1C
+words: $0C
+next: $06
+dim: $76
+
+song: Brahms' Lullaby
+title: BRAHMS' / LULLABY
+source: Johannes Brahms (died 1897), Wiegenlied, Op. 49 No. 4, 1868. Tune
+  (the voice line) and words read from Albert E. Wier, ed., Songs the
+  Whole World Sings (D. Appleton, New York, 1915), p. 192, "Cradle Song"
+  (archive.org songswholeworlds00wier, leaf n195). The English words
+  ("Lullaby and good night, with roses bedight") are printed there without
+  a translator's name; they are the 19th-century singing translation of
+  the German. Both verses.
+time: 3/4
+tempo: 48
+melody:
+  F#4e F#4e |
+  A4q. F#4e F#4q | A4q Rq F#4e A4e | D5q C#5q. B4e | B4q A4q E4e F#4e |
+  G4q E4q E4e F#4e | G4q Rq E4e G4e | C#5e B4e A4q C#5q | D5q Rq D4e D4e |
+  D5h B4e G4e | A4h F#4e D4e | G4q A4q B4q | A4h D4e D4e |
+  D5h B4e G4e | A4h F#4e D4e | G4q F#4q E4q | D4h
+chords:
+  - |
+  D | D | A | A |
+  A | A | A | D |
+  G | D | A | D |
+  G | D | A | D
+words:
+  Lul-la-by / and good / night, with _ / ro-ses / be-dight, _ / With _ li-lies /
+  be-_-decked is _ / ba-_-by's / wee bed, / Lay thee / down now / and rest may / thy slum-ber /
+  be blest, / Lay thee / down now / and rest may / thy slum-ber /
+  be blest.
+verse:
+  Lul-la-by / and good / night, thy _ / moth-er's / de-light, _ / Bright _ an-gels /
+  a-_-round my _ / dar-_-ling / shall stand, / They will / guard thee / from harms, / thou shalt / wake in my / arms, /
+  They will / guard thee / from harms, / thou shalt / wake in my / arms.
+end
+
+song: Rock-a-bye, Baby
+title: ROCK-A-BYE, / BABY
+source: Words and music by Effie I. Canning (Effie Crockett, died 1940),
+  1887. Tune (the top line) and words read from Albert E. Wier, ed., Songs
+  the Whole World Sings (D. Appleton, New York, 1915), p. 182 (archive.org
+  songswholeworlds00wier, leaf n185), "used by permission of the Oliver
+  Ditson Company". Both verses as printed: the second begins "Hush-a-bye".
+time: 6/8
+tempo: 40
+melody:
+  B3e. D4s B4e A4q G4e | B3e. D4s G4e F#4q. | C4e. D4s A4e G4q F#4e |
+  A4e G4e E4e D4q. | B3e. D4s B4e A4q G4e | B3e. D4s G4e E4q E4e |
+  D4e G4e C5e B4e G4q | A4e E4e F#4e G4q Re
+chords:
+  G | G:3 D:3 | D | D |
+  G | C | G | D:3 G:3
+words:
+  Rock-a-bye, / ba-by, in the / tree top, / When the / wind blows / the cra-dle / will rock, /
+  When the / bough breaks / the cra-dle / will fall, / And down / will come / ba-by, / cra-dle and / all.
+verse:
+  Hush-a-bye, / ba-by, in the / tree top, / When the / wind blows / the cra-dle / will rock, /
+  When the / bough breaks / the cra-dle / will fall, / And down / will come / ba-by, / cra-dle and / all.
+end
+
+song: All Through the Night
+title: ALL THROUGH / THE NIGHT
+source: Welsh air, "Ar Hyd y Nos", first printed in Edward Jones, Musical
+  and Poetical Relicks of the Welsh Bards, 1784. English words by Sir
+  Harold Boulton (died 1935), 1884. Tune (the top line) and words read
+  from The Golden Book of Favorite Songs (Hall & McCreary, Chicago, 1923),
+  p. 41, "attributed to H. Boulton" (archive.org goldenbookoffavo00beat_0,
+  leaf n40). Both verses.
+time: 4/4
+tempo: 48
+melody:
+  Ab4q. G4e F4q Ab4q | Bb4q. Ab4e G4q Eb4q | F4h G4q. G4e | Ab4w |
+  Ab4q. G4e F4q Ab4q | Bb4q. Ab4e G4q Eb4q | F4h G4q. G4e | Ab4w |
+  C5q Bb4q C5q Db5q | Eb5q Db5q C5q Bb4q | Db5q C5q Bb4q Ab4q | C5q. Bb4e Ab4q G4q |
+  Ab4q. G4e F4q Ab4q | Bb4q. Ab4e G4q Eb4q | F4h G4q. G4e | Ab4w
+chords:
+  Ab | Eb | Db:2 Eb:2 | Ab |
+  Ab | Eb | Db:2 Eb:2 | Ab |
+  Ab | Eb | Db | Eb |
+  Ab | Eb | Db:2 Eb:2 | Ab
+words:
+  Sleep, my / child, and / peace / at-tend thee / All thro' / the night, /
+  Guard-ian / an-gels / God will / send thee, / All thro' / the night, /
+  Soft the / drow-sy hours / are creep-ing, / Hill and vale / in slum-ber / steep-ing, /
+  I my lov-ing / vig-il keep-ing / All thro' / the night.
+verse:
+  While the / moon her / watch is / keep-ing / All thro' / the night, /
+  While the / wea-ry world / is sleep-ing / All thro' / the night, /
+  O'er thy / spir-it gen-tly / steal-ing, / Vis-ions of / de-light / re-veal-ing, /
+  Breathes a / pure and ho-ly / feel-ing, / All thro' / the night.
+end
+
+song: Sweet and Low
+title: SWEET / AND LOW
+source: Music by Joseph Barnby (died 1896), words by Alfred Tennyson
+  (died 1892), from The Princess (1850). Tune (the soprano line of the
+  part-song) and words read from The Golden Book of Favorite Songs (Hall
+  & McCreary, Chicago, 1923), p. 42 (archive.org goldenbookoffavo00beat_0,
+  leaf n41; the same engraving is in the later printing
+  goldenbookoffavo0021john, leaf n43). Both verses. In the middle section
+  each verse has two word lines; the upper one, sung by the soprano, is
+  used. Verse 2 has a tune of its own: three held notes are split for its
+  extra syllables. The last note is held one eighth less than printed,
+  and semicolons are commas.
+time: 6/8
+tempo: 40
+melody:
+  E4q E4e A4q. | G4q G4e C5q. | C5e B4e A4e G4q F#4e | A4q. G4q Re |
+  E4q. A4q. | G4q E4e A4q. | D5e B4e C5e A4q B4e | A4q. G4q Re |
+  G4e B4e A4e G4e A4e G4e | G4e C5e A4e G4q. | G4e B4e A4e G4e A4e G4e |
+  G4e C5e F#4e G4q. | C5e C5e C5e C5q B4e | A4q. Ab4q. |
+  G4q G4e G4e. A4s G4e | G4q G4e G4e. A4s G4e | C5h. | ~h Rq
+chords:
+  C | C:3 F:3 | C:3 G:3 | D:3 G:3 |
+  C:3 B:3 | C:3 B:3 | G | D:3 G:3 |
+  G | C | E |
+  C | F:3 E:3 | F |
+  C | C | C | C
+words:
+  Sweet / and low, / sweet / and low, / Wind of the / west-ern sea _ /
+  Low, low, / breathe / and blow, / Wind of the / west-ern sea _ /
+  O-ver the / roll-_-ing / wa-_-ters go, / Come from / the dy-_-ing /
+  moon _ / and blow, / Blow him / a-gain to me _ / While my / lit-tle one, /
+  while my / pret-ty one, / sleeps.
+verse:
+  Sleep / and rest, / sleep / and rest, / Fa-ther will / come to thee / soon _ /
+  Rest, rest, / on moth-er's / breast, / Fa-ther will / come to thee / soon _ /
+  Fa-ther will / come to his / babe in the / nest, / Sil-_-ver sails _ /
+  all out of / the west, / Un-der the / sil-ver moon _ / Sleep, my /
+  lit-tle one, / sleep, my / pret-ty one, / sleep.
+melody:
+  E4q E4e A4q. | G4q G4e C5q. | C5e B4e A4e G4e. G4s F#4e | A4q. G4q Re |
+  E4q. A4q A4e | G4q E4e A4q. | D5e B4e C5e A4e. A4s B4e | A4q. G4q Re |
+  G4e B4e A4e G4e A4e G4e | G4e C5e A4e G4q. | G4e B4e A4e G4e A4e G4e |
+  G4e C5e F#4e G4q. | C5e C5e C5e C5q B4e | A4q. Ab4q. |
+  G4q G4e G4e. A4s G4e | G4q G4e G4e. A4s G4e | C5h. | ~h Rq
+end
+
+song: Golden Slumbers
+title: GOLDEN / SLUMBERS
+source: Words by Thomas Dekker (died 1632), from Patient Grissil (1603);
+  tune a traditional English cradle song, printed as "Lullaby of 17th
+  Century" with no composer named. Tune (the top line) and words read
+  from The Abridged Academy Song-Book, ed. Charles H. Levermore (Ginn,
+  Boston, 1918), No. 13, pp. 134-135 (archive.org abridgedacademys00leve,
+  leaves n151-n152). Both verses as printed, with the print's "lov'd
+  ones" where Dekker wrote "wantons". Semicolons are commas.
+time: 6/8
+tempo: 40
+melody:
+  Eb4e C4e Db4e Eb4q C5e | Bb4q Ab4e F4q. |
+  Eb4e C4e Db4e Eb4q C5e | Bb4q Ab4e Bb4q. |
+  Bb4e C5e Db5e Eb5e Db5e C5e | Db5e C5e Bb4e Ab4e G4e Eb4e |
+  Ab4e C5q F4q Bb4e | Eb4e G4q Ab4q Re |
+  Eb4e Bb4q Eb4q Re | Eb4e Bb4q Eb4q Re |
+  Bb4q.~e F4e G4e | Ab4q Re Rq.
+chords:
+  Ab | Eb:3 Bb:3 |
+  Ab | Bb:3 Eb:3 |
+  Eb:3 Ab:3 | Bb:3 Eb:3 |
+  Ab:3 Bb:3 | Eb:3 Ab:3 |
+  Eb | Eb |
+  Eb | Ab
+words:
+  Gold-_-en / slum-bers / kiss / your eyes, / Smiles _ a-wake / you when / you rise, /
+  Sleep, pret-ty / lov'd _ ones, / do _ not cry _ / And I will / sing a / lul-la-by, /
+  Lul-la-by, / lul-la-by, / lul-_-la-by.
+verse:
+  Care _ is / heav-y, / there-fore / sleep, / You _ are care, / and care / must keep, /
+  Sleep, pret-ty / lov'd _ ones, / do _ not cry _ / And I will / sing a / lul-la-by, /
+  Lul-la-by, / lul-la-by, / lul-_-la-by.
+end
+
+song: Sleep, Baby, Sleep
+title: SLEEP, / BABY, SLEEP
+source: German traditional, Schlaf, Kindlein, schlaf; English words
+  usually credited to Elizabeth Prentiss (died 1878). The print names
+  no author or composer. Tune (the top line) and words read from The
+  Abridged Academy Song-Book, ed. Charles H. Levermore (Ginn, Boston,
+  1918), No. 16, p. 137 (archive.org abridgedacademys00leve, leaf n154).
+  Verses 1 and 2; verse 3 (Our Saviour loves His sheep) is left out, as
+  this volume has no hymns.
+time: 4/4
+tempo: 48
+melody:
+  A4h G4q G4q | F4h Rq C4q | A4q A4q G4q G4q | F4h Rq C4q |
+  Bb4q Bb4q G4q G4q | C5q C5q A4q A4q | Bb4q Bb4q G4q G4q | C5q C5q A4h |
+  A4h G4q G4q | F4h. Rq | A4h G4q G4q | F4w
+chords:
+  F:2 C:2 | F | F:2 C:2 | F |
+  C:2 C:2 | F | C:2 C:2 | F |
+  F:2 C:2 | F | F:2 C:2 | F
+words:
+  Sleep, ba-by, / sleep! / Thy fa-ther / guards the / sheep, / Thy moth-er /
+  shakes the / dream-land / tree, / And from it / fall sweet / dreams / for thee, /
+  Sleep, ba-by, / sleep! / Sleep, ba-by, / sleep!
+verse:
+  Sleep, ba-by, / sleep! / The large / stars are / the sheep, / The lit-tle /
+  ones the / lambs, / I guess, / The gen-tle / moon the / shep-herd-ess, /
+  Sleep, ba-by, / sleep! / Sleep, ba-by, / sleep!
+end
+
+song: Bye, Baby Bunting
+title: BYE, BABY / BUNTING
+source: Traditional nursery lullaby. Tune and words read from Heart Songs
+  Dear to the American People, ed. Joe Mitchell Chapple (Chapple
+  Publishing, Boston, 1909), p. 101, "Baby Bunting", no composer named
+  (archive.org heartsongsdearto00chap, leaf n110). One verse, all that is
+  printed there.
+time: 6/8
+tempo: 40
+melody:
+  A4q C5e G4q Bb4e | A4q C5e C5q. | A4q C5e G4q Bb4e | A4q G4e F4q A4e |
+  D5q C5e D5q B4e | C5q B4e C5q A4e | Bb4q A4e G4q C5e | A4q G4e F4q Re
+chords:
+  F:3 C:3 | F | F:3 C:3 | F |
+  G | C:3 F:3 | Bb:3 C:3 | F
+words:
+  Bye, O / Ba-by Bunt-_-ing, / Dad-dy's gone / a hunt-_-ing, /
+  To get a / lit-tle / rab-bit-skin / To wrap his / Ba-by / Bunt-ing in.
+end
+
+song: Fais dodo
+title: FAIS / DODO
+source: French traditional lullaby. Tune read from J.-B. Weckerlin (died
+  1910), Chansons et rondes enfantines (Garnier Freres, Paris, 1870),
+  p. 4, "Fais dodo" (archive.org chansonsetrondes00weck, leaf n17), the
+  voice line. Words: verse 1 is the "autre version" printed on p. 5
+  (leaf n18), with Colin for the later Colas; its opening two lines are
+  sung twice, as the tune repeats them, and its "Fais dodo, etc." is
+  sung as the opening lines again. Verse 2 is the text printed under the
+  notes. Verses 3 and 4 are the third version on p. 5, filled out the
+  same way. Accents dropped for the font. The pause on "tracas" is left
+  out. Slower than the printed Allegretto.
+time: 6/8
+tempo: 40
+melody:
+  B4q A4e |
+  G4e F#4e G4e A4e G4e A4e | B4q G4e B4q A4e | G4e F#4e G4e A4e B4e A4e | G4q Re B4q A4e |
+  G4e F#4e G4e A4e G4e A4e | B4q G4e B4q A4e | G4e F#4e G4e A4e B4e A4e | G4q.~e Re D4e |
+  G4e G4e G4e G4q A4e | B4e B4e B4e B4q C5e | D5e D5e D5e D5e C5e B4e | A4e G4e B4e A4q. |
+  ~q Re B4q A4e |
+  G4e F#4e G4e A4e G4e A4e | B4q G4e B4q A4e | G4e F#4e G4e A4e B4e A4e | G4q Re Rq.
+chords:
+  - |
+  G:3 D:3 | G:3 D:3 | G:3 D:3 | G |
+  G:3 D:3 | G:3 D:3 | G:3 D:3 | G |
+  G:3 D:3 | G | G | D |
+  D |
+  G:3 D:3 | G:3 D:3 | G:3 D:3 | G
+words:
+  Fais do-do, / Co-lin, mon / pe-tit fre-re, / Fais do-do, / tu l'au-ras / du lo-lo, /
+  Fais do-do, / Co-lin, mon / pe-tit fre-re, / Fais do-do, / tu l'au-ras / du lo-lo. /
+  Ma-man est / en haut / Qui fait du / ga-teau, / Pa-pa est / en bas _ /
+  Qui fait du / cho-co-lat! /
+  Fais do-do, / Co-lin, mon / pe-tit fre-re, / Fais do-do, / tu l'au-ras / du lo-lo.
+melody:
+  B4q A4e |
+  G4e F#4e G4e A4e G4e A4e | B4q G4e B4q A4e | G4e F#4e G4e A4e B4e A4e | G4q Re B4q A4e |
+  G4e F#4e G4e A4e G4e A4e | B4q G4e B4q A4e | G4e F#4e G4e A4e B4e A4e | G4q.~e Re D4e |
+  G4e G4e G4e G4q A4e | B4e B4e B4e B4q C5e | D5e D5e D5e D5e C5e B4e | A4e G4e B4e A4e A4q |
+  ~q Re B4q A4e |
+  G4e F#4e G4e A4e G4e A4e | B4q G4e B4q A4e | G4e F#4e G4e A4e B4e A4e | G4q Re Rq.
+verse:
+  Fais do-do, ma / p'tit' soeur / Vir-gi-ni-e, / Fais do-do, / c'est ma-man / qui l'a dit, /
+  Fais do-do, ma / p'tit' soeur / Vir-gi-ni-e, / Fais do-do, / c'est ma-man / qui l'a dit. /
+  Pa-pa est / en haut / Qui fait son / tri-pot, / Ma-man est / en bas _ /
+  Qui fait son / tra-cas, /
+  Fais do-do, ma / p'tit' soeur / Vir-gi-ni-e, / Fais do-do, / c'est ma-man / qui l'a dit.
+verse:
+  Fais do-do, / Pier-rot, mon / pe-tit fre-re, / Fais do-do, / pau-vre pe-tit / Pier-rot, /
+  Fais do-do, / Pier-rot, mon / pe-tit fre-re, / Fais do-do, / pau-vre pe-tit / Pier-rot. /
+  Ma-man est / la-haut / Qui fait des / ga-teaux / Pour le p'tit / Pier-rot _ /
+  Qui fait son / do-do. /
+  Fais do-do, / Pier-rot, mon / pe-tit fre-re, / Fais do-do, / pau-vre pe-tit / Pier-rot.
+verse:
+  Fais do-do, / Pier-rot, mon / pe-tit fre-re, / Fais do-do, / pau-vre pe-tit / Pier-rot, /
+  Fais do-do, / Pier-rot, mon / pe-tit fre-re, / Fais do-do, / pau-vre pe-tit / Pier-rot. /
+  Pa-pa est / sur l'eau / Qui fait des / ba-teaux / Pour le p'tit / Pier-rot _ /
+  Qui fait son / do-do. /
+  Fais do-do, / Pier-rot, mon / pe-tit fre-re, / Fais do-do, / pau-vre pe-tit / Pier-rot.
+end
+
+song: Lavender's Blue
+title: LAVENDER'S / BLUE
+source: Traditional English nursery song. Tune and words read from Walter
+  Crane (died 1915), The Baby's Opera (George Routledge and Sons, London,
+  1877), p. 17, "Lavender's Blue" (archive.org babysoperabookof00cran,
+  leaf n20). All three verses. Crane prints it in 3/8; here each pair of
+  his bars is one bar of 6/8, with the same note lengths. The same tune
+  and verses are in Alfred Moffat, Little Songs of Long Ago (Augener,
+  London, 1912), p. 49 (archive.org littlesongsoflon00moff, leaf n52).
+  Not the 1948 song Lavender Blue (Dilly Dilly).
+time: 6/8
+tempo: 40
+melody:
+  G4e D5e D5e D5e C5s B4s A4s G4s | G4e E5e E5e E5q. |
+  G4e D5e D5e D5e C5s B4s A4s G4s | C5e B4e A4e G4q.
+chords:
+  G | C | G | D:3 G:3
+words:
+  La-ven-der's / blue, did-dle, / did-dle! / La-ven-der's / green, /
+  When I am / king, did-dle, / did-dle! / You shall be / queen.
+verse:
+  Call up your / men, did-dle, / did-dle! / Set them to / work, /
+  Some to the / plough, / did-dle, / did-dle! / Some to the / cart.
+verse:
+  Some to make / hay, did-dle, / did-dle! / Some to cut / corn, /
+  While you / and I, did-dle, / did-dle! / Keep our- / selves warm.
+end

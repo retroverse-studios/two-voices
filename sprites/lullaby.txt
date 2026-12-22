@@ -1,0 +1,205 @@
+# Lullaby sprites, drawn for Two Voices: the Lullabies volume.
+
+sprite: cradle
+name: CRADLE
+tags: lullaby
+from: drawn for Two Voices
+colour: wood
+frame:
+  .XX.....  wood
+  XXXX....  wood
+  XX.XXXXX  lightblue
+  XXXXXXXX  wood
+  XXXXXXXX  wood
+  .XXXXXX.  wood
+  .X....X.  brown
+  XXXXXXXX  brown
+frame:
+  ..XX....
+  .XXXX...
+  .XX.XXXX
+  XXXXXXXX
+  XXXXXXXX
+  .XXXXXX.
+  .X....X.
+  .XXXXXX.
+end
+
+sprite: night-lamp
+name: NIGHT LAMP
+tags: lullaby
+from: drawn for Two Voices
+colour: gold
+frame:
+  ...XX...  gold
+  ..XXXX..  gold
+  .XXXXXX.  gold
+  XXXXXXXX  orange
+  ...XX...  yellow
+  ...XX...  wood
+  ...XX...  wood
+  .XXXXXX.  wood
+end
+
+sprite: rocking-horse
+name: TOY HORSE
+tags: lullaby
+from: drawn for Two Voices
+colour: wood
+frame:
+  .....XX.  wood
+  .....XXX  wood
+  X...XXX.  brown
+  XXXXXX..  wood
+  XXXXXX..  wood
+  .X..X...  wood
+  X....X..  wood
+  XXXXXXXX  red
+frame:
+  .....XX.
+  .....XXX
+  X...XXX.
+  XXXXXX..
+  XXXXXX..
+  .X..X...
+  .X..X...
+  .XXXXXX.
+end
+
+sprite: sheep-jump
+name: SHEEP
+tags: lullaby
+from: drawn for Two Voices
+colour: white
+frame:
+  ........  white
+  ..XXXX..  white
+  .XXXXXXX  white
+  XXXXXXXX  white
+  .XXXXXX.  white
+  .X....X.  grey
+  .X....X.  grey
+frame:
+  ..XXXX..
+  .XXXXXXX
+  XXXXXXXX
+  .XXXXXX.
+  X......X
+  ........
+  ........
+end
+
+sprite: lavender
+name: LAVENDER
+tags: lullaby
+from: drawn for Two Voices
+colour: violet
+frame:
+  .X...X..  violet
+  XXX.XXX.  violet
+  .X.X.X..  purple
+  XX.X.XX.  violet
+  .X.X.X..  purple
+  ..XXX...  green
+  ...X....  green
+  ...X....  green
+end
+
+sprite: sleepy-cat
+name: SLEEPY CAT
+tags: lullaby
+from: drawn for Two Voices
+colour: grey
+frame:
+  .X.X....  grey
+  .XXX....  grey
+  XXXXXXX.  grey
+  XXXXXXXX  grey
+  .XXXXXXX  grey
+  XXXXXXX.  silver
+frame:
+  .X.X....
+  .XXX....
+  XXXXXX..
+  XXXXXXXX
+  .XXXXXXX
+  XXXXXXX.
+end
+
+sprite: icon-lullaby-sky
+name: NIGHT SKY
+tags: icon
+from: drawn for Two Voices
+colour: yellow
+frame:
+  .X....XX  yellow
+  ....X.X.  yellow
+  X.....XX  white
+  ..X.....  white
+  .XXX....  darkgreen
+  XXXXXXXX  green
+  XXXXXXXX  darkgreen
+end
+
+sprite: icon-lullaby-tree
+name: TREE TOP
+tags: icon
+from: drawn for Two Voices
+colour: green
+frame:
+  ..XXXX..  green
+  .XXXXXX.  green
+  XXXXXXXX  green
+  .XX.XXX.  tan
+  ..XXXX..  green
+  ...XX...  brown
+  ...XX...  brown
+  XXXXXXXX  darkgreen
+end
+
+sprite: icon-lullaby-cradle
+name: CRADLE
+tags: icon
+from: drawn for Two Voices
+colour: grey
+frame:
+  .XXXXXX.  violet
+  .X.XX.X.  yellow
+  .XXXXXX.  violet
+  ........  violet
+  XX......  wood
+  XXXXXXXX  lightblue
+  .XXXXXX.  wood
+  X......X  wood
+end
+
+sprite: icon-lullaby-sea
+name: MOONLIT SEA
+tags: icon
+from: drawn for Two Voices
+colour: blue
+frame:
+  .....XX.  yellow
+  ......X.  yellow
+  .....XX.  yellow
+  ..X.....  white
+  .XX.....  white
+  XXXX....  wood
+  XXXXXXXX  blue
+  X.XX.XX.  lightblue
+end
+
+sprite: icon-lullaby-bed
+name: BEDTIME
+tags: icon
+from: drawn for Two Voices
+colour: wood
+frame:
+  X.......  gold
+  XXX.XXXX  gold
+  .X..XXXX  wood
+  .X..XXXX  silver
+  XXX.XXXX  blue
+  ....XXXX  pink
+  ....X..X  wood
+end
