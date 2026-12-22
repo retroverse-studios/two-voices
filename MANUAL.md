@@ -80,6 +80,8 @@ The notes of the tune fall down the screen in three lanes: low notes on the left
 
 The picture fills the whole screen and the song plays, every verse. For the first few seconds the song's title shows at the bottom, a line at a time, then it goes.
 
+The picture is the one chosen under PICTURE on the OPTIONS screen. Choose CYCLE there and LISTEN goes through the pictures on its own, a new one about every 17 seconds (see [Pictures](#pictures)).
+
 When the song ends, the AFTER setting on the OPTIONS screen decides what happens next. As it starts, LISTEN plays on round the whole cartridge for as long as you like.
 
 - Push right for the next song, or left for the one before.
@@ -96,7 +98,7 @@ Choose OPTIONS on the menu and press fire. Push up and down to choose a line, an
 | Line | Settings | What it does |
 | --- | --- | --- |
 | LEVEL | EASY, NORMAL, HARD | **EASY**: one lane, press fire only, and the song never stops early. **NORMAL**: three lanes; the song stops after 10 misses in a row. **HARD**: three lanes, less time either side of each note, and the song stops after 5 misses in a row. It starts at NORMAL. |
-| PICTURE | | Press fire to open the picture chooser (see [Pictures](#pictures)). |
+| PICTURE | AUTO, CYCLE, or one picture | Press fire to open the picture chooser (see [Pictures](#pictures)). It starts at AUTO. |
 | AFTER | STOP, NEXT, LOOP | What LISTEN does when a song ends. **STOP**: back to the menu. **NEXT**: play the next song, and stop after the last. **LOOP**: play the next song, and go round from the last to the first. It starts at LOOP. |
 | STICK | STEP, HOLD, CATCH | How the catcher moves in PLAY (below). It starts at STEP. |
 | BACK | | Back to the menu. Fire on any line but PICTURE does this too. |
@@ -131,13 +133,15 @@ Each push or press acts once: holding it down does not repeat it. A fire press s
 
 Choose OPTIONS, then PICTURE, and press fire. The chooser opens.
 
-- **The first page** has AUTO, the volume's scenes and six patterns.
+- **The first page** has AUTO, CYCLE, the volume's scenes and six patterns.
 - **The other pages** are sprites, the small drawings the cartridge carries, six to a row.
 
 Push the stick to move the cursor; the name of the picture under it shows at the bottom. Left and right go to the previous or next picture, page after page. Up and down move a row. On a sprite page, push down to the **TILE / BIG** line: TILE shows the sprite as a row of six small tiles that drift and bob to the beat, BIG shows one sprite four times as wide. Press fire to choose, and the chooser goes back to the options.
 
-![The picture chooser: AUTO, the scenes and the patterns](site/img/christmas/pick.png)
+![The picture chooser: AUTO, CYCLE, the scenes and the patterns](site/img/christmas/pick.png)
 
+- **AUTO.** Each song has a scene of its own: song 1 the first scene, song 2 the second, and so on. The title shows the first scene. The cartridge starts at AUTO.
+- **CYCLE.** The picture changes by itself about every 17 seconds: each of the volume's scenes, then the six patterns, then six of its sprites, as tiles and BIG by turns, then round again. It is meant for LISTEN, and it works in SING, on the title and on the menu too.
 - **Scenes.** Each volume has its own (listed under [The ten cartridges](#the-ten-cartridges)). Lights, flames and candles in them change with the tune.
 - **Patterns.** RAINBOW (moving bands of colour), CIRCLE OUT and CIRCLE IN (a circle growing out or in), PULSE and FLASH (on every note), and MAZE (a maze that draws itself path by path).
 - **Sprites.** Each cartridge carries the sprites that suit its volume. Some come from the studio's other 2600 games: the diver from Wake Diver, the keeper and the dinosaurs from Keepers, and more. The whole library is on the [contact sheet](site/img/sprites.png).

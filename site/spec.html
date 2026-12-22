@@ -312,7 +312,7 @@
 </tr>
 <tr>
 <td>PICTURE</td>
-<td>Fire opens the picture chooser (section 18.4); choosing comes back to this line</td>
+<td>Fire opens the picture chooser (section 18.4); choosing comes back to this line. AUTO or CYCLE (section 18.3) or one picture</td>
 <td>AUTO</td>
 </tr>
 <tr>
@@ -1104,6 +1104,10 @@ duration := w | h | q | e | s, optionally followed by &quot;.&quot;</code></pre>
 <td>Power-on at B or A: NORMAL. The options set HARD with the switch at B; moving it to A sets NORMAL, to B EASY, and it stays EASY; the options set HARD again and the switch, not moved, leaves it; moving it sets NORMAL; PLAY at NORMAL has three lanes; the switch moved to B during PLAY makes the next PLAY one lane</td>
 </tr>
 <tr>
+<td>CYCLE</td>
+<td>CYCLE is item 1, on the first page beside AUTO, with its name drawn, and fire chooses it; its list is the scenes, the patterns and up to six sprites, every CYCSTEP-th, tiles and BIG by turns; in LISTEN each value of frameHi / 4 shows its picture, round again after the last; in real time the picture changes once as frameHi steps, and goes back to the first when frameHi wraps; over 1100 untouched frames it changes once, at frame 1024; SING, the title and the menu show a scene, a pattern, tiles and BIG as frameHi steps; AUTO, a chosen scene, pattern and BIG sprite stay the same whatever frameHi says; every frame 262 lines, and the studio's checker runs LISTEN with CYCLE for 1200 frames, past the first change</td>
+</tr>
+<tr>
 <td>Chooser</td>
 <td>Fire on the options' PICTURE opens it at AUTO with the name drawn; RIGHT steps through every picture on every page and round to AUTO, each with its page, place and name drawn letter for letter as the compiler would draw it; LEFT from AUTO wraps to the last; fire on a scene chooses it and goes back to the options, and the menu's band shows it; it opens again at the chosen picture; DOWN to the TILE / BIG line, RIGHT, UP and back, fire: the sprite is chosen BIG</td>
 </tr>
@@ -1490,7 +1494,7 @@ duration := w | h | q | e | s, optionally followed by &quot;.&quot;</code></pre>
 <h2 id="18-pictures">18. Pictures</h2>
 <p>Added 21 December 2026. The band at the top of the title and the menu, most of the screen in SING and the whole screen in LISTEN shows a picture the player chooses. The title also has a parade of sprites under its name.</p>
 <h3 id="181-the-sprite-library-spritestxt">18.1 The sprite library (<code>sprites/*.txt</code>)</h3>
-<p>The library holds 272 sprites in 24 files; <code>make sheet</code> draws them all in <code>preview/sprites.png</code>. A volume's cartridge holds the ones its scene file names (section 18.2): Christmas 53, Sea Shanties 70, Party Songs 62, Nursery 36, Marching 34, Music Hall 30, World Songs 32, Campfire 32, Hymns 32, Originals 31. The whole library does not fit in one bank.</p>
+<p>The library holds 273 sprites in 24 files; <code>make sheet</code> draws them all in <code>preview/sprites.png</code>. A volume's cartridge holds the ones its scene file names (section 18.2): Christmas 53, Sea Shanties 70, Party Songs 62, Nursery 36, Marching 34, Music Hall 30, World Songs 32, Campfire 32, Hymns 32, Originals 31. The whole library does not fit in one bank.</p>
 <pre><code>sprite: reindeer      an id, unique in the library
 name: REINDEER        its name on the chooser: A to Z, 0 to 9, space and &#39; . ! ? - &amp;; 48 pixels at most
 tags: christmas       one or more of christmas halloween sea party birthday nursery marching music-hall world folk hymns home general arcade games icon scene
@@ -1570,6 +1574,11 @@ end</code></pre>
 <td></td>
 </tr>
 <tr>
+<td>CYCLE</td>
+<td>A new picture every 1024 frames (about 17 seconds), on every screen with a band: the scenes, the six patterns, then up to six sprites (every CYCSTEP-th of the volume's, CYCSTEP = the sprites / 6), tiles and BIG by turns; then round again. The step is frameHi / 4 mod NCYCLE, worked out in <code>PicSetup</code> each frame in vertical blank, so the picture changes between two frames. No RAM: frameHi already counts. When frameHi wraps (every 18 minutes) the list starts again from the first scene</td>
+<td>as the picture shown</td>
+</tr>
+<tr>
 <td>Scene</td>
 <td>Section 18.2</td>
 <td>2, <code>KScene</code></td>
@@ -1618,11 +1627,11 @@ end</code></pre>
 </table>
 <p>Patterns are drawn in the playfield, mirrored, from tables: 17 disc profiles (one byte a row: the half-width) and a 72-entry rainbow. The mazes are made by the compiler (a depth-first maze on a 9 by 9 grid, from fixed seeds) in 8 steps each.</p>
 <h3 id="184-the-chooser">18.4 The chooser</h3>
-<p>Fire on the options screen's PICTURE line opens it; choosing goes back there. Each page has a heading, up to 18 pictures in three rows of six, a cursor under the one chosen, its name, and for a sprite TILE or BIG. Page 1 is PICTURES: AUTO, the scenes and the patterns, each with an icon sprite. The next pages are the volume's sprites, by tag (CHRISTMAS, PARTY, ARCADE; AT SEA, OUR GAMES, ARCADE; PARTY, BIRTHDAY, EVERYDAY, ARCADE; NURSERY, EVERYDAY; MARCHING, PARTY, EVERYDAY; MUSIC HALL, EVERYDAY; WORLD, EVERYDAY; FOLK, EVERYDAY, OUR GAMES; HYMNS, EVERYDAY, NURSERY, CHRISTMAS, OUR GAMES; AT HOME, EVERYDAY, PARTY, OUR GAMES), numbered when a tag needs two pages. Christmas has 65 items on 5 pages, Sea Shanties 79 on 6, Party Songs 72 on 6, Nursery 47 on 4, Marching 45 on 5, Music Hall 40 on 4, World Songs 44 on 4, Campfire 43 on 5, Hymns 43 on 7, Originals 43 on 6.</p>
+<p>Fire on the options screen's PICTURE line opens it; choosing goes back there. Each page has a heading, up to 18 pictures in three rows of six, a cursor under the one chosen, its name, and for a sprite TILE or BIG. Page 1 is PICTURES: AUTO, CYCLE, the scenes and the patterns, each with an icon sprite. The next pages are the volume's sprites, by tag (CHRISTMAS, PARTY, ARCADE; AT SEA, OUR GAMES, ARCADE; PARTY, BIRTHDAY, EVERYDAY, ARCADE; NURSERY, EVERYDAY; MARCHING, PARTY, EVERYDAY; MUSIC HALL, EVERYDAY; WORLD, EVERYDAY; FOLK, EVERYDAY, OUR GAMES; HYMNS, EVERYDAY, NURSERY, CHRISTMAS, OUR GAMES; AT HOME, EVERYDAY, PARTY, OUR GAMES), numbered when a tag needs two pages. Christmas has 66 items on 5 pages, Sea Shanties 80 on 6, Party Songs 73 on 6, Nursery 48 on 4, Marching 46 on 5, Music Hall 41 on 4, World Songs 45 on 4, Campfire 44 on 5, Hymns 44 on 7, Originals 44 on 6.</p>
 <ul>
 <li>The grid is the six-sprite display: both players at three copies 16 pixels apart, rewritten in a 76-cycle loop, so each row is six different sprites. Each row is 16 sprite rows of two lines plus the cursor: 39 lines.</li>
 <li>The name is drawn into 30 bytes of RAM, two letters a frame in overscan, from a copy of the words' font with <code>&amp;</code> added. It is the same picture the compiler would store: the tests compare them.</li>
-<li>The choice is kept in <code>picSel</code> (bit 7 = BIG) until the console is switched off.</li>
+<li>The choice is kept in <code>picSel</code> (0 AUTO, 1 CYCLE, then the pictures; bit 7 = BIG) until the console is switched off. <code>PicSetup</code> turns it into <code>picItem</code> each frame (the item to draw, bit 7 = BIG), which the picture banks read.</li>
 </ul>
 <h3 id="185-the-titles-parade">18.5 The title's parade</h3>
 <p>Two sprites (one to three copies each, either turned round) walk right across the title under TWO VOICES, a set gap apart, at a set speed in eighths of a pixel a frame, swapping frames as they walk. A volume has up to four parades; they take turns about every 8 seconds, by a frame clock (<code>frameHi</code>), not by chance.</p>
