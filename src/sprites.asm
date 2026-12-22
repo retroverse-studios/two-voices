@@ -535,9 +535,9 @@ PSB
 
 ; By the band's kind (BT_...): its lines for tiles; for BIG, where its
 ; tables start and its lines (LISTEN with its title takes 20 off the end).
-TileLin .byte BAND_BIG, BAND_MENU, BAND_SING, BAND_LTIT, BAND_LFUL
-BigBase .byte 0-1, 16-1, 32-1, 48-1, 48-1    ; (heights start at 1)
-BigBand .byte BAND_BIG, BAND_MENU, BAND_SING, BAND_LFUL, BAND_LFUL
+TileLin .byte BAND_BIG, BAND_SING, BAND_LTIT, BAND_LFUL
+BigBase .byte 0-1, 16-1, 32-1, 32-1          ; (heights start at 1)
+BigBand .byte BAND_BIG, BAND_SING, BAND_LFUL, BAND_LFUL
 
 SKLo    .byte <(KPair-1), <(KPair-1), <(KGrid-1)
 SKHi    .byte >(KPair-1), >(KPair-1), >(KGrid-1)

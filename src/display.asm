@@ -36,7 +36,8 @@ KernelEntry
 ; Screens
 ; ===========================================================================
 
-; Title: the picture, the series and volume names, the parade, "PRESS FIRE".
+; Title: the picture, the series and volume names, the parade, and the
+; mode between arrows ("< SING >").
 KTitle
     ldy #4
     jsr Blank
@@ -54,47 +55,15 @@ KTitle
     jsr Parade
     ldy #4
     jsr Blank
-    ldx #CL_PRESSFIRE
-    lda #HINTCOL
-    jsr TextC
-    ldy #TITLE_REST
-    jsr Blank
-    rts
-TITLE_REST = 192 - 4 - (BAND_BIG + 8) - 4 - 12 - 12 - 4 - (PARADE_H + 14) - 4 - 12
-
-; Menu: a small picture; the first row, the song ("SONG 3 OF 7" and its
-; title); the second row, the mode between arrows.
-KMenu
-    ldy #18
-    jsr Blank
-    jsr PicBand
-    ldy #12
-    jsr Blank
-    ldx #0
-    lda #NUMCOL
-    jsr Text
-    ldy #4
-    jsr Blank
-    ldx #1
-    lda #TITLECOL
-    jsr Text
-    ldx #2
-    lda #TITLECOL
-    jsr Text
-    ldx #3
-    lda #TITLECOL
-    jsr Text
-    ldy #16
-    jsr Blank
     ldx mode            ; CL_MSING + mode
     lda ModeLine,x
     tax
     lda #MODECOL
     jsr TextC
-    ldy #MENU_REST
+    ldy #TITLE_REST
     jsr Blank
     rts
-MENU_REST = 192 - 18 - (BAND_MENU + 8) - 12 - 12 - 4 - 36 - 16 - 12
+TITLE_REST = 192 - 4 - (BAND_BIG + 8) - 4 - 12 - 12 - 4 - (PARADE_H + 14) - 4 - 12
 
 ; Sing: the picture, taller, then two lines of words, each with the ball's
 ; band above it.
@@ -102,8 +71,7 @@ KSing
     ldy #2
     jsr Blank
     jsr PicBand
-    ldy #3
-    jsr Blank
+    jsr BallSing        ; 3: the ball from the snow back to the words
     ldx #0
     jsr Band
     ldx #0
@@ -281,6 +249,179 @@ KPickOpt
     jsr Blank
     rts
 PICK_REST = 192 - 3 - 12 - 2 - 4 - 3 * GRID_H - 6 - 2 - 12 - 2 - 12 - 2 - 12
+
+; A mode's start screen: the mode's name, then its rows (rows.inc), each
+; followed by a gap, then FIRE TO PICK when the PICTURE row is chosen and
+; holds a sprite. The chosen row is bright, with the ball beside it.
+KStart
+    lda #MODECOL
+    sta COLUPF          ; the marker's colour
+    ldy #1
+    jsr Blank
+    ldx #CL_BLANK       ; the hint, for the end (ktmp+1)
+    ldy stRow
+    jsr KSKindY         ; A = the chosen row's kind
+    cmp #RK_PIC
+    bne KSHint
+    lda picSel
+    and #$7F
+    cmp #FIRSTSPR
+    bcc KSHint
+    ldx #CL_FIRECHOOSE
+KSHint
+    stx ktmp+1
+    ldy #5
+    jsr Blank
+    lda opts            ; PLAYLIST's value line (stPl)
+    lsr
+    lsr
+    and #3
+    clc
+    adc #CL_PLONE
+    sta stPl
+    ldx mode            ; half the room left over goes above, so the
+    ldy StartTop,x      ; screen sits in the middle
+    jsr Blank
+    ldx mode
+    lda HeadLine,x
+    tax
+    lda #NUMCOL
+    jsr TextC           ; 12
+    ldy #6
+    jsr Blank
+    lda #0
+    sta ktmp+2          ; the row being drawn
+KSRow
+    ldy ktmp+2
+    jsr KSDraw          ; 1 + the row's lines
+    inc ktmp+2
+    ldy #ROWGAP-1
+    jsr Blank
+    ldx mode
+    lda ktmp+2
+    cmp NRows,x
+    bne KSRow
+    ldy #1
+    jsr Blank
+    ldx ktmp+1
+    lda #HINTCOL
+    jsr TextC           ; 12
+    ldx mode
+    ldy StartRest,x
+    jmp Blank
+
+; KSKindY: A = the kind of row Y of this mode's start screen.
+KSKindY
+    tya
+    ldy mode
+    clc
+    adc Mode4,y
+    tay
+    lda RowKind,y
+    rts
+
+; KSDraw: row Y, by its kind. Ends the line it is called in, so the row
+; starts early in the next.
+KSDraw
+    ldx mode            ; 3
+    tya                 ; 5
+    clc                 ; 7
+    adc Mode4,x         ; 11
+    tax                 ; 13
+    ldy RowKind,x       ; 17
+    lda RowHi,y         ; 21
+    pha                 ; 24
+    lda RowLo,y         ; 28
+    pha                 ; 31
+    ldy ktmp+2          ; 34  Y = the row, for RowMark
+    sta WSYNC
+    rts
+
+; The rows. Each starts early in a line; Y = its place on the screen.
+KRSong                  ; SONG 3 OF 7, then the title: 13 + 36 lines
+    sta WSYNC
+    jsr RowMark
+    ldx #0
+    jsr Text
+    lda #0
+    sta ENABL
+    ldx #1
+    lda #TITLECOL
+    jsr Text
+    ldx #2
+    lda #TITLECOL
+    jsr Text
+    ldx #3
+    lda #TITLECOL
+    jmp Text
+KRPic                   ; PICTURE, then its name: 13 + 12 lines
+    ldx #CL_PICTURE
+    jsr RowLine
+    ldx #12             ; its name, drawn in RAM (stNmL)
+    lda #TITLECOL
+    jmp Text
+KRPlist                 ; PLAYLIST, then its value: 13 + 12 lines
+    ldx #CL_PLAYLIST
+    jsr RowLine
+    ldx stPl
+    lda #TITLECOL
+    jmp TextC
+KRLevel                 ; LEVEL and its value: 13 lines
+    lda opts
+    and #3
+    clc
+    adc #CL_LVEASY
+    tax
+    jmp RowLine
+KRStick                 ; STICK and its value: 13 lines
+    lda opts
+    lsr
+    lsr
+    lsr
+    lsr
+    and #3
+    clc
+    adc #CL_STSTEP
+    tax
+    jmp RowLine
+KRStart                 ; START: 13 lines
+    ldx #CL_START
+    ; fall through
+
+; RowLine: fixed line X for row Y. Uses 13 lines: one to choose the colour
+; and the marker, then the text.
+RowLine
+    sta WSYNC
+    jsr RowMark
+    jsr TextC
+    lda #0
+    sta ENABL
+    rts
+
+; RowMark: A = row Y's colour: bright, with the marker on, if it is chosen.
+RowMark
+    lda #HINTCOL
+    cpy stRow
+    bne RMDim
+    lda #2
+    sta ENABL
+    lda #MODECOL
+RMDim
+    rts
+
+ROWGAP  = 4
+; Lines a row takes (RK_ order), and what is left at the bottom by mode
+RL_SONG = 13 + 36
+RL_PIC  = 13 + 12
+RL_ONE  = 13
+START_TOP = 1 + 9 + 12 + 6 + 1 + 12  ; the heading, and the hint at the end
+ST_LEFT0 = 192 - START_TOP - (RL_SONG + RL_PIC + RL_ONE + 3 * ROWGAP)
+ST_LEFT1 = 192 - START_TOP - (RL_SONG + 3 * RL_ONE + 4 * ROWGAP)
+ST_LEFT2 = 192 - START_TOP - (RL_SONG + RL_PIC + RL_PIC + RL_ONE + 4 * ROWGAP)
+StartTop
+    .byte 4 + ST_LEFT0 / 2, 4 + ST_LEFT1 / 2, 4 + ST_LEFT2 / 2
+StartRest
+    .byte ST_LEFT0 - ST_LEFT0 / 2, ST_LEFT1 - ST_LEFT1 / 2, ST_LEFT2 - ST_LEFT2 / 2
 
 ; ---------------------------------------------------------------------------
 ; Pictures. The picture kernels are in the picture banks (PicCall, in
@@ -579,6 +720,34 @@ Wide
     nop                 ; 44
     jmp TextGo2         ; 47
 
+; BallSing: SING's ball back to where it hops (ballPos), after the picture
+; band, which may have used it for snow. Called early in a line; ends it
+; and 2 more (3 lines), returning early in the next. The divide starts at
+; cycle 0 with stores as long as PosObject's, so the same x puts the ball
+; at the same place.
+BallSing
+    sta WSYNC
+    sta HMCLR
+    lda ballPos
+    sec
+    sta WSYNC
+PG_BALL_START
+BSDiv
+    sbc #15
+    bcs BSDiv
+    eor #7
+    asl
+    asl
+    asl
+    asl
+    sta HMBL
+    nop
+    sta.w RESBL
+PG_BALL_END
+    sta WSYNC
+    sta HMOVE
+    rts
+
 
 ; ---------------------------------------------------------------------------
 ; PLAY: the notes fall in three lanes drawn with the playfield. The left
@@ -701,93 +870,28 @@ CatchDraw
     ldy #6
     jmp Lanes
 
-; Options: the heading, then LEVEL, PICTURE, AFTER and BACK. The chosen
-; line is bright, with the ball beside it.
-KOpts
-    lda #MODECOL
-    sta COLUPF          ; the ball's colour
-    ldy #24
-    jsr Blank
-    ldx #CL_OPTIONS
-    lda #NUMCOL
-    jsr TextC
-    ldy #16
-    jsr Blank
-    lda opts
-    and #3
-    clc
-    adc #CL_LVEASY
-    tax
-    ldy #OR_LEVEL
-    jsr OptLine
-    ldy #8
-    jsr Blank
-    ldx #CL_PICTURE
-    ldy #OR_PIC
-    jsr OptLine
-    ldy #8
-    jsr Blank
-    lda opts
-    lsr
-    lsr
-    and #3
-    clc
-    adc #CL_AFSTOP
-    tax
-    ldy #OR_AFTER
-    jsr OptLine
-    ldy #8
-    jsr Blank
-    ldx #CL_STSTEP
-    lda opts
-    bpl KONotHold
-    ldx #CL_STHOLD
-KONotHold
-    and #ST_CATCH
-    beq KOStep
-    ldx #CL_STCATCH
-KOStep
-    ldy #OR_STICK
-    jsr OptLine
-    ldy #8
-    jsr Blank
-    ldx #CL_BACK
-    ldy #OR_BACK
-    jsr OptLine
-    ldy #OPTS_REST
-    jsr Blank
-    rts
-OPTS_REST = 192 - 24 - 12 - 16 - 5 * 13 - 4 * 8
-
-; OptLine: fixed line X for the options' line Y. Uses 13 lines: one to
-; choose the colour and the marker, then the text.
-OptLine
-    sta WSYNC
-    lda #HINTCOL
-    cpy optRow
-    bne OLDim
-    lda #2
-    sta ENABL
-    lda #MODECOL
-OLDim
-    jsr TextC
-    lda #0
-    sta ENABL
-    rts
-
 ; ===========================================================================
 ; Tables
 ; ===========================================================================
 
 KernLo
-    .byte <(KTitle-1), <(KMenu-1), <(KSing-1), <(KListen-1)
-    .byte <(KPlay-1), <(KResult-1), <(KPick-1), <(KOpts-1)
+    .byte <(KTitle-1), <(KSing-1), <(KListen-1), <(KPlay-1)
+    .byte <(KResult-1), <(KPick-1), <(KStart-1)
 KernHi
-    .byte >(KTitle-1), >(KMenu-1), >(KSing-1), >(KListen-1)
-    .byte >(KPlay-1), >(KResult-1), >(KPick-1), >(KOpts-1)
+    .byte >(KTitle-1), >(KSing-1), >(KListen-1), >(KPlay-1)
+    .byte >(KResult-1), >(KPick-1), >(KStart-1)
 
-; The menu's mode line, by mode (SING, PLAY, LISTEN, OPTIONS)
-ModeLine    .byte CL_MSING, CL_MPLAY, CL_MLISTEN, CL_MOPTS
+; By mode (SING, PLAY, LISTEN): the title's row, the start screen's
+; heading, and where its rows start in RowKind
+ModeLine    .byte CL_MSING, CL_MPLAY, CL_MLISTEN
+HeadLine    .byte CL_HSING, CL_HPLAY, CL_HLISTEN
+Mode4       .byte 0, 4, 8
+; The start screen's rows (RK_ order)
+RowLo       .byte <(KRSong-1), <(KRPic-1), <(KRLevel-1), <(KRStick-1)
+            .byte <(KRPlist-1), <(KRStart-1)
+RowHi       .byte >(KRSong-1), >(KRPic-1), >(KRLevel-1), >(KRStick-1)
+            .byte >(KRPlist-1), >(KRStart-1)
+    include "rows.inc"
 
 ; Playfield values for lane masks 0-7 (bit 0 low, 1 middle, 2 high)
     align 32

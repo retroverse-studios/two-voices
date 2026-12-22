@@ -9,10 +9,11 @@
 ;
 ;   LEFT / RIGHT   the previous or next picture, on to the next page
 ;   UP / DOWN      a row up or down; down from the last row to TILE / BIG
-;   FIRE           choose it and go back to the options
+;   FIRE           choose it and go back to the start screen
 ;
 ; The name is drawn into RAM (nameBuf) as a line of text, two letters a
-; frame, from a small copy of the words' narrow font.
+; frame, from a small copy of the words' narrow font. The start screens'
+; PICTURE row uses the same code for the name of the picture chosen.
 ; ---------------------------------------------------------------------------
 
     processor 6502
@@ -176,8 +177,25 @@ PSGot
     sta pkCRow
     lda CellX,x
     sta pkX
-    ; the name: clear the line, measure the name, draw from the next frame
     ldx pkCur
+    jsr PkName
+    jmp PkOptLine
+
+; NameSet: the start screen's PICTURE row: picSel's name, drawn from the
+; next frame (PIDraw, L_NAMEDRAW).
+NameSet
+    lda #<nameBuf           ; text slot 12 shows it
+    sta stNmL
+    lda #0
+    sta stNmH
+    lda picSel
+    and #$7F
+    tax
+    ; fall through
+
+; PkName: item X's name: clear the line, measure the name, draw from the
+; next frame.
+PkName
     lda ItemNL,x
     sta nmP
     lda ItemNH,x
@@ -210,7 +228,8 @@ PSWidth
     sta nmX
     lda #0
     sta nmI
-    ; fall through
+    rts
+
 PkOptLine
     lda #CL_BLANK
     ldx pkCur
@@ -308,8 +327,8 @@ DLNext
 DLDone
     rts
 
-PkLLo   .byte <(PickIn-1), <(PickGo-1)
-PkLHi   .byte >(PickIn-1), >(PickGo-1)
+PkLLo   .byte <(PickIn-1), <(PickGo-1), <(NameSet-1), <(PIDraw-1)
+PkLHi   .byte >(PickIn-1), >(PickGo-1), >(NameSet-1), >(PIDraw-1)
 
 PICK_CODE_END
     include "pickdata.inc"

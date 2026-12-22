@@ -5,9 +5,10 @@
 ; songs/<volume>.txt by tools/songc.py, which writes music.inc (the tunes,
 ; here) and the words (in the display banks).
 ;
-; Screens: title, menu, SING (words and a bouncing ball), LISTEN (the
-; picture over the whole screen), PLAY (press fire on the beat), the result
-; of a PLAY, the options and the picture chooser.
+; Screens: the title (it picks the mode), a start screen for each mode
+; (its settings), SING (words and a bouncing ball), LISTEN (the picture over
+; the whole screen), PLAY (press fire on the beat), the result of a PLAY
+; and the picture chooser.
 ;
 ; Frame: 262 lines, NTSC.
 ;   3 lines vertical sync
@@ -48,7 +49,7 @@ ClearMem
     txs
     pha
     bne ClearMem        ; clears the TIA and RAM; leaves the stack at $FF
-    lda SWCHB           ; the settings start at NORMAL and LOOP, whatever
+    lda SWCHB           ; the settings start at NORMAL and LOOP ALL, whatever
     and #$40            ; the left difficulty switch says; it acts when it
     ora #OPT_START      ; is moved
     sta opts
@@ -97,9 +98,12 @@ MLNoFlash
     sta countin
     jsr InitMusic
 MLMusic
-    jsr Music
-
     lda screen
+    pha
+    jsr Music
+    pla                 ; the end of a song may have changed the screen (and
+    cmp screen          ; set up the start screen's name): nothing more this
+    bne MLPos           ; frame, or vertical blank runs too long
     cmp #SC_PLAY
     bne MLNotPlay
     jsr LeadTick
@@ -112,8 +116,15 @@ MLNotPlay
     jmp MLPos
 MLNotSing
     cmp #SC_LISTEN
-    bne MLPos
+    bne MLNotListen
     jsr ListenTick
+    jmp MLPos
+MLNotListen
+    cmp #SC_START
+    bne MLPos
+    ldx #PKBANK         ; the PICTURE row's name, two letters a frame
+    ldy #L_NAMEDRAW
+    jsr PicLogic
 MLPos
     jsr SetupFrame
     lda screen
@@ -164,8 +175,8 @@ SetupFrame
     sta REFP0
     sta REFP1
     ldx screen
-    cpx #SC_PLAY        ; the title, the menu, SING and LISTEN start with
-    bcs SFText          ; the picture band: set it up, players where it wants
+    cpx #SC_PLAY        ; the title, SING and LISTEN start with the picture
+    bcs SFText          ; band: set it up, players where it wants
     jsr PicSetup
     ldx #0
     lda picX0
@@ -173,7 +184,18 @@ SetupFrame
     ldx #1
     lda picX1
     jsr PosObject
-    jmp SFBallX
+    lda #0
+    ldx picBank         ; a scene: the missiles and the ball for its snow
+    cpx #SCNBANK
+    bne SFBall
+    ldx #2
+    lda snX0
+    jsr PosObject
+    ldx #3
+    lda snX1
+    jsr PosObject
+    lda snXB
+    jmp SFBall
 SFText
     ldx #0
     lda #P0X
@@ -181,20 +203,15 @@ SFText
     ldx #1
     lda #P0X+8
     jsr PosObject
-SFBallX
     lda #0
     ldx screen
-    cpx #SC_SING
-    bne SFNotSing
-    lda ballPos
-SFNotSing
     cpx #SC_PICK
     bne SFNotPick
     lda pkX             ; the chooser's cursor
 SFNotPick
-    cpx #SC_OPTS
+    cpx #SC_START
     bne SFBall
-    lda #OPTX           ; the options' marker
+    lda #OPTX           ; the start screen's marker
 SFBall
     ldx #4
     jsr PosObject
@@ -203,8 +220,8 @@ SFBall
     rts
 
 ; PicSetup: the picture band for this frame. picSel 0 is AUTO: the
-; volume's first scene on the title; on the menu, in SING and in LISTEN, a
-; scene for each song in turn. picSel 1 is CYCLE: a new picture every 1024
+; volume's first scene on the title; in SING and in LISTEN, a scene for
+; each song in turn. picSel 1 is CYCLE: a new picture every 1024
 ; frames (about 17 seconds), changed between frames: the scenes, the
 ; patterns, then CYCSPR sprites, every CYCSTEP-th, as tiles and BIG by
 ; turns. picItem gets the item, with bit 7 for BIG. The title also sets up
@@ -274,7 +291,8 @@ PSBank
     ldy #L_PREP
     jmp PicLogic
 
-; PosObject: A = x (0-159), X = object (0 = P0, 1 = P1, 4 = ball).
+; PosObject: A = x (0-159), X = object (0 = P0, 1 = P1, 2 = M0, 3 = M1,
+; 4 = ball).
 ; Divide by 15 for the coarse position, the remainder for HMOVE. Cycle
 ; counts matter: SEC comes before WSYNC and HMP0 is written with a 5-cycle
 ; store.
@@ -323,7 +341,7 @@ ReadInput
     lda tmp+3
     sta btnPrev
     ; the left difficulty switch acts when it is moved: to B, EASY; to A,
-    ; NORMAL. The options screen sets LEVEL too; the last change counts.
+    ; NORMAL. PLAY's start screen sets LEVEL too; the last change counts.
     lda SWCHB
     eor opts
     and #$40
@@ -338,51 +356,87 @@ ReadInput
 RINoFlip
     rts
 
-; ScreenInput: Reset goes to the menu from anywhere; Select chooses the
-; next song and goes to the menu; then each screen's own controls. The
-; joystick can do what the switches do: fire goes to the menu in SING and
-; LISTEN, and so does fire held for about 2 seconds in PLAY; right and left
-; play the next or the previous song in SING and LISTEN.
+; ScreenInput: Reset goes to the title from anywhere; Select picks the next
+; song (on the title, the next mode); then each screen's own controls. The
+; joystick can do what the switches do: right and left play the next or
+; the previous song in SING and LISTEN; fire goes back to the start screen
+; from SING and LISTEN, fire held for about 2 seconds from PLAY, and from a
+; start screen to the title.
 ScreenInput
     lda newBtn
     lsr
     bcc SINoReset
-    jmp GoMenu
+    jmp GoTitle
 SINoReset
     lsr
+    ldx screen
     bcc SINoSelect
-    lda screen
-    cmp #SC_TITLE
-    beq SISelTitle
-    jsr NextSongIdx
-    lda screen          ; LISTEN plays the next song
-    cmp #SC_LISTEN
-    bne SISelTitle
-    jmp GoListen
-SISelTitle
-    jmp GoMenu
+    lda SelHi,x         ; Select, by screen
+    pha
+    lda SelLo,x
+    pha
+    rts
 SINoSelect
-    ldx screen          ; each screen's own controls
-    lda SIHi,x
+    lda SIHi,x          ; each screen's own controls
     pha
     lda SILo,x
     pha
     rts
+
+; Select: the next song, in the same mode
+SelSong                 ; SING and LISTEN: it plays
+    jsr NextSongIdx
+    lda screen
+    jmp GoSong
+SelPlay                 ; PLAY: from its start
+    jsr NextSongIdx
+    jmp GoPlay
+SelStart                ; the start screen, the chooser, the result
+    jsr NextSongIdx
+    jmp GoStart
+
 SIPick
     ldx #PKBANK
     ldy #L_PICKIN
     jsr PicLogic
-    beq SIDone
-    lda #OR_PIC         ; a picture chosen: back to the options
-    jmp GoOptsRow
-SITitle                 ; (also the result)
+    bne SIPkBack
+SIRts
+    rts
+SIPkBack
+    ldx mode            ; a picture chosen: back to the PICTURE row
+    lda PicRow,x
+    jmp GoStartRow
+
+; The title: left and right choose the mode, fire goes to its start screen.
+SITitle
+    lda newBtn
+    bmi SIStartGo
+    lda tmp+2           ; directions newly pushed
+    asl
+    bcs TitleNext
+    asl
+    bcc SIRts
+    dec mode            ; left
+    bpl SIRts
+    lda #2
+    sta mode
+    rts
+TitleNext               ; right, or Select
+    inc mode
+    lda mode
+    cmp #3
+    bcc SIRts
+    lda #0
+    sta mode
+    rts
+SIResult
     lda newBtn
     bpl SIDone
-SIMenuGo
-    jmp GoMenu
+SIStartGo
+    jmp GoStart
 SISong                  ; SING and LISTEN
     lda newBtn
-    bmi SIMenuGo
+    bmi SIStartGo
     lda tmp+2
     asl
     bcc SISNoRight
@@ -428,7 +482,7 @@ SIPHeld
     sta oneLane
     and #$78
     cmp #(HOLD_STEPS+1)*8
-    bcs SIMenuGo
+    bcs SIStartGo
 SIPAuto
     ; CATCH (not at EASY): a note in the catcher's lane plays by itself
     ; when it reaches the line, the middle of NORMAL's window
@@ -442,151 +496,153 @@ SIPAuto
 SIDone
     rts
 
-SIMenu
+; A start screen. Fire counts from a fresh press and acts when it is let
+; go: on PICTURE holding a sprite it opens the chooser, on any other row it
+; starts the mode. Held about 2 seconds it goes to the title instead. Up
+; and down choose a row, left and right change its value.
+SIStart
     lda newBtn
-    bpl SIMNoFire
-    ldx mode            ; SING, PLAY, LISTEN or the options
+    bpl SSNoPress
+    lda #1              ; a fresh press
+    sta holdS
+    rts
+SSNoPress
+    lda holdS
+    beq SSStick         ; no press to count
+    lda btnPrev
+    bmi SSHeld
+    lda #0              ; let go: act
+    sta holdS
+    jsr RowNow
+    cmp #RK_PIC
+    bne SSGo
+    lda picSel
+    and #$7F
+    cmp #FIRSTSPR
+    bcc SSGo
+    jmp GoPick
+SSGo
+    ldx mode            ; SING, PLAY or LISTEN
     lda MGoHi,x
     pha
     lda MGoLo,x
     pha
     rts
-SIMNoFire
-    lda tmp+2
+SSHeld
+    lda frame           ; a step every 16 frames
+    and #15
+    bne SSStick
+    inc holdS
+    lda holdS
+    cmp #HOLD_STEPS+1
+    bcc SSStick
+    jmp GoTitle
+SSStick
+    lda tmp+2           ; directions newly pushed
     asl
-    bcc SIMNoRight
-    lda mode
-    cmp #M_OPTS
-    bcs SIMSame
-    inc mode
-SIMSame
+    bcs SSRight
+    asl
+    bcs SSLeft
+    asl
+    bcs SSDown
+    asl
+    bcc SSDone
+    lda stRow           ; up
+    beq SSDone
+    dec stRow
+SSDone
     rts
-SIMNoRight
-    asl
-    bcc SIMNoLeft
-    lda mode
-    beq SIMSame
-    dec mode
-    rts
-SIMNoLeft
-    asl
-    bcc SIMNoDown
-    jsr NextSongIdx
-    jmp GoMenu
-SIMNoDown
-    asl
-    bcc SIDone
-    jsr PrevSongIdx
-    jmp GoMenu
-
-; The options: up and down choose a line; left and right change LEVEL or
-; AFTER; fire on PICTURE opens the chooser, on any other line goes back to
-; the menu.
-SIOpts
-    lda newBtn
-    bpl SIONoFire
-    lda optRow
-    cmp #OR_PIC
-    bne SIOMenu
-    jmp GoPick
-SIOMenu
-    jmp GoMenu
-SIONoFire
-    lda tmp+2
-    asl
-    bcs SIORight
-    asl
-    bcs SIOLeft
-    asl
-    bcs SIODown
-    asl
-    bcc SIODone
-    lda optRow          ; up
-    beq SIODone
-    dec optRow
-    rts
-SIODown
-    lda optRow
-    cmp #OR_BACK
-    bcs SIODone
-    inc optRow
-    rts
-SIORight
-    ldx #1
-    bne SIOChange
-SIOLeft
-    ldx #$FF
-SIOChange
-    lda optRow
-    beq SIOLevel
-    cmp #OR_STICK
-    bne SIONotStick
-    ldy #0              ; STICK: 0 STEP, 1 HOLD, 2 CATCH
-    lda opts
-    bpl SIOSNotHold
+SSDown
+    ldx mode
+    ldy stRow
     iny
-SIOSNotHold
-    and #ST_CATCH
-    beq SIOSNotCatch
-    ldy #2
-SIOSNotCatch
-    tya                 ; moved by X (1 or -1), round from CATCH to STEP
-    stx tmp
-    clc
-    adc tmp
-    bpl SIOSNotLow
-    lda #2
-SIOSNotLow
-    cmp #3
-    bcc SIOSSet
-    lda #0
-SIOSSet
+    tya
+    cmp NRows,x
+    bcs SSDone
+    sty stRow
+    rts
+SSRight
+    ldx #1
+    bne SSChange
+SSLeft
+    ldx #$FF
+SSChange
+    stx tmp             ; 1 or -1
+    jsr RowNow
+    cmp #RK_PIC
+    beq SSPic
+    bcc SSSong          ; RK_SONG
+    cmp #RK_START
+    bcs SSDone
+    ; LEVEL, STICK or PLAYLIST: a field of opts, stepped round
+    sbc #RK_LEVEL-1     ; (carry clear)
     tay
     lda opts
-    and #~(ST_HOLD | ST_CATCH)
-    ora StickBits,y
+    and FMask,y         ; the value, in place
+    ldx tmp
+    bmi SSVDown
+    cmp FLast,y
+    bcs SSVFirst        ; past the last: round to the first
+    adc FStep,y         ; (carry clear)
+    bcc SSVSet
+SSVFirst
+    lda #0
+    beq SSVSet
+SSVDown
+    cmp #0
+    bne SSVSub
+    lda FLast,y         ; before the first: round to the last
+    bne SSVSet
+SSVSub
+    sec
+    sbc FStep,y
+SSVSet
+    sta tmp+1
+    lda FMask,y
+    eor #$FF
+    and opts
+    ora tmp+1
     sta opts
     rts
-SIONotStick
-    cmp #OR_AFTER
-    bne SIODone
-    lda opts            ; AFTER: bits 2-3
-    lsr
-    lsr
-    and #3
-    jsr Step3
-    asl
-    asl
-    sta tmp
-    lda opts
-    and #$F3
-    ora tmp
-    sta opts
-    rts
-SIOLevel
-    lda opts            ; LEVEL: bits 0-1
-    and #3
-    jsr Step3
-    sta tmp
-    lda opts
-    and #$FC
-    ora tmp
-    sta opts
-SIODone
-    rts
-
-; Step3: A (0-2) moved by X (1 or -1), staying within 0-2.
-Step3
-    stx tmp
+SSSong                  ; the previous or next song; its preview starts
+    lda tmp
+    bmi SSPrev
+    jsr NextSongIdx
+    jmp SSSame
+SSPrev
+    jsr PrevSongIdx
+SSSame
+    lda stRow
+    jmp GoStartRow
+SSPic                   ; AUTO, CYCLE, the scenes, the patterns, the sprites
+    lda picSel
+    and #$7F
+    cmp #FIRSTSPR
+    bcc SSPNotSpr
+    lda #FIRSTSPR       ; any sprite stands in the sprites' place
+SSPNotSpr
     clc
     adc tmp
-    bpl S3NotLow
-    lda #0
-S3NotLow
-    cmp #3
-    bcc S3Done
-    lda #2
-S3Done
+    bpl SSPNotLow
+    lda #FIRSTSPR       ; left from AUTO: the sprites (the first, as tiles)
+SSPNotLow
+    cmp #FIRSTSPR+1
+    bcc SSPSet
+    lda #0              ; right from the sprites: AUTO
+SSPSet
+    sta picSel
+    ldx #PKBANK         ; its name
+    ldy #L_NAMESET
+    jmp PicLogic
+
+; RowNow: A = the kind of the start screen's chosen row (RK_...).
+RowNow
+    lda stRow
+    ldx mode
+    clc
+    adc Mode4,x
+    tax
+    lda RowKind,x
     rts
 
 NextSongIdx
@@ -611,26 +667,32 @@ PSIDone
 ; Screens
 ; ===========================================================================
 
-; Title: plays the start of the first song once.
+; Title: plays the start of the first song once. The song chosen is kept.
 GoTitle
     lda #SC_TITLE
     sta screen
     lda #0
-    sta song
     sta quiet
     sta mute
-    jsr InitMusic
+    ldx SV0             ; song 1's first verse
+    jsr InitMusicV
     lda #<INTRO_FRAMES
     sta prevLo
     lda #>INTRO_FRAMES
     sta prevHi
     rts
 
-; Menu: the chosen song's number and title; plays its first bars quietly.
-GoMenu
-    lda #SC_MENU
+; A start screen (mode says which), at row A (GoStart: the first, SONG):
+; the chosen song's number and title, its first bars played quietly, and
+; the PICTURE row's name.
+GoStart
+    lda #0
+GoStartRow
+    sta stRow
+    lda #SC_START
     sta screen
     lda #0
+    sta holdS
     sta mute
     ldx song
     lda SNumB,x
@@ -648,17 +710,9 @@ GoMenu
     sta prevLo
     lda SPrevH,x
     sta prevHi
-    rts
-
-; The options, at line A.
-GoOptsRow
-    sta optRow
-    lda #SC_OPTS
-    sta screen
-    rts
-GoOpts
-    lda #OR_LEVEL
-    beq GoOptsRow
+    ldx #PKBANK
+    ldy #L_NAMESET
+    jmp PicLogic
 
 ; The picture chooser (bank 3 has its controls).
 GoPick
@@ -1005,22 +1059,26 @@ SEVerse
 SESongDone
     lda screen
     cmp #SC_LISTEN
-    bne SEMenu
-    lda opts            ; LISTEN: what AFTER says
-    and #AF_NEXT|AF_LOOP
-    beq SEMenu          ; STOP
-    cmp #AF_LOOP
-    beq SELoop
-    ldx song            ; NEXT: on to the next song, but not past the last
+    bne SEStart         ; SING: the start screen, the next song chosen
+    lda opts            ; LISTEN: what PLAYLIST says
+    and #PL_LOOPONE
+    cmp #PL_LOOPONE
+    beq SEAgain         ; LOOP ONE: the same song again
+    cmp #PL_LOOP
+    beq SELoop          ; LOOP ALL: the next song, round
+    cmp #PL_ALL
+    bne SEStart         ; ONE: back
+    ldx song            ; ALL: on to the next song, but not past the last
     inx
     cpx #NUMSONGS
-    bcs SEMenu
+    bcs SEStart
 SELoop
     jsr NextSongIdx
+SEAgain
     jmp GoListen
-SEMenu
+SEStart
     jsr NextSongIdx
-    jmp GoMenu
+    jmp GoStart
 SENotSing
     cmp #SC_PLAY
     bne SEStop
@@ -1510,8 +1568,9 @@ JFlash
 PlayLane
     lda oneLane
     bmi PLDone
-    bit opts
-    bpl PLStep
+    lda opts
+    and #ST_HOLD
+    beq PLStep
     lda joyNow          ; HOLD
     ldx #2
     asl
@@ -1738,7 +1797,6 @@ LaneBit     .byte 1, 2, 4, 2
 ; the song and that start the warning (EASY never stops)
 JEarly      .byte 6, 6, 4, 2
 JSlots      .byte 4, 4, 3, 1
-StickBits   .byte 0, ST_HOLD, ST_CATCH
 StopAt      .byte 0, 10, 5
 WarnAt      .byte 0, 7, 2
 
@@ -1746,16 +1804,29 @@ WarnAt      .byte 0, 7, 2
 ; red, purple
 StreakCol   .byte $0E, $1E, $2C, $44, $58
 
-; The band's kind for each screen with one (title, menu, SING, LISTEN)
-ScrBand     .byte BT_TITLE, BT_MENU, BT_SING, BT_LFULL
+; The band's kind for each screen with one (title, SING, LISTEN)
+ScrBand     .byte BT_TITLE, BT_SING, BT_LFULL
 
-; Each screen's controls (SC_ order), and the menu's modes (M_ order)
-SILo        .byte <(SITitle-1), <(SIMenu-1), <(SISong-1), <(SISong-1)
-            .byte <(SIPlay-1), <(SITitle-1), <(SIPick-1), <(SIOpts-1)
-SIHi        .byte >(SITitle-1), >(SIMenu-1), >(SISong-1), >(SISong-1)
-            .byte >(SIPlay-1), >(SITitle-1), >(SIPick-1), >(SIOpts-1)
-MGoLo       .byte <(GoSing-1), <(GoPlay-1), <(GoListen-1), <(GoOpts-1)
-MGoHi       .byte >(GoSing-1), >(GoPlay-1), >(GoListen-1), >(GoOpts-1)
+; Each screen's controls and Select (SC_ order); each mode's start (M_
+; order) and its PICTURE row (PLAY has none)
+SILo        .byte <(SITitle-1), <(SISong-1), <(SISong-1), <(SIPlay-1)
+            .byte <(SIResult-1), <(SIPick-1), <(SIStart-1)
+SIHi        .byte >(SITitle-1), >(SISong-1), >(SISong-1), >(SIPlay-1)
+            .byte >(SIResult-1), >(SIPick-1), >(SIStart-1)
+SelLo       .byte <(TitleNext-1), <(SelSong-1), <(SelSong-1), <(SelPlay-1)
+            .byte <(SelStart-1), <(SelStart-1), <(SelStart-1)
+SelHi       .byte >(TitleNext-1), >(SelSong-1), >(SelSong-1), >(SelPlay-1)
+            .byte >(SelStart-1), >(SelStart-1), >(SelStart-1)
+MGoLo       .byte <(GoSing-1), <(GoPlay-1), <(GoListen-1)
+MGoHi       .byte >(GoSing-1), >(GoPlay-1), >(GoListen-1)
+PicRow      .byte 1, 0, 2
+Mode4       .byte 0, 4, 8
+; The start screen's settings (LEVEL, STICK, PLAYLIST): where each sits in
+; opts, its step and its last value
+FMask       .byte 3, $30, $0C
+FStep       .byte 1, $10, 4
+FLast       .byte 2, $20, $0C
+    include "rows.inc"
 
     include "music.inc"
 

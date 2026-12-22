@@ -21,51 +21,50 @@ SPRBANK   = 1
 SCNBANK   = 2
 PKBANK    = 3           ; the chooser: its controls, names and pages
 
-; Screens. The first four show the picture band.
+; Screens. The first three show the picture band.
 SC_TITLE  = 0
-SC_MENU   = 1
-SC_SING   = 2
-SC_LISTEN = 3           ; the picture over the whole screen, the song played
-SC_PLAY   = 4
-SC_RESULT = 5
-SC_PICK   = 6           ; the picture chooser
-SC_OPTS   = 7           ; the options
+SC_SING   = 1
+SC_LISTEN = 2           ; the picture over the whole screen, the song played
+SC_PLAY   = 3
+SC_RESULT = 4
+SC_PICK   = 5           ; the picture chooser
+SC_START  = 6           ; a mode's start screen (mode says which)
 
-; The menu's modes (mode)
+; The modes (mode): the title's row, and which start screen shows
 M_SING    = 0
 M_PLAY    = 1
 M_LISTEN  = 2
-M_OPTS    = 3
 
 ; opts: the settings, kept until the console is switched off.
 ;   bits 0-1  LEVEL: 0 EASY, 1 NORMAL, 2 HARD
-;   bits 2-3  AFTER (what LISTEN does when a song ends): 0 STOP, 1 NEXT, 2 LOOP
-;   bit 5     STICK is CATCH: the catcher moves as in STEP, and a note in
-;             its lane plays by itself as it reaches the line (no fire)
+;   bits 2-3  PLAYLIST (LISTEN): 0 ONE, 1 ALL, 2 LOOP ALL, 3 LOOP ONE
+;   bits 4-5  STICK (PLAY's catcher): 0 STEP (a push moves it a lane and it
+;             stays), 1 HOLD (it follows the stick: left low, centre
+;             middle, right high), 2 CATCH (as STEP, and a note in its lane
+;             plays by itself as it reaches the line; no fire)
 ;   bit 6     the left difficulty switch as last read (1 = A)
-;   bit 7     STICK (PLAY's catcher): 0 STEP (a push moves it a lane and it
-;             stays), 1 HOLD (it follows the stick: left low, centre middle,
-;             right high). Bits 5 and 7 are never both set.
 LV_EASY   = 0
 LV_NORMAL = 1
 LV_HARD   = 2
-AF_STOP   = 0
-AF_NEXT   = 4
-AF_LOOP   = 8
-ST_HOLD   = $80
+PL_ONE    = 0
+PL_ALL    = 4
+PL_LOOP   = 8
+PL_LOOPONE = 12
+ST_HOLD   = $10
 ST_CATCH  = $20
-OPT_START = LV_NORMAL | AF_LOOP     ; STICK starts at STEP
-; PLAY: fire held this many steps of 16 frames, from a fresh press, goes
-; back to the menu (about 2 seconds; the joystick's Reset)
+OPT_START = LV_NORMAL | PL_LOOP     ; STICK starts at STEP
+; Fire held this many steps of 16 frames, from a fresh press, goes back:
+; PLAY to its start screen, a start screen to the title (about 2 seconds)
 HOLD_STEPS = 8
 
-; The options screen's lines (optRow)
-OR_LEVEL  = 0
-OR_PIC    = 1
-OR_AFTER  = 2
-OR_STICK  = 3
-OR_BACK   = 4
-OPTX      = 50          ; x of the marker beside the chosen line
+; The start screens' rows (RowKind in rows.inc says which a mode has)
+RK_SONG   = 0
+RK_PIC    = 1
+RK_LEVEL  = 2
+RK_STICK  = 3
+RK_PLIST  = 4
+RK_START  = 5
+OPTX      = 50          ; x of the marker beside the chosen row
 
 ; Picture kernels (Y for PicCall)
 K_SCENE   = 0           ; scene bank: a playfield scene with two sprites
@@ -79,6 +78,8 @@ L_PREP    = 0           ; sprite or scene bank: set up this frame's band
 L_PARADE  = 1           ; sprite bank: set up the title's parade
 L_PICKIN  = 0           ; chooser bank: the chooser's controls
 L_PICKGO  = 1           ; chooser bank: open the chooser
+L_NAMESET = 2           ; chooser bank: start drawing picSel's name
+L_NAMEDRAW = 3          ; chooser bank: draw two more letters of it
 
 ; Tiles drift right from TILEX to TILEX+15; a big sprite sits at BIGX
 ; (four times as wide, 32 pixels: in the middle).
@@ -89,17 +90,15 @@ BIGX      = 64
 ; and LISTEN each step has one or two more lines (the picture is the same,
 ; taller).
 BAND_BIG  = 80          ; title: 40 steps of 2 lines
-BAND_MENU = 40          ; menu: 20 steps of 2 lines
 BAND_SING = 120         ; SING: 40 steps of 3 lines
 BAND_LTIT = 168         ; LISTEN with the title under it: 42 steps of 4 lines
 BAND_LFUL = 188         ; LISTEN: 47 steps of 4 lines, the whole screen
 
 ; The band's kinds (bandT), set each frame for the picture banks
 BT_TITLE  = 0
-BT_MENU   = 1
-BT_SING   = 2
-BT_LTITLE = 3
-BT_LFULL  = 4
+BT_SING   = 1
+BT_LTITLE = 2
+BT_LFULL  = 3
 
 ; LISTEN shows the song's title under the picture at the start, a line at
 ; a time. lsT counts down once every two frames: LS_LINE a line.

@@ -833,12 +833,14 @@ def compile_volume(vol, outdir, layout=None, pics=None):
     consts["SERIES"] = add_plain("TWO VOICES", "series name")
     consts["VOLUME"] = add_plain(vol["name"], "volume name")
     consts["PRESSFIRE"] = add_plain("PRESS FIRE", "press fire")
-    # The menu's second row: the mode between arrows (left and right). The
-    # four are in order, as the program picks them by number (M_...).
-    for name, text in (("MSING", "SING"), ("MPLAY", "PLAY"), ("MLISTEN", "LISTEN"),
-                       ("MOPTS", "OPTIONS")):
+    # The title's row: the mode between arrows (left and right), and the
+    # start screens' headings. In order, as the program picks them by
+    # number (M_...).
+    for name, text in (("MSING", "SING"), ("MPLAY", "PLAY"), ("MLISTEN", "LISTEN")):
         consts[name] = add_text(render_placed([("<", 3), (text, 24), (">", 45)], "mode"),
                                 f"mode {text.lower()}")
+    for name, text in (("HSING", "SING"), ("HPLAY", "PLAY"), ("HLISTEN", "LISTEN")):
+        consts[name] = add_plain(text, f"heading {text.lower()}")
     consts["HEADER"] = add_text(render_placed([("HITS", 12), ("STREAK", 36)], "header"), "header")
     consts["NOTESHIT"] = add_plain("NOTES HIT", "notes hit")
     consts["OUTOF"] = add_plain("OUT OF", "out of")
@@ -846,20 +848,24 @@ def compile_volume(vol, outdir, layout=None, pics=None):
     consts["BEST"] = add_plain("BEST STREAK", "best streak")
     consts["FINISHED"] = add_plain("FINISHED", "finished")
     consts["STOPPED"] = add_plain("STOPPED", "stopped")
-    # The options screen. Each setting's lines are in the order of its
-    # values (LV_..., AF_... / 4): the program picks them by number.
-    consts["OPTIONS"] = add_plain("OPTIONS", "options")
+    # The start screens' rows. Each setting's lines are in the order of its
+    # values (LV_..., ST_... / 16, PL_... / 4): the program picks them by
+    # number.
     for name, label, value in (("LVEASY", "LEVEL", "EASY"), ("LVNORM", "LEVEL", "NORMAL"),
-                               ("LVHARD", "LEVEL", "HARD"), ("AFSTOP", "AFTER", "STOP"),
-                               ("AFNEXT", "AFTER", "NEXT"), ("AFLOOP", "AFTER", "LOOP"),
+                               ("LVHARD", "LEVEL", "HARD"),
                                ("STSTEP", "STICK", "STEP"), ("STHOLD", "STICK", "HOLD"),
                                ("STCATCH", "STICK", "CATCH")):
         consts[name] = add_text(render_placed([(label, 9), (value, 35)], "option"), name.lower())
-    consts["BACK"] = add_plain("BACK", "back")
-    const_order = ["BLANK", "SERIES", "VOLUME", "PRESSFIRE", "MSING", "MPLAY", "MLISTEN", "MOPTS",
+    consts["PLAYLIST"] = add_plain("PLAYLIST", "playlist")
+    for name, value in (("PLONE", "ONE"), ("PLALL", "ALL"), ("PLLOOP", "LOOP ALL"),
+                        ("PLLOOPONE", "LOOP ONE")):
+        consts[name] = add_plain(value, name.lower())
+    consts["START"] = add_plain("START", "start")
+    const_order = ["BLANK", "SERIES", "VOLUME", "PRESSFIRE", "MSING", "MPLAY", "MLISTEN",
+                   "HSING", "HPLAY", "HLISTEN",
                    "HEADER", "NOTESHIT", "OUTOF", "SCORE", "BEST", "FINISHED", "STOPPED",
-                   "OPTIONS", "LVEASY", "LVNORM", "LVHARD", "AFSTOP", "AFNEXT", "AFLOOP",
-                   "STSTEP", "STHOLD", "STCATCH", "BACK"]
+                   "LVEASY", "LVNORM", "LVHARD", "STSTEP", "STHOLD", "STCATCH",
+                   "PLAYLIST", "PLONE", "PLALL", "PLLOOP", "PLLOOPONE", "START"]
     # the pictures: the chooser's lines and page names, and PICTURE
     if pics is not None:
         made = {"OPTTILE": render_placed([("<TILE>", 12), ("BIG", 36)], "option"),
@@ -912,25 +918,46 @@ def compile_volume(vol, outdir, layout=None, pics=None):
             packed.append(b)
         blobs.append({"name": ("lane", i), "bytes": packed, "text": False})
 
+    def zeros(seq):
+        n = 0
+        for v in seq:
+            if v:
+                break
+            n += 1
+        return n
+
     def place(ranges):
-        """Lines of text in order, never across a page. When a page has no
-        room left for a line, put one of the other pieces of data there (a
-        verse's syllable stream, its line list, a song's lanes), choosing the
-        one that leaves the least space unused before the next line. What
-        is left over goes into the gaps, then after the last line."""
-        banks = [{"cursor": st, "end": en, "gaps": [], "items": []} for st, en in ranges]
+        """Lines of text, never across a page. A line's blank columns on the
+        left can be the blank columns on the right of the line before it, so
+        each line goes after the one before as far back as their blank bytes
+        allow, and the next line chosen is the one that overlaps most. When
+        a page has no room left for a line, put one of the other pieces of
+        data there (a verse's syllable stream, its line list, a song's
+        lanes), choosing the one that leaves the least space unused before
+        the next line. What is left over goes into the gaps, then after the
+        last line."""
+        banks = [{"cursor": st, "end": en, "gaps": [], "items": [], "tail": 0}
+                 for st, en in ranges]
         where = {}
         pool = [x for x in blobs if not x["text"]]
+        todo = [x for x in blobs if x["text"]]
+        for x in todo:
+            x["lead"] = min(zeros(x["bytes"]), LINE_BYTES - 1)
+            x["trail"] = min(zeros(reversed(x["bytes"])), LINE_BYTES - 1)
         b = 0
-        for blob in blobs:
-            if not blob["text"]:
-                continue
+        while todo:
+            tail = banks[b]["tail"] if b < len(banks) else 0
+            blob = max(todo, key=lambda x: (min(tail, x["lead"]), -x["trail"]))
+            todo.remove(blob)
             while True:
                 if b >= len(banks):
                     return None
                 bank = banks[b]
-                c = bank["cursor"]
+                ov = min(bank["tail"], blob["lead"])
+                c = bank["cursor"] - ov
                 if (c & 0xFF) + LINE_BYTES > 256 or c + LINE_BYTES > bank["end"]:
+                    bank["tail"] = 0
+                    c = bank["cursor"]
                     fits = [x for x in pool if c + len(x["bytes"]) <= bank["end"]]
                     if fits and c + LINE_BYTES <= bank["end"]:
                         def waste(x):
@@ -950,9 +977,14 @@ def compile_volume(vol, outdir, layout=None, pics=None):
                     bank["gaps"].append([c, (c | 0xFF) + 1])
                     bank["cursor"] = c = (c | 0xFF) + 1
                     continue
-                bank["cursor"] = c + LINE_BYTES
                 where[blob["name"]] = (b, c)
-                bank["items"].append((c, blob["bytes"]))
+                if ov:              # the line before ends with these bytes
+                    a, d = bank["items"][-1]
+                    bank["items"][-1] = (a, d + blob["bytes"][ov:])
+                else:
+                    bank["items"].append((c, blob["bytes"]))
+                bank["cursor"] = c + LINE_BYTES
+                bank["tail"] = blob["trail"]
                 break
         for blob in sorted(pool, key=lambda x: -len(x["bytes"])):
             n = len(blob["bytes"])
@@ -1076,7 +1108,7 @@ def compile_volume(vol, outdir, layout=None, pics=None):
         cfg.append(f"{name:<10} = ${col[key]:02X}")
     cfg.append("")
     for i, name in enumerate(const_order):
-        cfg.append(f"CL_{name:<9} = {i}")
+        cfg.append(f"CL_{name:<10} = {i}")
     bb, bl, bh = desc(blank_key)
     cfg += ["", f"BLANK_B    = {bb}", f"BLANK_L    = ${bl:02X}", f"BLANK_H    = ${bh:02X}",
             f"INTRO_FRAMES = {compiled[0]['intro']}"]
@@ -1167,7 +1199,9 @@ def compile_volume(vol, outdir, layout=None, pics=None):
 
     # meta.json for the tests
     meta = {"volume": vol["name"], "nbanks": nbanks, "cart_bytes": total_cart,
-            "scheme": scheme_name, "data_bytes": need, "music_bank": music_bank,
+            "scheme": scheme_name,
+            "data_bytes": sum(len(d) for bk in banks for _, d in bk["items"]) if layout else need,
+            "music_bank": music_bank,
             "music_addr": music_addr, "music_bytes": len(music),
             "hotbase": hotbase, "consts": {n: list(desc(consts[n])) for n in const_order},
             "const_rows": {n: texts[consts[n]]["rows"] for n in const_order},
