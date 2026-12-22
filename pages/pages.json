@@ -9,6 +9,13 @@
       "description": "The manual for Two Voices, singalong cartridges for the Atari 2600: how to play, the title and the start screens, SING, PLAY, LISTEN, the settings, the switches, the pictures and the ten cartridges."
     },
     {
+      "from": "FITTING.md",
+      "to": "fitting.html",
+      "toc": 2,
+      "pdf": true,
+      "description": "Fitting songs into a 2600: the notes the console can play, how each song is fitted to them, how the words get on screen, what fills a cartridge, and where the songs come from."
+    },
+    {
       "from": "AI-USE.md",
       "to": "ai-use.html"
     },

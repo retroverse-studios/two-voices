@@ -21,7 +21,7 @@ Most songs are whole: every traditional verse is on the cartridge, apart from ve
 
 The religious songs are on a cartridge of their own, Hymns, so that no other cartridge carries them and people choose whether to download it. Its four spirituals were made by enslaved African Americans; SOURCES.md names the collections that first printed them.
 
-The [manual](MANUAL.md) covers every cartridge. Each cartridge also has a songbook, an A5 booklet with every word it sings and where each song comes from, made by `make songbooks` and on the [site](https://two-voices.retroverse.studio/#songbooks) to read or to print.
+The [manual](MANUAL.md) covers every cartridge. Each cartridge also has a songbook, an A5 booklet with every word it sings and where each song comes from, made by `make songbooks` and on the [site](https://two-voices.retroverse.studio/#songbooks) to read or to print. [Fitting songs into a 2600](FITTING.md) is a short handout on the notes the console can play, how each song is fitted to them, and where the songs come from.
 
 ![The Christmas title screen](preview/christmas/title.png) ![SING: Jingle Bells, with the ball over the words](preview/christmas/sing.png)
 
@@ -172,6 +172,7 @@ JOURNAL.md              notes as the work goes
 SPECIFICATION.md        technical specification, as built
 SOURCES.md              where the songs and sprites come from
 MANUAL.md               the manual for every cartridge (site/manual.html, site/manual.pdf)
+FITTING.md              handout: fitting songs into a 2600 (site/fitting.html, site/fitting.pdf)
 Makefile                make, make test, make preview, make sheet, make songbooks, make stella
 songs/christmas.txt     the Christmas volume (edit this)
 songs/sea-shanties.txt  the Sea Shanties volume
