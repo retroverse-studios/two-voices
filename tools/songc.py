@@ -53,7 +53,7 @@ BASS_RANGE = (50.0, 270.0)
 
 DUR = {"w": 16, "h": 8, "q": 4, "e": 2, "s": 1}
 NOTE_PC = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
-TOKEN = re.compile(r"^(?:(R)|([A-G])([#b]?)(-?\d))([whqes])(\.?)((?:~[whqes]\.?)*)$")
+TOKEN = re.compile(r"^(?:(R)|([A-G])([#b]?)(-?\d))([whqes])(\.?)((?:~[whqes]\.?)*)([+-]?)$")
 TIE = re.compile(r"~([whqes])(\.?)")
 BARTIE = re.compile(r"^~([whqes])(\.?)$")
 CHORD = re.compile(r"^([A-G])([#b]?)[^:]*(?::(\d+))?$")
@@ -199,7 +199,7 @@ def parse_file(path):
             fail(f"{where}: unexpected '{s}'")
         elif s == "end" and not indented:
             cur, section = None, None
-        elif not indented and key in ("time", "tempo", "source", "tune", "round"):
+        elif not indented and key in ("time", "tempo", "source", "tune", "round", "transpose"):
             cur[key] = val.strip()
             section = "source" if key == "source" else None
         elif indented and section == "source":
@@ -238,6 +238,7 @@ def parse_file(path):
                 fail(f"{s['title']}: tune '{s['tune']}' is not a song in this file")
             for k in ("melody", "chords", "time", "tempo"):
                 s[k] = src[k]
+            s.setdefault("transpose", src.get("transpose"))
         for k in ("time", "tempo"):
             if not s.get(k):
                 fail(f"{s['title']}: missing '{k}:'")
@@ -276,7 +277,9 @@ def parse_melody(song):
             m = TOKEN.match(tok)
             if not m:
                 fail(f"{song['title']}: bad note '{tok}' in bar {i + 1}")
-            rest, name, acc, octv, d, dot, ties = m.groups()
+            rest, name, acc, octv, d, dot, ties, lean = m.groups()
+            if rest and lean:
+                fail(f"{song['title']}: a rest cannot be sharp or flat: '{tok}' in bar {i + 1}")
             units = 0
             for d, dot in [(d, dot)] + TIE.findall(ties):
                 if dot and DUR[d] == 1:
@@ -285,7 +288,8 @@ def parse_melody(song):
             midi = None
             if not rest:
                 midi = 12 * (int(octv) + 1) + NOTE_PC[name] + {"#": 1, "b": -1, "": 0}[acc]
-            notes.append({"midi": midi, "units": units, "bar": i + 1, "pos": j + 1, "tok": tok})
+            notes.append({"midi": midi, "units": units, "bar": i + 1, "pos": j + 1, "tok": tok,
+                          "lean": lean or None})
             total += units
         bar_lens.append(total)
         first, last = i == 0, i == len(bars) - 1
@@ -393,18 +397,41 @@ def nearest(tones, keys, cents):
     return best
 
 
+def beside(tones, keys, cents, lean):
+    """The tone just above a pitch ("+") or just below it ("-"), when a note
+    asks for one with a mark; the nearest when it does not."""
+    i = bisect.bisect_left(keys, cents) - (lean == "-")
+    if lean is None or not 0 <= i < len(tones):
+        return nearest(tones, keys, cents)
+    return tones[i][0] - cents, tones[i]
+
+
+def parse_transpose(song):
+    """'transpose: +2' fixes the key; without it the search chooses."""
+    t = song.get("transpose")
+    if t is None:
+        return None
+    if not re.fullmatch(r"[+-]?\d{1,2}", t) or not -12 <= int(t) <= 12:
+        fail(f"{song['title']}: transpose: takes a whole number of semitones, -12 to +12")
+    return int(t)
+
+
 def midi_cents(m):
     f = 440.0 * 2 ** ((m - 69) / 12)
     return 1200 * math.log2(f), f
 
 
-def optimise(mel, bass, bass_modes=BASS_MODES, bass_range=BASS_RANGE):
+def optimise(mel, bass, bass_modes=BASS_MODES, bass_range=BASS_RANGE,
+             transpose=None, leans=None):
+    """transpose fixes the key. leans has a mark or None for each melody
+    entry; the search does not look at them, so marking a note never changes
+    the song's key or detune."""
     lead_t, bass_t = tone_list(LEAD_MODES), tone_list(bass_modes)
     lead_k, bass_k = [t[0] for t in lead_t], [t[0] for t in bass_t]
     mel_p = [m for m, _ in mel if m is not None]
     bass_p = [m for m, _ in bass if m is not None]
     best = None
-    for t in range(-12, 13):
+    for t in range(-12, 13) if transpose is None else [transpose]:
         if not all(LEAD_RANGE[0] <= midi_cents(m + t)[1] <= LEAD_RANGE[1] for m in mel_p):
             continue
         for b in (-12, 0, 12):
@@ -423,23 +450,28 @@ def optimise(mel, bass, bass_modes=BASS_MODES, bass_range=BASS_RANGE):
                 if best is None or cost < best[0]:
                     best = (cost, t, b, d, am, max(abs(e) for e in em), ab, max(abs(e) for e in eb))
     if best is None:
-        fail("no transposition fits the TIA ranges")
+        fail("no transposition fits the TIA ranges" if transpose is None else
+             f"transpose: {transpose:+d} puts the song outside the TIA ranges")
     _, t, b, d, am, mm, ab, mb = best
 
-    def assign(seq, shift, tones, keys):
+    def assign(seq, shift, tones, keys, leans=None):
         out = []
-        for m, units in seq:
+        for (m, units), lean in zip(seq, leans or [None] * len(seq)):
             if m is None:
                 out.append((None, units))
             else:
-                _, tone = nearest(tones, keys, midi_cents(m + shift)[0] + d)
+                _, tone = beside(tones, keys, midi_cents(m + shift)[0] + d, lean)
                 out.append(((tone[1], tone[2]), units))
         return out
 
+    if leans and any(leans):
+        errs = [abs(beside(lead_t, lead_k, midi_cents(m + t)[0] + d, lean)[0])
+                for (m, _), lean in zip(mel, leans) if m is not None]
+        am, mm = sum(errs) / len(errs), max(errs)
     return {
         "transpose": t, "bass_octave": b, "detune": d,
         "mel_avg": am, "mel_max": mm, "bass_avg": ab, "bass_max": mb,
-        "mel": assign(mel, t, lead_t, lead_k),
+        "mel": assign(mel, t, lead_t, lead_k, leans),
         "bass": assign(bass, t + b, bass_t, bass_k),
     }
 
@@ -741,7 +773,8 @@ def compile_volume(vol, outdir, layout=None, pics=None):
         rnd = bool(s.get("round"))
         res = optimise([x for t in tunes for x in t["mel"]], [x for t in tunes for x in t["bass"]],
                        BASS_MODES + LEAD_MODES if rnd else BASS_MODES,
-                       (BASS_RANGE[0], LEAD_RANGE[1]) if rnd else BASS_RANGE)
+                       (BASS_RANGE[0], LEAD_RANGE[1]) if rnd else BASS_RANGE,
+                       parse_transpose(s), tuple(n["lean"] for t in tunes for n in t["notes"]))
         fpu = int(s["tempo"]) / 4.0
         mi = bi = 0
         for t in tunes:

@@ -201,7 +201,7 @@ words:
 verse:
   ...
 end</code></pre>
-<p>In the words, <code>-</code> joins syllables, <code>_</code> stretches the syllable before over one more note, <code>/</code> starts a new line, and <code>|</code> marks a bar line (optional, but it makes mistakes easy to find). A verse with more syllables than the tune has notes can carry a <code>melody:</code> of its own after its words: the same notes, split to fit. A song with <code>round: 2</code> is sung as a round: instead of the bass, the second voice plays the tune two bars behind the first. Then <code>python3 tools/build.py &lt;name&gt;</code>.</p>
+<p>In the words, <code>-</code> joins syllables, <code>_</code> stretches the syllable before over one more note, <code>/</code> starts a new line, and <code>|</code> marks a bar line (optional, but it makes mistakes easy to find). A verse with more syllables than the tune has notes can carry a <code>melody:</code> of its own after its words: the same notes, split to fit. A song with <code>round: 2</code> is sung as a round: instead of the bass, the second voice plays the tune two bars behind the first. <code>transpose: +2</code> fixes a song's key, and <code>+</code> or <code>-</code> at the end of a note picks the console's tone just above or below it; without them the compiler chooses. Then <code>python3 tools/build.py &lt;name&gt;</code>.</p>
 <h2 id="testing">Testing</h2>
 <p><code>make test</code> runs each cartridge in two emulators. It checks:</p>
 <ul>

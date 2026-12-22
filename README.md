@@ -142,7 +142,7 @@ verse:
 end
 ```
 
-In the words, `-` joins syllables, `_` stretches the syllable before over one more note, `/` starts a new line, and `|` marks a bar line (optional, but it makes mistakes easy to find). A verse with more syllables than the tune has notes can carry a `melody:` of its own after its words: the same notes, split to fit. A song with `round: 2` is sung as a round: instead of the bass, the second voice plays the tune two bars behind the first. Then `python3 tools/build.py <name>`.
+In the words, `-` joins syllables, `_` stretches the syllable before over one more note, `/` starts a new line, and `|` marks a bar line (optional, but it makes mistakes easy to find). A verse with more syllables than the tune has notes can carry a `melody:` of its own after its words: the same notes, split to fit. A song with `round: 2` is sung as a round: instead of the bass, the second voice plays the tune two bars behind the first. `transpose: +2` fixes a song's key, and `+` or `-` at the end of a note picks the console's tone just above or below it; without them the compiler chooses. Then `python3 tools/build.py <name>`.
 
 ## Testing
 

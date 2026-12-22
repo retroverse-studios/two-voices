@@ -426,6 +426,7 @@ source: where the tune and words come from (can carry on on
   indented lines)
 time: 6/8
 tempo: 32                          frames per quarter note
+transpose: +2                      optional: fixes the key (6.1)
 melody:
   G4q. A4e G4q | E4h. | ...
 chords:
@@ -435,10 +436,11 @@ words:
 verse:
   ...
 end</code></pre>
-<p>A song can copy another's melody and chords with <code>tune: &lt;title&gt;</code> in place of <code>time</code>, <code>tempo</code>, <code>melody</code> and <code>chords</code> (Deck the Den uses Deck the Halls').</p>
+<p>A song can copy another's melody and chords with <code>tune: &lt;title&gt;</code> in place of <code>time</code>, <code>tempo</code>, <code>melody</code> and <code>chords</code> (Deck the Den uses Deck the Halls'). It takes that song's <code>transpose</code> too, unless it has its own.</p>
 <p>Lines starting with <code>#</code>, or <code>#</code> after a space, are comments. <code>#</code> inside a token such as <code>F#4</code> is part of the note.</p>
 <h3 id="53-melody">5.3 Melody</h3>
-<pre><code>note     := pitch octave duration [&quot;~&quot; duration ...]
+<pre><code>note     := pitch octave duration [&quot;~&quot; duration ...] [mark]
+mark     := &quot;+&quot; | &quot;-&quot;
 pitch    := A-G, optionally # or b
 octave   := integer (C4 = middle C)
 rest     := R duration
@@ -469,6 +471,7 @@ duration := w | h | q | e | s, optionally followed by &quot;.&quot;</code></pre>
 </tr>
 </tbody>
 </table>
+<p>A mark at the end of a note (<code>E4q+</code>, <code>A5h~e-</code>) picks the console's tone just above (<code>+</code>) or just below (<code>-</code>) the pitch, where the compiler would take the nearer of the two. It is for a note that sounds sour, chosen by ear. A note tied over a bar line carries its mark where it starts, and a rest takes none. Added 22 December 2026, with <code>transpose</code>, for songs from <a href="https://song-to-atari.retroverse.studio/">Song to Atari</a>. The first ten volumes use neither.</p>
 <p>Every bar must fill the time signature, except that the first bar may be a pickup and the last may be short.</p>
 <h3 id="54-chords-and-the-bass">5.4 Chords and the bass</h3>
 <p>One chord per bar, or several with <code>Name:beats</code>. <code>-</code> is a rest bar (under a pickup). Only the root is used; <code>m</code>, <code>7</code>, <code>dim</code> and the like are accepted and ignored.</p>
@@ -596,6 +599,7 @@ duration := w | h | q | e | s, optionally followed by &quot;.&quot;</code></pre>
 <pre><code>cost = 2 x mean|melody error| + mean|bass error|
      + 0.6 x max|melody error| + 0.2 x max|bass error|
      + 10 x (max|melody error| - 50), when that is above 0</code></pre>
+<p>With <code>transpose:</code>, a whole number from -12 to +12, only that transposition is tried; the bass octave and the detune are still searched. The search takes no notice of marks on notes (5.3), so marking one never changes the song's key or detune. The report's melody errors count the marked tones.</p>
 <p>The last term was added in version 2. A melody note more than 50 cents out sounds like a wrong note, and without it the search could accept one for a better average (We Wish You a Merry Christmas had a note 60 cents out in version 1; it is now 34 at worst).</p>
 <h3 id="62-limits">6.2 Limits</h3>
 <table>

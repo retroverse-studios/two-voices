@@ -574,3 +574,14 @@ Michael found the landing page too long with ten cartridges on it, and asked for
 Each tab has its own address, such as `#christmas` or `#sea-shanties`; `#birthday-party` and `#nursery-rhymes` work too. The old addresses `#play`, `#screens`, `#listen`, `#songbooks`, `#box-art` and `#download` still lead to the nearest place. What is the same for every cartridge stays in sections of its own after the tabs: how to play with PLAY's screens, the pictures, the manual with the handout, posters and the book of every song, and all the ROMs to download. The tabs work with the arrow keys and follow the ARIA tab pattern. Without JavaScript every panel shows, one after another.
 
 Checked in headless Chrome at desktop and phone widths: the tabs, the keys, the addresses, a folded song opening and its MP3 playing, Switch on running the chosen cartridge, and a tab change loading the next ROM while it ran. No text, link or credit was lost; the visible text before and after was compared.
+
+## 2026-12-22: A fixed key, and marks for sharp and flat
+
+Song to Atari, a sister project, makes songs in this format from a MIDI file or a hum. Michael asked there whether a visitor should choose what happens when a note falls between two the console can play, and agreed to two choices: the key, and the other note for one that sounds sour. The compiler does its own tuning, so the format had to carry both or the cartridge would not match the page.
+
+- `transpose: +2` fixes the key. Without it the search tries every key, as before.
+- `+` or `-` at the end of a note takes the tone just above or below the pitch. The search takes no notice of the marks, so marking one note never moves the song.
+
+Rules for every note (always flat, always sharp, random, sharp when rising and flat when falling) were measured on 73 of this series' songs and turned down. Nearest averages 11 cents out in the key the compiler picks; the others 38 to 47. Song to Atari's journal has the table.
+
+The first ten volumes use neither setting, and all ten compile to exactly the same files as before. A scratch copy of Originals, with a fixed key and every fifth note marked, was built and run through `tools/test_rom.py`. It passed all 368 checks.

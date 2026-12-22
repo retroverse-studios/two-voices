@@ -164,6 +164,7 @@ source: where the tune and words come from (can carry on on
   indented lines)
 time: 6/8
 tempo: 32                          frames per quarter note
+transpose: +2                      optional: fixes the key (6.1)
 melody:
   G4q. A4e G4q | E4h. | ...
 chords:
@@ -175,14 +176,15 @@ verse:
 end
 ```
 
-A song can copy another's melody and chords with `tune: <title>` in place of `time`, `tempo`, `melody` and `chords` (Deck the Den uses Deck the Halls').
+A song can copy another's melody and chords with `tune: <title>` in place of `time`, `tempo`, `melody` and `chords` (Deck the Den uses Deck the Halls'). It takes that song's `transpose` too, unless it has its own.
 
 Lines starting with `#`, or `#` after a space, are comments. `#` inside a token such as `F#4` is part of the note.
 
 ### 5.3 Melody
 
 ```
-note     := pitch octave duration ["~" duration ...]
+note     := pitch octave duration ["~" duration ...] [mark]
+mark     := "+" | "-"
 pitch    := A-G, optionally # or b
 octave   := integer (C4 = middle C)
 rest     := R duration
@@ -195,6 +197,8 @@ duration := w | h | q | e | s, optionally followed by "."
 | dotted | x 1.5 (not a dotted sixteenth) |
 | `~` | ties lengths into one note: `A5h~e` is 10 |
 | `~q` at the start of a bar | ties the note before over the bar line: it sounds on, with no new note and no syllable (added for Marching: `F4q.~q` inside a bar, `\| ~q D5e` across one) |
+
+A mark at the end of a note (`E4q+`, `A5h~e-`) picks the console's tone just above (`+`) or just below (`-`) the pitch, where the compiler would take the nearer of the two. It is for a note that sounds sour, chosen by ear. A note tied over a bar line carries its mark where it starts, and a rest takes none. Added 22 December 2026, with `transpose`, for songs from [Song to Atari](https://song-to-atari.retroverse.studio/). The first ten volumes use neither.
 
 Every bar must fill the time signature, except that the first bar may be a pickup and the last may be short.
 
@@ -269,6 +273,8 @@ cost = 2 x mean|melody error| + mean|bass error|
      + 0.6 x max|melody error| + 0.2 x max|bass error|
      + 10 x (max|melody error| - 50), when that is above 0
 ```
+
+With `transpose:`, a whole number from -12 to +12, only that transposition is tried; the bass octave and the detune are still searched. The search takes no notice of marks on notes (5.3), so marking one never changes the song's key or detune. The report's melody errors count the marked tones.
 
 The last term was added in version 2. A melody note more than 50 cents out sounds like a wrong note, and without it the search could accept one for a better average (We Wish You a Merry Christmas had a note 60 cents out in version 1; it is now 34 at worst).
 
