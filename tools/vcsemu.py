@@ -6,7 +6,7 @@ VSYNC/VBLANK, the RIOT timer, inputs and F8/F6/F4 bank switching, and logs
 every TIA write with its cycle. From that log it can:
   * check frame timing (lines per frame, visible lines),
   * render a frame to PNG (approximate NTSC palette; players with copies and
-    vertical delay, the ball, the playfield; no missiles),
+    vertical delay, the missiles, the ball, the playfield),
   * synthesise the audio from the AUDC/AUDF/AUDV writes (pure-tone modes).
 """
 import os
@@ -19,9 +19,11 @@ CYC_PER_LINE = 76
 TIA_NAMES = {0x00: "VSYNC", 0x01: "VBLANK", 0x02: "WSYNC", 0x04: "NUSIZ0", 0x05: "NUSIZ1",
              0x06: "COLUP0", 0x07: "COLUP1", 0x08: "COLUPF", 0x09: "COLUBK", 0x0A: "CTRLPF",
              0x0D: "PF0", 0x0E: "PF1", 0x0F: "PF2", 0x10: "RESP0", 0x11: "RESP1",
-             0x14: "RESBL", 0x15: "AUDC0", 0x16: "AUDC1", 0x17: "AUDF0", 0x18: "AUDF1",
-             0x19: "AUDV0", 0x1A: "AUDV1", 0x1B: "GRP0", 0x1C: "GRP1", 0x1F: "ENABL",
-             0x20: "HMP0", 0x21: "HMP1", 0x24: "HMBL", 0x25: "VDELP0", 0x26: "VDELP1",
+             0x12: "RESM0", 0x13: "RESM1", 0x14: "RESBL", 0x15: "AUDC0", 0x16: "AUDC1", 0x17: "AUDF0", 0x18: "AUDF1",
+             0x19: "AUDV0", 0x1A: "AUDV1", 0x1B: "GRP0", 0x1C: "GRP1", 0x1D: "ENAM0",
+             0x1E: "ENAM1", 0x1F: "ENABL",
+             0x20: "HMP0", 0x21: "HMP1", 0x22: "HMM0",
+             0x23: "HMM1", 0x24: "HMBL", 0x25: "VDELP0", 0x26: "VDELP1",
              0x27: "VDELBL", 0x2A: "HMOVE", 0x2B: "HMCLR"}
 
 # Bank-switching hotspots: address -> bank, by cartridge size
@@ -133,7 +135,8 @@ class VCS:
         return v
 
     def push(self, v):
-        self.low_sp = min(getattr(self, "low_sp", 0xFF), self.sp)   # deepest stack byte written
+        if self.sp & 0x80:     # (a push to $1xx under $180 is a TIA write, not RAM)
+            self.low_sp = min(getattr(self, "low_sp", 0xFF), self.sp)   # deepest stack byte written
         self.write(0x100 | self.sp, v)
         self.sp = (self.sp - 1) & 0xFF
 
@@ -334,11 +337,12 @@ COPIES = {0: (0,), 1: (0, 16), 2: (0, 32), 3: (0, 16, 32), 4: (0, 64), 5: (0,),
 
 class TIAState:
     """The parts of the TIA's picture state this cartridge uses (players with
-    copies, sizes, vertical delay and reflection; the ball; the playfield)."""
+    copies, sizes, vertical delay and reflection; the missiles with their
+    players' copies; the ball; the playfield)."""
 
     def __init__(self):
         self.regs = {k: 0 for k in range(0x40)}
-        self.pos = [0, 0, 0]            # player 0, player 1, ball
+        self.pos = [0, 0, 0, 0, 0]      # player 0, player 1, ball, missile 0, missile 1
         self.new = [0, 0]               # GRP0/GRP1 as last written
         self.old = [0, 0]               # the delayed copies (VDELPx)
         self.bl_new = self.bl_old = 0
@@ -346,9 +350,9 @@ class TIAState:
     def apply(self, reg, v, cc):
         r = self.regs
         r[reg] = v
-        if reg in (0x10, 0x11, 0x14):
-            i = {0x10: 0, 0x11: 1, 0x14: 2}[reg]
-            delay = 4 if i == 2 else 5
+        if reg in (0x10, 0x11, 0x12, 0x13, 0x14):
+            i = {0x10: 0, 0x11: 1, 0x14: 2, 0x12: 3, 0x13: 4}[reg]
+            delay = 5 if i < 2 else 4
             self.pos[i] = delay - 2 if cc < 68 else (cc - 68 + delay) % 160
         elif reg == 0x1B:
             self.new[0] = v
@@ -360,7 +364,7 @@ class TIAState:
         elif reg == 0x1F:
             self.bl_new = v
         elif reg == 0x2A:
-            for i, hm in ((0, 0x20), (1, 0x21), (2, 0x24)):
+            for i, hm in ((0, 0x20), (1, 0x21), (2, 0x24), (3, 0x22), (4, 0x23)):
                 m = r[hm] >> 4
                 m = m - 16 if m >= 8 else m
                 self.pos[i] = (self.pos[i] - m) % 160
@@ -369,18 +373,23 @@ class TIAState:
                 r[hm] = 0
 
     def pixel(self, x):
-        """Colour at screen x (0-159) now. Priority: players, then ball and
-        playfield, then background."""
+        """Colour at screen x (0-159) now. Priority: player 0 and missile
+        0, player 1 and missile 1, then ball and playfield, then background."""
         r = self.regs
         for i in (0, 1):
             g = self.old[i] if r[0x25 + i] & 1 else self.new[i]
+            mode = r[0x04 + i] & 7
             if g:
-                mode = r[0x04 + i] & 7
                 size = {5: 2, 7: 4}.get(mode, 1)
                 for c in COPIES[mode]:
                     dx = (x - self.pos[i] - c) % 160
                     k = dx // size if r[0x0B + i] & 8 else 7 - dx // size
                     if dx < 8 * size and (g >> k) & 1:
+                        return r[0x06 + i]
+            if r[0x1D + i] & 2:
+                w = 1 << ((r[0x04 + i] >> 4) & 3)
+                for c in (COPIES[mode] if mode not in (5, 7) else (0,)):
+                    if (x - self.pos[3 + i] - c) % 160 < w:
                         return r[0x06 + i]
         en = self.bl_old if r[0x27] & 1 else self.bl_new
         if en & 2:

@@ -33,11 +33,9 @@ DATA_END = 0xFFF4
 DRY_ADDR = 0xF800
 
 BAND_BIG = 80                # lines: keep in step with src/layout.inc
-BAND_MENU = 40
 BAND_SING = 120
 BAND_LFUL = 188
 STEPS_BIG = BAND_BIG // 2
-STEPS_MENU = BAND_MENU // 2
 ROWS = 20                    # rows in a scene
 GRID = 18                    # pictures on a chooser page
 
@@ -102,7 +100,8 @@ def parse_scenes(path):
                                        "gap": int(m.group(7)), "speed": int(m.group(8)), "where": where})
             elif key == "scene":
                 cur = {"id": val, "name": None, "icon": None, "sky": 0x80, "frames": [],
-                       "frule": "still", "crule": "still", "props": [], "where": where}
+                       "frule": "still", "crule": "still", "props": [], "snow": 0,
+                       "snowx": 78, "where": where}
             else:
                 fail(f"{where}: unexpected '{s}'")
             continue
@@ -118,6 +117,17 @@ def parse_scenes(path):
             cur["icon"] = val
         elif key == "sky":
             cur["sky"] = colour(val, where)[0]
+        elif key == "snow":
+            # snow: <colour> [ball <x>]: flakes drawn with the missiles and
+            # the ball; the ball falls at x (78 if not given)
+            words = val.split()
+            if len(words) not in (1, 3) or (len(words) == 3 and words[1] != "ball"):
+                fail(f"{where}: snow: <colour> [ball <x>]")
+            cur["snow"] = colour(words[0], where)[0] or 0x02
+            if len(words) == 3:
+                cur["snowx"] = int(words[2])
+                if not 8 <= cur["snowx"] <= 150:
+                    fail(f"{where}: the ball's x is 8 to 150")
         elif key == "frames":
             if val not in RULES:
                 fail(f"{where}: frames: one of {', '.join(RULES)}")
@@ -494,11 +504,11 @@ def compile_pictures(volume, outdir, starts=None):
     spr.add("SprH", sh)
     t_pl = spr.add("PageLo", [0] * (len(pages) * GRID))
     t_ph = spr.add("PageHi", [0] * (len(pages) * GRID))
-    # BIG: for each band (title, menu, SING, LISTEN) and each height
+    # BIG: for each band (title, SING, LISTEN) and each height
     # 1-16, the lines a row, the lines of rows and the first row shown.
     big = {}
     allrep, alllin, alltop = [], [], []
-    for nm, band in (("T", BAND_BIG), ("M", BAND_MENU), ("S", BAND_SING), ("L", BAND_LFUL)):
+    for nm, band in (("T", BAND_BIG), ("S", BAND_SING), ("L", BAND_LFUL)):
         rep, lin, top = [], [], []
         for h in range(1, 17):
             hh = h
@@ -549,7 +559,7 @@ def compile_pictures(volume, outdir, starts=None):
         return len(frames_pf) - 1
 
     sc_tab = {k: [] for k in ("ScSky", "ScFRule", "ScFMask", "ScFr0", "ScCRule", "ScCMask",
-                              "ScCol0", "ScPr0", "ScPr1")}
+                              "ScCol0", "ScPr0", "ScPr1", "ScSnow", "ScSnowX")}
     props = [None]
     for sc in scenes:
         w = f"{sc['where']} (scene {sc['id']})"
@@ -558,17 +568,21 @@ def compile_pictures(volume, outdir, starts=None):
             k = add_frame([r for r, _ in f])
             f0 = k if f0 is None else f0
         nf = len(sc["frames"])
+        # with snow, a row with no colour and nothing drawn takes the
+        # snow's colour: the ball's flake is drawn in the row's colour
+        def none_col(r):
+            return [sc["snow"]] if sc["snow"] and "#" not in r else [0]
         if sc["crule"] == "frames":
             cols = []
             for f in sc["frames"]:
-                rows = [c if c is not None else [0] for _, c in f]
+                rows = [c if c is not None else none_col(r) for r, c in f]
                 cc = colour_columns(rows)
                 if len(cc) != 1:
                     fail(f"{w}: with 'colours: frames' each row has one colour")
                 cols.append(cc[0])
             crule, cmask = RULES[sc["frule"]], nf - 1
         else:
-            rows = [c if c is not None else [0] for _, c in sc["frames"][0]]
+            rows = [c if c is not None else none_col(r) for r, c in sc["frames"][0]]
             cols = colour_columns(rows)
             crule, cmask = RULES[sc["crule"]], len(cols) - 1
         sc_tab["ScCol0"].append(len(colv))
@@ -591,6 +605,8 @@ def compile_pictures(volume, outdir, starts=None):
         pr += [0] * (2 - len(pr))
         sc_tab["ScPr0"].append(pr[0])
         sc_tab["ScPr1"].append(pr[1])
+        sc_tab["ScSnow"].append(sc["snow"])
+        sc_tab["ScSnowX"].append(sc["snowx"])
     maze_fr0 = []
     for m in range(NMAZES):
         lv = make_maze(1225 + 7 * m)
@@ -637,8 +653,7 @@ def compile_pictures(volume, outdir, starts=None):
     # patterns
     # Maps from a step of the band (0 at the bottom) to a row of the
     # picture (scenes), or to how far the step is from the middle
-    # (patterns). The menu's band has a row a step. The others have two
-    # steps a row: RowMapL is LISTEN's, with five steps more of the bottom
+    # (patterns). Each band has two steps a row: RowMapL is LISTEN's, with five steps more of the bottom
     # row under it and two of the top row over it; the title, SING and
     # LISTEN with its title showing start five steps into it. The patterns
     # are centred in each band: FoldMapL is LISTEN's (with its title
@@ -647,10 +662,8 @@ def compile_pictures(volume, outdir, starts=None):
     far = STEPS_BIG // 2 - 1
     fold_l = [min(far, abs(s - (len(rows_l) - 1) // 2)) for s in range(len(rows_l))]
     scn.add("RowMapL", rows_l, "page")
-    scn.add("RowMapM", list(range(STEPS_MENU)), "page")
     scn.add("FoldMapL", fold_l, "page")
     scn.add("FoldMapT", [abs(2 * s - (STEPS_BIG - 1)) // 2 for s in range(STEPS_BIG)], "page")
-    scn.add("FoldMapM", [abs(2 * s - (STEPS_MENU - 1)) for s in range(STEPS_MENU)], "page")
     profs = circle_profiles()
     prof_items = [scn.add(f"Prof{i}", p, "page") for i, p in enumerate(profs)]
     t_profl = scn.add("ProfL", [0] * len(profs))

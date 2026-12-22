@@ -5,7 +5,8 @@
 ; scenes/<volume>.txt), the mazes and the patterns' tables, and two kernels:
 ;
 ;   KScene    a mirrored playfield picture of 20 rows, a colour a row, with
-;             two sprites over it (snow, smoke, a gull, the moon)
+;             two sprites over it (snow, smoke, a gull, the moon), and snow
+;             drawn with the missiles and the ball
 ;   KPattern  the playfield as a circle (or the whole band) of colours:
 ;             rainbow bars, circles growing out and in, a pulse and a flash
 ;             on each note
@@ -14,10 +15,9 @@
 ; its colour and the sprites; the rest of the step works out the next step.
 ; A step is two lines, and `idle` more (one in SING, two in LISTEN), so the
 ; same picture can be drawn taller. The step counter (stp) counts down to
-; 0. A map (rmp) gives each step its row of the picture: on the title, in
-; SING and in LISTEN two steps a row, with more of the top and bottom rows
-; in LISTEN; on the menu a row a step. The band's kind (bandT) picks the
-; steps, the extra lines and the map (the Bt tables at the end).
+; 0. A map (rmp) gives each step its row of the picture: two steps a row,
+; with more of the top and bottom rows in LISTEN. The band's kind (bandT)
+; picks the steps, the extra lines and the map (the Bt tables at the end).
 ; ---------------------------------------------------------------------------
 
     processor 6502
@@ -46,10 +46,92 @@ ScnLogic
     pha
     rts
 
+; (SnowSet comes before the kernel so that the kernel's loop sits in one page.)
+; SnowSet: A = the snow's colour (0: no snow), Y = the ball's x. The flakes'
+; steps and places for this frame (section 3.5 of the specification), and
+; player 0's colour where its prop is not drawn (snC0). Missile 0 falls a
+; step every 4 frames, missile 1 every 8, both repeating every 8 steps;
+; the ball falls through the top 16 steps of the band, a step every 4
+; frames. They sway a pixel every 64 frames.
+SnowSet
+    sta snC0
+    tax
+    bne SnOn
+    lda bandC0              ; no snow: player 0 keeps its colour,
+    sta snC0
+    lda #$FF                ; no flake ever on
+    sta snF0
+    sta snF1
+    sta snF2
+    rts
+SnOn
+    lda frame
+    lsr
+    lsr
+    tax                     ; X = frame / 4
+    eor #$FF
+    and #7
+    sta snF0
+    txa
+    clc
+    adc #5
+    and #15
+    eor #$FF
+    sec
+    adc stp                 ; the top step, less (frame / 4 + 5) mod 16
+    sta snF2
+    txa
+    lsr
+    eor #$FF
+    clc
+    adc #3
+    and #7
+    sta snF1
+    lda frame               ; the sway: 0-3, a step every 64 frames
+    asl
+    rol
+    rol
+    rol
+    and #3
+    tax
+    lsr                     ; missile 0: half as far, through the middle
+    sec                     ; of player 0's prop (the lit windows), so that
+    adc picX0               ; its flakes pass behind it (on the prop's
+    adc #4                  ; lines player 0's colour is the prop's; a
+                            ; missile shows a pixel left of a player)
+    sta snX0
+    txa
+    sty snXB
+    clc
+    adc snXB
+    sta snXB
+    txa
+    eor #$FF
+    sec
+    adc #SNOWX1
+    sta snX1
+    lda bandN0              ; the missiles 2 pixels wide
+    ora #$10
+    sta bandN0
+    lda bandN1
+    ora #$10
+    sta bandN1
+    rts
+
 ; ===========================================================================
 ; KScene: uses 2 + (2 + idle) x (steps) lines. The first step's values are
-; worked out in vertical blank (ScnPrep). In the loop X holds sprite 0's
-; next row and A sprite 1's.
+; worked out in vertical blank (ScnPrep), player 0's colour too. In the
+; loop X holds sprite 1's next row and A sprite 0's.
+;
+; The snow (a scene with "snow:"): the missiles and the ball are switched
+; on and off in each step's last extra line (SING and LISTEN; the title's
+; band has none, so no snow there). The stack pointer points at ENABL: PHP
+; writes the processor's flags there and, one byte down each time, to ENAM1
+; and ENAM0; bit 1 of the flags is the zero flag, which is the enable bit.
+; Each compare sets it for one object. Player 0's colour is set every step,
+; late in the step's last line: its prop's colour on steps where the prop
+; is drawn, the snow's colour on the others, so missile 0's flakes are
+; snow-coloured.
 ; ===========================================================================
 KScene
     sta WSYNC               ; line 1
@@ -61,38 +143,53 @@ KScene
     lda bandN1
     sta NUSIZ1
     sta REFP1
-    lda bandC0
-    sta COLUP0
     lda bandC1
     sta COLUP1
     lda #0
     sta VDELP0
     sta VDELP1
-    lda #$21
+    lda #$11                ; mirrored playfield, the ball 2 pixels wide
     sta CTRLPF
-    ldx nxt0
-    lda nxt1
+    tsx                     ; the stack points at the enable registers
+    stx spSave
+    ldx #ENABL
+    txs
+    ldx nxt1
+    lda nxt0
     ldy ncol
     sta WSYNC               ; line 2
-    jmp ScLineA             ; (3 cycles, as the loop's branch takes)
-    align 128               ; the loop must not cross a page
+    jmp ScLineA             ; (3 cycles, as the loop's jump takes)
 PG_SCENE_START
-; The step's extra lines (X of them), after its first line. The registers
-; hold the step's picture; then the next step is worked out as below,
-; starting at the same cycle (35) of the last extra line.
+ScOff1                      ; (from 25) sprite 1 has no row on the next step
+    lda #0                  ; 27
+    beq ScSet1              ; 30
+ScOff0                      ; (from 50) nor sprite 0: the snow's colour
+    lda #0                  ; 52
+    ldy snC0                ; 55
+    nop                     ; 57
+    jmp ScSet0              ; 60
+; The step's extra lines (X of them), after its first line. The last one
+; switches the snow's flakes for the step, then the next step is worked
+; out as below, starting a cycle later (36).
 ScIdle
     sta WSYNC
     dex
     bne ScIdle              ; 4: X is 0
-    ldx #5                  ; 6
-ScIdleD
-    dex
-    bne ScIdleD             ; 30
-    nop                     ; 32
-    jmp ScCalc              ; 35
+    ldy stp                 ; 7
+    cpy snF2                ; 10  the ball: on its one step
+    php                     ; 13  ENABL
+    tya                     ; 15
+    and #7                  ; 17
+    cmp snF1                ; 20  missile 1: every 8 steps
+    php                     ; 23  ENAM1
+    cmp snF0                ; 26  missile 0: every 8 steps
+    php                     ; 29  ENAM0
+    ldx #ENABL              ; 31
+    txs                     ; 33
+    jmp ScCalc              ; 36
 ScLineA                     ; (3 cycles in: the branch)
-    stx GRP0                ; 6
-    sta GRP1                ; 9
+    sta GRP0                ; 6
+    stx GRP1                ; 9
     sty COLUPF              ; 12
     lda npf0
     sta PF0                 ; 18
@@ -102,10 +199,11 @@ ScLineA                     ; (3 cycles in: the branch)
     sta PF2                 ; 30
     ldx idle                ; 33
     bne ScIdle              ; 35  (36 to the extra lines)
-ScCalc                      ; 35
+ScCalc                      ; 35, or 36 from the extra lines
     dec stp                 ; 40  the next step
-    ldy stp                 ; 43
-    lda (rmp),y             ; 48  its row of the picture
+    bmi ScEnd               ; 42  past step 0: the band is done
+    ldy stp                 ; 45
+    lda (rmp),y             ; 50  its row of the picture
     tay                     ; 50
     lda (sp0),y
     sta npf0
@@ -114,44 +212,71 @@ ScCalc                      ; 35
     lda (sp2),y
     sta npf2
     lda (scp),y
-    sta ncol                ; 82: the second line, cycle 6
-    lda stp                 ; sprite 0's row: (stp + o0) & m0, if under h0
-    clc
-    adc o0
-    and m0
-    cmp h0
-    bcs ScOff0
-    tay
-    lda (g0p),y
-    jmp ScSet0              ; 32 at most
-ScOff0
-    lda #0
-ScSet0
-    tax                     ; 34 at most (cycles in the second line)
-    lda stp                 ; sprite 1
+    sta ncol                ; 84: the second line, cycle 8
+    lda stp                 ; sprite 1's row: (stp + o1) & m1, if under h1
     clc
     adc o1
     and m1
     cmp h1
-    bcs ScOff1
+    bcs ScOff1              ; 24
     tay
-    lda (g1p),y
-    jmp ScSet1              ; 60 at most
-ScOff1
-    lda #0
+    lda (g1p),y             ; 31
 ScSet1
-    ldy ncol                ; 63
-    bit stp                 ; 66  past step 0: done
-    sta WSYNC               ; 69
-    bpl ScLineA
+    tax                     ; 33 at most (cycles in the second line)
+    lda stp                 ; sprite 0
+    clc
+    adc o0
+    and m0
+    cmp h0
+    bcs ScOff0              ; 49
+    tay
+    lda (g0p),y             ; 56
+    ldy bandC0              ; 59  the prop's colour
+ScSet0
+    nop                     ; 61 (62 from ScOff0)
+    sty COLUP0              ; 64 or 65: right of x 115 in this line, so
+                            ; the prop's pixels here keep their colour
+    ldy ncol                ; 68 at most
+    sta WSYNC               ; 71 (72 from the extra lines)
+    jmp ScLineA
 PG_SCENE_END
+; Past step 0 the next step's tables are not read: with Y at $FF they could
+; cross pages and make the line too long. The step's second line still ends
+; with a WSYNC, as in the loop.
+ScEnd
+    sta WSYNC
+    sta WSYNC
     lda #0                  ; the line after the band
     sta GRP0
     sta GRP1
     sta PF0
     sta PF1
     sta PF2
+    sta ENAM0
+    sta ENAM1
+    sta ENABL
+    ldx spSave
+    txs
     rts
+
+; SetFrame: sp0-sp2 = playfield frame A.
+SetFrame
+    tay
+    lda FrP0L,y
+    sta sp0
+    lda FrP0H,y
+    sta sp0+1
+    lda FrP1L,y
+    sta sp1
+    lda FrP1H,y
+    sta sp1+1
+    lda FrP2L,y
+    sta sp2
+    lda FrP2H,y
+    sta sp2+1
+    rts
+
+; (SetFrame is here so that the pattern kernel's loop sits in one page.)
 
 ; ===========================================================================
 ; KPattern: uses 2 + (2 + idle) x (steps) lines. Each step's playfield is the
@@ -283,6 +408,10 @@ SPScene
     ldy ScPr1,x
     ldx #1
     jsr PropSet
+    ldx ScIdx
+    lda ScSnow,x            ; its snow's colour, or 0
+    ldy ScSnowX,x
+    jsr SnowSet
     lda #K_SCENE
     sta picKern
     jmp FirstStep
@@ -338,26 +467,11 @@ SPMGot
     ldy #0
     ldx #1
     jsr PropSet
+    lda #0
+    jsr SnowSet
     lda #K_SCENE
     sta picKern
     jmp FirstStep
-
-; SetFrame: sp0-sp2 = playfield frame A.
-SetFrame
-    tay
-    lda FrP0L,y
-    sta sp0
-    lda FrP0H,y
-    sta sp0+1
-    lda FrP1L,y
-    sta sp1
-    lda FrP1H,y
-    sta sp1+1
-    lda FrP2L,y
-    sta sp2
-    lda FrP2H,y
-    sta sp2+1
-    rts
 
 ; Ticker: A = a count for rule A: 0 still (0), 1 the melody's note,
 ; 2 every 8 frames, 3 every 16, 4 every 32, 5 the note and every 8 frames
@@ -394,19 +508,11 @@ TkDone
 ; from PrA / PrB (taking turns when frame AND PrAnim is not 0), PrH rows
 ; tall, at x PrX (drifting right if PrMove), its rows at steps given by
 ; PrO and PrM, in colour PrCol, with copies PrNus. A prop that falls (snow)
-; repeats every 16 steps and moves down a step every 4 frames; it is the
-; only kind shown on the menu, whose band is too short for the others.
+; repeats every 16 steps and moves down a step every 4 frames.
 PropSet
     lda #0
     sta h0,x                ; none: no rows
     cpy #0
-    bne PSHave
-    rts
-PSHave
-    lda PrFall,y
-    bne PSShow
-    lda screen
-    cmp #SC_MENU
     bne PSShow
     rts
 PSShow
@@ -498,7 +604,8 @@ PSPic1
     rts
 
 ; FirstStep: the band's first (top) step into npf0-npf2, ncol, nxt0 and
-; nxt1, as the kernel works out each later one.
+; nxt1, as the kernel works out each later one; and player 0's colour for
+; it.
 FirstStep
     ldx bandT
     lda BtRowL,x
@@ -519,6 +626,7 @@ FirstStep
     lda #0
     sta nxt0
     sta nxt1
+    ldx snC0
     lda stp
     clc
     adc o0
@@ -528,7 +636,9 @@ FirstStep
     tay
     lda (g0p),y
     sta nxt0
+    ldx bandC0
 FSOff0
+    stx COLUP0
     lda stp
     clc
     adc o1
@@ -544,6 +654,10 @@ FSOff1
 ; ---- a pattern ------------------------------------------------------------
 ; A = the pattern: 0 rainbow, 1 circle out, 2 circle in, 3 pulse, 4 flash.
 SPPattern
+    pha
+    lda #0
+    jsr SnowSet
+    pla
     tax
     lda #K_PATTERN
     sta picKern
@@ -635,16 +749,19 @@ SPFirst
     sta ncol
     rts
 
-; The band's kinds (BT_...): title, menu, SING, LISTEN with its title,
-; LISTEN. Steps less one; extra lines a step; added to the props' offsets
+; The band's kinds (BT_...): title, SING, LISTEN with its title, LISTEN.
+; Steps less one; extra lines a step; added to the props' offsets
 ; (LISTEN's map has five steps under the picture's bottom row); the maps.
-BtSteps .byte 39, 19, 39, 41, 46
-BtIdle  .byte 0, 0, 1, 2, 2
-BtAdj   .byte 0, 0, 0, 0, $FB
-BtRowL  .byte <(RowMapL+5), <RowMapM, <(RowMapL+5), <(RowMapL+5), <RowMapL
-BtRowH  .byte >(RowMapL+5), >RowMapM, >(RowMapL+5), >(RowMapL+5), >RowMapL
-BtFoldL .byte <FoldMapT, <FoldMapM, <FoldMapT, <(FoldMapL+5), <FoldMapL
-BtFoldH .byte >FoldMapT, >FoldMapM, >FoldMapT, >(FoldMapL+5), >FoldMapL
+BtSteps .byte 39, 39, 41, 46
+BtIdle  .byte 0, 1, 2, 2
+BtAdj   .byte 0, 0, 0, $FB
+BtRowL  .byte <(RowMapL+5), <(RowMapL+5), <(RowMapL+5), <RowMapL
+BtRowH  .byte >(RowMapL+5), >(RowMapL+5), >(RowMapL+5), >RowMapL
+BtFoldL .byte <FoldMapT, <FoldMapT, <(FoldMapL+5), <FoldMapL
+BtFoldH .byte >FoldMapT, >FoldMapT, >(FoldMapL+5), >FoldMapL
+
+; The snow: missile 1's place before it sways
+SNOWX1  = 138
 
 ScKLo   .byte <(KScene-1), <(KPattern-1)
 ScKHi   .byte >(KScene-1), >(KPattern-1)

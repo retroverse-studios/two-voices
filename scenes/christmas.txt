@@ -130,8 +130,9 @@ icon: icon-house-scene
 sky: $80
 frames: still
 colours: still
+snow: white
 prop: window x 44 y 24 colour yellow copies 4
-prop: smoke x 76 y -4 colour grey anim 16
+prop: smoke x 76 y -4 colour silver anim 16
 frame:
   ....................
   ....................
