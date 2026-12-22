@@ -376,9 +376,10 @@ def compile_pictures(volume, outdir, starts=None):
     # ---- the chooser's items and pages
     scenes = vol["scenes"]
     nsc = len(scenes)
-    first_pat = 1 + nsc
+    first_pat = 2 + nsc
     first_spr = first_pat + len(PATTERNS)
-    items = [{"name": "AUTO", "kind": "auto", "icon": "icon-auto"}]
+    items = [{"name": "AUTO", "kind": "auto", "icon": "icon-auto"},
+             {"name": "CYCLE", "kind": "cycle", "icon": "icon-cycle"}]
     for sc in scenes:
         if not sc["icon"]:
             fail(f"{sc['where']}: give the scene an 'icon:'")
@@ -417,6 +418,12 @@ def compile_pictures(volume, outdir, starts=None):
                 chosen.append(s)
     if len(items) > 127:
         fail(f"{len(items)} items on the chooser; it holds 127. Take a tag out of 'sprites:'")
+    # CYCLE goes through the scenes, the patterns, then CYCSPR sprites
+    # spread through the sprite pages, every CYCSTEP-th, TILE and BIG by turns
+    ncyc_spr = min(6, len(chosen))
+    if not ncyc_spr:
+        fail("CYCLE needs at least one sprite in 'sprites:'")
+    cyc_step = len(chosen) // ncyc_spr
     if len(pages) * GRID > 255:
         fail("too many chooser pages")
     for p in vol["parades"]:
@@ -741,6 +748,8 @@ def compile_pictures(volume, outdir, starts=None):
     cfg = ["", "; pictures (tools/picc.py)",
            f"NSCENES    = {nsc}", f"FIRSTPAT   = {first_pat}", f"FIRSTSPR   = {first_spr}",
            f"NITEMS     = {len(items)}", f"NPAGES     = {len(pages)}",
+           f"CYCPICS    = {first_spr - 2}", f"CYCSPR     = {ncyc_spr}",
+           f"CYCSTEP    = {cyc_step}", f"NCYCLE     = {first_spr - 2 + ncyc_spr}",
            f"NPARADES   = {len(vol['parades'])}", f"NSPRITES   = {len(shown)}",
            "PAT_RAINBOW = 0", "PAT_OUT    = 1", "PAT_IN     = 2", "PAT_PULSE  = 3",
            "PAT_FLASH  = 4", "PAT_MAZE   = 5",
@@ -753,7 +762,9 @@ def compile_pictures(volume, outdir, starts=None):
             "pages": pages, "first_pat": first_pat, "first_spr": first_spr, "nscenes": nsc,
             "parades": [{k: p[k] for k in ("a", "b", "na", "nb", "gap", "speed")} for p in vol["parades"]],
             "sprites": [s["id"] for s in shown], "slots": len(slots), "sizes": sizes,
-            "scenes": [sc["id"] for sc in scenes]}
+            "scenes": [sc["id"] for sc in scenes],
+            "cycle": list(range(2, first_spr)) +
+                     [(first_spr + k * cyc_step) | (0x80 if k & 1 else 0) for k in range(ncyc_spr)]}
     return {"cfg": cfg, "lines": lines, "finish": finish, "ends": ends, "meta": meta,
             "big": big}
 

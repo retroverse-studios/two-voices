@@ -19,14 +19,14 @@ Tunes: a verse can have a tune of its own, the same notes split or joined to fit
 Distinct TIA tones: 38. Music data: 2256 bytes.
 Distinct text lines: 449 (13470 bytes).
 
-Bank 0: 2368 of the 2377 bytes left after the code used; 9 free.
-Bank 1: 1306 of the 1310 bytes left after the code used; 4 free.
-Bank 2: 494 of the 514 bytes left after the code used; 20 free.
-Bank 3: 2796 of the 2814 bytes left after the code used; 18 free.
+Bank 0: 2369 of the 2377 bytes left after the code used; 8 free.
+Bank 1: 1302 of the 1306 bytes left after the code used; 4 free.
+Bank 2: 512 of the 514 bytes left after the code used; 2 free.
+Bank 3: 2803 of the 2807 bytes left after the code used; 4 free.
 Bank 4: 3927 of the 3946 bytes left after the code used; 19 free.
-Bank 5: 3922 of the 3946 bytes left after the code used; 24 free.
-Bank 6: 3922 of the 3946 bytes left after the code used; 24 free.
-Bank 7: 479 of the 614 bytes left after the code used; 135 free.
+Bank 5: 3918 of the 3946 bytes left after the code used; 28 free.
+Bank 6: 3945 of the 3946 bytes left after the code used; 1 free.
+Bank 7: 438 of the 582 bytes left after the code used; 144 free.
 
 Error is measured after the detune, so it is how far each note sits from
 the song's own (slightly shifted) tuning: what your ear actually judges.
@@ -34,7 +34,7 @@ Under about 25 cents sounds in tune; 25 to 50 sounds sour; above 50 is a wrong n
 
 Common code (every bank): $F000-$F089.
 Bank 0: kernels end at $F5C0; digits, picture and tables $F600-$F6AA; words from $F6AB.
-Logic bank: program and tables end at $FD8E; words from there. Music: bank 6, $F08A, 2256 bytes.
-Pictures: 32 sprites (55 frames), 4 scenes, 43 items on 7 chooser pages. bank 1: code $F0A0-$F3ED, data to $FAD5; bank 2: code $F0A0-$F4B1, data to $FDF1; bank 3: code $F0A0-$F268, data to $F4F5.
+Logic bank: program and tables end at $FDAE; words from there. Music: bank 6, $F08A, 2256 bytes.
+Pictures: 32 sprites (56 frames), 4 scenes, 44 items on 7 chooser pages. bank 1: code $F0A0-$F3E2, data to $FAD9; bank 2: code $F0A0-$F4B1, data to $FDF1; bank 3: code $F0A0-$F268, data to $F4FC.
 RAM: variables end at $00F0; 16 bytes left for the stack.
-ROM: build/two-voices-hymns.bin, 32768 bytes (F4); about 253 bytes free in all.
+ROM: build/two-voices-hymns.bin, 32768 bytes (F4); about 210 bytes free in all.

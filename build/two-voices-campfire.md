@@ -20,13 +20,13 @@ Distinct TIA tones: 31. Music data: 1769 bytes.
 Distinct text lines: 462 (13860 bytes).
 
 Bank 0: 2383 of the 2383 bytes left after the code used; 0 free.
-Bank 1: 1334 of the 1338 bytes left after the code used; 4 free.
+Bank 1: 1321 of the 1334 bytes left after the code used; 13 free.
 Bank 2: 478 of the 478 bytes left after the code used; 0 free.
-Bank 3: 2817 of the 2821 bytes left after the code used; 4 free.
-Bank 4: 3942 of the 3946 bytes left after the code used; 4 free.
+Bank 3: 2810 of the 2814 bytes left after the code used; 4 free.
+Bank 4: 3946 of the 3946 bytes left after the code used; 0 free.
 Bank 5: 3942 of the 3946 bytes left after the code used; 4 free.
-Bank 6: 3945 of the 3946 bytes left after the code used; 1 free.
-Bank 7: 356 of the 573 bytes left after the code used; 217 free.
+Bank 6: 3946 of the 3946 bytes left after the code used; 0 free.
+Bank 7: 371 of the 541 bytes left after the code used; 170 free.
 
 Error is measured after the detune, so it is how far each note sits from
 the song's own (slightly shifted) tuning: what your ear actually judges.
@@ -34,7 +34,7 @@ Under about 25 cents sounds in tune; 25 to 50 sounds sour; above 50 is a wrong n
 
 Common code (every bank): $F000-$F089.
 Bank 0: kernels end at $F5C0; digits, picture and tables $F600-$F6A4; words from $F6A5.
-Logic bank: program and tables end at $FDB7; words from there. Music: bank 6, $F08A, 1769 bytes.
-Pictures: 32 sprites (57 frames), 4 scenes, 43 items on 5 chooser pages. bank 1: code $F0A0-$F3ED, data to $FAB9; bank 2: code $F0A0-$F4B1, data to $FE15; bank 3: code $F0A0-$F268, data to $F4EE.
+Logic bank: program and tables end at $FDD7; words from there. Music: bank 6, $F08A, 1769 bytes.
+Pictures: 32 sprites (58 frames), 4 scenes, 44 items on 5 chooser pages. bank 1: code $F0A0-$F3E2, data to $FABD; bank 2: code $F0A0-$F4B1, data to $FE15; bank 3: code $F0A0-$F268, data to $F4F5.
 RAM: variables end at $00F0; 16 bytes left for the stack.
-ROM: build/two-voices-campfire.bin, 32768 bytes (F4); about 234 bytes free in all.
+ROM: build/two-voices-campfire.bin, 32768 bytes (F4); about 191 bytes free in all.

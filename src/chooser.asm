@@ -3,8 +3,8 @@
 ;
 ; The chooser shows a page of up to 18 pictures (three rows of six; the
 ; sprite bank draws them), the page's name, the name of the picture under
-; the cursor and, for a sprite, TILE or BIG. Its items, in order: AUTO, the
-; volume's scenes, the patterns, then the sprites, page by page
+; the cursor and, for a sprite, TILE or BIG. Its items, in order: AUTO, CYCLE,
+; the volume's scenes, the patterns, then the sprites, page by page
 ; (tools/picc.py writes pickdata.inc).
 ;
 ;   LEFT / RIGHT   the previous or next picture, on to the next page

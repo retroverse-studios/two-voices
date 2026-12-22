@@ -15,6 +15,21 @@ frame:
   .XX..XX.
 end
 
+sprite: icon-cycle
+name: CYCLE
+tags: icon
+from: drawn for Two Voices
+colour: white
+frame:
+  ..XXXX.X
+  .X....XX
+  X....XXX
+  X.......
+  XXX....X
+  XX....X.
+  X.XXXX..
+end
+
 sprite: icon-rainbow
 name: RAINBOW
 tags: icon

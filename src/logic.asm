@@ -204,7 +204,11 @@ SFBall
 
 ; PicSetup: the picture band for this frame. picSel 0 is AUTO: the
 ; volume's first scene on the title; on the menu, in SING and in LISTEN, a
-; scene for each song in turn. The title also sets up its parade.
+; scene for each song in turn. picSel 1 is CYCLE: a new picture every 1024
+; frames (about 17 seconds), changed between frames: the scenes, the
+; patterns, then CYCSPR sprites, every CYCSTEP-th, as tiles and BIG by
+; turns. picItem gets the item, with bit 7 for BIG. The title also sets up
+; its parade.
 PicSetup
     ldx screen          ; the band's kind, for the picture banks
     lda ScrBand,x
@@ -222,22 +226,44 @@ PSKind
     jsr PicLogic
     lda screen
 PSNotTitle
-    lda picSel
-    and #$7F
-    bne PSItem
+    lda picSel          ; bit 7 kept: BIG
+    cmp #2
+    bcs PSItem          ; a picture chosen
+    lsr
+    bcc PSAuto          ; (carry clear for PSScene)
+    lda frameHi         ; CYCLE: step frameHi / 4, mod NCYCLE
+    lsr
+    lsr
+PSCMod
+    cmp #NCYCLE
+    bcc PSCGot
+    sbc #NCYCLE
+    bcs PSCMod
+PSCGot
+    cmp #CYCPICS
+    bcc PSScene         ; a scene or a pattern: item step + 2
+    sbc #CYCPICS
+    tax                 ; the sprite's turn, 0 to CYCSPR-1
+    lsr
+    lda #0
+    ror                 ; odd turns BIG; carry clear
+    adc #FIRSTSPR
+PSCSpr
+    dex
+    bmi PSItem
+    adc #CYCSTEP
+    bcc PSCSpr
+PSAuto
     lda screen
-    beq PSFirst
+    beq PSScene         ; the title: the first scene
     lda song
 PSMod
     cmp #NSCENES
     bcc PSScene
     sbc #NSCENES
     bcs PSMod
-PSFirst
-    lda #0
 PSScene
-    clc
-    adc #1
+    adc #2              ; (carry clear) scenes are items 2 on
 PSItem
     sta picItem
     ldx #SCNBANK

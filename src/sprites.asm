@@ -270,7 +270,7 @@ PairDone
 ; ===========================================================================
 
 ; SprPrep: the band shows sprite picItem - FIRSTSPR, as six tiles or BIG
-; (picSel bit 7). The band's lines depend on its kind (bandT).
+; (picItem bit 7). The band's lines depend on its kind (bandT).
 SprPrep
     lda #SPRBANK
     sta picBank
@@ -282,6 +282,7 @@ SprPrep
     sta ppre
     sta ppost
     lda picItem
+    and #$7F
     sec
     sbc #FIRSTSPR
     tax                     ; X = the sprite
@@ -304,7 +305,7 @@ SprPrep
     ldy bandT
     lda TileLin,y
     sta plines
-    lda picSel
+    lda picItem
     bmi SPBig
 
 ; Tiles: six across, rows of them every 16 rows; they drift right a pixel
@@ -313,28 +314,23 @@ SprPrep
     lda #6
     sta bandN0
     sta bandN1
-    lda frame
+    lda frame               ; X = 0 or 2: frame A to pa or to pb (pa+2)
     and #16
-    bne SPSwap
+    lsr
+    lsr
+    lsr
+    tax
     lda sfa
-    sta pa
+    sta pa,x
     lda sfa+1
-    sta pa+1
+    sta pa+1,x
+    txa
+    eor #2
+    tax
     lda spt
-    sta pb
+    sta pa,x
     lda spt+1
-    sta pb+1
-    jmp SPTileX
-SPSwap
-    lda sfa
-    sta pb
-    lda sfa+1
-    sta pb+1
-    lda spt
-    sta pa
-    lda spt+1
-    sta pa+1
-SPTileX
+    sta pa+1,x
     lda frame
     lsr
     lsr

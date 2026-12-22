@@ -1079,26 +1079,27 @@ def test_pictures(ctx):
     check(cart.ram("PKCUR") == n - 1, "chooser: LEFT from AUTO goes to the last picture")
     cart.tap(RIGHT, wait=4)
 
-    # a scene: RIGHT once, fire
+    # a scene: RIGHT twice (past CYCLE), fire
+    cart.tap(RIGHT, wait=4)
     cart.tap(RIGHT, wait=4)
     cart.tap(fire=True, wait=4)
-    check(cart.ram("SCREEN") == ctx.c("SC_OPTS") and cart.ram("PICSEL") == 1 and
+    check(cart.ram("SCREEN") == ctx.c("SC_OPTS") and cart.ram("PICSEL") == 2 and
           cart.ram("OPTROW") == 1,
-          f"chooser: fire on {items[1]['name']} chooses it and goes back to the options")
+          f"chooser: fire on {items[2]['name']} chooses it and goes back to the options")
     cart.tap(UP, wait=4)
     cart.tap(fire=True, wait=4)
     check(cart.ram("SCREEN") == ctx.c("SC_MENU") and
           cart.ram("PICBANK") == ctx.c("SCNBANK") and cart.ram("PICKERN") == ctx.c("K_SCENE"),
-          f"the menu shows {items[1]['name']}")
+          f"the menu shows {items[2]['name']}")
 
     # a sprite, BIG: to the first sprite, down to the TILE / BIG line, right, fire
     first = pm["first_spr"]
     open_options(cart)
     cart.tap(DOWN, wait=4)
     cart.tap(fire=True, wait=10)
-    check(cart.ram("PKCUR") == 1 and cart.ram("PKROW") == 0,
+    check(cart.ram("PKCUR") == 2 and cart.ram("PKROW") == 0,
           "chooser: opens again at the picture chosen")
-    for _ in range(first - 1):
+    for _ in range(first - 2):
         cart.tap(RIGHT, wait=4)
     for _ in range(4):                  # down the rows, then to the TILE / BIG line
         if cart.ram("PKROW"):
@@ -1126,7 +1127,7 @@ def test_pictures(ctx):
     plain = [k for k in range(n)]
     sel = plain + [k | 0x80 for k in range(first, n)]
     shots = {"vcsemu-band-auto": 0}
-    for k in range(1, first):
+    for k in range(2, first):
         shots[f"vcsemu-band-{items[k]['name'].lower().replace(' ', '-')}"] = k
     shots["vcsemu-band-tile"] = first
     shots["vcsemu-band-big"] = first | 0x80
@@ -1173,6 +1174,152 @@ def test_pictures(ctx):
     tally(ctx, cart, "the title's parades")
 
 
+def pic_kind(pm, v):
+    k = v & 0x7F
+    if k < pm["first_pat"]:
+        return "scene"
+    if k < pm["first_spr"]:
+        return "pattern"
+    return "sprite-big" if v & 0x80 else "sprite-tile"
+
+
+def pic_now(ctx, cart):
+    """(picItem, bank, kernel) the frame just drawn was set up with."""
+    return cart.ram("PICITEM"), cart.ram("PICBANK"), cart.ram("PICKERN")
+
+
+def pic_ok(ctx, pm, got, want):
+    item, bank, kern = got
+    if pic_kind(pm, want).startswith("sprite"):
+        return item == want and bank == ctx.c("SPRBANK") and kern == ctx.c("K_PAIR")
+    return item == want and bank == ctx.c("SCNBANK")
+
+
+def test_cycle(ctx):
+    """CYCLE: beside AUTO on the chooser's first page; the picture changes
+    every 4 counts of frameHi (1024 frames) through the scenes, the
+    patterns and some sprites as tiles and BIG; AUTO and a fixed choice do
+    not change."""
+    pm = ctx.meta["pictures"]
+    items, cyc = pm["items"], pm["cycle"]
+    cart = open_chooser(ctx)
+    cart.tap(RIGHT, wait=8)
+    check(items[1]["name"] == "CYCLE" and cart.ram("PKCUR") == 1 and cart.ram("PKPAGE") == 0 and
+          cart.ram("PKCELL") == 1 and name_shown(cart) == name_wanted("CYCLE"),
+          "chooser: CYCLE is the second picture of the first page, beside AUTO, with its name drawn")
+    vcsemu.render(cart.vcs.frames, cart.frame() - 1, os.path.join(ctx.screens_dir, "vcsemu-pick-cycle.png"))
+    cart.tap(fire=True, wait=4)
+    check(cart.ram("SCREEN") == ctx.c("SC_OPTS") and cart.ram("PICSEL") == 1 and cart.ram("OPTROW") == 1,
+          "chooser: fire on CYCLE chooses it (picSel 1) and goes back to the options")
+    cart.tap(UP, wait=4)
+    cart.tap(fire=True, wait=4)
+    check(cart.ram("SCREEN") == ctx.c("SC_MENU") and cart.ram("PICSEL") == 1,
+          "CYCLE is kept on the menu")
+    tally(ctx, cart, "CYCLE chosen in the chooser")
+
+    want_list = list(range(2, pm["first_spr"]))
+    nspr = min(6, len(pm["sprites"]))
+    step = len(pm["sprites"]) // nspr
+    want_list += [(pm["first_spr"] + j * step) | (0x80 if j & 1 else 0) for j in range(nspr)]
+    check(cyc == want_list and ctx.c("NCYCLE") == len(cyc),
+          f"CYCLE's list: the {pm['nscenes']} scenes, the 6 patterns and {nspr} sprites, every "
+          f"{step}th, tiles and BIG by turns ({len(cyc)} pictures)")
+
+    # LISTEN, the full picture: each step of frameHi / 4 shows the list's picture
+    cart = to_listen(ctx, 0, pic=1)
+    cart.run_until(lambda c: c.ram("LST") == 0, 600)
+    cart.run(2)
+    bad, kinds, shots = [], set(), {}
+    firsts = {}
+    for j, v in enumerate(cyc):
+        firsts.setdefault(pic_kind(pm, v), j)
+    for j, v in enumerate(cyc):
+        for hi in (4 * j, 4 * j + 3, 4 * (j + len(cyc)) if 4 * (j + len(cyc)) < 256 else 4 * j):
+            poke(cart, "FRAMEHI", hi)
+            cart.run(2)
+            got = pic_now(ctx, cart)
+            if not pic_ok(ctx, pm, got, v):
+                bad.append((j, hi, got, v))
+            kinds.add(pic_kind(pm, got[0]))
+        if j in firsts.values():
+            vcsemu.render(cart.vcs.frames, cart.frame() - 1,
+                          os.path.join(ctx.screens_dir, f"vcsemu-listen-cycle-{j + 1}.png"))
+    check(not bad and cart.ram("SCREEN") == ctx.c("SC_LISTEN"),
+          f"LISTEN with CYCLE: frameHi / 4 picks each of the {len(cyc)} pictures in turn, "
+          f"round again after the last ({bad[:3]})")
+    check({"scene", "pattern", "sprite-tile", "sprite-big"} <= kinds,
+          f"LISTEN with CYCLE shows scenes, patterns, tiles and BIG sprites ({sorted(kinds)})")
+    # in real time: the picture changes as frameHi steps, between two frames
+    seen = []
+    cart.hooks.append(lambda c, i: seen.append(c.ram("PICITEM")))
+    j = pm["first_spr"] - 3                     # the last pattern; the first sprite next
+    poke(cart, "FRAMEHI", 4 * j + 3)
+    poke(cart, "FRAME", 250)
+    cart.run(12)
+    changes = [(a, b) for a, b in zip(seen, seen[1:]) if a != b]
+    check(changes == [(cyc[j], cyc[j + 1])],
+          f"LISTEN with CYCLE: as frameHi reaches {4 * j + 4} the picture changes once, from "
+          f"{items[cyc[j] & 0x7F]['name']} to {items[cyc[j + 1] & 0x7F]['name']} ({changes})")
+    seen.clear()
+    poke(cart, "FRAMEHI", 255)
+    poke(cart, "FRAME", 250)
+    cart.run(12)
+    check(seen[-1] == cyc[0], f"LISTEN with CYCLE: when frameHi wraps, round to the first picture ({seen[-1]})")
+    cart.hooks.clear()
+    tally(ctx, cart, "LISTEN with CYCLE, every picture of the list and two changes in real time")
+    # over 1100 frames untouched: one change
+    cart = to_listen(ctx, ctx.nsongs - 1, pic=1)
+    poke(cart, "FRAMEHI", 0)
+    poke(cart, "FRAME", 0)
+    seen = []
+    cart.hooks.append(lambda c, i: seen.append(c.ram("PICITEM")))
+    cart.run(1100)
+    check(seen[0] == cyc[0] and seen[-1] == cyc[1] and len({a for a in seen}) == 2,
+          f"LISTEN with CYCLE, 1100 frames from frameHi 0: {items[cyc[0]]['name']}, then "
+          f"{items[cyc[1] & 0x7F]['name']} after 1024 frames")
+    tally(ctx, cart, "LISTEN with CYCLE for 1100 frames")
+
+    # SING, the title and the menu with CYCLE: each kind, lines a frame
+    for where in ("sing", "title", "menu"):
+        cart = Cart(ctx)
+        cart.run(30)
+        if where != "title":
+            cart.tap(fire=True, wait=6)
+        if where == "sing":
+            cart.tap(fire=True, wait=6)
+        poke(cart, "PICSEL", 1)
+        bad = []
+        for kind, j in firsts.items():
+            poke(cart, "FRAMEHI", 4 * j)
+            cart.run(3)
+            if not pic_ok(ctx, pm, pic_now(ctx, cart), cyc[j]):
+                bad.append((kind, pic_now(ctx, cart)))
+            if where == "sing" and kind != "scene":
+                vcsemu.render(cart.vcs.frames, cart.frame() - 1,
+                              os.path.join(ctx.screens_dir, f"vcsemu-sing-cycle-{kind}.png"))
+        check(not bad, f"{where} with CYCLE: a scene, a pattern, tiles and BIG as frameHi steps ({bad})")
+        tally(ctx, cart, f"{where} with CYCLE")
+
+    # AUTO and a fixed choice do not change with frameHi
+    k = 1 % ctx.nsongs
+    for pic, want, label in ((0, 2 + k % pm["nscenes"], "AUTO: the song's scene"),
+                             (3 if pm["nscenes"] > 1 else 2, 3 if pm["nscenes"] > 1 else 2, "a scene chosen"),
+                             (pm["first_pat"], pm["first_pat"], "a pattern chosen"),
+                             (pm["first_spr"] | 0x80, pm["first_spr"] | 0x80, "a sprite chosen BIG")):
+        cart = to_listen(ctx, k, pic=pic)
+        got = []
+        for hi in (0, 4, 37, 200):
+            poke(cart, "FRAMEHI", hi)
+            cart.run(2)
+            got.append(pic_now(ctx, cart))
+        check(all(pic_ok(ctx, pm, g, want) for g in got),
+              f"LISTEN, {label}: the same picture whatever frameHi says ({sorted(set(g[0] for g in got))})")
+        tally(ctx, cart, f"LISTEN, {label}")
+    cart = Cart(ctx)
+    cart.run(30)
+    check(cart.ram("PICITEM") == 2, "the title with AUTO: the first scene")
+
+
 # ------------------------------------------------------------ SING's band, LISTEN
 
 def text_y(ctx, rows, bitmap):
@@ -1186,7 +1333,7 @@ def test_sing_band(ctx):
     it, and no title line."""
     meta = ctx.meta["songs"][0]
     cart = to_menu(ctx)
-    poke(cart, "PICSEL", 1)                     # the first scene
+    poke(cart, "PICSEL", 2)                     # the first scene
     cart.tap(fire=True, wait=60)
     rows = last_rows(cart)
     pf = write_lines(cart, PF_REGS)
@@ -1213,7 +1360,7 @@ def song_frames(meta):
     return sum(v["length"] for v in meta["verses"])
 
 
-def to_listen(ctx, k, af=None, pic=1):
+def to_listen(ctx, k, af=None, pic=2):
     cart = to_menu(ctx)
     if af is not None:
         set_options(cart, af=af)
@@ -1429,7 +1576,7 @@ def independent(ctx, k_play):
     base = ["fire@40-42", "right@70-72", "right@82-84", "right@94-96", "fire@106-108",
             "down@120-122", "fire@132-134"]
     run_checker(ctx, [a for t in base for a in ("--tap", t)], "pick", 220)
-    picks = [("scene", 1, False), ("pattern-rainbow", pm["first_pat"], False),
+    picks = [("scene", 2, False), ("pattern-rainbow", pm["first_pat"], False),
              ("pattern-maze", pm["first_pat"] + 5, False), ("pattern-flash", pm["first_pat"] + 4, False),
              ("sprite-tile", pm["first_spr"], False), ("sprite-big", pm["first_spr"], True)]
     for (label, item, big), mode in [(p, m) for p in picks for m in (0, 2)]:
@@ -1455,6 +1602,13 @@ def independent(ctx, k_play):
         taps.append(f"fire@{f}-{f + 2}")     # SING or LISTEN
         name = ("sing-" if mode == 0 else "listen-") + label
         run_checker(ctx, [a for t in taps for a in ("--tap", t)], name, f + (150 if mode == 0 else 420))
+    # CYCLE in LISTEN past frame 1024, where the picture changes
+    taps, f = list(base) + ["right@150-152"], 160
+    for t, df in (("fire", 12), ("up", 12), ("fire", 12), ("left", 12)):
+        taps.append(f"{t}@{f}-{f + 2}")
+        f += df
+    taps.append(f"fire@{f}-{f + 2}")
+    run_checker(ctx, [a for t in taps for a in ("--tap", t)], "listen-cycle", 1200)
 
     # the harness: every screen, the console switches, the ball's landing
     peek = [ctx.c(n) for n in ("SCREEN", "SONG", "MODE", "ONELANE", "LYRL", "BALLPOS", "HITS")]
@@ -1569,6 +1723,7 @@ def main():
     test_switch(ctx)
     test_controls(ctx)
     test_pictures(ctx)
+    test_cycle(ctx)
     test_sing_band(ctx)
     test_listen(ctx)
     songs = range(1) if args.quick else range(ctx.nsongs)

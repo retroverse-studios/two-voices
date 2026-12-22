@@ -225,7 +225,7 @@ PG_PAT_END
 
 ; ===========================================================================
 ; ScnPrep (PicLogic): set up this frame's band for picItem, a scene
-; (1 to NSCENES) or a pattern (FIRSTPAT on).
+; (2 to NSCENES+1) or a pattern (FIRSTPAT on).
 ; ===========================================================================
 ScnPrep
     lda #SCNBANK
@@ -250,7 +250,7 @@ SPNotMaze
 ; ---- a scene --------------------------------------------------------------
 SPScene
     sec
-    sbc #1
+    sbc #2
     tax                     ; X = the scene
     stx ScIdx
     lda ScSky,x

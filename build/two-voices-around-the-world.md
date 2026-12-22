@@ -21,13 +21,13 @@ Distinct TIA tones: 46. Music data: 2980 bytes.
 Distinct text lines: 408 (12240 bytes).
 
 Bank 0: 2382 of the 2386 bytes left after the code used; 4 free.
-Bank 1: 1402 of the 1406 bytes left after the code used; 4 free.
+Bank 1: 1383 of the 1402 bytes left after the code used; 19 free.
 Bank 2: 419 of the 437 bytes left after the code used; 18 free.
-Bank 3: 2790 of the 2813 bytes left after the code used; 23 free.
-Bank 4: 3926 of the 3946 bytes left after the code used; 20 free.
-Bank 5: 3943 of the 3946 bytes left after the code used; 3 free.
-Bank 6: 3934 of the 3946 bytes left after the code used; 12 free.
-Bank 7: 0 of the 666 bytes left after the code used; 666 free.
+Bank 3: 2802 of the 2806 bytes left after the code used; 4 free.
+Bank 4: 3927 of the 3946 bytes left after the code used; 19 free.
+Bank 5: 3928 of the 3946 bytes left after the code used; 18 free.
+Bank 6: 3926 of the 3946 bytes left after the code used; 20 free.
+Bank 7: 29 of the 634 bytes left after the code used; 605 free.
 
 Error is measured after the detune, so it is how far each note sits from
 the song's own (slightly shifted) tuning: what your ear actually judges.
@@ -35,7 +35,7 @@ Under about 25 cents sounds in tune; 25 to 50 sounds sour; above 50 is a wrong n
 
 Common code (every bank): $F000-$F089.
 Bank 0: kernels end at $F5C0; digits, picture and tables $F600-$F6A1; words from $F6A2.
-Logic bank: program and tables end at $FD5A; words from there. Music: bank 6, $F08A, 2980 bytes.
-Pictures: 32 sprites (55 frames), 5 scenes, 44 items on 4 chooser pages. bank 1: code $F0A0-$F3ED, data to $FA75; bank 2: code $F0A0-$F4B1, data to $FE3E; bank 3: code $F0A0-$F268, data to $F4F6.
+Logic bank: program and tables end at $FD7A; words from there. Music: bank 6, $F08A, 2980 bytes.
+Pictures: 32 sprites (56 frames), 5 scenes, 45 items on 4 chooser pages. bank 1: code $F0A0-$F3E2, data to $FA79; bank 2: code $F0A0-$F4B1, data to $FE3E; bank 3: code $F0A0-$F268, data to $F4FD.
 RAM: variables end at $00F0; 16 bytes left for the stack.
-ROM: build/two-voices-around-the-world.bin, 32768 bytes (F4); about 750 bytes free in all.
+ROM: build/two-voices-around-the-world.bin, 32768 bytes (F4); about 707 bytes free in all.

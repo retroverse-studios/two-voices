@@ -16,13 +16,13 @@ Distinct TIA tones: 36. Music data: 2920 bytes.
 Distinct text lines: 407 (12210 bytes).
 
 Bank 0: 2382 of the 2386 bytes left after the code used; 4 free.
-Bank 1: 1482 of the 1501 bytes left after the code used; 19 free.
+Bank 1: 1475 of the 1498 bytes left after the code used; 23 free.
 Bank 2: 633 of the 637 bytes left after the code used; 4 free.
-Bank 3: 2805 of the 2846 bytes left after the code used; 41 free.
+Bank 3: 2812 of the 2839 bytes left after the code used; 27 free.
 Bank 4: 3690 of the 3946 bytes left after the code used; 256 free.
 Bank 5: 3690 of the 3946 bytes left after the code used; 256 free.
 Bank 6: 2980 of the 3946 bytes left after the code used; 966 free.
-Bank 7: 0 of the 973 bytes left after the code used; 973 free.
+Bank 7: 0 of the 941 bytes left after the code used; 941 free.
 
 Error is measured after the detune, so it is how far each note sits from
 the song's own (slightly shifted) tuning: what your ear actually judges.
@@ -30,7 +30,7 @@ Under about 25 cents sounds in tune; 25 to 50 sounds sour; above 50 is a wrong n
 
 Common code (every bank): $F000-$F089.
 Bank 0: kernels end at $F5C0; digits, picture and tables $F600-$F6A1; words from $F6A2.
-Logic bank: program and tables end at $FC27; words from there. Music: bank 6, $F08A, 2920 bytes.
-Pictures: 30 sprites (50 frames), 3 scenes, 40 items on 4 chooser pages. bank 1: code $F0A0-$F3ED, data to $FA16; bank 2: code $F0A0-$F4B1, data to $FD76; bank 3: code $F0A0-$F268, data to $F4D5.
+Logic bank: program and tables end at $FC47; words from there. Music: bank 6, $F08A, 2920 bytes.
+Pictures: 30 sprites (51 frames), 3 scenes, 41 items on 4 chooser pages. bank 1: code $F0A0-$F3E2, data to $FA19; bank 2: code $F0A0-$F4B1, data to $FD76; bank 3: code $F0A0-$F268, data to $F4DC.
 RAM: variables end at $00F0; 16 bytes left for the stack.
-ROM: build/two-voices-music-hall.bin, 32768 bytes (F4); about 2519 bytes free in all.
+ROM: build/two-voices-music-hall.bin, 32768 bytes (F4); about 2477 bytes free in all.
