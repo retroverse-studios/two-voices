@@ -585,3 +585,80 @@ Song to Atari, a sister project, makes songs in this format from a MIDI file or 
 Rules for every note (always flat, always sharp, random, sharp when rising and flat when falling) were measured on 73 of this series' songs and turned down. Nearest averages 11 cents out in the key the compiler picks; the others 38 to 47. Song to Atari's journal has the table.
 
 The first ten volumes use neither setting, and all ten compile to exactly the same files as before. A scratch copy of Originals, with a fixed key and every fifth note marked, was built and run through `tools/test_rom.py`. It passed all 368 checks.
+
+## 2026-12-22: Lullabies built
+
+The eleventh volume, LULLABIES on the title: Brahms' Lullaby, Rock-a-bye Baby, All Through the Night, Sweet and Low, Golden Slumbers, Sleep Baby Sleep, Bye Baby Bunting, Fais dodo (in French) and Lavender's Blue. 32K F4, about 7,600 bytes free. Songs to sing quietly at bedtime, about nine and a half minutes in all.
+
+**Where the tunes came from.** Every tune was read by eye from a scan of an old print on the Internet Archive, three by this session and six by two helper sessions, and the file was then compiled and checked. Brahms' Lullaby and Rock-a-bye Baby came from Albert E. Wier's *Songs the Whole World Sings* (1915); All Through the Night and Sweet and Low from *The Golden Book of Favorite Songs* (1923); Golden Slumbers and Sleep Baby Sleep from Levermore's *Abridged Academy Song-Book* (1918); Bye Baby Bunting from *Heart Songs* (1909); Fais dodo from Weckerlin's *Chansons et rondes enfantines* (1870); Lavender's Blue from Walter Crane's *The Baby's Opera* (1877). Only the tune line of each print was taken.
+
+**Choices.**
+
+- **Two songs are not on it.** Hush Little Baby has no old print of the tune sung today: Cecil Sharp's notations of 1918 were printed in 1932 and have other tunes. Wynken, Blynken and Nod is sung to Lucy Simon's tune of 1964. Twinkle Twinkle is already on Nursery.
+- **Brahms' Lullaby** has the English words most people know ("Lullaby and good night"), as Wier prints them with no translator named. The *Golden Book*'s words, "translated by Arthur Westbrook", were not used.
+- **Sleep, Baby, Sleep** loses its third verse ("Our Saviour loves His sheep"), as no cartridge but Hymns carries religious songs.
+- **Fais dodo** is sung in French. Weckerlin prints three versions of the words; the cartridge sings all three, the familiar one first (with his Colin for Colas). It is the longest song, at about two and a half minutes.
+- **Lavender's Blue** is the traditional song, not the 1948 "Lavender Blue (Dilly Dilly)". Crane's 3/8 is written as 6/8.
+- **Slow and calm.** Every song is slower than its print marks: a beat about every 0.8 to 1 second. Rock-a-bye, Sweet and Low, Golden Slumbers, Bye Baby Bunting, Fais dodo and Lavender's Blue are in 6/8 at one dotted quarter a second.
+- **Colours.** The words are a soft white ($0C) on a deep violet ($70), the ball and the moon a pale yellow, to be easy on the eyes in a dark room.
+- **Song order** follows the pictures for AUTO: Brahms under the night sky, Rock-a-bye in the tree top, All Through the Night by the cradle, Sweet and Low on the moonlit sea ("wind of the western sea"), Golden Slumbers at bedtime, then Sleep Baby Sleep with the sheep, and round again.
+
+**Pictures.** Five scenes, all dim and slow: nothing flashes. A night sky (stars that change every half second and shimmer between white and silver with the tune, a crescent moon, a sheep wandering over dark hills); a tree top (a tree at night, its leaves swaying, a cradle rocking in the top); a cradle (a dim nursery wall, a window with the moon in it, a cradle rocking on the floor); a moonlit sea (the moon's path on the water, the waves moving, a sailing boat drifting by); bedtime (a bed under a striped quilt, a teddy on the pillow, a night lamp on the bedside table). The moon is Halloween's crescent, the boat is World Songs', the teddy is Party Songs'. Six new sprites in `sprites/lullaby.txt` (cradle, night lamp, rocking horse, a jumping sheep, lavender, a sleepy cat) and five icons. Four slow parades: three sheep and a lamb, a teddy and two rocking horses, an owl and three stars, a cradle and a sleepy cat. Stars on the top row of a scene looked like tall bars in LISTEN, so the top rows were left empty. The nursery wall was first a brighter purple; it is darker now.
+
+**Word fits that are guesses.**
+
+- Brahms' Lullaby: the print sets one syllable over two eighths at the end of several bars ("with _", "With _", "be-_-decked", "is _", "ba-_-by's" and in verse 2 "thy _", "Bright _", "a-_-round", "my _", "dar-_-ling"), following the German.
+- Sweet and Low, verse 2: its tune splits three held notes for "come to thee", "rest, on" and "come to thee".
+- Golden Slumbers: "Gold-_-en", "Smiles _", "lov'd _", "do _ not cry _" and the last "lul-_-la-by", where the print beams the notes together.
+- Fais dodo, verse 1: "Qui fait du cho-co-lat" splits the dotted quarter on "-cas".
+- Bye Baby Bunting: "Bunt-_-ing" and "hunt-_-ing", following the print's slurs.
+
+**Bars to check by ear.** Rock-a-bye's last bar goes A, E, F sharp, G ("cra-dle and all"), as printed. Sweet and Low bar 6: "breathe and blow" on G, E, A, and bar 14 "me" from A to A flat, as printed. Fais dodo: the second note of the first pickup is faint in the scan and was read as A. Sweet and Low's bass is 44 cents out at worst, Fais dodo's 45, near the edge of sour. Golden Slumbers' melody is 37 cents out at worst.
+
+**A question for Michael.** The English words of Brahms' Lullaby are printed with no translator's name in the 1915 book, and none was found. They are treated as an anonymous work published more than 70 years ago, as Go Tell It on the Mountain and Clementine were. He may want to confirm he is content with that.
+
+**Checks.** `python3 tools/test_rom.py lullabies`: 408 checks, 0 failures. Every frame of every screen is 262 lines in the project's emulation and in the studio's checker (title 4,355 frames, SING 36,813, LISTEN 15,116, PLAY 25,042 in the first), and the stack's deepest byte is $F3. The studio's checker on the ROM for 600 frames: F4 detected, every frame 262 lines. Every scene was looked at in LISTEN and in SING, with the title, its four parades, the chooser and the SING lines of every song. The MP3s and screens are in `preview/lullabies/`.
+
+## 2026-12-22: Australian Bush Songs
+
+Built a new volume, BUSH SONGS (`bush-songs`), with four songs: Waltzing Matilda, Click Go the Shears, Botany Bay and Bound for South Australia. Every tune was transcribed note by note from an old print: Waltzing Matilda from the Inglis edition of Marie Cowan's arrangement, Click Go the Shears from a Melbourne edition of Henry Clay Work's "Ring the Bell, Watchman!", Botany Bay from the 1885 burlesque *Little Jack Sheppard*, and Bound for South Australia from Laura Smith's *The Music of the Waters* (1888). Three of the four scans are in the National Library of Australia.
+
+Click Go the Shears uses its first known words, "The Bare Belled Ewe", printed in the *Bacchus Marsh Express* on 5 December 1891. They are not quite the words people sing today, and their lines are longer than Work's tune, so each verse has its own split of the notes. Eight of the eleven stanzas are sung; the last three, at the bar, are left out.
+
+Many bush songs were left out. The bushranger ballads end in shoot-outs, Moreton Bay rejoices in a killing, Sam Holt's first verse is racist, and several favourites (The Drover's Dream, Brisbane Ladies, Flash Jack from Gundagai) have no tune in print before the 1950s. Jimmy Sago, Jackaroo and The Stockman could come back if their airs are transcribed from a clearer print. Kookaburra and The Road to Gundagai are in copyright.
+
+Four scenes: a billabong under ghost gums, where a swagman walks and a jumbuck drinks; a shearing shed seen from inside, with sheep in the pen and a kelpie on the board; a campfire with a billy under the Southern Cross, drawn as it is on the flag, its flames flickering with the tune; the red outback with kangaroos and an emu. Ten new sprites (swagman, merino, kangaroo, emu, kookaburra, kelpie, gum tree, billy, shears, the Southern Cross) and four chooser icons, in `sprites/bush.txt`. The title's parades: a swagman and his jumbuck, kangaroos and an emu, sheep and a kelpie, and the troopers riding after the swagman.
+
+Every melody note is within 42 cents of the song's tuning (the bass of Waltzing Matilda reaches 52 cents at worst). The cartridge has about 3,600 bytes free. tools/test_rom.py: 338 PASS, 0 FAIL; every frame 262 lines in both emulators. The studio checker: every frame 262 lines over 600 frames. The title, the four scenes in SING and LISTEN, the parades and the SING words were looked at in screenshots.
+
+## 2026-12-22: Popular Classics built
+
+A new volume, CLASSICS on the title: nine well-known classical tunes with no words, to listen to and play along with. Ode to Joy, Für Elise, The Blue Danube, the Can-Can, Morning from Peer Gynt, The Entertainer, Eine kleine Nachtmusik, In the Hall of the Mountain King and the William Tell Overture's finale. Each is a play-along piece, as Marching's three marches are: SING shows the ball over a row of note signs, and PLAY and LISTEN work as for any song. 32K F4.
+
+**Where the tunes came from.** The composers died long ago, but a modern edition can carry its own copyright, so every tune was read by eye from a scan of a print published before 1930, on the Internet Archive or Wikimedia Commons. Beethoven's Ninth from Breitkopf & Härtel's four-hand arrangement; Für Elise from Schirmer's 1880 print; the Blue Danube from an 1871 San Francisco print; the Can-Can from an 1870 Philadelphia "Orpheus Galop"; both Peer Gynt pieces from Grieg's own piano arrangement in Schirmer's Library, 1899; The Entertainer from the 1902 first edition; Eine kleine Nachtmusik from the Peters four-hand edition; William Tell from an 1885 first-violin part. IMSLP's own downloads asked for a bot check, so the IMSLP scans were taken from their copies on the Internet Archive. Only the tune line was taken; the bass comes from the chords.
+
+**Choices.**
+
+- **Nine pieces**, the most a cartridge holds. Vivaldi's Spring was wanted, but no old print could be fetched. The Toreador Song, Rondo alla Turca, Hungarian Dance No. 5 and the Sugar Plum Fairy were left for later.
+- **Lengths.** The pieces with room play longer: Ode to Joy's theme twice with its repeats, Für Elise's A and B sections as printed, the whole first waltz of the Blue Danube with its second strain, 24 bars of the Mountain King. Morning, Eine kleine Nachtmusik and William Tell are short (13 to 18 seconds): their next passages could not be read surely enough.
+- **Room.** The cartridge has about 11,950 bytes free, but the music must sit in one bank, and that bank has 380 bytes left, so nothing longer fits without a change to the build.
+- **Tempos** were chosen so that every note is at least 4 frames long and the tempo divides every note: Für Elise's sixteenths are 11 frames, the Can-Can's eighths 12, William Tell's sixteenths 6. In the Hall of the Mountain King plays at one tempo where the print speeds up.
+- **Octaves and key.** The Mountain King is two octaves above the print, Ode to Joy one. The Entertainer's introduction ends an octave higher than printed, and its key is fixed (`transpose: -6`) so that its bass sits in tune.
+- **Bass changes.** Für Elise: B for G under the middle section's second bar. Can-Can: C for A minor, and the G bars hold G without the fifth.
+
+**Pictures.** Four scenes, in AUTO order by song: a concert hall (an organ whose pipes change colour with the tune, three violinists on a riser, a conductor in front, the audience's heads below); a grand piano and its pianist in a spotlight that brightens and dims with the tune; a ballroom with tall windows whose glass changes with the tune, three chandeliers and two waltzing couples crossing a chequered floor; an opera house with gilded boxes whose lamps change with the tune, a singer on the stage and notes drifting over her. Eight new sprites in `sprites/classics.txt` (conductor, violinist, violin, grand piano, pianist, waltzers, diva, chandelier) and four icons. Four parades: a conductor and three violinists, three waltzing couples, a singer and three notes, three violins and a harp. The song order follows the pictures: Ode to Joy in the concert hall, Für Elise at the piano, the Blue Danube in the ballroom, the Can-Can (from an operetta) at the opera, and round again.
+
+**Checks.** The full test (`tools/test_rom.py classics`): 377 PASS, 0 FAIL, every frame 262 lines in both emulators. The studio checker: F4, every frame 262 lines over 600 frames. No melody note is more than 50 cents out (the worst are 50, in Für Elise and Morning); no bass note more than 52 (The Entertainer). The title, every scene, the four parades and the SING screen were looked at in the screenshots; the first waltzing couple looked like two rabbits and was redrawn, the spotlight was dimmed so it no longer looks like a pyramid, and the dark sprites were given grey so they show on the black title.
+
+**Bars to check by ear.** The Blue Danube bar 15 (F sharp or G in the print) and its second strain's high notes. Morning's last bar, which ends in G sharp major as printed. Eine kleine Nachtmusik bars 5 to 8, read from the four-hand Primo with its trills left out. The Entertainer's introduction, whose last bar is an octave up.
+
+## 2026-12-22: Three new volumes on the site, in the docs, the songbooks, the posters and the boxes
+
+Lullabies, Australian Bush Songs and Popular Classics are now in everything that lists the volumes: the Makefile, the songbook, poster and print tools, SOURCES.md, the specification, VOLUMES.md, the manual, the README and the site. The text for each came from notes written when its cartridge was built; those notes are used up and gone.
+
+- **Site.** A tab for each, built like the others: the box, the ROM, the songbook and the box and labels to download, the title, SING and LISTEN screens, and every song folded away with its credit and its MP3. The planned cards for the three are gone from Coming next; Two Voices: Complete stays. Thirteen cartridges, 310 drawings in the sprite library, 246 sprites on the poster and 52 scenes.
+- **Songbooks.** One for each new volume (Lullabies 12 pages, Australian Bush Songs 16, Popular Classics 8) and every song in one book of 124 pages. The songbook tool read each song's credit from the site's old song lists; it now reads them from the tabs. Fais dodo gets its accents back in the book (frère, gâteau, sœur, là-haut).
+- **Posters.** The sprite poster still fits the A2 page, its sprites drawn a little smaller. The scenes poster now has 52 scenes and goes to seven across when six would run off the page.
+- **Boxes.** Three paintings, made as the other ten were, recorded in `art/README.md`: Lullabies (seed 41, second prompt; the first prompt gave no cradle), Australian Bush Songs (seed 37, a campfire by a billabong under gum trees) and Popular Classics (seed 37, an opera house with a small orchestra). Popular Classics has no words, so its box says A PLAY-ALONG CARTRIDGE, counts nine pieces and describes SING as note signs.
+- **Waltzing Matilda** left the "Still being checked" list: the cartridge sings the Inglis edition of Marie Cowan's 1903 arrangement, not the American one of 1941.
+- **Fitting songs into a 2600** has new figures from all thirteen build reports: 93 tunes, 17 whose worst note is within 25 cents, and 1 to 12K left over (Popular Classics has the most room, but its music bank is nearly full).

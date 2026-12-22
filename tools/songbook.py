@@ -41,7 +41,8 @@ sys.path.insert(0, HERE)
 import songc  # noqa: E402  (the cartridge's own song parser)
 
 VOLUMES = ["christmas", "sea-shanties", "birthday-party", "nursery-rhymes", "marching",
-           "music-hall", "around-the-world", "campfire", "hymns", "originals"]
+           "music-hall", "around-the-world", "campfire", "hymns", "originals",
+           "lullabies", "bush-songs", "classics"]
 
 # The volume's name in the songbook, the heading of its section in
 # SOURCES.md, and the name its rows of "Songs left out" begin with.
@@ -56,8 +57,12 @@ VOLUME_INFO = {
     "campfire": ("Campfire", "Campfire and Folk"),
     "hymns": ("Hymns and Spirituals", "Hymns and Spirituals"),
     "originals": ("Originals", "Originals"),
+    "lullabies": ("Lullabies", "Lullabies"),
+    "bush-songs": ("Australian Bush Songs", "Australian Bush Songs"),
+    "classics": ("Popular Classics", "Popular Classics"),
 }
 
+NUMBERS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
 REPO = "https://github.com/retroverse-studios/two-voices"
 SITE = "https://two-voices.retroverse.studio"
 ISSUES = REPO + "/issues"
@@ -80,6 +85,7 @@ ACCENTS = {
     "Santa Lucia": {"e": "è", "cosi": "così"},
     "La Cucaracha": {"corazon": "corazón", "carbon": "carbón", "jabon": "jabón",
                      "poblacion": "población"},
+    "Fais dodo": {"frere": "frère", "gateau": "gâteau", "gateaux": "gâteaux", "soeur": "sœur"},
 }
 # The same, for a few words written across two words or two lines.
 PHRASES = {
@@ -96,7 +102,7 @@ HYPHENS = {
     "tiddelyompompom": "tiddely-om-pom-pom", "faltheriddles": "fal-the-riddles", "fortyniner": "forty-niner",
     "judgmentseat": "judgment-seat", "purpleheaded": "purple-headed",
     "watchfires": "watch-fires", "mountaintops": "mountain-tops",
-    "agiving": "a-giving", "rumtumming": "rum-tumming",
+    "agiving": "a-giving", "rumtumming": "rum-tumming", "lahaut": "là-haut",
 }
 # Words the song file writes as two, with a held note between ("com-_ |
 # / pare"), so the cartridge shows them apart: these join the word after.
@@ -621,18 +627,17 @@ def where_from(song_title, vol, sources):
 
 
 def read_credits():
-    """The short credit under each song on the site's song lists:
-    {volume heading: [(title, credit)]}."""
+    """The short credit under each song on the site's song lists, one list
+    in each cartridge's tab: {volume: [(title, credit)]}."""
     page = open(os.path.join(ROOT, "site", "index.html"), encoding="utf-8").read()
     out = {}
-    for chunk in page.split('<h3 class="vol-head">')[1:]:
-        name, _, rest = chunk.partition("</h3>")
-        rest = rest.split('<h3 class="vol-head">')[0]
-        m = re.search(r'<ol class="songs">(.*?)</ol>', rest, re.S)
-        if not m or "<" in name:
+    for chunk in page.split('role="tabpanel"')[1:]:
+        m = re.search(r'data-vol="([^"]+)"', chunk)
+        songs = re.search(r'<div class="songs">(.*?)</div>', chunk, re.S)
+        if not m or not songs:
             continue
-        items = re.findall(r"<li><b>(.*?)</b><span>(.*?)</span>", m.group(1), re.S)
-        out[name.strip()] = [(re.sub(r"<[^>]+>", "", a), re.sub(r"<[^>]+>", "", b)) for a, b in items]
+        items = re.findall(r"<summary>.*?<b>(.*?)</b></summary><p>(.*?)</p>", songs.group(1), re.S)
+        out[m.group(1)] = [(re.sub(r"<[^>]+>", "", a), re.sub(r"<[^>]+>", "", b)) for a, b in items]
     return out
 
 
@@ -640,7 +645,7 @@ def credit_for(title, vol, credits):
     """The site's title (with its accents) and credit, without the verse count."""
     name = VOLUME_INFO[vol][0]
     t = norm(title)
-    for shown, credit in credits.get(name, []):
+    for shown, credit in credits.get(vol, []):
         n = norm(html.unescape(shown))
         if n == t or n.startswith(t):
             credit = html.unescape(credit).split(" · ")[0].strip()
@@ -694,6 +699,21 @@ INTROS = {
                  "Creative Commons Attribution licence (CC BY 4.0): anyone may use them for "
                  "anything, with credit to \u201cRetroVerse Studios\u201d. The pictures are a "
                  "house with a washing line, the house in the rain and the house at bedtime.",
+    "lullabies": "Nine lullabies to sing quietly at bedtime. Fais dodo is sung in French: the "
+                 "cartridge writes its words in plain capitals, and this book gives them back "
+                 "their accents. The pictures stay dim and slow, for a darkened room: a night "
+                 "sky with a crescent moon, a cradle in a tree top, a nursery window, a moonlit "
+                 "sea and a teddy on the bed.",
+    "bush-songs": "Four songs of the Australian bush. Click Go the Shears is sung to its first "
+                  "known words, printed in a country newspaper in Victoria in 1891, which are "
+                  "not quite the words sung today. The pictures are a billabong under gum "
+                  "trees, a shearing shed, a billy on the fire under the Southern Cross and the "
+                  "red outback.",
+    "classics": "Nine well-known classical tunes with no words, to listen to and play along "
+                "with. In SING the cartridge shows a row of note signs, one for each note, and "
+                "the ball hops along them. Each tune was read from a print published before "
+                "1930. The pictures are a concert hall, a grand piano in a spotlight, a ballroom "
+                "and an opera house.",
 }
 
 FITTING = """
@@ -807,7 +827,8 @@ def song_html(vol, song, sid, sources, credits):
         if song.get("round") and not any(k == "times" for b in parts for k, _ in b):
             out.append('<p class="times">Sung as a round: the second voice sings the tune '
                        f'{song["round"]} bars behind the first.</p>')
-    if vol == "around-the-world" and parts is not None and song["title"] not in ("Molly Malone", "Loch Lomond"):
+    if parts is not None and (vol == "around-the-world" and song["title"] not in ("Molly Malone", "Loch Lomond")
+                              or song["title"] == "Fais dodo"):
         out.append('<p class="small">On the cartridge these words are written in plain capitals, '
                    'without accents.</p>')
     out.append(f'<aside class="where"><h3>Where it comes from</h3>{where_from(song["title"], vol, sources)}</aside>')
@@ -867,8 +888,8 @@ def book_html(vols, pages=None, pad=0):
         front = f"""
 <section class="inside">
   <h2>Every song</h2>
-  <p>All ten Two Voices cartridges in one book: every song, every verse, as the cartridges sing
-  them.</p>
+  <p>All {NUMBERS[len(vols)]} Two Voices cartridges in one book: every song, every verse, as the cartridges
+  sing them.</p>
   <ol class="toc">{toc}</ol>
   {READING}
 </section>"""

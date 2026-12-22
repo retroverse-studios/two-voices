@@ -16,8 +16,11 @@ Each cartridge is a volume, built from the same engine and its own song file.
 | **Campfire** (Campfire and Folk) | Clementine, Home on the Range, Low Bridge (the Erie Canal), On Top of Old Smoky, Red River Valley, Down in the Valley, This Old Man, She'll Be Coming Round the Mountain | 32K |
 | **Hymns** (Hymns and Spirituals) | Amazing Grace, All Things Bright and Beautiful, Michael Row the Boat Ashore, Swing Low Sweet Chariot, Abide with Me, Go Tell It on the Mountain, Down by the Riverside, The Battle Hymn of the Republic | 32K |
 | **Originals** | New songs written for Two Voices: The Odd Sock, Rain on the Roof (a round), Pass It On, Toast It Slow, Sleepy House, The Tidy-Up March | 32K |
+| **Lullabies** | Brahms' Lullaby, Rock-a-bye Baby, All Through the Night, Sweet and Low, Golden Slumbers, Sleep Baby Sleep, Bye Baby Bunting, Fais dodo (in French), Lavender's Blue | 32K |
+| **Bush Songs** (Australian Bush Songs) | Waltzing Matilda, Click Go the Shears, Botany Bay, Bound for South Australia | 32K |
+| **Classics** (Popular Classics) | To play along with, no words: Ode to Joy, Für Elise, The Blue Danube, Can-Can, Morning, The Entertainer, Eine kleine Nachtmusik, In the Hall of the Mountain King, William Tell Overture | 32K |
 
-Most songs are whole: every traditional verse is on the cartridge, apart from verses that do not suit a family singalong (about drink or fighting, for example; [SOURCES.md](SOURCES.md) lists each one) and two verses of We Wish You a Merry Christmas whose source is being checked ([SPECIFICATION.md](SPECIFICATION.md), section 17). On World Songs, Campfire and Hymns some long songs lose verses for room; SOURCES.md says which.
+Most songs are whole: every traditional verse is on the cartridge, apart from verses that do not suit a family singalong (about drink or fighting, for example; [SOURCES.md](SOURCES.md) lists each one) and two verses of We Wish You a Merry Christmas whose source is being checked ([SPECIFICATION.md](SPECIFICATION.md), section 17). On World Songs, Campfire and Hymns some long songs lose verses for room, and on Bush Songs a few stanzas about drink and a death are left out; SOURCES.md says which.
 
 The religious songs are on a cartridge of their own, Hymns, so that no other cartridge carries them and people choose whether to download it. Its four spirituals were made by enslaved African Americans; SOURCES.md names the collections that first printed them.
 
@@ -43,11 +46,17 @@ The [manual](MANUAL.md) covers every cartridge. Each cartridge also has a songbo
 
 ![The Originals title screen, with a house and a washing line](preview/originals/title.png) ![SING: The Odd Sock](preview/originals/sing.png)
 
+![The Lullabies title screen, with a crescent moon over the hills](preview/lullabies/title.png) ![SING: Brahms' Lullaby](preview/lullabies/sing.png)
+
+![The Bush Songs title screen, with a billabong under gum trees](preview/bush-songs/title.png) ![SING: Waltzing Matilda](preview/bush-songs/sing.png)
+
+![The Classics title screen, with a concert hall](preview/classics/title.png) ![SING: Ode to Joy, with the ball over a row of note signs](preview/classics/sing.png)
+
 Every tune and every word is in the public domain, except the studio's own: *Deck the Den*, new words to Deck the Halls, written for the studio's Third Voice albums, and the six songs on Originals, words and tunes both, written for Two Voices (their words are also in [originals/LYRICS.md](originals/LYRICS.md)). The studio's own words and tunes are under the Creative Commons Attribution licence (CC BY 4.0): anyone may use them for anything, with credit to RetroVerse Studios. Each song file says where its tunes and words come from.
 
-A few pieces are tunes to play along with and have no words: on Marching, Pack Up Your Troubles, The Stars and Stripes Forever and Colonel Bogey. PLAY and LISTEN work as for any song; SING shows a row of note signs, one for each note, and the ball hops along them.
+Some pieces are tunes to play along with and have no words: on Marching, Pack Up Your Troubles, The Stars and Stripes Forever and Colonel Bogey, and every piece on Classics. PLAY and LISTEN work as for any song; SING shows a row of note signs, one for each note, and the ball hops along them.
 
-The ROMs are `build/two-voices-christmas.bin`, `build/two-voices-sea-shanties.bin`, `build/two-voices-birthday-party.bin`, `build/two-voices-nursery-rhymes.bin`, `build/two-voices-marching.bin`, `build/two-voices-music-hall.bin`, `build/two-voices-around-the-world.bin`, `build/two-voices-campfire.bin`, `build/two-voices-hymns.bin` and `build/two-voices-originals.bin`. They run in [Stella](https://stella-emu.github.io/) or on a 2600 from a flash cartridge. They are NTSC.
+The ROMs are `build/two-voices-christmas.bin`, `build/two-voices-sea-shanties.bin`, `build/two-voices-birthday-party.bin`, `build/two-voices-nursery-rhymes.bin`, `build/two-voices-marching.bin`, `build/two-voices-music-hall.bin`, `build/two-voices-around-the-world.bin`, `build/two-voices-campfire.bin`, `build/two-voices-hymns.bin`, `build/two-voices-originals.bin`, `build/two-voices-lullabies.bin`, `build/two-voices-bush-songs.bin` and `build/two-voices-classics.bin`. They run in [Stella](https://stella-emu.github.io/) or on a 2600 from a flash cartridge. They are NTSC.
 
 ## Controls
 
@@ -76,7 +85,7 @@ In Stella the keys are: arrow keys for the joystick, space for fire, F1 for Game
   - PICTURE: AUTO, CYCLE, each scene and each pattern by name; the last value is the sprites, where fire opens the picture chooser. SING and LISTEN share it. It starts at AUTO.
 
   Left and right go round every row's values. The settings hold until the console is switched off.
-- **Picture chooser.** Pages of pictures, six to a row, with a cursor and the name of the one under it. The first page has AUTO, CYCLE, the volume's scenes (Christmas: tree, log fire, snowman, house in snow, Santa; Sea Shanties: ship, lighthouse; Party Songs: cake, party, fireworks; Nursery: night, farm, river, clock; Marching: parade, hill, bandstand, flags; Music Hall: stage, pier, bicycle; World Songs: bridge, Vesuvius, cherry tree, world, Dublin; Campfire: campfire, prairie, canal, mountain; Hymns: window, sunrise, riverside, chariot; Originals: home, rain, party, campfire, bedtime) and six patterns (rainbow, circle out, circle in, pulse, flash, maze). The other pages are sprites, shown as a row of six tiles or one big sprite. Fire chooses and goes back to the start screen. AUTO gives each song a scene of its own. CYCLE changes the picture by itself about every 17 seconds: the scenes, the patterns, then six of the volume's sprites as tiles and BIG by turns, and round again; it is meant for LISTEN, and works in SING and on the title too. Christmas's house has snow falling round it in SING and LISTEN, drawn with the console's missiles and ball.
+- **Picture chooser.** Pages of pictures, six to a row, with a cursor and the name of the one under it. The first page has AUTO, CYCLE, the volume's scenes (Christmas: tree, log fire, snowman, house in snow, Santa; Sea Shanties: ship, lighthouse; Party Songs: cake, party, fireworks; Nursery: night, farm, river, clock; Marching: parade, hill, bandstand, flags; Music Hall: stage, pier, bicycle; World Songs: bridge, Vesuvius, cherry tree, world, Dublin; Campfire: campfire, prairie, canal, mountain; Hymns: window, sunrise, riverside, chariot; Originals: home, rain, party, campfire, bedtime; Lullabies: night sky, tree top, cradle, moonlit sea, bedtime; Bush Songs: billabong, shearing shed, campfire, outback; Classics: concert, piano, ballroom, opera house) and six patterns (rainbow, circle out, circle in, pulse, flash, maze). The other pages are sprites, shown as a row of six tiles or one big sprite. Fire chooses and goes back to the start screen. AUTO gives each song a scene of its own. CYCLE changes the picture by itself about every 17 seconds: the scenes, the patterns, then six of the volume's sprites as tiles and BIG by turns, and round again; it is meant for LISTEN, and works in SING and on the title too. Christmas's house has snow falling round it in SING and LISTEN, drawn with the console's missiles and ball.
 - **SING.** The picture over most of the screen, then the words two lines at a time. The line being sung is bright and the next one is grey. The ball hops along the words and lands on each syllable as it is sung. Every verse on the cartridge is sung, then SING's start screen comes back with the next song chosen.
 - **LISTEN.** The picture over the whole screen and the song, every verse. With PICTURE set to CYCLE the picture changes by itself about every 17 seconds. For the first few seconds the song's title shows at the bottom, a line at a time, then it goes. At the end of the song, PLAYLIST decides what comes next.
 - **PLAY.** Notes fall in three lanes, low, middle and high, by their pitch. Move the catcher to the lane (STICK on PLAY's start screen says how) and press fire as a note reaches the line at the bottom. At STICK CATCH there is no fire to press: a note plays when it reaches the line with the catcher in its lane. Hits, and the current streak, show at the top. A missed note is silent; the bass plays on. The notes change colour as the streak grows: white, then yellow at 10, orange at 20, red at 30 and purple at 40. A miss turns them white again. When the song is three misses from stopping, the notes flash red.
@@ -119,7 +128,7 @@ make stella VOL=sea-shanties  # or another volume
 
 One volume by hand: `python3 tools/build.py sea-shanties`.
 
-The build picks the smallest cartridge that holds the volume: 8K (F8 bank switching), 16K (F6) or 32K (F4). With every verse in, all four volumes are 32K. None uses an ARM chip or extra RAM.
+The build picks the smallest cartridge that holds the volume: 8K (F8 bank switching), 16K (F6) or 32K (F4). With every verse in, every volume is 32K. None uses an ARM chip or extra RAM.
 
 ## Making a volume
 

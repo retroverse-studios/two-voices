@@ -30,7 +30,7 @@ So a song can't be played in just any key. On these cartridges, a program called
 
 It keeps the fit with the smallest errors, and it counts a tune note more than 50 cents out as so bad that it is almost never chosen. A note that far out sounds wrong, however good the rest of the song is.
 
-Across the 71 tunes on the ten cartridges, the average tune note is 5 to 22 cents off. No tune note is more than 50 cents off. In 15 tunes even the worst note is within 25 cents. The bass has fewer notes to choose from, and a few of its notes are further out: up to about 70 cents in Shenandoah, Tipperary and We Wish You a Merry Christmas. Each cartridge's build report lists every song's key and its errors.
+Across the 93 tunes on the thirteen cartridges, the average tune note is 5 to 22 cents off. No tune note is more than 50 cents off. In 17 tunes even the worst note is within 25 cents. The bass has fewer notes to choose from, and a few of its notes are further out: up to about 70 cents in Shenandoah, Tipperary and We Wish You a Merry Christmas. Each cartridge's build report lists every song's key and its errors.
 
 The 2600 has no way to bend a note into tune, so a few sour notes remain. That is the price of the console's counting.
 
@@ -48,7 +48,7 @@ The 2600 has no letters built in. Everything on screen, the words included, has 
 
 The widest picture the console can easily show in one go is 48 dots across. That makes a line of words about 12 letters long, in a narrow font made for the series. Most letters are 3 dots wide, M and W are 5, and I is one.
 
-Each line of words is stored on the cartridge as a small finished picture of 30 bytes. A cartridge holds every line of every verse, between 216 lines on Party Songs and 465 on Campfire, so the words take up the most room: up to about 14K, nearly half of a 32K cartridge. The music is small by comparison: every note of both voices of every song on a cartridge takes 1 to 3½K.
+Each line of words is stored on the cartridge as a small finished picture of 30 bytes. A cartridge with words holds every line of every verse, between 216 lines on Party Songs and 465 on Campfire, so the words take up the most room: up to about 14K, nearly half of a 32K cartridge. The music is small by comparison: every note of both voices of every song on a cartridge takes 1 to 3½K.
 
 The font has capital letters only. The Around the World songs are sung in their own languages, but their accents are dropped: "FUNICULI, FUNICULA".
 
@@ -64,11 +64,11 @@ Each cartridge is 32K, eight blocks of 4K, and the console can only see one 4K b
 
 | What | Roughly how much |
 | --- | --- |
-| The words | 6 to 14K |
+| The words | 6 to 14K (Popular Classics has no words; its note signs take 2K) |
 | The pictures: scenes, patterns, sprites and their code | 7 to 9K |
 | The screens and the program | about 6K |
 | The music | 1 to 3½K |
-| Left over | 1 to 8½K, depending on the volume |
+| Left over | 1 to 12K, depending on the volume |
 
 When a cartridge runs out of room, the words go first. Santa Lucia lost three of its six verses and Funiculì, Funiculà one. Otherwise every traditional verse is on the cartridge.
 

@@ -33,8 +33,11 @@ VOLUMES = [("christmas", "CHRISTMAS"), ("sea-shanties", "SEA SHANTIES"),
            ("birthday-party", "PARTY SONGS"), ("nursery-rhymes", "NURSERY"),
            ("marching", "MARCHING"), ("music-hall", "MUSIC HALL"),
            ("around-the-world", "AROUND THE WORLD"), ("campfire", "CAMPFIRE"),
-           ("hymns", "HYMNS"), ("originals", "ORIGINALS")]
+           ("hymns", "HYMNS"), ("originals", "ORIGINALS"),
+           ("lullabies", "LULLABIES"), ("bush-songs", "BUSH SONGS"),
+           ("classics", "CLASSICS")]
 
+NUMBERS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
 GROUPS = {"christmas": "CHRISTMAS", "halloween": "HALLOWEEN", "sea": "THE SEA",
           "party": "PARTY", "birthday": "BIRTHDAY", "nursery": "NURSERY",
           "marching": "MARCHING", "music-hall": "MUSIC HALL", "world": "AROUND THE WORLD",
@@ -222,14 +225,20 @@ def scene_list():
 
 def scenes_poster():
     scenes = scene_list()
-    cols, gap = 6, 36
-    tw = (W - 200 - (cols - 1) * gap) // cols
-    th = tw * 3 // 5
+    gap = 36
     im = Image.new("RGB", (W, H), SKY)
     d = ImageDraw.Draw(im)
-    y0 = header(d, "THE SCENES", f"{len(scenes)} PICTURES FROM THE TEN CARTRIDGES")
-    rows = (len(scenes) + cols - 1) // cols
-    cellh = th + 20 + text_height(4) + 14 + text_height(3) + 44
+    y0 = header(d, "THE SCENES", f"{len(scenes)} PICTURES FROM THE {NUMBERS[len(VOLUMES)].upper()} CARTRIDGES")
+    # six across, or more and smaller when the scenes would not fit the page
+    cols = 6
+    while True:
+        tw = (W - 200 - (cols - 1) * gap) // cols
+        th = tw * 3 // 5
+        rows = (len(scenes) + cols - 1) // cols
+        cellh = th + 20 + text_height(4) + 14 + text_height(3) + 44
+        if y0 + rows * cellh <= H - 200:
+            break
+        cols += 1
     y0 += max(0, (H - 200 - y0 - rows * cellh) // 2)
     for i, (vol, name, png) in enumerate(scenes):
         r, c = divmod(i, cols)

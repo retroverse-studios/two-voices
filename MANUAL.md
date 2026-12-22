@@ -75,7 +75,7 @@ Every verse on the cartridge is sung. Then SING's start screen comes back with t
 - Push right for the next song, or left for the one before. Each starts from its beginning.
 - Press fire to stop and go back to the start screen.
 
-A few pieces on Marching are marches with no words: Pack Up Your Troubles, The Stars and Stripes Forever and Colonel Bogey. In SING the cartridge shows a row of note signs for them, one for each note, and the ball hops along those.
+Some pieces have no words: three marches on Marching (Pack Up Your Troubles, The Stars and Stripes Forever and Colonel Bogey) and all nine pieces on Popular Classics. In SING the cartridge shows a row of note signs for them, one for each note, and the ball hops along those.
 
 ![SING: Jingle Bells, with the Christmas tree above the words](site/img/christmas/sing.png)
 
@@ -154,7 +154,7 @@ Push the stick to move the cursor; the name of the picture under it shows at the
 
 - **AUTO.** Each song has a scene of its own: song 1 the first scene, song 2 the second, and so on. The title shows the first scene. The cartridge starts at AUTO.
 - **CYCLE.** The picture changes by itself about every 17 seconds: each of the volume's scenes, then the six patterns, then six of its sprites, as tiles and BIG by turns, then round again. It is meant for LISTEN, and it works in SING and on the title too.
-- **Scenes.** Each volume has its own (listed under [The ten cartridges](#the-ten-cartridges)). Lights, flames and candles in them change with the tune.
+- **Scenes.** Each volume has its own (listed under [The thirteen cartridges](#the-thirteen-cartridges)). Lights, flames and candles in them change with the tune.
 - **Patterns.** RAINBOW (moving bands of colour), CIRCLE OUT and CIRCLE IN (a circle growing out or in), PULSE and FLASH (on every note), and MAZE (a maze that draws itself path by path).
 - **Sprites.** Each cartridge carries the sprites that suit its volume. Some come from the studio's other 2600 games: the diver from Wake Diver, the keeper and the dinosaurs from Keepers, and more. The whole library is on the [contact sheet](site/img/sprites.png).
 - **The title parade.** Under the title, a few of the volume's sprites walk or fly across. Four parades take turns.
@@ -163,7 +163,7 @@ The picture you choose shows in SING, LISTEN and on the title, until the console
 
 ![SING with tiles: a row of small Christmas trees](site/img/christmas/sing-sprite-tile.png) ![SING with one big sprite: a sprig of holly](site/img/christmas/sing-sprite-big.png) ![SING with the rainbow pattern](site/img/christmas/sing-pattern-rainbow.png)
 
-## The ten cartridges
+## The thirteen cartridges
 
 Each cartridge has its songs, its scenes and a songbook. The songbooks have every word the cartridges sing, and where each song comes from. Download them from the [site](https://two-voices.retroverse.studio/#songbooks).
 
@@ -248,6 +248,30 @@ Six new songs written for Two Voices: The Odd Sock, Rain on the Roof (a round), 
 Scenes: a house with a washing line, the house in the rain, a party, a campfire, the house at bedtime.
 
 ![The Originals title](site/img/originals/title.png)
+
+### Lullabies
+
+Brahms' Lullaby, Rock-a-bye, Baby, All Through the Night, Sweet and Low, Golden Slumbers, Sleep, Baby, Sleep, Bye, Baby Bunting, Fais dodo, Lavender's Blue. Songs to sing quietly at bedtime, slower than usual. Fais dodo is sung in French, in plain capitals; the songbook gives it its accents.
+
+Scenes, all dim and slow: a night sky with a crescent moon and a sheep on the hills, a cradle rocking in a tree top, a cradle in a nursery under a moonlit window, a moonlit sea with a sailing boat, a bed with a teddy and a night lamp.
+
+![The Lullabies title](site/img/lullabies/title.png)
+
+### Australian Bush Songs
+
+Waltzing Matilda, Click Go the Shears, Botany Bay, Bound for South Australia. The title screen calls it Bush Songs. Click Go the Shears is sung to its first known words, printed in 1891, which are not quite the words sung today.
+
+Scenes: a billabong under gum trees, a shearing shed, a billy on the fire under the Southern Cross, the red outback with kangaroos and an emu.
+
+![The Bush Songs title](site/img/bush-songs/title.png)
+
+### Popular Classics
+
+Nine famous tunes with no words, to play along with: Ode to Joy, Für Elise, The Blue Danube, Can-Can, Morning (from Peer Gynt), The Entertainer, Eine kleine Nachtmusik, In the Hall of the Mountain King, William Tell Overture. The title screen calls it Classics. In SING the ball hops along a row of note signs, one for each note.
+
+Scenes: a concert hall with an organ and an orchestra, a grand piano in a spotlight, a ballroom with waltzing couples, an opera house.
+
+![The Classics title](site/img/classics/title.png)
 
 ## About these cartridges
 

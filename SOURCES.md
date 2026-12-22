@@ -224,6 +224,90 @@ The tunes are meant to borrow from no existing song. Each was compared, phrase b
 
 Nothing was left out of this volume.
 
+### Lullabies
+
+| Song | Tune | Words |
+| --- | --- | --- |
+| Brahms' Lullaby | Johannes Brahms (died 1897), Wiegenlied, Op. 49 No. 4, 1868; Albert E. Wier, ed., *Songs the Whole World Sings*, D. Appleton, New York, 1915, p. 192, "Cradle Song", the voice line | The English singing words ("Lullaby and good night, with roses bedight"), printed by Wier with no translator named: both verses |
+| Rock-a-bye, Baby | Effie I. Canning (Effie Crockett, died 1940), 1887; Wier, 1915, p. 182, "used by permission of the Oliver Ditson Company", the top line | From the same print: both verses ("Rock-a-bye, baby" and "Hush-a-bye, baby") |
+| All Through the Night | Welsh air "Ar Hyd y Nos", first printed in Edward Jones, *Musical and Poetical Relicks of the Welsh Bards*, 1784; *The Golden Book of Favorite Songs*, Hall & McCreary, Chicago, 1923, p. 41, the top line | Sir Harold Boulton (died 1935), 1884, "attributed to H. Boulton" in the same print: both verses |
+| Sweet and Low | Joseph Barnby (died 1896), 1863; *The Golden Book of Favorite Songs*, 1923, p. 42, the soprano line of the part-song | Alfred Tennyson (died 1892), *The Princess*, 1850: both verses. In the middle of each verse the print gives two lines of words, one for the sopranos and one for the lower voices; the sopranos' line is sung |
+| Golden Slumbers | Traditional English cradle song, printed as "Lullaby of 17th Century"; Charles H. Levermore, ed., *The Abridged Academy Song-Book*, Ginn, Boston, 1918, No. 13, pp. 134-135, the top line | Thomas Dekker (died 1632), *Patient Grissil*, 1603, as the same print gives them: both verses, with its "lov'd ones" where Dekker wrote "wantons" |
+| Sleep, Baby, Sleep | German traditional, "Schlaf, Kindlein, schlaf"; Levermore, 1918, No. 16, p. 137, the top line | The English words usually credited to Elizabeth Prentiss (died 1878); the print names no one. Verses 1 and 2 of three |
+| Bye, Baby Bunting | Traditional; Joe Mitchell Chapple, ed., *Heart Songs Dear to the American People*, Boston, 1909, p. 101, "Baby Bunting" | Traditional, from the same print: its one verse ("Bye, O Baby Bunting") |
+| Fais dodo | French traditional; J.-B. Weckerlin (died 1910), *Chansons et rondes enfantines*, Garnier Frères, Paris, 1870, p. 4, the voice line | French traditional, from the same book: the three versions it prints (pp. 4-5), as four verses. Sung in French in plain capitals, with no accents |
+| Lavender's Blue | Traditional; Walter Crane (died 1915), *The Baby's Opera*, Routledge, London, 1877, p. 17 | Traditional, from the same print: all three verses. Not the 1948 song "Lavender Blue (Dilly Dilly)" |
+
+The tunes were transcribed for this cartridge, note by note, from scans of these prints on the Internet Archive:
+
+- Wier, *Songs the Whole World Sings*, 1915 ([scan](https://archive.org/details/songswholeworlds00wier)): Brahms' Lullaby and Rock-a-bye, Baby. Wier died in 1945. Only the tune and the words were taken, never his piano settings. Effie Crockett published Rock-a-bye, Baby in 1887 as Effie I. Canning; she died in 1940, so the song is free in the UK, the EU and Australia as well as the US. The English words of Brahms' Lullaby are the old singing translation found in many 19th- and early 20th-century songbooks; Wier names no translator, and none was found, so they are treated as an anonymous work published more than 70 years ago. A later printing of *The Golden Book of Favorite Songs* (archive.org goldenbookoffavo0021john, p. 81) has a different English text, "translated by Arthur Westbrook"; it was not used, as his dates were not found.
+- *The Golden Book of Favorite Songs*, 1923 ([scan](https://archive.org/details/goldenbookoffavo00beat_0)): All Through the Night and Sweet and Low. A later printing on the Internet Archive ([scan](https://archive.org/details/goldenbookoffavo0021john)) has the same engraving. The tune of All Through the Night is the Welsh air of 1784; Boulton's words are from 1884.
+- Levermore, *The Abridged Academy Song-Book*, 1918 ([scan](https://archive.org/details/abridgedacademys00leve)): Golden Slumbers and Sleep, Baby, Sleep. Levermore died in 1927. The book names no composer for either tune. *The Golden Book of Favorite Songs* prints Golden Slumbers too, as "I Will Sing a Lullaby, English Cradle Song", a tone higher and with a second verse rewritten ("Mother here safe watch will keep"); the Academy Song-Book's words are closer to Dekker's.
+- Chapple, *Heart Songs*, 1909 ([scan](https://archive.org/details/heartsongsdearto00chap)): Bye, Baby Bunting, the traditional tune, with no composer named.
+- Weckerlin, *Chansons et rondes enfantines*, 1870 ([scan](https://archive.org/details/chansonsetrondes00weck)): Fais dodo. Weckerlin prints three versions of the words. The one under the notes is "ma p'tit' soeur Virginie"; the familiar one, with Colas, is printed on the next page as another version, with the name Colin. The cartridge sings the Colin version first, then Virginie, then the third version's two Pierrot verses. Where a version prints its first two lines once, they are sung twice, as the tune repeats them. Verse 1 has a tune of its own: "Qui fait du chocolat" has one syllable more than "Qui fait son tracas", so one note is split.
+- Crane, *The Baby's Opera*, 1877 ([scan](https://archive.org/details/babysoperabookof00cran)): Lavender's Blue. Crane prints it in 3/8; on the cartridge each pair of his bars is one bar of 6/8, with the same notes. Alfred Moffat's *Little Songs of Long Ago* (Augener, London, 1912, p. 49, [scan](https://archive.org/details/littlesongsoflon00moff)) has the same tune and the same three verses. Moffat died in 1950; only his arrangement was his, and it was not used.
+
+**Changes from the prints.** Semicolons are commas, as the font has none. Sweet and Low's last note is held one eighth shorter than printed. Sleep, Baby, Sleep's bass plays roots only in two bars, where the usual fifth was 81 cents out on the 2600. The tempos are slower than the prints mark, for a darkened room.
+
+### Australian Bush Songs
+
+| Song | Tune | Words |
+| --- | --- | --- |
+| Waltzing Matilda | Christina Macpherson's tune (1895) as arranged by Marie Cowan (died 1919), 1903; "Waltzing Matilda", song, "printed and published for the proprietors" by James Inglis & Co., Sydney, the Billy Tea edition (this copy catalogued about 1905), the voice line | A. B. Paterson (died 1941), 1895, as printed in the same edition: all four verses, each with the chorus, whose third line changes with the verse |
+| Click Go the Shears | Henry Clay Work (died 1884), "Ring the Bell, Watchman!", 1865; the Melbourne edition, W. H. Glen, Collins Street, the voice line and the chorus air | "The Bare Belled Ewe", signed "C. C.", Eynesbury, 20 November 1891, *Bacchus Marsh Express*, 5 December 1891, p. 7, "Tune: Ring the bell, watchman": eight of its eleven stanzas |
+| Botany Bay | The tune sung in the burlesque *Little Jack Sheppard* (Gaiety Theatre, London, 1885; music by Meyer Lutz, died 1903, and others); *Selection of Words and Music from Little Jack Sheppard* [1886?], No. 11 "Botany Bay", pp. 42-45, the voice line | H. P. Stephens (died 1903) and William Yardley (died 1900), from the same print: all five verses, each with the "too-ral, li-oor-al" refrain |
+| Bound for South Australia | Traditional capstan shanty; Laura Alexandrine Smith (died 1902), *The Music of the Waters*, Kegan Paul, Trench & Co., London, 1888, pp. 49-50 | Traditional, from the same print: the chorus, then eight of its couplets, each with the answers |
+
+The tunes were transcribed for this cartridge, note by note, from scans of these prints:
+
+- "Waltzing Matilda", Inglis edition ([National Library of Australia, nla.obj-166639875](https://nla.gov.au/nla.obj-166639875)). Cover, the song on pages 1 and 2, and the Billy Tea back cover. The arrangement is credited to Marie Cowan, the words to A. B. Paterson. Its words are the Inglis version ("Once a jolly swagman camped by a billabong"), not Paterson's first manuscript; that is the version people sing. The four-bar piano introduction is not played. A later American arrangement of 1941 is not free everywhere and was not used.
+- "Ring the Bell Watchman", W. H. Glen edition ([National Library of Australia, nla.obj-167869246](https://nla.gov.au/nla.obj-167869246)). Its cover says it was sung by T. Rainford of Weston & Hussey's Minstrels. Only Work's tune was taken; his words were not.
+- *Bacchus Marsh Express*, 5 December 1891 ([Trove, article 89280995](https://trove.nla.gov.au/newspaper/article/89280995)): the words of Click Go the Shears, the earliest print known. They differ from the words sung today ("Out on the board the old shearer stands"), which are later. The 1891 lines have more syllables than Work's tune, so notes are split or joined to fit them, and each verse has a tune of its own. Each verse is sung to Work's verse tune and the stanza after it to his chorus tune. Where the print gives no stanza for the chorus, the "Click goes his shears" stanza is sung again. So the five verses are: the old shearer and the chorus; the boss and the chorus; the colonial experience and the new chum; the tar boy and "Tar on the back, Jack"; the shearing over and the chorus.
+- *Selection of Words and Music from Little Jack Sheppard* ([National Library of Australia, nla.obj-167236403](https://nla.gov.au/nla.obj-167236403)). The song is sung by "Mr David James". Notes in the book say part of the show's music came from Boucicault's *Janet Pride* (1854). Who first wrote the Botany Bay tune is not settled; every candidate died long ago. The two bars marked "Whistle" in each half are left out.
+- Smith, *The Music of the Waters*, 1888 ([Internet Archive, cu31924022400059](https://archive.org/details/cu31924022400059)). Some sources give Smith's death as 1932 instead of 1902; the book is free either way. One note in the last chorus line is printed as a hollow G; it is read as a quarter, like the same note in the first chorus.
+
+A. B. Paterson's *Old Bush Songs* (Angus & Robertson, Sydney, 1905, [Project Gutenberg 10493](https://www.gutenberg.org/ebooks/10493)) was read for the bush songs that were left out (see "Songs left out, and why").
+
+**Changes from the prints.** Semicolons and colons are commas, as the font has none, and quotation marks are dropped. Waltzing Matilda's "Whose'" (verse 3) is sung as "Who's". Click Go the Shears' "connoiseur" is spelt "connoisseur". Botany Bay keeps the print's spellings ("Old Bailee", "commandier", "cos", "wot", "Dookies"). Where a line of Bound for South Australia is short, a syllable is held.
+
+### Popular Classics
+
+Nine well-known classical tunes with no words, to listen to and play along with. Each is a play-along piece, as Marching's three marches are: SING shows a row of note signs with the ball.
+
+| Song | Tune | Words |
+| --- | --- | --- |
+| Ode to Joy | Ludwig van Beethoven (died 1827), Symphony No. 9, Op. 125, finale, 1824; Breitkopf & Härtel's arrangement for piano four hands, *Symphonien von L. van Beethoven*, Neue Ausgabe, vol. 2, Leipzig, plate V.A. 42, Secondo p. 240: the theme as the cellos and basses first play it, with its repeat, twice | None |
+| Für Elise | Beethoven, Bagatelle in A minor, WoO 59, first published 1867; "Albumblatt für Elise", G. Schirmer, New York, 1880, p. 3: the opening section and the passage after it, with the repeats, A A B A B A | None |
+| The Blue Danube | Johann Strauss II (died 1899), Op. 314, 1867; "Blue Danube Waltz", arranged by Carl Hess, M. Gray, San Francisco, 1871, pp. 2-3, the top line: the first waltz, its second strain and the first again | None |
+| Can-Can | Jacques Offenbach (died 1880), "Galop infernal", *Orphée aux enfers*, 1858; "Orpheus Galop", arranged by W. S. Milton, J. L. Carncross & Co., Philadelphia, 1870, pp. 2-3, the top line: the tune twice | None |
+| Morning | Edvard Grieg (died 1907), "Morgenstimmung", *Peer Gynt* Suite No. 1, Op. 46, 1888, the composer's own piano arrangement; Schirmer's Library vol. 205, G. Schirmer, New York, 1899, p. 3: bars 1 to 8 | None |
+| The Entertainer | Scott Joplin (died 1917), John Stark & Son, St. Louis, 1902, the first edition, pp. 2-3, the top line: the introduction and the first strain with its repeat | None |
+| Eine kleine Nachtmusik | Wolfgang Amadeus Mozart (died 1791), Serenade in G, K. 525, 1787, first movement; C. F. Peters' arrangement for piano four hands by Otto Singer, Edition Peters no. 8898, Leipzig, Primo p. 3: bars 1 to 10 | None |
+| In the Hall of the Mountain King | Grieg, *Peer Gynt* Suite No. 1, 1888, the composer's piano arrangement; Schirmer, 1899, pp. 12-13: bars 1 to 24 | None |
+| William Tell Overture | Gioachino Rossini (died 1868), overture to *Guillaume Tell*, 1829, the finale; first-violin part, J. Schott's Edition, 1885, p. 5: the galop's first strain and its repeat | None |
+
+The tunes were transcribed for this cartridge, note by note, from scans of old prints:
+
+- Beethoven's Ninth: Breitkopf & Härtel's four-hand *Symphonien*, vol. 2 ([scan](https://archive.org/details/imslp-no9-op125-beethoven-ludwig-van)).
+- Für Elise: G. Schirmer, 1880, Library of Congress ([scan](https://archive.org/details/loc-american-sheet-mus-2023838437-albumblatt-f-r-elise)).
+- The Blue Danube: M. Gray, 1871, Library of Congress ([scan](https://archive.org/details/loc-american-sheet-mus-2023816301-blue-danube-waltz-popular-melodies)).
+- Can-Can: J. L. Carncross, 1870, Library of Congress ([scan](https://archive.org/details/loc-american-sheet-mus-2023813134-orpheus-galop)).
+- Peer Gynt: Schirmer's Library vol. 205, 1899, University of Toronto ([scan](https://archive.org/details/31761045200615)).
+- The Entertainer: the 1902 first edition, Library of Congress copy, on Wikimedia Commons ([page 2](https://commons.wikimedia.org/wiki/File:Entertainer_2.jpg), [page 3](https://commons.wikimedia.org/wiki/File:Entertainer_3.jpg)).
+- Eine kleine Nachtmusik: Edition Peters no. 8898 ([scan](https://archive.org/details/imslp-kleine-nachtmusik-k525-mozart-wolfgang-amadeus)).
+- William Tell: J. Schott's Edition, 1885, Library of Congress ([scan](https://archive.org/details/loc-american-sheet-mus-2023857835-overture-william-tell)).
+
+**How they were chosen.** The tunes most people know by ear, one each from a symphony, a piano piece, a waltz, a galop, a suite, a rag, a serenade and an overture, and two from Peer Gynt. The composers all died long ago, but a modern edition or arrangement can carry its own copyright, so each tune was read from a print published before 1930 and only the tune line was taken. The bass comes from the chords, as on the other volumes. Where the old print is an arrangement (Hess's Blue Danube, Milton's Can-Can, Singer's four-hand Mozart), the arranger's notes were not used: the tune is the composer's, and the arranger's harmony and decoration are left out.
+
+**What was changed to fit.** PLAY needs melody notes at least 4 frames apart, and a tempo that divides every note length.
+
+- Each piece plays at one steady tempo. In the Hall of the Mountain King speeds up all the way through in the print; here it keeps the opening's pace.
+- In the Hall of the Mountain King is written two octaves above the print, Ode to Joy one octave above, where the 2600 plays them.
+- The Entertainer's introduction falls through three octaves; its last bar is played an octave higher than printed, so that the tune and bass can share one key that sits in tune.
+- Für Elise plays B under the second bar of its middle section, where the print's G would be out of tune; the Can-Can's bass keeps to C and G for the same reason.
+- The trills and grace notes of Eine kleine Nachtmusik and Für Elise are left out.
+- William Tell ends on a held E in place of the next strain's pickup.
+
 ## Songs left out, and why
 
 | Song | Why |
@@ -297,7 +381,6 @@ Nothing was left out of this volume.
 | O Tannenbaum, Au clair de la lune | Around the World. Reserves, not needed |
 | Bella Ciao | Around the World. Origin unclear, first recorded after 1945, and politically charged |
 | Guantanamera | Around the World. Joseíto Fernández died 1979 |
-| Waltzing Matilda | Belongs on the Australian Bush Songs volume |
 | Polly Wolly Doodle | Campfire and Folk. Minstrel song (Virginia Minstrels, 1843). |
 | Oh! Susanna | Campfire and Folk. Minstrel song in dialect. Verse 2 has a racial slur, and verse 4 (to be checked against the 1848 print) another. Verses 1 and 3 alone would make a short song, but the minstrel rule applies. |
 | I've Been Working on the Railroad | Campfire and Folk. First printed as "Levee Song", Princeton, 1894, in minstrel dialect; "Someone's in the kitchen with Dinah" is from the minstrel stage. |
@@ -330,23 +413,54 @@ Nothing was left out of this volume.
 | Kumbaya | Hymns and Spirituals. No print of its tune before 1931 was found. The earliest versions are a 1926 field recording by Robert Winslow Gordon and a 1926 manuscript of the words, neither printed; the first print found is Marvin Frey's of 1939 (Frey died 1992). It can come back if an old enough print turns up |
 | He's Got the Whole World in His Hands | Hymns and Spirituals. First printed in 1927 in *Spirituals Triumphant, Old and New*, edited and arranged by Edward Boatner, who died in 1981, so the print is in copyright in the UK, the EU and Australia until the end of 2051. No other print before 1931 was found |
 | Morning Has Broken | Hymns and Spirituals. Eleanor Farjeon's words of 1931; she died in 1965, so they are in copyright in the UK, the EU and Australia until the end of 2035 |
+| Hush, Little Baby | Lullabies. The earliest notations found are Cecil Sharp's, collected in Virginia and North Carolina in 1918 and printed in 1932, edited by Maud Karpeles (died 1976); their tunes differ from the one sung today, which is first known from recordings of the 1940s. No old print of the familiar tune was found |
+| Wynken, Blynken and Nod | Lullabies. Eugene Field's poem (1889) is free, but the tune most people know is Lucy Simon's of 1964, still in copyright. The older settings are not the tune people know |
+| Sleep, Baby, Sleep: verse 3 ("Our Saviour loves His sheep") | Lullabies. A religious verse; the religious songs have a cartridge of their own (Hymns and Spirituals). Verses 1 and 2 are sung |
+| Brahms' Lullaby: Arthur Westbrook's English words | Lullabies. In a later printing of *The Golden Book of Favorite Songs*; his dates were not found. The older anonymous words are sung instead |
+| Twinkle, Twinkle, Little Star | Lullabies. Already on Nursery Rhymes |
+| The Wild Colonial Boy, Bold Jack Donahoe | Australian Bush Songs. Bushranger ballads that end in a shoot-out and a death. No old print of a tune was found either: the one score found, Joseph M. Crofts' adaptation of about 1920, is by a writer whose death year was not found |
+| Moreton Bay | Australian Bush Songs. A convict's lament about floggings that ends by rejoicing in the commandant's killing, and its words for Aboriginal people are of their time. Its tune, "Youghal Harbour", was not looked for |
+| The Dying Stockman | Australian Bush Songs. About a death, as Streets of Laredo was left off Campfire |
+| Sam Holt | Australian Bush Songs. Its first verse mocks an Aboriginal woman in racist terms |
+| The Drover's Dream, Brisbane Ladies, Flash Jack from Gundagai | Australian Bush Songs. Their tunes, and for Brisbane Ladies the words too, were first collected in the 1950s or later. No old print was found. Brisbane Ladies is not in *Old Bush Songs*, 1905 |
+| The Old Bark Hut | Australian Bush Songs. The words are in *Old Bush Songs*, 1905; the only tune found is Louis Lavater's setting of 1938, new music whose status was not checked |
+| Jimmy Sago, Jackaroo | Australian Bush Songs. The words (*Old Bush Songs*, 1905) are fine, to the air "The Wearing of the Green". The only old print of that air found was in four-part close harmony (*The Scottish Students' Song Book*, 1897, p. 70), and the tune could not be read from it reliably. Could come back with a clearer print |
+| The Stockman ("A bright sun and a loosened rein") | Australian Bush Songs. Words in *Old Bush Songs*, 1905, to the air "A Wet Sheet and a Flowing Sea". The air is in *The Scottish Students' Song Book* (as "The Pipe") but was not transcribed in time. Could come back |
+| The Maranoa Drovers | Australian Bush Songs. Set to "Little Sally Waters", but which tune of that name was meant is not clear |
+| Another Fall of Rain | Australian Bush Songs. Set to Will S. Hays's "The Little Old Log Cabin in the Lane" (1871), a minstrel-stage song |
+| Song of Australia | Australian Bush Songs. A patriotic song of 1859, not a bush song |
+| Click Go the Shears: the last three stanzas | Australian Bush Songs. The shearers at the bar with the rum and the keg, and the old shearer's death. Eight of the 1891 print's eleven stanzas are sung |
+| Botany Bay: the two "Whistle" bars | Australian Bush Songs. Bars for whistling, with no words, in each half of the tune |
+| Bound for South Australia: five couplets | Australian Bush Songs. Two about drinking ("I'll drink to the girl that I adore", "a glass of whisky in my hand"), "Those crosses you see at the bottom of the lines" and "My name I'll publish on the main" (meaning not clear), and "If I don't love that girl I hope I may die" |
+| The Road to Gundagai | Australian Bush Songs. Jack O'Hagan, 1922; he died in 1987, so it is in copyright |
+| Tie Me Kangaroo Down, Sport; Home Among the Gum Trees | Australian Bush Songs. Modern songs, in copyright |
+| Advance Australia Fair | Australian Bush Songs. The national anthem; not a bush song, and the official words are of 1984 |
+| Vivaldi, Spring (The Four Seasons) | Popular Classics. No print before 1930 could be fetched to read from in time. A candidate for a later build |
+| Mozart, Rondo alla Turca | Popular Classics. Nine pieces is the most a cartridge holds; Eine kleine Nachtmusik was chosen as the better-known Mozart |
+| Bizet, the Toreador Song | Popular Classics. Nine at most; it is a song with words, better kept for a volume of classics with words |
+| Brahms, Hungarian Dance No. 5 | Popular Classics. Nine at most |
+| Tchaikovsky, Dance of the Sugar Plum Fairy | Popular Classics. Nine at most; a candidate for a Christmas classics cartridge |
+| Peer Gynt, Morning: the rest of the piece | Popular Classics. Only the theme and its answer (bars 1 to 8) are on it; the later bars change key, and the readings were not sure enough |
+| William Tell Overture: the galop's second strain | Popular Classics. Its reading from the violin part was not sure enough |
 
 ### Still being checked
 
 | Song | What is being checked |
 | --- | --- |
 | We Wish You a Merry Christmas | On the Christmas cartridge. The familiar tune is first found in Arthur Warrell's arrangement of 1935 (Warrell died 1939): free in the UK, the EU and Australia, but perhaps protected in the US until the end of 2030 |
-| Waltzing Matilda | Banjo Paterson's words (1895) and Christina Macpherson's tune as arranged by Marie Cowan (1903) are free. A later American arrangement of 1941 is not; the cartridge would use the 1903 version |
 | Hava Nagila | Around the World, not on it. The tune is a traditional Hasidic melody, but who wrote the words (1918) is disputed, and one claimed writer died in 1981 |
 | Las Mañanitas, Cielito Lindo | Much-loved Mexican songs. Mexico protects songs for 100 years after the writer's death, so each needs its own check |
+| Ode to Joy | The Breitkopf & Härtel four-hand volume is undated (plate V.A. 42). Its series is of the 19th century, but the year of this printing was not found |
+| Eine kleine Nachtmusik | The Peters four-hand edition is undated. Its arranger, Otto Singer, died in 1931, so his arrangement is free everywhere, and only Mozart's tune is taken from it; the year of the printing was not found |
+| The Blue Danube, Morning | By ear: Blue Danube bar 15 (F sharp or G) and the second strain's high notes; Morning's last bar, which ends in G sharp major as printed |
 
 Happy Birthday to You was once on this list. It is now in the public domain: a US court declared so in 2016 ([WIPO Magazine](https://www.wipo.int/en/web/wipo-magazine/articles/in-the-courts-court-confirms-legal-status-of-happy-birthday-to-you-55581), [IPWatchdog](https://ipwatchdog.com/2016/07/28/happy-birthday-to-you-settlement/)), and in the European Union its term ended at the start of 2017, 70 years after Patty Hill's death in 1946.
 
 ## Pictures
 
-The sprite library (`sprites/*.txt`, 272 sprites, all shown in `preview/sprites.png`) has two kinds of sprite. Each sprite's `from:` line says which.
+The sprite library (`sprites/*.txt`, 310 sprites, all shown in `preview/sprites.png`) has two kinds of sprite. Each sprite's `from:` line says which.
 
-- **Drawn for Two Voices (226).** Drawn by generative AI models for this project: the Christmas, Halloween, sea, party, birthday, nursery, marching, music hall, world, folk, hymns, home, everyday and arcade sprites, the chooser's icons and the scenes' props. The arcade sprites (a tank, an alien, a chalice, a robot and the rest) are new drawings in the spirit of the early games, not copies of any game's graphics.
+- **Drawn for Two Voices (264).** Drawn by generative AI models for this project: the Christmas, Halloween, sea, party, birthday, nursery, marching, music hall, world, folk, hymns, lullaby, bush, classics, home, everyday and arcade sprites, the chooser's icons and the scenes' props. The arcade sprites (a tank, an alien, a chalice, a robot and the rest) are new drawings in the spirit of the early games, not copies of any game's graphics.
 - **Taken from the studio's own games (46).** Sprites from RetroVerse Studios' earlier 2600 games, copied from their source and, where a sprite was wider than 8 pixels or taller than 16 rows, redrawn to fit. The `from:` line gives the file and table each came from and what was changed.
 
 | Game | Sprites | Which |

@@ -1,6 +1,6 @@
 # Two Voices, specification
 
-Two Voices is a series of singalong cartridges for the Atari 2600: songs everyone knows, played on the console's two sound channels, with the words on screen and a bouncing ball to follow. Each cartridge is a volume, built from one engine and its own song file. There are four volumes: *Two Voices: Christmas*, *Two Voices: Sea Shanties*, *Two Voices: Party Songs* (the Birthday and Party volume) and *Two Voices: Nursery* (the Nursery Rhymes volume), the last two added 21 December 2026.
+Two Voices is a series of singalong cartridges for the Atari 2600: songs everyone knows, played on the console's two sound channels, with the words on screen and a bouncing ball to follow. Each cartridge is a volume, built from one engine and its own song file. There are thirteen volumes, listed in section 16; the last three, Lullabies, Australian Bush Songs and Popular Classics, were added on 22 December 2026.
 
 This document describes version 2 as built, 20 December 2026, with the full songs added the same day (every traditional verse, 32K cartridges), the pictures added on 21 December 2026 (scenes, patterns, a sprite library, the chooser and the title's parade; section 18), and the screens changed the same day: a menu of two rows, an options screen, LISTEN, a taller picture in SING, and three levels for PLAY (sections 3, 11 and 12). On 22 December 2026 the menu and the options screen gave way to a title that picks the mode and a start screen for each mode, and Christmas's house got falling snow (section 3). It is the reference for changing or extending the project. `README.md` covers playing and building it. Version 1 was a 4K cartridge that played six carols with a Christmas tree on screen; its music engine, song format and tuning search carried over into version 2 and are described here as they now stand.
 
@@ -11,7 +11,7 @@ This document describes version 2 as built, 20 December 2026, with the full song
 | Decision | Choice |
 | --- | --- |
 | Series | One engine, one song file per volume (`songs/<volume>.txt`), one ROM per volume (`build/two-voices-<volume>.bin`) |
-| Volumes | Christmas (seven songs), Sea Shanties (five songs), Birthday and Party (six songs), Nursery Rhymes (nine songs), Marching (six songs and three play-along pieces), Music Hall (four songs), Around the World (nine songs, WORLD SONGS on the title), Campfire and Folk (eight songs, CAMPFIRE on the title), Hymns and Spirituals (eight songs, HYMNS on the title) and Originals (six new songs, ORIGINALS on the title), all 32K |
+| Volumes | Christmas (seven songs), Sea Shanties (five songs), Birthday and Party (six songs), Nursery Rhymes (nine songs), Marching (six songs and three play-along pieces), Music Hall (four songs), Around the World (nine songs, WORLD SONGS on the title), Campfire and Folk (eight songs, CAMPFIRE on the title), Hymns and Spirituals (eight songs, HYMNS on the title), Originals (six new songs, ORIGINALS on the title), Lullabies (nine songs), Australian Bush Songs (four songs, BUSH SONGS on the title) and Popular Classics (nine play-along pieces, CLASSICS on the title), all 32K |
 | Cartridge | 32K (F4), eight banks of 4K. No ARM chip, no extra RAM. (Before the pictures a volume took the smallest of 8K, 16K and 32K that held it; the pictures need three banks of their own) |
 | Verses | Every traditional verse of every song. A verse whose words do not fit the tune can have a tune of its own: the same notes, split or joined |
 | TV | NTSC, exactly 262 lines a frame, checked in two emulators |
@@ -545,7 +545,10 @@ It writes the screenshots to `build/<volume>/screens/`, one WAV a song to `build
 | Campfire and Folk (Campfire) | Clementine, Home on the Range, Low Bridge (the Erie Canal), On Top of Old Smoky, Red River Valley, Down in the Valley, This Old Man, She'll Be Coming Round the Mountain | Campfire, prairie, canal, mountain | 32K F4, about 900 bytes free (see the build report) |
 | Hymns and Spirituals (Hymns) | Amazing Grace, All Things Bright and Beautiful, Michael Row the Boat Ashore, Swing Low Sweet Chariot, Abide with Me, Go Tell It on the Mountain, Down by the Riverside, The Battle Hymn of the Republic | Window, sunrise, riverside, chariot | 32K F4, about 1,150 bytes free (see the build report) |
 | Originals | The Odd Sock, Rain on the Roof (a round), Pass It On, Toast It Slow, Sleepy House, The Tidy-Up March: words and tunes by RetroVerse Studios, CC BY 4.0 | Home, rain, party, campfire, bedtime | 32K F4, about 8,500 bytes free (see the build report) |
-| Later | Western and campfire (Streets of Laredo, The Fox); classics with words (Ode to Joy); instrumental classics and ragtime | | |
+| Lullabies | Brahms' Lullaby, Rock-a-bye Baby, All Through the Night, Sweet and Low, Golden Slumbers, Sleep Baby Sleep, Bye Baby Bunting, Fais dodo (in French), Lavender's Blue | Night sky, tree top, cradle, moonlit sea, bedtime | 32K F4, about 7,600 bytes free (see the build report) |
+| Australian Bush Songs (Bush Songs) | Waltzing Matilda, Click Go the Shears (the 1891 words), Botany Bay, Bound for South Australia | Billabong, shearing shed, campfire, outback | 32K F4, about 3,600 bytes free (see the build report) |
+| Popular Classics (Classics) | Play-along pieces with no words: Ode to Joy, Für Elise, The Blue Danube, Can-Can, Morning, The Entertainer, Eine kleine Nachtmusik, In the Hall of the Mountain King, William Tell Overture | Concert, piano, ballroom, opera house | 32K F4, about 11,950 bytes free, but the music bank has 380 (see the build report) |
+| Later | Western and campfire (Streets of Laredo, The Fox); classics with words (Ode to Joy, the Toreador Song) | | |
 
 A song goes in only when both its tune and its words are in the public domain, with the source noted in the song file. Every traditional verse goes in.
 
@@ -593,6 +596,28 @@ Verses on the cartridges:
 | Oh! I Do Like to Be Beside the Seaside | 2, each with the chorus | Verses 1 and 3 (William Sykes the burglar); verse 3 has a tune of its own, adding a note in bar 12 and splitting one in bar 16. Verse 2 left out (SOURCES.md) |
 | In the Good Old Summer Time | 2, each with the chorus | Both of the 1902 print's verses |
 | Waiting at the Church | 2, each with the chorus | Verses 1 and 3; verse 3 has a tune of its own, splitting a note in bars 10 and 14. Verse 2 left out (SOURCES.md) |
+| Brahms' Lullaby | 2 | Both of the 1915 print's English verses |
+| Rock-a-bye, Baby | 2 | "Rock-a-bye, baby", then "Hush-a-bye, baby", as printed |
+| All Through the Night | 2 | Boulton's two verses |
+| Sweet and Low | 2 | Tennyson's two; verse 2 has a tune of its own, splitting three held notes |
+| Golden Slumbers | 2 | Both verses as the 1918 print gives them |
+| Sleep, Baby, Sleep | 2 | Verse 3 left out (SOURCES.md) |
+| Bye, Baby Bunting | 1 | The one verse printed |
+| Fais dodo | 4 | Weckerlin's three versions: Colin, Virginie, and two Pierrot verses. Verse 1 has a tune of its own, splitting one note |
+| Lavender's Blue | 3 | All three of Crane's verses |
+| Waltzing Matilda | 4 | All four, each with the chorus; verses 3 and 4 have tunes of their own, splitting or joining notes |
+| Click Go the Shears | 5 | Eight of the 1891 print's eleven stanzas, as verse and chorus pairs (SOURCES.md); every verse has a tune of its own |
+| Botany Bay | 5 | All five, each with the refrain; the "Whistle" bars left out |
+| Bound for South Australia | 8 | The chorus, then eight couplets, each with the answers; five couplets left out (SOURCES.md) |
+| Ode to Joy | None (play-along) | The theme with its repeat, twice |
+| Für Elise | None (play-along) | A A B A B A, as printed |
+| The Blue Danube | None (play-along) | First waltz, second strain, first waltz |
+| Can-Can | None (play-along) | The tune twice |
+| Morning | None (play-along) | Bars 1 to 8 |
+| The Entertainer | None (play-along) | Introduction and the first strain, twice |
+| Eine kleine Nachtmusik | None (play-along) | Bars 1 to 10 |
+| In the Hall of the Mountain King | None (play-along) | Bars 1 to 24, at one tempo |
+| William Tell Overture | None (play-along) | The galop's first strain, twice |
 
 
 Each song's MP3, rendered from the cartridge's own sound, is kept here with its cartridge: the cartridge is the music, so this repository holds the masters. Third Voice publishes copies in a Two Voices album, one section per volume, so Switchbox Radio can play them between songs: the Christmas ones only in season, the rest all year.
@@ -619,12 +644,12 @@ Added 21 December 2026. The band at the top of the title, most of the screen in 
 
 ### 18.1 The sprite library (`sprites/*.txt`)
 
-The library holds 273 sprites in 24 files; `make sheet` draws them all in `preview/sprites.png`. A volume's cartridge holds the ones its scene file names (section 18.2): Christmas 53, Sea Shanties 70, Party Songs 62, Nursery 36, Marching 34, Music Hall 30, World Songs 32, Campfire 32, Hymns 32, Originals 31. The whole library does not fit in one bank.
+The library holds 310 sprites in 27 files; `make sheet` draws them all in `preview/sprites.png`. A volume's cartridge holds the ones its scene file names (section 18.2): Christmas 53, Sea Shanties 70, Party Songs 62, Nursery 36, Marching 34, Music Hall 30, World Songs 32, Campfire 32, Hymns 32, Originals 31, Lullabies 34, Bush Songs 33, Classics 35. The whole library does not fit in one bank.
 
 ```
 sprite: reindeer      an id, unique in the library
 name: REINDEER        its name on the chooser: A to Z, 0 to 9, space and ' . ! ? - &; 48 pixels at most
-tags: christmas       one or more of christmas halloween sea party birthday nursery marching music-hall world folk hymns home general arcade games icon scene
+tags: christmas       one or more of christmas halloween sea party birthday nursery marching music-hall world folk hymns lullaby bush classics home general arcade games icon scene
 from: drawn for Two Voices      or the game it came from (SOURCES.md, Pictures)
 colour: brown         a colour name or $xx, for rows that name none
 frame:                up to 16 rows of 8 characters, X or ., each with a colour if it differs
@@ -652,6 +677,9 @@ The comments at the top of `scenes/christmas.txt` give the format. It names the 
 | Campfire | Campfire (a fire under the stars, its glow changing with each note of the tune and the flames flickering, two cowboys beside it; the stars twinkle with the tune), prairie (the prairie at night under a moon, purple hills, two buffalo and a covered wagon drifting by), canal (a canal under a low stone bridge; a mule walks the towpath and a canal boat drifts under the bridge; the water ripples), mountain (a snow-capped mountain over green hills; a train runs along the line with its smoke) |
 | Hymns | Window (a stained-glass window in a dark church, its panes changing colour with each note of the tune, a candle on each side), sunrise (the sun rising over green hills under a sky of clouds, its rays above it; lambs graze and a bird flies past), riverside (trees on the far bank, a river whose ripples move, a rowing boat and a dove), chariot (an evening sky whose stars twinkle with the tune, a glowing horizon over dark hills; a white horse draws a golden chariot across the sky) |
 | Originals | Home (a house under a red roof, a washing line with three socks, a cat walking by), rain (the house in the rain, its windows lit, rain falling and puddles on the path), party (Party Songs' party table, copied), campfire (Campfire's campfire, copied), bedtime (the house at night, a window lit, the moon and stars that twinkle with the tune, a cat on the lawn) |
+| Lullabies | Night sky (stars that change slowly and shimmer with the tune, a crescent moon, a sheep wandering over the dark hills), tree top (a tree at night with a cradle rocking in its top, the leaves swaying, a crescent moon), cradle (a dim nursery wall, a window with the moon in it, a cradle rocking on the floor), moonlit sea (stars, a crescent moon and its path on the water, the waves moving, a sailing boat drifting by), bedtime (a bed with a striped quilt, a teddy on the pillow, a night lamp on the bedside table) |
+| Bush Songs | Billabong (ghost gums by a billabong under a blue sky; a swagman walks and a jumbuck drinks), shearing shed (seen from inside, sheep in the pen and a kelpie on the board), campfire (a billy on the fire under the Southern Cross, drawn as it is on the flag, its flames flickering with the tune), outback (the red outback with kangaroos and an emu) |
+| Classics | Concert (an organ whose pipes change colour with the tune over three violinists and a conductor, seen over the audience's heads), piano (a grand piano and its pianist in a spotlight that brightens and dims with the tune), ballroom (tall windows whose glass changes with the tune, three chandeliers, two waltzing couples crossing a chequered floor), opera house (gilded boxes whose lamps change with the tune, a singer on the stage, notes drifting over her) |
 
 ### 18.3 Picture modes
 
@@ -695,6 +723,9 @@ Two sprites (one to three copies each, either turned round) walk right across th
 | Campfire | a cowboy and his horse; a mule and a canal boat; three geese and a fox; a wagon and two buffalo |
 | Hymns | a horse drawing a chariot; three lambs and a dove; a rowing boat and two doves; three birds and a dove |
 | Originals | three socks and two wellies; a cat and a dog; a broom and three kettles; three marshmallows and a campfire |
+| Lullabies | three sheep and a lamb; a teddy and two rocking horses; an owl and three stars; a cradle and a sleepy cat |
+| Bush Songs | a swagman and his jumbuck; two kangaroos and an emu; three sheep and a kelpie; the troopers riding after the swagman |
+| Classics | A conductor leading three violinists; three waltzing couples; a singer and three notes; three violins and a harp |
 
 ### 18.6 Code and RAM
 

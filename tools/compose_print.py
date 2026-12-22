@@ -19,7 +19,7 @@ cartridge makers ask for; the crop marks show the trim. The box front
 and the front label are JPEGs, not PNGs, to keep the site small; the PDFs
 carry the same pictures.
 
-One layout for all ten volumes, so they read as a set on a shelf: a band in
+One layout for every volume, so they read as a set on a shelf: a band in
 the volume's colour with TWO VOICES in the cartridges' own narrow font, the
 volume's name, two rules for the two voices (the site's melody red and bass
 blue), and the volume's painting in a window. The layout is the studio's,
@@ -87,13 +87,27 @@ VOLUMES = [
     ("originals", "ORIGINALS", 0x74, 0, 0.55, "rain",
      "Six new songs written for Two Voices: a nursery rhyme, a round, a party song, a "
      "campfire song, a lullaby and a march. Anyone may use their words and tunes, with credit."),
+    ("lullabies", "LULLABIES", 0x7A, 0, 0.5, "moonlit-sea",
+     "Nine lullabies to sing quietly at bedtime, from Brahms' Lullaby to Rock-a-bye, Baby and "
+     "All Through the Night. The pictures stay dim and slow, a crescent moon, a cradle and a "
+     "moonlit sea, for a darkened room."),
+    ("bush-songs", "AUSTRALIAN BUSH SONGS", 0xE6, 50, 0.6, "campfire",
+     "Four songs of the Australian bush, from Waltzing Matilda to Click Go the Shears. "
+     "A billy boils on the fire under the Southern Cross."),
+    ("classics", "POPULAR CLASSICS", 0x42, 0, 0.53, "ballroom",
+     "Nine famous tunes with no words, to play along to, from Ode to Joy to the William Tell "
+     "Overture. The organ pipes, the spotlight and the ballroom windows change colour with the music."),
 ]
 # Names as they should be printed, where the song file writes them plainly.
-NAMES = {"Frere Jacques": "Frère Jacques", "Funiculi, Funicula": "Funiculì, Funiculà"}
+NAMES = {"Frere Jacques": "Frère Jacques", "Funiculi, Funicula": "Funiculì, Funiculà",
+         "Fur Elise": "Für Elise"}
 VOICES = "Every song is played on the console's two sound channels: two voices at once."
 MODES = [("SING", "The words roll by, two lines at a time, with a ball that bounces from syllable to syllable."),
          ("PLAY", "Catch the notes as they fall down three lanes, in time with the tune."),
          ("LISTEN", "The picture fills the screen, and the songs play on.")]
+NO_WORDS_MODES = [("SING", "A ball hops along a row of note signs, one for each note of the tune."),
+                  MODES[1],
+                  ("LISTEN", "The picture fills the screen, and the music plays on.")]
 _faces = {}
 
 
@@ -226,7 +240,7 @@ def box_front(v):
     d.rectangle([0, 0, W, band], fill=v.col)
     f = font(34, "Medium")
     d.text((pad, 56), "RETROVERSE STUDIOS", font=f, fill=v.ink)
-    line = "A SINGALONG CARTRIDGE"
+    line = "A SINGALONG CARTRIDGE" if any(w for _, w in v.songs) else "A PLAY-ALONG CARTRIDGE"
     d.text((W - pad - d.textlength(line, font=f), 56), line, font=f, fill=v.ink)
     k = min(28, (W - 2 * pad) // pixel_width("TWO VOICES", 1))
     pixel_text(d, (W - pixel_width("TWO VOICES", k)) // 2, 140 + (band - 140 - pixel_height(k)) // 2 - 16,
@@ -237,7 +251,10 @@ def box_front(v):
     d.text((pad, ty - tb[1]), v.name, font=tf, fill=PAPER)
     y = ty + 150 + 36
     sung = sum(1 for _, words in v.songs if words)
-    tag = f"{sung} SONGS" + (f" AND {len(v.songs) - sung} MARCHES" if sung < len(v.songs) else "")
+    if sung == 0:
+        tag = f"{len(v.songs)} PIECES TO PLAY ALONG TO"
+    else:
+        tag = f"{sung} SONGS" + (f" AND {len(v.songs) - sung} MARCHES" if sung < len(v.songs) else "")
     tag += "  ·  SING  ·  PLAY  ·  LISTEN"
     d.text((pad, y), tag, font=font(38, "Medium"), fill=v.tint)
     y += 78
@@ -276,11 +293,13 @@ def box_back(v):
         d.text((pad, y), line, font=f, fill=PAPER)
         y += 54
     y += 12
-    for line in wrap(d, VOICES, font(34, "Medium"), W - 2 * pad):
+    voices = VOICES if any(w for _, w in v.songs) else VOICES.replace("Every song", "Every piece")
+    for line in wrap(d, voices, font(34, "Medium"), W - 2 * pad):
         d.text((pad, y), line, font=font(34, "Medium"), fill=DIM)
         y += 46
     y += 34
-    d.text((pad, y), "THE SONGS", font=font(32, "Bold"), fill=v.tint)
+    d.text((pad, y), "THE SONGS" if any(w for _, w in v.songs) else "THE PIECES",
+           font=font(32, "Bold"), fill=v.tint)
     y += 54
     f = font(34, "Medium")
     half = (len(v.songs) + 1) // 2
@@ -289,11 +308,11 @@ def box_back(v):
         x = pad + (i // half) * colw
         yy = y + (i % half) * 48
         d.text((x, yy), f"{i + 1}", font=font(34, "Bold"), fill=v.tint)
-        label = name if words else name + " (no words)"
+        label = name if words or not any(w for _, w in v.songs) else name + " (no words)"
         lf = fit(d, label, 34, colw - 70, "Medium")
         d.text((x + 52, yy + (34 - lf.size) // 2), label, font=lf, fill=PAPER)
     y += half * 48 + 34
-    for mode, what in MODES:
+    for mode, what in MODES if any(w for _, w in v.songs) else NO_WORDS_MODES:
         d.text((pad, y), mode, font=font(34, "Bold"), fill=v.tint)
         mf = fit(d, what, 34, W - 2 * pad - 150, "Medium")
         d.text((pad + 150, y), what, font=mf, fill=PAPER)
