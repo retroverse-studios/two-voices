@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art: the box and label paintings · Two Voices</title>
+<meta name="description" content="How the paintings on the Two Voices boxes and cartridge labels were made: the prompts, every seed tried, and why each was kept or dropped.">
+<meta property="og:title" content="Art: the box and label paintings · Two Voices">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#070b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bungee&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-art">
+<div class="bar"><div class="in">
+  <a class="mark" href="./"><span class="voices" aria-hidden="true"><i></i><i></i></span>TWO VOICES</a>
+  <nav aria-label="The site"><a href="./#play">Play</a><a href="./#listen">Listen</a><a href="manual.html">Manual</a><a href="volumes.html">Volumes</a><a href="sources.html">Sources</a><a href="ai-use.html">How it is made</a><a href="https://github.com/retroverse-studios/two-voices">GitHub</a></nav>
+</div></div>
+
+<header class="doc-head"><div class="in">
+  <h1>Art: the box and label paintings</h1>
+  <p>From the making of <a href="./">Two Voices</a>, singalong cartridges for the Atari 2600.</p>
+  
+</div></header>
+
+<main class="in doc-wrap">
+  
+  <article class="doc">
+<p>The paintings on the boxes and cartridge labels, one for each of the ten volumes. Made with a generative image model on 22 December 2026: limn, through SwarmUI, with the SDXL model <code>juggernautXL_v9</code>, at 896x1152. The model cannot spell, so the prompt asks for no lettering and all the type is set afterwards by <code>tools/compose_print.py</code> (<code>make print</code>). The method is County Seat's and Wake Diver's. Every volume has the same style line and negative, so the ten read as a set.</p>
+<pre><code>STYLE=&quot;1981 vintage video game box art, epic airbrushed painting, rich saturated gouache and airbrush, 1980s illustration, no text&quot;
+NEG=&quot;text, letters, numbers, words, typography, logo, watermark, signature, frame, border, photo, 3d render, anime, cartoon, blurry, people faces close up, weapons, guns, national flags&quot;
+limn -m juggernautXL_v9 -s 896x1152 --seed SEED --negative &quot;$NEG&quot; -o VOLUME-SEED.png &quot;$STYLE, PROMPT&quot;</code></pre>
+<p>Seeds 11, 23 and 37 were tried for every volume. Marching, Around the World and Originals were painted again with a second prompt at seeds 41, 53 and 67. The seeds not kept are not in git.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Seed</th>
+<th>Cut</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>christmas.png</code></td>
+<td>11</td>
+<td>50</td>
+<td>A green clapboard house in deep snow at night, lit windows, a red door with wreaths, smoke from the chimney, snowy pines and a small tree with a few red baubles. No big tree with coloured lights, which the prompt asked for. 23 is the same house with a tree inside a window; 37 has no Christmas things at all. A scribble like a signature in the bottom left is cut off</td>
+</tr>
+<tr>
+<td><code>sea-shanties.png</code></td>
+<td>11</td>
+<td>0</td>
+<td>A three-masted ship under cream sails on a green sea, gulls, a headland. No lighthouse. 23 and 37 have green sails and a green sky; 37 also has a scribble like a signature</td>
+</tr>
+<tr>
+<td><code>birthday-party.png</code></td>
+<td>37</td>
+<td>0</td>
+<td>A round table in a garden with a cake and candles, jellies, fruit, balloons and bunting, and a second table behind. 11 has two chairs draped in cloths and the cake to one side; 23's cake is small and far off</td>
+</tr>
+<tr>
+<td><code>nursery-rhymes.png</code></td>
+<td>37</td>
+<td>50</td>
+<td>A red barn with lit windows under a full moon and stars, sheep, a stone bridge over a stream, and a child seen from behind rowing a little boat (Row, Row, Row Your Boat). The windows on the box and label are cut from the middle and leave the boat out. 11 and 23 have scribbles like signatures and no boat; 11 has a sheep standing in the stream. A scribble in the bottom right is cut off</td>
+</tr>
+<tr>
+<td><code>marching.png</code></td>
+<td>53</td>
+<td>0</td>
+<td>A red and gold bandstand on a lawn with the band seated inside as small figures, a fountain, tall trees. No brass shows clearly. First prompt (11, 23, 37): 11 is a band in a park with no bandstand; 23 has large figures with faces drawn in a way that could read as caricature, so it was dropped at once; 37 has the band and two bandstands but faces large enough to look wrong, and a signature. Second prompt, below, at 41 and 67: the bandstand small and far off</td>
+</tr>
+<tr>
+<td><code>music-hall.png</code></td>
+<td>37</td>
+<td>50</td>
+<td>A gilded theatre with red curtains, rows of red seats, and a painted backdrop of the sea at night with a castle. 11 has the curtain closed; 23 shows the sea through an arch and has a signature. A scribble in the bottom right is cut off</td>
+</tr>
+<tr>
+<td><code>around-the-world.png</code></td>
+<td>41</td>
+<td>70</td>
+<td>Second prompt. A Dutch windmill, cherry trees in blossom, a mountain, a stone bridge over a river, a cottage, a boat and a hot air balloon. There is no volcano, pagoda or castle, so it reads as three or four lands, not many. The first prompt (11, 23, 37) gave cherry trees, a mountain and a bridge, one land only; 53 has a castle and blossom; 67 a chapel and a mountain. Scribbles in both bottom corners are cut off</td>
+</tr>
+<tr>
+<td><code>campfire.png</code></td>
+<td>37</td>
+<td>50</td>
+<td>A big campfire on the prairie at night, a covered wagon, pines, a moon over rocky mountains, stars. No guitar or saddle. 23 has two moons, one inside the other; 11 is good but the fire is small. A scribble in the bottom right is cut off</td>
+</tr>
+<tr>
+<td><code>hymns.png</code></td>
+<td>37</td>
+<td>0</td>
+<td>A small white chapel on a green hill at sunrise, an oak, a stone wall, a sheep, wildflowers, hills and mist beyond. No figures. 23 is close, with the oak in the middle and more sheep; 11 has no sheep and the chapel close under a big tree</td>
+</tr>
+<tr>
+<td><code>originals.png</code></td>
+<td>67</td>
+<td>0</td>
+<td>Second prompt. A yellow cottage in the rain at dusk, lit windows, a red umbrella over the door, a ginger cat on the step, wet flagstones and flowers. No washing line or socks, and the rain is faint. First prompt (11, 23, 37): the house is a wall and a window, with no cat; 23 has a red umbrella and is the best of the three. 41 is a thatched cottage with a red door and no cat; 53 is darker</td>
+</tr>
+</tbody>
+</table>
+<p>"Cut" is how many lines <code>tools/compose_print.py</code> cuts off the bottom of the painting, to lose a scribble like a signature. It also sets, for each volume, how far down the painting each window is centred.</p>
+<h2 id="the-prompts">The prompts</h2>
+<pre><code>christmas: a snowy country house at night with warm lit windows, a tall decorated Christmas tree with coloured lights in the front garden, deep snow, a starry night sky, a sleigh track in the snow, pine trees, falling snow, cosy and festive
+
+sea-shanties: a tall three-masted sailing ship under full white sails on a rolling blue-green sea, spray over the bow, gulls, towering clouds, golden late afternoon light, a distant harbour lighthouse on a headland
+
+birthday-party: a party table in a sunny garden with a big birthday cake with lit candles in the middle, bunches of colourful balloons, bunting strung between trees, paper party hats, jellies and sandwiches and presents wrapped in ribbon, confetti in the air, no people
+
+nursery-rhymes: a little farm under a moonlit night sky with one big bright twinkling star, a red barn and a farmhouse with lit windows, a small stone bridge over a stream, sheep and a white lamb in a meadow, a little rowing boat by the bank, soft blue night, storybook
+
+marching (first, 11 23 37): a brass band in red tunics and white caps playing in an ornate Victorian park bandstand seen from across the lawn, small figures, gleaming brass horns and a big bass drum, bunting, tall trees, a sunny summer afternoon, a crowd of small figures on the grass
+
+marching (second, 41 53 67): an ornate white and red Victorian bandstand in a sunny park seen from far across the lawn, a brass band playing inside it as small distant figures in red tunics, gleaming brass horns, a big bass drum, bunting strung from the bandstand roof, empty deck chairs on the lawn, tall summer trees, a fountain, blue sky with white clouds
+
+music-hall: an ornate Victorian music hall stage with red velvet curtains drawn back, a gilded proscenium arch, glowing gas footlights, a painted backdrop of a seaside pier and the sea, empty stage, warm golden light, the edge of the orchestra pit and the front rows of seats
+
+around-the-world (first, 11 23 37): a fanciful painted landscape gathering landmarks of many lands, an old stone arched bridge over a river, a volcano over a blue bay with a funicular railway up its side, a pink cherry blossom tree beside a pagoda, a Scottish loch with mountains, sunny sky, a world of travel, no flags
+
+around-the-world (second, 41 53 67): a whimsical sunny landscape where many lands meet like a travel poster, a Dutch windmill, a Japanese pagoda beside pink cherry blossom, an Italian volcano over a blue bay with a little white town, a Scottish castle by a loch, a medieval stone arched bridge over a river, rolling hills between them, a hot air balloon in a blue sky, no flags
+
+campfire: a campfire on the open prairie under a huge starry night sky, a covered wagon behind it, a coffee pot on the flames, a guitar leaning on a saddle, glowing sparks, distant mountains under a full moon, no people
+
+hymns: a quiet small white country chapel with a little steeple on a green hill at sunrise, golden light breaking over the hills, mist in the valley below, sheep grazing, wildflowers, a stone wall and an old oak tree, peaceful, no people
+
+originals (first, 11 23 37): a cosy little cottage in the rain at dusk, warm yellow lit windows, rain running off the roof, puddles on the garden path, a washing line with colourful socks, a cat sitting in a lit window, a red umbrella by the door, wet garden flowers
+
+originals (second, 41 53 67): a cosy little thatched cottage seen whole from the garden gate in the rain at dusk, warm yellow lit windows, a ginger cat sitting in a lit window, rain falling and running off the roof, puddles on the garden path, a washing line with a row of colourful socks, a red umbrella by the front door, smoke from the chimney, wet flowers</code></pre>
+<h2 id="the-series-design">The series design</h2>
+<p>Every box and label has the same parts: a band in the volume's colour with TWO VOICES in the cartridges' own narrow font, the volume's name in Helvetica Neue Condensed Bold, two rules for the two voices (the site's melody red, and its bass blue a little shorter), and the painting in a window. The ten colours are TIA colours, so each could be shown on the console:</p>
+<table>
+<thead>
+<tr>
+<th>Volume</th>
+<th>Colour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Christmas</td>
+<td>$44 red</td>
+</tr>
+<tr>
+<td>Sea Shanties</td>
+<td>$86 blue</td>
+</tr>
+<tr>
+<td>Party Songs</td>
+<td>$58 pink</td>
+</tr>
+<tr>
+<td>Nursery</td>
+<td>$C6 green</td>
+</tr>
+<tr>
+<td>Marching</td>
+<td>$1C gold</td>
+</tr>
+<tr>
+<td>Music Hall</td>
+<td>$66 purple</td>
+</tr>
+<tr>
+<td>Around the World</td>
+<td>$A6 teal</td>
+</tr>
+<tr>
+<td>Campfire</td>
+<td>$38 orange brown</td>
+</tr>
+<tr>
+<td>Hymns and Spirituals</td>
+<td>$9A light blue</td>
+</tr>
+<tr>
+<td>Originals</td>
+<td>$74 indigo</td>
+</tr>
+</tbody>
+</table>
+<p>The back has the volume's songs, a line for each mode, three screenshots from the cartridge (SING, PLAY and a LISTEN scene, from <code>preview/&lt;volume&gt;/</code>), the specification line, the site's address, a line on how AI was used, as County Seat's box has, and the trademark line. The labels carry no AI or credit line.</p>
+<p>Michael has not yet said whether he likes these paintings or the design. They are a first try.</p>
+<p>Under CC BY-NC-SA 4.0 with the docs: <code>LICENSE-DOCS</code>.</p>
+
+  </article>
+</main>
+
+<footer><div class="in">
+  <p>This page is made from <code>art/README.md</code> in the <a href="https://github.com/retroverse-studios/two-voices">repository</a>. Made with the help of generative AI models: <a href="ai-use.html">how</a>. RetroVerse Studios · Michael Borck.</p>
+</div></footer>
+</body>
+</html>

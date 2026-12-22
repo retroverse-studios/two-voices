@@ -5,6 +5,8 @@
 #   make sheet        the sprite library's contact sheet: preview/sprites.png
 #   make songbooks    an A5 songbook per volume, and one of every song, in site/songbooks/
 #                     (the words from the song files; needs Google Chrome and pypdf)
+#   make print        box art and cartridge labels for every volume, in site/print/<volume>/
+#                     (the paintings are art/<volume>.png; see art/README.md)
 #   make stella       build and open one volume in Stella (VOL=christmas)
 #   make VOLUMES=sea-shanties test     work on one volume
 # Builds with dasm if it is installed, else tools/asm2600.py.
@@ -43,7 +45,10 @@ songbooks:
 posters:
 	$(PYTHON) tools/poster.py
 
+print:
+	$(PYTHON) tools/compose_print.py
+
 stella: build/two-voices-$(VOL).bin
 	stella build/two-voices-$(VOL).bin
 
-.PHONY: posters all test preview sheet songbooks stella
+.PHONY: print posters all test preview sheet songbooks stella

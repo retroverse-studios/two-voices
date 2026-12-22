@@ -44,6 +44,12 @@
     {
       "from": "originals/LYRICS.md",
       "to": "lyrics.html"
+    },
+    {
+      "from": "art/README.md",
+      "to": "art.html",
+      "title": "Art: the box and label paintings",
+      "description": "How the paintings on the Two Voices boxes and cartridge labels were made: the prompts, every seed tried, and why each was kept or dropped."
     }
   ]
 }

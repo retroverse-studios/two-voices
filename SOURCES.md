@@ -362,6 +362,8 @@ The sprite library (`sprites/*.txt`, 272 sprites, all shown in `preview/sprites.
 
 The scenes (`scenes/<volume>.txt`) were drawn for Two Voices: the Christmas tree and the ship come from version 1's pictures, the rest are new. The mazes are made by the picture compiler.
 
+The paintings on the boxes and cartridge labels (`art/<volume>.png`, one per volume) were made for Two Voices on 22 December 2026 by a generative image model, from written descriptions, with no lettering. They copy no existing box or picture. [art/README.md](art/README.md) gives each prompt, every seed tried and why each was kept or dropped. The type on the boxes and labels is set by `tools/compose_print.py` in Helvetica Neue, which comes with macOS, and in the cartridges' own narrow font. The screenshots on the box backs are the cartridges' own.
+
 ## Other cartridges with songs
 
 Carols on the 2600 have been done before. These were found in a search in December 2026, after version 1 was built; none of their code was looked at or used. As far as the search found, none shows the words with a bouncing ball, and none has a play-along mode.
