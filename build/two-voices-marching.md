@@ -22,12 +22,12 @@ Distinct text lines: 391 (11730 bytes).
 
 Bank 0: 2292 of the 2310 bytes left after the code used; 18 free.
 Bank 1: 1312 of the 1316 bytes left after the code used; 4 free.
-Bank 2: 319 of the 338 bytes left after the code used; 19 free.
-Bank 3: 2760 of the 2778 bytes left after the code used; 18 free.
-Bank 4: 3946 of the 3946 bytes left after the code used; 0 free.
-Bank 5: 3327 of the 3946 bytes left after the code used; 619 free.
+Bank 2: 313 of the 331 bytes left after the code used; 18 free.
+Bank 3: 2774 of the 2778 bytes left after the code used; 4 free.
+Bank 4: 3941 of the 3946 bytes left after the code used; 5 free.
+Bank 5: 3326 of the 3946 bytes left after the code used; 620 free.
 Bank 6: 3348 of the 3946 bytes left after the code used; 598 free.
-Bank 7: 0 of the 551 bytes left after the code used; 551 free.
+Bank 7: 0 of the 545 bytes left after the code used; 545 free.
 
 Error is measured after the detune, so it is how far each note sits from
 the song's own (slightly shifted) tuning: what your ear actually judges.
@@ -35,7 +35,7 @@ Under about 25 cents sounds in tune; 25 to 50 sounds sour; above 50 is a wrong n
 
 Common code (every bank): $F000-$F089.
 Bank 0: kernels end at $F640; digits, picture and tables $F640-$F6ED; words from $F6EE.
-Logic bank: program and tables end at $FDCD; words from there. Music: bank 6, $F08A, 3348 bytes.
-Pictures: 34 sprites (59 frames), 4 scenes, 46 items on 5 chooser pages. bank 1: code $F0A0-$F3DF, data to $FACF; bank 2: code $F0A0-$F522, data to $FEA1; bank 3: code $F0A0-$F280, data to $F519.
+Logic bank: program and tables end at $FDD3; words from there. Music: bank 6, $F08A, 3348 bytes.
+Pictures: 34 sprites (59 frames), 4 scenes, 46 items on 5 chooser pages. bank 1: code $F0A0-$F3DF, data to $FACF; bank 2: code $F0A0-$F527, data to $FEA8; bank 3: code $F0A0-$F280, data to $F519.
 RAM: variables end at $00F0; 16 bytes left for the stack.
-ROM: build/two-voices-marching.bin, 32768 bytes (F4); about 1827 bytes free in all.
+ROM: build/two-voices-marching.bin, 32768 bytes (F4); about 1812 bytes free in all.

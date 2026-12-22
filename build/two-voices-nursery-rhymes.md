@@ -22,12 +22,12 @@ Distinct text lines: 342 (10260 bytes).
 
 Bank 0: 2313 of the 2313 bytes left after the code used; 0 free.
 Bank 1: 1264 of the 1265 bytes left after the code used; 1 free.
-Bank 2: 419 of the 420 bytes left after the code used; 1 free.
-Bank 3: 2775 of the 2775 bytes left after the code used; 0 free.
-Bank 4: 3943 of the 3946 bytes left after the code used; 3 free.
-Bank 5: 1463 of the 3946 bytes left after the code used; 2483 free.
+Bank 2: 413 of the 413 bytes left after the code used; 0 free.
+Bank 3: 2773 of the 2775 bytes left after the code used; 2 free.
+Bank 4: 3944 of the 3946 bytes left after the code used; 2 free.
+Bank 5: 1473 of the 3946 bytes left after the code used; 2473 free.
 Bank 6: 1572 of the 3946 bytes left after the code used; 2374 free.
-Bank 7: 0 of the 338 bytes left after the code used; 338 free.
+Bank 7: 0 of the 332 bytes left after the code used; 332 free.
 
 Error is measured after the detune, so it is how far each note sits from
 the song's own (slightly shifted) tuning: what your ear actually judges.
@@ -35,7 +35,7 @@ Under about 25 cents sounds in tune; 25 to 50 sounds sour; above 50 is a wrong n
 
 Common code (every bank): $F000-$F089.
 Bank 0: kernels end at $F640; digits, picture and tables $F640-$F6EA; words from $F6EB.
-Logic bank: program and tables end at $FEA2; words from there. Music: bank 6, $F08A, 1572 bytes.
-Pictures: 36 sprites (65 frames), 4 scenes, 48 items on 4 chooser pages. bank 1: code $F0A0-$F3DF, data to $FB02; bank 2: code $F0A0-$F522, data to $FE4F; bank 3: code $F0A0-$F280, data to $F51C.
+Logic bank: program and tables end at $FEA8; words from there. Music: bank 6, $F08A, 1572 bytes.
+Pictures: 36 sprites (65 frames), 4 scenes, 48 items on 4 chooser pages. bank 1: code $F0A0-$F3DF, data to $FB02; bank 2: code $F0A0-$F527, data to $FE56; bank 3: code $F0A0-$F280, data to $F51C.
 RAM: variables end at $00F0; 16 bytes left for the stack.
-ROM: build/two-voices-nursery-rhymes.bin, 32768 bytes (F4); about 5200 bytes free in all.
+ROM: build/two-voices-nursery-rhymes.bin, 32768 bytes (F4); about 5184 bytes free in all.

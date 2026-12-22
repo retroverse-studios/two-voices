@@ -477,7 +477,8 @@ The changes of 21 December 2026 added one byte of its own, `opts` (section 3.3).
 | Tool | Role |
 | --- | --- |
 | dasm | The assembler |
-| `tools/asm2600.py` | Fallback assembler for the dasm subset used. Its ROM matches dasm's except for unused bytes ($FF from dasm) |
+| `tools/asm2600.py` | Fallback assembler for the dasm subset used, run inside the build. Its ROM matches dasm's byte for byte: names are case-sensitive, unused bytes are $FF, and the gaps of `align` and `ds` are zeros |
+| `tools/mix.py` | A cartridge of up to nine songs chosen from any volumes, with one volume's pictures (`build/mix/`); `--kit` writes the Build your own page's files and measures each song's size |
 | `tools/songc.py` | Song compiler: parsing, bass, tuning, text, words, lanes, layout |
 | `tools/spritec.py` | Reads the sprite library (`sprites/*.txt`) and draws its contact sheet (`make sheet`: `preview/sprites.png`) |
 | `tools/picc.py` | Picture compiler: a volume's sprites, scenes, mazes, patterns' tables, the chooser's items and pages, the parades |
@@ -489,7 +490,7 @@ The changes of 21 December 2026 added one byte of its own, `opts` (section 3.3).
 | `tools/font_compare.py` | The narrow and wide font compared, as a picture |
 | `Makefile` | `make`, `make test`, `make preview`, `make stella`; `VOLUMES=` and `VOL=` choose volumes |
 
-Source code uses only unique global labels, so it assembles the same with both assemblers.
+Source code uses only global labels, so it assembles the same with both assemblers. Names are case-sensitive in both: the variable `parade` and the routine `Parade` are two names.
 
 ---
 

@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """asm2600: a small two-pass 6502 assembler for the dasm subset this project uses.
 
-It exists so the ROM can be built and tested where dasm is not installed.
-The source stays plain dasm syntax, and each 4K bank assembles the same with
-either (apart from unused bytes).
+It exists so the ROM can be built where dasm is not installed, such as the
+"Build your own" web page, which runs the build in the browser. The source
+stays plain dasm syntax, and every volume's ROM comes out byte for byte the
+same with either: names are case-sensitive, as in dasm, unused bytes are
+$FF, and the gaps left by align and ds are zeros.
 
 Supported: labels in column 0, NAME = expr, processor, seg, seg.u, org,
 ds, .byte / dc.b, .word / dc.w, align, include, all official opcodes
@@ -96,7 +98,7 @@ class Expr:
             return int(t[1:], 2)
         if t[0].isdigit():
             return int(t)
-        key = t.upper()
+        key = t                 # names are case-sensitive, as in dasm
         if key in self.symbols:
             return self.symbols[key]
         self.unknown = True
@@ -126,12 +128,13 @@ def split_args(s):
 
 
 INCLUDE_DIRS = []
+CWD = None          # the folder dasm would run in; None means os.getcwd()
 
 
 def find_include(name, base):
     # As dasm: the current folder first, then each -I folder in order, then
     # (as a last resort) the including file's own folder.
-    for d in [os.getcwd()] + INCLUDE_DIRS + [base]:
+    for d in [CWD or os.getcwd()] + INCLUDE_DIRS + [base]:
         p = os.path.join(d, name)
         if os.path.exists(p):
             return p
@@ -184,6 +187,7 @@ def assemble(path, listing=None):
     sizes = {}
     for pass_no in range(1, 8):
         pc, out, changed, unresolved = 0, {}, False, []
+        useg = False
         lst = []
         for idx, (fname, n, code) in enumerate(src):
             where = f"{os.path.basename(fname)}:{n}"
@@ -201,14 +205,14 @@ def assemble(path, listing=None):
                     v, unk = evaluate(m.group(2), symbols)
                     if unk:
                         unresolved.append(where)
-                    if symbols.get(label.upper()) != v:
+                    if symbols.get(label) != v:
                         changed = True
-                    symbols[label.upper()] = v
+                    symbols[label] = v
                     continue
                 if label:
-                    if symbols.get(label.upper()) != pc:
+                    if symbols.get(label) != pc:
                         changed = True
-                    symbols[label.upper()] = pc
+                    symbols[label] = pc
                 if not rest:
                     continue
                 parts = rest.split(None, 1)
@@ -219,18 +223,26 @@ def assemble(path, listing=None):
                 if op == "processor":
                     continue
                 elif op in ("seg", "seg.u"):
+                    useg = op == "seg.u"
                     continue
                 elif op == "org":
                     pc, unk = evaluate(split_args(arg)[0], symbols)
                     continue
                 elif op == "align":
+                    # dasm fills the gap with zeros, except in an
+                    # uninitialised (seg.u) segment
                     a, _ = evaluate(arg, symbols)
-                    pc = (pc + a - 1) // a * a
-                    continue
+                    cnt = (pc + a - 1) // a * a - pc
+                    if useg:
+                        pc += cnt
+                        continue
+                    emitted = [0] * cnt
                 elif op == "ds":
                     cnt, _ = evaluate(split_args(arg)[0], symbols)
-                    pc += cnt
-                    continue
+                    if useg:
+                        pc += cnt
+                        continue
+                    emitted = [0] * cnt
                 elif op in (".byte", "dc.b", "byte"):
                     for a in split_args(arg):
                         v, unk = evaluate(a, symbols)
@@ -308,6 +320,33 @@ def assemble(path, listing=None):
     return out, symbols
 
 
+def assemble_file(source, out, listing=None, symbols_path=None, include=(), cwd=None):
+    """Assemble one 4K bank and write it to out, as dasm -f3 would (unused
+    bytes are $FF). Called in the same process by tools/build.py, so the
+    build also runs where no program can be started (a web page). Errors
+    raise SystemExit with the message."""
+    global CWD
+    INCLUDE_DIRS[:] = list(include)
+    CWD = cwd
+    try:
+        mem, symbols = assemble(source, listing)
+    finally:
+        INCLUDE_DIRS[:] = []
+        CWD = None
+    if symbols_path:
+        with open(symbols_path, "w") as fh:
+            for k in sorted(symbols):
+                fh.write(f"{k:<24} {symbols[k] & 0xFFFF:04X}\n")
+    rom = bytearray(b"\xff" * 4096)
+    for addr, b in mem.items():
+        if addr < 0xF000:
+            continue
+        rom[addr - 0xF000] = b
+    with open(out, "wb") as fh:
+        fh.write(rom)
+    return mem
+
+
 def main():
     ap = argparse.ArgumentParser(description="Assemble a 4K Atari 2600 ROM")
     ap.add_argument("source")
@@ -316,20 +355,8 @@ def main():
     ap.add_argument("-s", "--symbols", help="write NAME ADDR lines, like dasm's -s")
     ap.add_argument("-I", dest="include", action="append", default=[], help="include folder")
     args = ap.parse_args()
-    INCLUDE_DIRS.extend(args.include)
-    mem, symbols = assemble(args.source, args.listing)
-    if args.symbols:
-        with open(args.symbols, "w") as fh:
-            for k in sorted(symbols):
-                fh.write(f"{k:<24} {symbols[k] & 0xFFFF:04X}\n")
-    rom = bytearray(4096)
-    for addr, b in mem.items():
-        if addr < 0xF000:
-            continue
-        rom[addr - 0xF000] = b
+    mem = assemble_file(args.source, args.out, args.listing, args.symbols, args.include)
     code_end = max(a for a in mem if a < 0xFFFC)
-    with open(args.out, "wb") as fh:
-        fh.write(rom)
     used = code_end - 0xF000 + 1
     print(f"{args.out}: 4096 bytes, {used} used, {0xFFFC - code_end - 1} free before vectors")
 

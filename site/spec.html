@@ -1084,7 +1084,11 @@ duration := w | h | q | e | s, optionally followed by &quot;.&quot;</code></pre>
 </tr>
 <tr>
 <td><code>tools/asm2600.py</code></td>
-<td>Fallback assembler for the dasm subset used. Its ROM matches dasm's except for unused bytes ($FF from dasm)</td>
+<td>Fallback assembler for the dasm subset used, run inside the build. Its ROM matches dasm's byte for byte: names are case-sensitive, unused bytes are $FF, and the gaps of <code>align</code> and <code>ds</code> are zeros</td>
+</tr>
+<tr>
+<td><code>tools/mix.py</code></td>
+<td>A cartridge of up to nine songs chosen from any volumes, with one volume's pictures (<code>build/mix/</code>); <code>--kit</code> writes the Build your own page's files and measures each song's size</td>
 </tr>
 <tr>
 <td><code>tools/songc.py</code></td>
@@ -1128,7 +1132,7 @@ duration := w | h | q | e | s, optionally followed by &quot;.&quot;</code></pre>
 </tr>
 </tbody>
 </table>
-<p>Source code uses only unique global labels, so it assembles the same with both assemblers.</p>
+<p>Source code uses only global labels, so it assembles the same with both assemblers. Names are case-sensitive in both: the variable <code>parade</code> and the routine <code>Parade</code> are two names.</p>
 <hr />
 <h2 id="15-checks-make-test">15. Checks (<code>make test</code>)</h2>
 <p><code>tools/test_rom.py &lt;volume&gt;</code> checks, in <code>tools/vcsemu.py</code>:</p>

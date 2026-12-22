@@ -1,0 +1,815 @@
+{
+ "volumes": [
+  {
+   "id": "christmas",
+   "name": "Christmas",
+   "cart": "CHRISTMAS",
+   "songs": [
+    {
+     "title": "Jingle Bells",
+     "verses": 4,
+     "round": false,
+     "bytes": 3955,
+     "music": 728
+    },
+    {
+     "title": "We Wish You a Merry Christmas",
+     "verses": 2,
+     "round": false,
+     "bytes": 920,
+     "music": 170
+    },
+    {
+     "title": "Deck the Halls",
+     "verses": 3,
+     "round": false,
+     "bytes": 1826,
+     "music": 200
+    },
+    {
+     "title": "Good King Wenceslas",
+     "verses": 5,
+     "round": false,
+     "bytes": 4191,
+     "music": 174
+    },
+    {
+     "title": "Silent Night",
+     "verses": 3,
+     "round": false,
+     "bytes": 1795,
+     "music": 190
+    },
+    {
+     "title": "Hark! The Herald Angels Sing",
+     "verses": 3,
+     "round": false,
+     "bytes": 2871,
+     "music": 234
+    },
+    {
+     "title": "Deck the Den",
+     "verses": 3,
+     "round": false,
+     "bytes": 1914,
+     "music": 200
+    }
+   ]
+  },
+  {
+   "id": "sea-shanties",
+   "name": "Sea Shanties",
+   "cart": "SEA SHANTIES",
+   "songs": [
+    {
+     "title": "Drunken Sailor",
+     "verses": 5,
+     "round": false,
+     "bytes": 1725,
+     "music": 329
+    },
+    {
+     "title": "Spanish Ladies",
+     "verses": 10,
+     "round": false,
+     "bytes": 4536,
+     "music": 273
+    },
+    {
+     "title": "Blow the Man Down",
+     "verses": 10,
+     "round": false,
+     "bytes": 3599,
+     "music": 205
+    },
+    {
+     "title": "Leave Her Johnny",
+     "verses": 4,
+     "round": false,
+     "bytes": 1480,
+     "music": 102
+    },
+    {
+     "title": "Shenandoah",
+     "verses": 4,
+     "round": false,
+     "bytes": 1334,
+     "music": 118
+    }
+   ]
+  },
+  {
+   "id": "birthday-party",
+   "name": "Party Songs",
+   "cart": "PARTY SONGS",
+   "songs": [
+    {
+     "title": "Happy Birthday to You",
+     "verses": 1,
+     "round": false,
+     "bytes": 411,
+     "music": 84
+    },
+    {
+     "title": "For He's a Jolly Good Fellow",
+     "verses": 2,
+     "round": false,
+     "bytes": 1055,
+     "music": 379
+    },
+    {
+     "title": "Auld Lang Syne",
+     "verses": 5,
+     "round": false,
+     "bytes": 2463,
+     "music": 410
+    },
+    {
+     "title": "Pop Goes the Weasel",
+     "verses": 5,
+     "round": false,
+     "bytes": 1751,
+     "music": 285
+    },
+    {
+     "title": "Here We Go Round the Mulberry Bush",
+     "verses": 6,
+     "round": false,
+     "bytes": 1493,
+     "music": 169
+    },
+    {
+     "title": "When the Saints Go Marching In",
+     "verses": 6,
+     "round": false,
+     "bytes": 1692,
+     "music": 213
+    }
+   ]
+  },
+  {
+   "id": "nursery-rhymes",
+   "name": "Nursery",
+   "cart": "NURSERY",
+   "songs": [
+    {
+     "title": "Twinkle, Twinkle, Little Star",
+     "verses": 5,
+     "round": false,
+     "bytes": 2424,
+     "music": 310
+    },
+    {
+     "title": "Mary Had a Little Lamb",
+     "verses": 12,
+     "round": false,
+     "bytes": 3311,
+     "music": 141
+    },
+    {
+     "title": "Row, Row, Row Your Boat",
+     "verses": 3,
+     "round": true,
+     "bytes": 714,
+     "music": 163
+    },
+    {
+     "title": "Hickory Dickory Dock",
+     "verses": 1,
+     "round": false,
+     "bytes": 578,
+     "music": 92
+    },
+    {
+     "title": "Frere Jacques",
+     "verses": 2,
+     "round": true,
+     "bytes": 939,
+     "music": 191
+    },
+    {
+     "title": "Old MacDonald Had a Farm",
+     "verses": 6,
+     "round": false,
+     "bytes": 2249,
+     "music": 182
+    },
+    {
+     "title": "London Bridge Is Falling Down",
+     "verses": 11,
+     "round": false,
+     "bytes": 2024,
+     "music": 247
+    },
+    {
+     "title": "Humpty Dumpty",
+     "verses": 1,
+     "round": false,
+     "bytes": 581,
+     "music": 106
+    },
+    {
+     "title": "Baa, Baa, Black Sheep",
+     "verses": 1,
+     "round": false,
+     "bytes": 769,
+     "music": 140
+    }
+   ]
+  },
+  {
+   "id": "marching",
+   "name": "Marching",
+   "cart": "MARCHING",
+   "songs": [
+    {
+     "title": "When Johnny Comes Marching Home",
+     "verses": 4,
+     "round": false,
+     "bytes": 2469,
+     "music": 180
+    },
+    {
+     "title": "The Grand Old Duke of York",
+     "verses": 1,
+     "round": false,
+     "bytes": 1154,
+     "music": 192
+    },
+    {
+     "title": "The British Grenadiers",
+     "verses": 2,
+     "round": false,
+     "bytes": 1706,
+     "music": 204
+    },
+    {
+     "title": "Yankee Doodle",
+     "verses": 7,
+     "round": false,
+     "bytes": 4051,
+     "music": 732
+    },
+    {
+     "title": "It's a Long Way to Tipperary",
+     "verses": 3,
+     "round": false,
+     "bytes": 3141,
+     "music": 426
+    },
+    {
+     "title": "Over There",
+     "verses": 1,
+     "round": false,
+     "bytes": 2357,
+     "music": 546
+    },
+    {
+     "title": "Pack Up Your Troubles",
+     "verses": 0,
+     "round": false,
+     "bytes": 901,
+     "music": 488
+    },
+    {
+     "title": "The Stars and Stripes Forever",
+     "verses": 0,
+     "round": false,
+     "bytes": 652,
+     "music": 278
+    },
+    {
+     "title": "Colonel Bogey",
+     "verses": 0,
+     "round": false,
+     "bytes": 686,
+     "music": 302
+    }
+   ]
+  },
+  {
+   "id": "music-hall",
+   "name": "Music Hall",
+   "cart": "MUSIC HALL",
+   "songs": [
+    {
+     "title": "Daisy Bell",
+     "verses": 3,
+     "round": false,
+     "bytes": 3611,
+     "music": 504
+    },
+    {
+     "title": "Oh! I Do Like to Be Beside the Seaside",
+     "verses": 2,
+     "round": false,
+     "bytes": 5377,
+     "music": 1071
+    },
+    {
+     "title": "In the Good Old Summer Time",
+     "verses": 2,
+     "round": false,
+     "bytes": 3213,
+     "music": 532
+    },
+    {
+     "title": "Waiting at the Church",
+     "verses": 2,
+     "round": false,
+     "bytes": 3924,
+     "music": 813
+    }
+   ]
+  },
+  {
+   "id": "around-the-world",
+   "name": "Around the World",
+   "cart": "WORLD SONGS",
+   "songs": [
+    {
+     "title": "Sur le Pont d'Avignon",
+     "verses": 2,
+     "round": false,
+     "bytes": 1135,
+     "music": 360
+    },
+    {
+     "title": "Funiculi, Funicula",
+     "verses": 2,
+     "round": false,
+     "bytes": 2836,
+     "music": 494
+    },
+    {
+     "title": "Sakura Sakura",
+     "verses": 2,
+     "round": false,
+     "bytes": 765,
+     "music": 158
+    },
+    {
+     "title": "Alouette",
+     "verses": 6,
+     "round": false,
+     "bytes": 1843,
+     "music": 186
+    },
+    {
+     "title": "Molly Malone",
+     "verses": 3,
+     "round": false,
+     "bytes": 2308,
+     "music": 480
+    },
+    {
+     "title": "Muss i denn",
+     "verses": 2,
+     "round": false,
+     "bytes": 2101,
+     "music": 258
+    },
+    {
+     "title": "Santa Lucia",
+     "verses": 3,
+     "round": false,
+     "bytes": 1973,
+     "music": 326
+    },
+    {
+     "title": "La Cucaracha",
+     "verses": 3,
+     "round": false,
+     "bytes": 1902,
+     "music": 466
+    },
+    {
+     "title": "Loch Lomond",
+     "verses": 3,
+     "round": false,
+     "bytes": 2739,
+     "music": 252
+    }
+   ]
+  },
+  {
+   "id": "campfire",
+   "name": "Campfire",
+   "cart": "CAMPFIRE",
+   "songs": [
+    {
+     "title": "Oh My Darling, Clementine",
+     "verses": 4,
+     "round": false,
+     "bytes": 2263,
+     "music": 186
+    },
+    {
+     "title": "Home on the Range",
+     "verses": 4,
+     "round": false,
+     "bytes": 2989,
+     "music": 216
+    },
+    {
+     "title": "Low Bridge, Everybody Down",
+     "verses": 2,
+     "round": false,
+     "bytes": 3070,
+     "music": 593
+    },
+    {
+     "title": "On Top of Old Smoky",
+     "verses": 7,
+     "round": false,
+     "bytes": 2466,
+     "music": 133
+    },
+    {
+     "title": "Red River Valley",
+     "verses": 4,
+     "round": false,
+     "bytes": 3048,
+     "music": 230
+    },
+    {
+     "title": "Down in the Valley",
+     "verses": 5,
+     "round": false,
+     "bytes": 1362,
+     "music": 84
+    },
+    {
+     "title": "This Old Man",
+     "verses": 10,
+     "round": false,
+     "bytes": 1813,
+     "music": 159
+    },
+    {
+     "title": "She'll Be Coming Round the Mountain",
+     "verses": 3,
+     "round": false,
+     "bytes": 1200,
+     "music": 168
+    }
+   ]
+  },
+  {
+   "id": "hymns",
+   "name": "Hymns and Spirituals",
+   "cart": "HYMNS",
+   "songs": [
+    {
+     "title": "Amazing Grace",
+     "verses": 4,
+     "round": false,
+     "bytes": 2079,
+     "music": 128
+    },
+    {
+     "title": "All Things Bright and Beautiful",
+     "verses": 5,
+     "round": false,
+     "bytes": 2951,
+     "music": 452
+    },
+    {
+     "title": "Michael, Row the Boat Ashore",
+     "verses": 7,
+     "round": false,
+     "bytes": 1033,
+     "music": 44
+    },
+    {
+     "title": "Swing Low, Sweet Chariot",
+     "verses": 4,
+     "round": false,
+     "bytes": 2535,
+     "music": 758
+    },
+    {
+     "title": "Abide with Me",
+     "verses": 4,
+     "round": false,
+     "bytes": 2706,
+     "music": 208
+    },
+    {
+     "title": "Go Tell It on the Mountain",
+     "verses": 2,
+     "round": false,
+     "bytes": 1431,
+     "music": 184
+    },
+    {
+     "title": "Down by the Riverside",
+     "verses": 4,
+     "round": false,
+     "bytes": 1565,
+     "music": 248
+    },
+    {
+     "title": "The Battle Hymn of the Republic",
+     "verses": 4,
+     "round": false,
+     "bytes": 3392,
+     "music": 234
+    }
+   ]
+  },
+  {
+   "id": "originals",
+   "name": "Originals",
+   "cart": "ORIGINALS",
+   "songs": [
+    {
+     "title": "The Odd Sock",
+     "verses": 3,
+     "round": false,
+     "bytes": 1337,
+     "music": 90
+    },
+    {
+     "title": "Rain on the Roof",
+     "verses": 3,
+     "round": true,
+     "bytes": 1152,
+     "music": 249
+    },
+    {
+     "title": "Pass It On",
+     "verses": 3,
+     "round": false,
+     "bytes": 1727,
+     "music": 168
+    },
+    {
+     "title": "Toast It Slow",
+     "verses": 3,
+     "round": false,
+     "bytes": 1908,
+     "music": 178
+    },
+    {
+     "title": "Sleepy House",
+     "verses": 3,
+     "round": false,
+     "bytes": 1988,
+     "music": 222
+    },
+    {
+     "title": "The Tidy-Up March",
+     "verses": 3,
+     "round": false,
+     "bytes": 1899,
+     "music": 172
+    }
+   ]
+  },
+  {
+   "id": "lullabies",
+   "name": "Lullabies",
+   "cart": "LULLABIES",
+   "songs": [
+    {
+     "title": "Brahms' Lullaby",
+     "verses": 2,
+     "round": false,
+     "bytes": 1290,
+     "music": 174
+    },
+    {
+     "title": "Rock-a-bye, Baby",
+     "verses": 2,
+     "round": false,
+     "bytes": 831,
+     "music": 110
+    },
+    {
+     "title": "All Through the Night",
+     "verses": 2,
+     "round": false,
+     "bytes": 1481,
+     "music": 168
+    },
+    {
+     "title": "Sweet and Low",
+     "verses": 2,
+     "round": false,
+     "bytes": 1748,
+     "music": 343
+    },
+    {
+     "title": "Golden Slumbers",
+     "verses": 2,
+     "round": false,
+     "bytes": 979,
+     "music": 146
+    },
+    {
+     "title": "Sleep, Baby, Sleep",
+     "verses": 2,
+     "round": false,
+     "bytes": 1045,
+     "music": 122
+    },
+    {
+     "title": "Bye, Baby Bunting",
+     "verses": 1,
+     "round": false,
+     "bytes": 553,
+     "music": 94
+    },
+    {
+     "title": "Fais dodo",
+     "verses": 4,
+     "round": false,
+     "bytes": 2053,
+     "music": 401
+    },
+    {
+     "title": "Lavender's Blue",
+     "verses": 3,
+     "round": false,
+     "bytes": 1009,
+     "music": 66
+    }
+   ]
+  },
+  {
+   "id": "bush-songs",
+   "name": "Australian Bush Songs",
+   "cart": "BUSH SONGS",
+   "songs": [
+    {
+     "title": "Waltzing Matilda",
+     "verses": 4,
+     "round": false,
+     "bytes": 3089,
+     "music": 622
+    },
+    {
+     "title": "Click Go the Shears",
+     "verses": 5,
+     "round": false,
+     "bytes": 6191,
+     "music": 1012
+    },
+    {
+     "title": "Botany Bay",
+     "verses": 5,
+     "round": false,
+     "bytes": 3267,
+     "music": 300
+    },
+    {
+     "title": "Bound for South Australia",
+     "verses": 8,
+     "round": false,
+     "bytes": 2734,
+     "music": 168
+    }
+   ]
+  },
+  {
+   "id": "classics",
+   "name": "Popular Classics",
+   "cart": "CLASSICS",
+   "songs": [
+    {
+     "title": "Ode to Joy",
+     "verses": 0,
+     "round": false,
+     "bytes": 1048,
+     "music": 538
+    },
+    {
+     "title": "Fur Elise",
+     "verses": 0,
+     "round": false,
+     "bytes": 1107,
+     "music": 578
+    },
+    {
+     "title": "The Blue Danube",
+     "verses": 0,
+     "round": false,
+     "bytes": 1240,
+     "music": 722
+    },
+    {
+     "title": "Can-Can",
+     "verses": 0,
+     "round": false,
+     "bytes": 712,
+     "music": 318
+    },
+    {
+     "title": "Morning",
+     "verses": 0,
+     "round": false,
+     "bytes": 410,
+     "music": 134
+    },
+    {
+     "title": "The Entertainer",
+     "verses": 0,
+     "round": false,
+     "bytes": 1090,
+     "music": 462
+    },
+    {
+     "title": "Eine kleine Nachtmusik",
+     "verses": 0,
+     "round": false,
+     "bytes": 560,
+     "music": 180
+    },
+    {
+     "title": "In the Hall of the Mountain King",
+     "verses": 0,
+     "round": false,
+     "bytes": 956,
+     "music": 400
+    },
+    {
+     "title": "William Tell Overture",
+     "verses": 0,
+     "round": false,
+     "bytes": 614,
+     "music": 234
+    }
+   ]
+  }
+ ],
+ "max_songs": 9,
+ "name_px": 48,
+ "font": {
+  "A": 3,
+  "B": 3,
+  "C": 3,
+  "D": 3,
+  "E": 3,
+  "F": 3,
+  "G": 3,
+  "H": 3,
+  "I": 1,
+  "J": 3,
+  "K": 3,
+  "L": 3,
+  "M": 5,
+  "N": 4,
+  "O": 3,
+  "P": 3,
+  "Q": 3,
+  "R": 3,
+  "S": 3,
+  "T": 3,
+  "U": 3,
+  "V": 3,
+  "W": 5,
+  "X": 3,
+  "Y": 3,
+  "Z": 3,
+  "0": 3,
+  "1": 2,
+  "2": 3,
+  "3": 3,
+  "4": 3,
+  "5": 3,
+  "6": 3,
+  "7": 3,
+  "8": 3,
+  "9": 3,
+  "'": 1,
+  ",": 1,
+  ".": 1,
+  "!": 1,
+  "?": 3,
+  "-": 3,
+  "<": 3,
+  "*": 3,
+  ">": 3,
+  " ": 1
+ },
+ "room": {
+  "fixed": 1034,
+  "pictures": {
+   "christmas": 18833,
+   "sea-shanties": 18336,
+   "birthday-party": 18222,
+   "nursery-rhymes": 19636,
+   "marching": 19605,
+   "music-hall": 20100,
+   "around-the-world": 19772,
+   "campfire": 19750,
+   "hymns": 19745,
+   "originals": 19534,
+   "lullabies": 19538,
+   "bush-songs": 19882,
+   "classics": 19624
+  },
+  "music": 3946
+ }
+}

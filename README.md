@@ -26,6 +26,8 @@ The religious songs are on a cartridge of their own, Hymns, so that no other car
 
 The [manual](MANUAL.md) covers every cartridge. Each cartridge also has a songbook, an A5 booklet with every word it sings and where each song comes from, made by `make songbooks` and on the [site](https://two-voices.retroverse.studio/#songbooks) to read or to print. Each has a box and cartridge labels to print too, in one design for the series, on the [site](https://two-voices.retroverse.studio/#box-art). [Fitting songs into a 2600](FITTING.md) is a short handout on the notes the console can play, how each song is fitted to them, and where the songs come from.
 
+[Build your own](https://two-voices.retroverse.studio/mix.html) makes a cartridge of up to nine songs chosen from any of the volumes, with one volume's pictures and a name of your own on the title screen. The page runs the same build in the browser, with Python compiled to WebAssembly ([Pyodide](https://pyodide.org/)), and gives the ROM to play there or download. `python3 tools/mix.py` does the same from the command line.
+
 ![The Christmas title screen](preview/christmas/title.png) ![SING: Jingle Bells, with the ball over the words](preview/christmas/sing.png)
 
 ![The Sea Shanties title screen](preview/sea-shanties/title.png) ![The Sea Shanties start screen for SING](preview/sea-shanties/start-sing.png)
@@ -124,9 +126,10 @@ make songbooks                # the songbooks, in site/songbooks/ (needs Google 
 make print                    # box art and cartridge labels, in site/print/ (needs macOS's Helvetica Neue)
 make stella                   # build and open Christmas in Stella
 make stella VOL=sea-shanties  # or another volume
+make mix                      # the Build your own page's files, in site/mix/
 ```
 
-One volume by hand: `python3 tools/build.py sea-shanties`.
+One volume by hand: `python3 tools/build.py sea-shanties`. A mix of songs from several volumes: `python3 tools/mix.py --name "MY SONGS" --pictures campfire "campfire:Home on the Range" "hymns:Abide with Me"`, into `build/mix/`.
 
 The build picks the smallest cartridge that holds the volume: 8K (F8 bank switching), 16K (F6) or 32K (F4). With every verse in, every volume is 32K. None uses an ARM chip or extra RAM.
 
@@ -185,8 +188,10 @@ MANUAL.md               the manual for every cartridge (site/manual.html, site/m
 FITTING.md              handout: fitting songs into a 2600 (site/fitting.html, site/fitting.pdf)
 tools/poster.py         the two A2 posters, sprites and scenes (make posters; site/posters/)
 tools/compose_print.py  box art and cartridge labels for every volume (make print; site/print/)
+tools/mix.py            a cartridge of songs from several volumes; the Build your own page's files (make mix)
+site/mix.html           the Build your own page; site/mix/ holds its worker, song files and song list
 art/<volume>.png        the paintings on the boxes and labels; art/README.md has the prompts and seeds
-Makefile                make, make test, make preview, make sheet, make songbooks, make posters, make print, make stella
+Makefile                make, make test, make preview, make sheet, make songbooks, make posters, make print, make stella, make mix
 songs/christmas.txt     the Christmas volume (edit this)
 songs/sea-shanties.txt  the Sea Shanties volume
 songs/birthday-party.txt  the Birthday and Party volume (Party Songs)

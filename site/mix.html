@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build your own · Two Voices</title>
+<meta name="description" content="Choose up to nine songs from any Two Voices cartridge, pick the pictures, name it, and build your own Atari 2600 singalong cartridge in the browser. Play it here or download the ROM.">
+<meta property="og:title" content="Two Voices: build your own cartridge">
+<meta property="og:description" content="Up to nine songs from any of the cartridges, built into an Atari 2600 ROM in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://two-voices.retroverse.studio/img/campfire/title.png">
+<meta name="theme-color" content="#070b2e">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bungee&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.mix-hero .in { display: block; padding-top: 52px; padding-bottom: 46px; }
+.mix-hero .lede, .mix-hero .sub { max-width: 46rem; }
+.mix { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: start; }
+.mix h3 { font-size: 22px; }
+.mix .hint { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+.picker details { border-top: 1px solid var(--line); }
+.picker details:last-child { border-bottom: 1px solid var(--line); }
+.picker summary { display: flex; align-items: baseline; gap: 12px; padding: 12px 4px; cursor: pointer; list-style: none; }
+.picker summary::-webkit-details-marker { display: none; }
+.picker summary b { font-size: 17px; }
+.picker summary .n { color: var(--muted); font-size: 14px; }
+.picker summary .got { color: var(--star); font-size: 14px; }
+.picker summary::after { content: "+"; margin-left: auto; padding-left: 12px; color: var(--muted); font: 400 20px/1 var(--head); }
+.picker details[open] summary::after { content: "\2013"; }
+.picker ul { list-style: none; margin: 0 0 12px; padding: 0 4px; }
+.picker li label { display: flex; align-items: baseline; gap: 10px; padding: 5px 0; cursor: pointer; }
+.picker li input { accent-color: var(--melody); width: 18px; height: 18px; flex: none; position: relative; top: 3px; }
+.picker li .what { color: var(--muted); font-size: 14px; margin-left: auto; white-space: nowrap; }
+.picker li label.off { opacity: .45; cursor: default; }
+.yours { position: sticky; top: 80px; border: 1px solid var(--line); border-radius: 8px; padding: 22px; background: rgba(19, 32, 138, .22); }
+.field { margin: 0 0 18px; }
+.field > label { display: block; font-weight: 700; margin-bottom: 6px; }
+.field input[type="text"], .field select { width: 100%; padding: 10px 12px; border-radius: 4px; border: 2px solid var(--line); background: var(--night); color: var(--snow); font: 700 17px/1.2 var(--body); }
+.field input[type="text"] { text-transform: uppercase; letter-spacing: .06em; }
+.field input:focus, .field select:focus { outline: none; border-color: var(--star); }
+.field .check { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+.field .check.bad { color: #ff9a8a; }
+.look { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 14px; align-items: center; }
+.look img { display: block; width: 100%; border-radius: 4px; image-rendering: pixelated; box-shadow: 0 0 0 1px var(--line); }
+.chosen { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.chosen li { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid var(--line); counter-increment: s; }
+.chosen li::before { content: counter(s); font: 400 14px/1 var(--head); color: var(--star); width: 22px; flex: none; }
+.chosen li span { flex: 1; min-width: 0; }
+.chosen li small { display: block; color: var(--muted); font-size: 13px; }
+.chosen li button { flex: none; width: 30px; height: 30px; padding: 0; border-radius: 4px; border: 1px solid var(--line); background: transparent; color: var(--snow); cursor: pointer; font: 700 15px/1 var(--body); }
+.chosen li button:hover { background: rgba(255, 255, 255, .1); }
+.chosen li button:disabled { opacity: .3; cursor: default; }
+.chosen .none { color: var(--muted); border: 0; }
+.chosen .none::before { content: none; }
+.count { font-weight: 400; color: var(--muted); font-size: 15px; }
+.room { margin: 14px 0 0; }
+.room .meter { height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.room .meter i { display: block; height: 100%; width: 0; background: var(--bass); transition: width .2s; }
+.room.near .meter i { background: var(--star); }
+.room.over .meter i { background: var(--melody); }
+.room p { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+.room.over p { color: #ff9a8a; }
+.go-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
+#build-status { margin: 12px 0 0; }
+#build-status.bad { color: #ff9a8a; }
+#result[hidden] { display: none; }
+.result { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: start; }
+.report pre { white-space: pre-wrap; font: 13px/1.45 ui-monospace, monospace; color: var(--muted); background: rgba(0, 0, 0, .25); padding: 14px; border-radius: 6px; max-height: 420px; overflow: auto; }
+.report summary { cursor: pointer; color: var(--star); }
+@media (max-width: 860px) {
+  .mix, .result { grid-template-columns: minmax(0, 1fr); }
+  .yours { position: static; }
+}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+  <a class="mark" href="./"><span class="voices" aria-hidden="true"><i></i><i></i></span>TWO VOICES</a>
+  <nav aria-label="The site"><a href="./#play">Cartridges</a><a href="mix.html" aria-current="page">Build your own</a><a href="manual.html">Manual</a><a href="sources.html">Sources</a><a href="ai-use.html">How it is made</a><a href="https://github.com/retroverse-studios/two-voices">GitHub</a></nav>
+</div></div>
+
+<header class="hero mix-hero"><div class="in">
+  <p class="over">Two Voices</p>
+  <h1>Build your own<span>A cartridge of your songs</span></h1>
+  <p class="lede">Choose up to nine songs from any of the thirteen cartridges, pick the pictures, and give it a name. The cartridge is built in your browser, by the same program that builds the others. Play it here or download the ROM.</p>
+  <p class="sub">The first build loads Python into the page, about 10&nbsp;MB, so it takes a little while; after that a build takes a few seconds. Nothing you choose is sent anywhere: the build runs on your computer.</p>
+</div></header>
+
+<main>
+<section id="choose"><div class="in">
+  <div class="mix">
+    <div>
+      <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Songs</h2>
+      <p class="hint">Open a cartridge and tick the songs you want. Where each one comes from is on the <a href="sources.html">Sources</a> page.</p>
+      <div class="picker" id="picker"><p class="hint">Loading the songs...</p></div>
+    </div>
+    <div class="yours" aria-labelledby="yours-head">
+      <h3 id="yours-head">Your cartridge</h3>
+      <div class="field">
+        <label for="name">Name on the title screen</label>
+        <input type="text" id="name" maxlength="16" value="MY SONGS" autocomplete="off" spellcheck="false">
+        <p class="check" id="name-check" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="pictures">Pictures and colours from</label>
+        <div class="look">
+          <img id="look-img" src="img/campfire/title.png" width="160" height="106" alt="">
+          <select id="pictures"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Songs, in order <span class="count" id="count">0 of 9</span></label>
+        <ol class="chosen" id="chosen"></ol>
+        <div class="room" id="room"><div class="meter" aria-hidden="true"><i id="room-bar"></i></div><p id="room-text" aria-live="polite"></p></div>
+      </div>
+      <div class="go-row">
+        <button class="btn go" id="build" type="button" disabled>Build the cartridge</button>
+        <button class="btn" id="clear" type="button">Clear</button>
+      </div>
+      <p class="status" id="build-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="result" hidden><div class="in">
+  <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Your cartridge</h2>
+  <div class="result">
+    <div class="player">
+      <div class="screen" id="screen" tabindex="0" aria-label="The Atari 2600 screen. Click it, then use the arrow keys and Space.">
+        <canvas id="tv"></canvas>
+        <div class="cover" id="cover">
+          <img id="cover-img" src="img/campfire/title.png" alt="">
+          <button class="btn go" id="power" type="button">Switch on</button>
+          <p class="status" id="status">Runs your cartridge in the browser.</p>
+        </div>
+      </div>
+      <div class="switches">
+        <button class="btn" id="select" type="button" disabled>SELECT</button>
+        <button class="btn" id="reset" type="button" disabled>RESET</button>
+        <button class="btn" id="lanes" type="button" aria-pressed="false" title="The left difficulty switch: A sets NORMAL (three lanes), B sets EASY (one lane)">Level: Normal</button>
+        <button class="btn" id="sound" type="button">Sound on</button>
+      </div>
+      <p class="keys">Click the screen, then use the arrow keys for the joystick and <kbd>Space</kbd> for fire. <kbd>M</kbd> turns the sound off and on.</p>
+    </div>
+    <div class="prose">
+      <p id="result-what"></p>
+      <p><a class="btn go" id="download" href="#" download>Download the ROM&nbsp;<small>32K</small></a></p>
+      <p>It plays in <a href="https://stella-emu.github.io/">Stella</a> and on a real console from a flash cartridge, like the others. The <a href="manual.html">manual</a> explains SING, PLAY and LISTEN.</p>
+      <p>Change the songs above and build again as often as you like. The address of this page now holds your choice, so you can keep it or send it to someone: <a id="share" href="#">a link to this cartridge</a>.</p>
+      <details class="report"><summary>The build report</summary><pre id="report"></pre></details>
+    </div>
+  </div>
+</div></section>
+
+<section id="how"><div class="in prose">
+  <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>How it works</h2>
+  <p>The thirteen cartridges are built by a set of Python programs: one turns the song files into music and words, one turns the scene files into pictures, and one assembles the 6502 code into a 32K ROM. This page loads <a href="https://pyodide.org/">Pyodide</a>, Python compiled to WebAssembly, and runs those same programs, with the same song, scene and sprite files, on your computer. The mixing step is <a href="https://github.com/retroverse-studios/two-voices/blob/main/tools/mix.py">tools/mix.py</a>, which also runs from the command line.</p>
+  <p>A cartridge holds one to nine songs. The music for all of them shares one 4K bank, and the words fill the rest, so long songs with many verses fill it quickly: the bar under your list shows about how full it is, from each song's size measured beforehand. The pictures come whole from one cartridge, with its colours, and some sets of pictures leave a little more room than others. The songs keep the terms they have on their own cartridges.</p>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <p>RetroVerse Studios · Michael Borck · 2026. Code, ROMs and song files under MIT; documents under CC BY-NC-SA 4.0. Browser emulator: <a href="https://github.com/6502ts/6502.ts">6502.ts</a> (MIT). Python in the browser: <a href="https://pyodide.org/">Pyodide</a> (MPL 2.0). Made with generative AI models: <a href="ai-use.html">how it is made</a>.</p>
+  <p>Atari and Atari 2600 are trademarks of their owner. This is a fan project, not made or endorsed by them.</p>
+</div></footer>
+
+<script src="player/player.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const picker = $("picker"), chosenList = $("chosen"), count = $("count");
+  const nameBox = $("name"), nameCheck = $("name-check"), picSel = $("pictures"), lookImg = $("look-img");
+  const buildBtn = $("build"), clearBtn = $("clear"), buildStatus = $("build-status");
+  let cat = null;
+  let picks = [];                 // [{vid, title}]
+  let volName = {};               // id -> site name
+  let songOf = {};                // "vid\ttitle" -> song info
+
+  // ---- the build worker, started when it is first wanted
+  let worker = null, warm = false, nextId = 1;
+  const waiting = new Map();
+  function ask(msg) {
+    if (!worker) {
+      worker = new Worker("mix/worker.js");
+      worker.onmessage = (e) => { const f = waiting.get(e.data.id); waiting.delete(e.data.id); if (f) f(e.data); };
+      worker.onerror = (e) => { waiting.forEach((f) => f({ ok: false, error: "the build could not start (" + (e.message || "worker error") + ")" })); waiting.clear(); };
+    }
+    const id = nextId++;
+    return new Promise((res) => { waiting.set(id, res); worker.postMessage(Object.assign({ id }, msg)); });
+  }
+  function warmUp() {
+    if (worker) return;
+    ask({ kind: "warm" }).then((r) => { warm = r.ok; });
+  }
+
+  // ---- the name: the cartridge's narrow font, one 48-pixel line
+  function cleanName() { return nameBox.value.toUpperCase().replace(/\s+/g, " ").trim(); }
+  function nameProblem() {
+    const t = cleanName() || "MY SONGS";
+    let w = 0;
+    for (let i = 0; i < t.length; i++) {
+      const g = cat.font[t[i]];
+      if (g === undefined) return "The cartridge's font has no \u201c" + t[i] + "\u201d. Use A to Z, 0 to 9 and ' , . ! ? -";
+      w += g + (i ? 1 : 0);
+    }
+    if (w > cat.name_px) return "Too long for the title screen: take off a letter or two.";
+    return "";
+  }
+  function showName() {
+    const p = nameProblem();
+    nameCheck.textContent = p || "Fits on the title screen.";
+    nameCheck.classList.toggle("bad", !!p);
+    update();
+  }
+
+  // ---- the songs
+  function key(vid, title) { return vid + "\t" + title; }
+  function what(s) {
+    if (!s.verses) return "no words: play along";
+    const v = s.verses === 1 ? "1 verse" : s.verses + " verses";
+    return s.round ? v + ", a round" : v;
+  }
+  function renderPicker() {
+    picker.innerHTML = "";
+    cat.volumes.forEach((vol) => {
+      const d = document.createElement("details");
+      d.dataset.vid = vol.id;
+      const sum = document.createElement("summary");
+      sum.innerHTML = "<b></b><span class=\"n\"></span><span class=\"got\"></span>";
+      sum.querySelector("b").textContent = vol.name;
+      sum.querySelector(".n").textContent = vol.songs.length + " songs";
+      d.appendChild(sum);
+      const ul = document.createElement("ul");
+      vol.songs.forEach((s) => {
+        const li = document.createElement("li");
+        const lab = document.createElement("label");
+        const box = document.createElement("input");
+        box.type = "checkbox";
+        box.dataset.key = key(vol.id, s.title);
+        box.addEventListener("change", () => {
+          if (box.checked) picks.push({ vid: vol.id, title: s.title });
+          else picks = picks.filter((p) => key(p.vid, p.title) !== box.dataset.key);
+          warmUp();
+          update();
+        });
+        const t = document.createElement("span");
+        t.textContent = s.title;
+        const w = document.createElement("span");
+        w.className = "what";
+        w.textContent = what(s);
+        lab.append(box, t, w);
+        li.appendChild(lab);
+        ul.appendChild(li);
+      });
+      d.appendChild(ul);
+      picker.appendChild(d);
+    });
+  }
+  function move(i, by) {
+    const j = i + by;
+    if (j < 0 || j >= picks.length) return;
+    [picks[i], picks[j]] = [picks[j], picks[i]];
+    update();
+    const b = chosenList.children[j] && chosenList.children[j].querySelector(by < 0 ? "[data-up]" : "[data-down]");
+    if (b && !b.disabled) b.focus();
+  }
+  function renderChosen() {
+    chosenList.innerHTML = "";
+    if (!picks.length) {
+      const li = document.createElement("li");
+      li.className = "none";
+      li.textContent = "No songs yet. Tick some on the left.";
+      chosenList.appendChild(li);
+      return;
+    }
+    picks.forEach((p, i) => {
+      const li = document.createElement("li");
+      const sp = document.createElement("span");
+      sp.textContent = p.title;
+      const sm = document.createElement("small");
+      sm.textContent = volName[p.vid];
+      sp.appendChild(sm);
+      const up = document.createElement("button");
+      up.type = "button"; up.textContent = "\u2191"; up.dataset.up = "";
+      up.setAttribute("aria-label", "Move " + p.title + " up");
+      up.disabled = i === 0;
+      up.addEventListener("click", () => move(i, -1));
+      const down = document.createElement("button");
+      down.type = "button"; down.textContent = "\u2193"; down.dataset.down = "";
+      down.setAttribute("aria-label", "Move " + p.title + " down");
+      down.disabled = i === picks.length - 1;
+      down.addEventListener("click", () => move(i, 1));
+      const x = document.createElement("button");
+      x.type = "button"; x.textContent = "\u00d7";
+      x.setAttribute("aria-label", "Take out " + p.title);
+      x.addEventListener("click", () => { picks.splice(i, 1); update(); });
+      li.append(sp, up, down, x);
+      chosenList.appendChild(li);
+    });
+  }
+  function update() {
+    if (!cat) return;
+    const full = picks.length >= cat.max_songs;
+    const on = new Set(picks.map((p) => key(p.vid, p.title)));
+    picker.querySelectorAll("input[type=checkbox]").forEach((b) => {
+      b.checked = on.has(b.dataset.key);
+      b.disabled = full && !b.checked;
+      b.closest("label").classList.toggle("off", b.disabled);
+    });
+    picker.querySelectorAll("details").forEach((d) => {
+      const n = picks.filter((p) => p.vid === d.dataset.vid).length;
+      d.querySelector(".got").textContent = n ? n + " chosen" : "";
+    });
+    count.textContent = picks.length + " of " + cat.max_songs + (full ? ": full" : "");
+    renderChosen();
+    showRoom();
+    buildBtn.disabled = !picks.length || !!nameProblem();
+  }
+
+  // ---- how full: an estimate from each song's size, measured by tools/mix.py.
+  // Up to 97% has always fitted when tried; over 100% has never fitted.
+  function showRoom() {
+    const box = $("room"), bar = $("room-bar"), text = $("room-text");
+    const r = cat.room;
+    const words = picks.reduce((n, p) => n + songOf[key(p.vid, p.title)].bytes, r.fixed) / r.pictures[picSel.value];
+    const music = picks.reduce((n, p) => n + songOf[key(p.vid, p.title)].music, 0) / r.music;
+    const used = picks.length ? Math.max(words, music) : 0;
+    const pct = Math.round(used * 100);
+    bar.style.width = Math.min(100, pct) + "%";
+    box.classList.toggle("near", used > 0.97 && used <= 1);
+    box.classList.toggle("over", used > 1);
+    if (!picks.length) text.textContent = "Room on the cartridge: empty.";
+    else if (used > 1) text.textContent = "Room: about " + pct + "% used. Too much to fit: take a song out, or swap a long one for a shorter one.";
+    else if (used > 0.97) text.textContent = "Room: about " + pct + "% used. Nearly full: it may not fit.";
+    else text.textContent = "Room: about " + pct + "% used.";
+  }
+
+  // ---- the choice in the address, so it can be kept or shared
+  function toHash() {
+    const q = new URLSearchParams();
+    q.set("name", cleanName() || "MY SONGS");
+    q.set("pictures", picSel.value);
+    picks.forEach((p) => q.append("song", p.vid + ":" + p.title));
+    return "#" + q.toString();
+  }
+  function fromHash() {
+    if (location.hash.length < 2) return;
+    const q = new URLSearchParams(location.hash.slice(1));
+    if (q.get("name")) nameBox.value = q.get("name");
+    if (q.get("pictures") && volName[q.get("pictures")]) picSel.value = q.get("pictures");
+    picks = [];
+    q.getAll("song").forEach((s) => {
+      const i = s.indexOf(":");
+      const vid = s.slice(0, i), title = s.slice(i + 1);
+      if (songOf[key(vid, title)] && picks.length < cat.max_songs && !picks.some((p) => p.title === title)) picks.push({ vid, title });
+    });
+  }
+
+  // ---- the pictures
+  function showLook() {
+    lookImg.src = "img/" + picSel.value + "/title.png";
+    lookImg.alt = "The " + volName[picSel.value] + " title screen";
+  }
+
+  // ---- the player, made when the first cartridge is built
+  let player = null, romUrl = null, threeLanes = true, soundOn = true;
+  const cover = $("cover"), power = $("power"), status = $("status"), screen = $("screen");
+  function setLanes(three) {
+    threeLanes = three;
+    $("lanes").textContent = three ? "Level: Normal" : "Level: Easy";
+    $("lanes").setAttribute("aria-pressed", three ? "false" : "true");
+    if (player) player.lanes(three);
+  }
+  function setSound(on) {
+    soundOn = on;
+    if (player) player.sound(on);
+    $("sound").textContent = on ? "Sound on" : "Sound off";
+    try { localStorage.setItem("two-voices-sound", on ? "on" : "off"); } catch (e) {}
+  }
+  try { soundOn = localStorage.getItem("two-voices-sound") !== "off"; } catch (e) {}
+  function hold(button, set) {
+    let since = 0, isDown = false;
+    function down(e) { e.preventDefault(); if (!isDown) { isDown = true; since = Date.now(); set(true); } }
+    function up() {
+      if (!isDown) return;
+      isDown = false;
+      setTimeout(() => { set(false); }, Math.max(0, 100 - (Date.now() - since)));
+      screen.focus();
+    }
+    button.addEventListener("pointerdown", down);
+    button.addEventListener("pointerup", up);
+    button.addEventListener("pointerleave", up);
+    button.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") down(e); });
+    button.addEventListener("keyup", (e) => { if (e.key === " " || e.key === "Enter") up(); });
+  }
+  function usePlayer(url) {
+    if (!window.TwoVoicesPlayer) {
+      power.disabled = true;
+      status.textContent = "The emulator did not load. Download the ROM to play it in Stella.";
+      return;
+    }
+    if (!player) {
+      player = window.TwoVoicesPlayer.mount({ canvas: $("tv"), rom: url, worker: "player/worker.js", keys: screen });
+      setSound(soundOn);
+      hold($("reset"), (d) => player.reset(d));
+      hold($("select"), (d) => player.select(d));
+      power.addEventListener("click", () => {
+        power.disabled = true;
+        status.textContent = "Loading the cartridge...";
+        player.start().then(() => {
+          cover.hidden = true;
+          $("reset").disabled = $("select").disabled = false;
+          setLanes(threeLanes);
+          screen.focus();
+        }).catch((e) => { power.disabled = false; status.textContent = "The emulator could not start: " + e.message; });
+      });
+    } else {
+      player.load(url).then(() => { if (cover.hidden) setLanes(threeLanes); })
+        .catch((e) => { status.textContent = "The emulator could not start: " + e.message; cover.hidden = false; power.disabled = false; });
+    }
+  }
+  $("lanes").addEventListener("click", () => { setLanes(!threeLanes); if (cover.hidden) screen.focus(); });
+  $("sound").addEventListener("click", () => { setSound(!soundOn); if (cover.hidden) screen.focus(); });
+  screen.addEventListener("keydown", (e) => {
+    if ((e.key === "m" || e.key === "M") && !e.repeat) setSound(!soundOn);
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key)) e.preventDefault();
+  });
+  screen.addEventListener("click", () => { screen.focus(); });
+  window.addEventListener("resize", () => { if (player) player.resize(); });
+
+  // ---- building
+  function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "my-songs"; }
+  buildBtn.addEventListener("click", () => {
+    const name = cleanName() || "MY SONGS";
+    const job = { name, pictures: picSel.value, picks: picks.map((p) => [p.vid, p.title]) };
+    buildBtn.disabled = true;
+    buildStatus.classList.remove("bad");
+    buildStatus.textContent = warm ? "Building..." : "Loading Python and the song files (the first time only), then building...";
+    const started = Date.now();
+    history.replaceState(null, "", toHash());
+    ask({ kind: "build", job }).then((r) => {
+      buildBtn.disabled = !picks.length || !!nameProblem();
+      if (!r.ok) {
+        buildStatus.classList.add("bad");
+        buildStatus.textContent = "Not built: " + r.error.charAt(0).toUpperCase() + r.error.slice(1) + ".";
+        return;
+      }
+      warm = true;
+      if (romUrl) URL.revokeObjectURL(romUrl);
+      romUrl = URL.createObjectURL(new Blob([r.rom], { type: "application/octet-stream" }));
+      const free = (r.report.match(/about (\d+) bytes free in all/) || [])[1];
+      buildStatus.textContent = "Built in " + ((Date.now() - started) / 1000).toFixed(1) + " seconds.";
+      $("result-what").textContent = name + ": " + job.picks.length + (job.picks.length === 1 ? " song" : " songs") +
+        ", with the " + volName[job.pictures] + " pictures" + (free ? ", and about " + free + " bytes to spare." : ".");
+      const dl = $("download");
+      dl.href = romUrl;
+      dl.setAttribute("download", "two-voices-" + slug(name) + ".bin");
+      $("share").href = toHash();
+      $("report").textContent = r.report;
+      $("cover-img").src = "img/" + job.pictures + "/title.png";
+      $("result").hidden = false;
+      usePlayer(romUrl);
+      $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+  clearBtn.addEventListener("click", () => { picks = []; update(); });
+  nameBox.addEventListener("input", showName);
+  picSel.addEventListener("change", () => { showLook(); showRoom(); });
+
+  fetch("mix/songs.json", { cache: "no-cache" }).then((r) => r.json()).then((c) => {
+    cat = c;
+    cat.volumes.forEach((v) => {
+      volName[v.id] = v.name;
+      v.songs.forEach((s) => { songOf[key(v.id, s.title)] = s; });
+      const o = document.createElement("option");
+      o.value = v.id; o.textContent = v.name;
+      picSel.appendChild(o);
+    });
+    picSel.value = "campfire";
+    renderPicker();
+    fromHash();
+    if (picks.length) picker.querySelectorAll("details").forEach((d) => { if (picks.some((p) => p.vid === d.dataset.vid)) d.open = true; });
+    showLook();
+    showName();
+  }).catch(() => { picker.innerHTML = "<p class=\"hint\">The list of songs did not load. Reload the page to try again.</p>"; });
+})();
+</script>
+</body>
+</html>

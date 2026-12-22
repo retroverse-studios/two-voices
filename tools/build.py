@@ -32,6 +32,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import songc  # noqa: E402
 import picc  # noqa: E402
+import asm2600  # noqa: E402
 
 # WideFont and the Const tables (shared.inc) must share a page.
 
@@ -59,11 +60,14 @@ def assemble(src, out, workdir, use_dasm):
         if r.returncode or "error" in text.lower() or "unresolved" in text.lower():
             fail(f"dasm failed on {src}:\n{text}")
     else:
-        cmd = [sys.executable, os.path.join(HERE, "asm2600.py"), src, "-I", os.path.join(ROOT, "src"),
-               "-I", workdir, "-o", out, "-l", base + ".lst", "-s", base + ".sym"]
-        r = subprocess.run(cmd, cwd=workdir, capture_output=True, text=True)
-        if r.returncode:
-            fail(f"asm2600 failed on {src}:\n{r.stdout}{r.stderr}")
+        # in this process, so the build also runs in a web page
+        try:
+            asm2600.assemble_file(os.path.join(workdir, src), os.path.join(workdir, out),
+                                  os.path.join(workdir, base + ".lst"),
+                                  os.path.join(workdir, base + ".sym"),
+                                  [os.path.join(ROOT, "src"), workdir], workdir)
+        except SystemExit as e:
+            fail(f"asm2600 failed on {src}:\n{e}")
     data = open(os.path.join(workdir, out), "rb").read()
     if len(data) != 4096:
         fail(f"{src} assembled to {len(data)} bytes, not 4096")
@@ -187,21 +191,26 @@ SPRBANK, SCNBANK, PKBANK = 1, 2, 3
 PIC_ENDS = ((SPRBANK, "spr", "SPRITES"), (SCNBANK, "scn", "SCENES"), (PKBANK, "pick", "PICK"))
 
 
-def build(volume, use_dasm=None, scheme=None):
-    songs = os.path.join(ROOT, "songs", f"{volume}.txt")
-    if not os.path.exists(songs):
-        fail(f"no song file {songs}")
+def build(volume, use_dasm=None, scheme=None, vol=None, pictures=None, out=None):
+    """vol: the songs, already parsed, for a cartridge with no song file of
+    its own (tools/mix.py). pictures: whose scene file to use, if not the
+    volume's. out: where to write the ROM."""
+    if vol is None:
+        songs = os.path.join(ROOT, "songs", f"{volume}.txt")
+        if not os.path.exists(songs):
+            fail(f"no song file {songs}")
+        vol = songc.parse_file(songs)
+    pictures = pictures or volume
     work = os.path.join(ROOT, "build", volume)
     os.makedirs(work, exist_ok=True)
     if use_dasm is None:
         use_dasm = shutil.which("dasm") is not None
-    vol = songc.parse_file(songs)
 
     # 1. dry run: measure the program
     for f in os.listdir(work):
         if re.fullmatch(r"bank\d+(_main\.asm|\.inc|\.bin|\.lst|\.sym)", f):
             os.remove(os.path.join(work, f))
-    songc.compile_volume(vol, work, None, picc.compile_pictures(volume, work, None))
+    songc.compile_volume(vol, work, None, picc.compile_pictures(pictures, work, None))
     _, syms = assemble_all(work, 8, use_dasm)
     kernel_end = need(syms[0], "KERNEL_END", "bank 0")
     shared_len = need(syms[0], "SHARED_END", "bank 0") - songc.DRY_SHARED
@@ -215,7 +224,7 @@ def build(volume, use_dasm=None, scheme=None):
     end = songc.DATA_END
 
     # 2. the pictures after their banks' code, then the words everywhere
-    pics = picc.compile_pictures(volume, work, code_ends)
+    pics = picc.compile_pictures(pictures, work, code_ends)
     layout = {"shared_org": shared_org, "scheme": "F4"}
     layout["F4"] = ([(first, end)] + [(pics["ends"][key], end) for _, key, _ in PIC_ENDS] +
                     [(core_end, end)] * 3 + [(logic_end, end)])
@@ -240,7 +249,7 @@ def build(volume, use_dasm=None, scheme=None):
     problems = detection_problems(rom)
     if problems:
         fail("the cartridge type would be misread: " + "; ".join(problems))
-    out = os.path.join(ROOT, "build", f"two-voices-{volume}.bin")
+    out = out or os.path.join(ROOT, "build", f"two-voices-{volume}.bin")
     open(out, "wb").write(rom)
 
     k, lg = syms[0], syms[-1]
@@ -258,7 +267,7 @@ def build(volume, use_dasm=None, scheme=None):
              + "; ".join(f"bank {b}: code ${0xF0A0:04X}-${code_ends[key] - 1:04X}, data to "
                          f"${pics['ends'][key] - 1:04X}" for b, key, _ in PIC_ENDS) + ".",
              f"RAM: variables end at ${ram_end:04X}; {0x100 - ram_end} bytes left for the stack.",
-             f"ROM: build/two-voices-{volume}.bin, {len(rom)} bytes ({meta['scheme']}); "
+             f"ROM: {os.path.relpath(out, ROOT)}, {len(rom)} bytes ({meta['scheme']}); "
              f"about {free_total} bytes free in all."]
     text = "\n".join(lines) + "\n"
     open(os.path.join(work, "report.md"), "w").write(text)

@@ -121,6 +121,8 @@ class Ctx:
     def __init__(self, volume):
         self.volume = volume
         self.rom_path = os.path.join(ROOT, "build", f"two-voices-{volume}.bin")
+        if not os.path.exists(self.rom_path):       # a mix keeps its ROM in its folder
+            self.rom_path = os.path.join(ROOT, "build", volume, f"two-voices-{volume}.bin")
         self.rom = open(self.rom_path, "rb").read()
         work = os.path.join(ROOT, "build", volume)
         self.work = work
@@ -139,7 +141,10 @@ class Ctx:
         self.timing = {}            # screen name -> [vcsemu frames, 6502.ts frames, bad]
         # verses in the song file, counted apart from the compiler
         self.verses_in_file = []
-        for line in open(os.path.join(ROOT, "songs", f"{volume}.txt"), encoding="utf-8"):
+        songs = os.path.join(ROOT, "songs", f"{volume}.txt")
+        if not os.path.exists(songs):
+            songs = os.path.join(work, "songs.txt")      # a mix (tools/mix.py)
+        for line in open(songs, encoding="utf-8"):
             if line.startswith("song:"):
                 self.verses_in_file.append(0)
             elif self.verses_in_file and re.match(r"(words|verse):", line):

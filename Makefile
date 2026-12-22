@@ -8,6 +8,8 @@
 #   make print        box art and cartridge labels for every volume, in site/print/<volume>/
 #                     (the paintings are art/<volume>.png; see art/README.md)
 #   make stella       build and open one volume in Stella (VOL=christmas)
+#   make mix          the files for the Build your own page: site/mix/kit.zip and songs.json
+#                     (measures every song's size, so it takes a few minutes)
 #   make VOLUMES=sea-shanties test     work on one volume
 # Builds with dasm if it is installed, else tools/asm2600.py.
 
@@ -52,4 +54,7 @@ print:
 stella: build/two-voices-$(VOL).bin
 	stella build/two-voices-$(VOL).bin
 
-.PHONY: print posters all test preview sheet songbooks stella
+mix:
+	$(PYTHON) tools/mix.py --kit
+
+.PHONY: print posters all test preview sheet songbooks stella mix

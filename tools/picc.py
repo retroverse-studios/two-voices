@@ -478,7 +478,9 @@ def compile_pictures(volume, outdir, starts=None):
     # have no pixels), so a column can be part of a longer one
     blocks = []                 # [item, data]
     sprcols = []
-    for k in sorted(set(colkeys), key=len, reverse=True):
+    # longest first, then in the order the sprites come: not in a set's
+    # order, which differs between Pythons (the page's is 32-bit)
+    for k in sorted(dict.fromkeys(colkeys), key=len, reverse=True):
         for it in blocks:
             d = it["bytes"]
             at = next((j for j in range(len(d) - len(k) + 1) if tuple(d[j:j + len(k)]) == k), None)

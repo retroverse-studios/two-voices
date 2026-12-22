@@ -20,12 +20,12 @@ Distinct text lines: 460 (13800 bytes).
 
 Bank 0: 2292 of the 2310 bytes left after the code used; 18 free.
 Bank 1: 657 of the 661 bytes left after the code used; 4 free.
-Bank 2: 403 of the 421 bytes left after the code used; 18 free.
+Bank 2: 395 of the 415 bytes left after the code used; 20 free.
 Bank 3: 2557 of the 2577 bytes left after the code used; 20 free.
-Bank 4: 3939 of the 3946 bytes left after the code used; 7 free.
-Bank 5: 3932 of the 3946 bytes left after the code used; 14 free.
-Bank 6: 3441 of the 3946 bytes left after the code used; 505 free.
-Bank 7: 0 of the 569 bytes left after the code used; 569 free.
+Bank 4: 3933 of the 3946 bytes left after the code used; 13 free.
+Bank 5: 3926 of the 3946 bytes left after the code used; 20 free.
+Bank 6: 3465 of the 3946 bytes left after the code used; 481 free.
+Bank 7: 0 of the 563 bytes left after the code used; 563 free.
 
 Error is measured after the detune, so it is how far each note sits from
 the song's own (slightly shifted) tuning: what your ear actually judges.
@@ -33,7 +33,7 @@ Under about 25 cents sounds in tune; 25 to 50 sounds sour; above 50 is a wrong n
 
 Common code (every bank): $F000-$F089.
 Bank 0: kernels end at $F640; digits, picture and tables $F640-$F6ED; words from $F6EE.
-Logic bank: program and tables end at $FDBB; words from there. Music: bank 6, $F08A, 1696 bytes.
-Pictures: 53 sprites (80 frames), 5 scenes, 66 items on 5 chooser pages. bank 1: code $F0A0-$F3DF, data to $FD5E; bank 2: code $F0A0-$F522, data to $FE4E; bank 3: code $F0A0-$F280, data to $F5E2.
+Logic bank: program and tables end at $FDC1; words from there. Music: bank 6, $F08A, 1696 bytes.
+Pictures: 53 sprites (80 frames), 5 scenes, 66 items on 5 chooser pages. bank 1: code $F0A0-$F3DF, data to $FD5E; bank 2: code $F0A0-$F527, data to $FE54; bank 3: code $F0A0-$F280, data to $F5E2.
 RAM: variables end at $00F0; 16 bytes left for the stack.
-ROM: build/two-voices-christmas.bin, 32768 bytes (F4); about 1155 bytes free in all.
+ROM: build/two-voices-christmas.bin, 32768 bytes (F4); about 1139 bytes free in all.

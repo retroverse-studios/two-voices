@@ -21,12 +21,12 @@ Distinct text lines: 451 (13530 bytes).
 
 Bank 0: 2300 of the 2304 bytes left after the code used; 4 free.
 Bank 1: 1358 of the 1358 bytes left after the code used; 0 free.
-Bank 2: 429 of the 438 bytes left after the code used; 9 free.
+Bank 2: 423 of the 430 bytes left after the code used; 7 free.
 Bank 3: 2776 of the 2783 bytes left after the code used; 7 free.
-Bank 4: 3933 of the 3946 bytes left after the code used; 13 free.
-Bank 5: 3927 of the 3946 bytes left after the code used; 19 free.
-Bank 6: 3284 of the 3946 bytes left after the code used; 662 free.
-Bank 7: 0 of the 436 bytes left after the code used; 436 free.
+Bank 4: 3925 of the 3946 bytes left after the code used; 21 free.
+Bank 5: 3943 of the 3946 bytes left after the code used; 3 free.
+Bank 6: 3282 of the 3946 bytes left after the code used; 664 free.
+Bank 7: 0 of the 430 bytes left after the code used; 430 free.
 
 Error is measured after the detune, so it is how far each note sits from
 the song's own (slightly shifted) tuning: what your ear actually judges.
@@ -34,7 +34,7 @@ Under about 25 cents sounds in tune; 25 to 50 sounds sour; above 50 is a wrong n
 
 Common code (every bank): $F000-$F089.
 Bank 0: kernels end at $F640; digits, picture and tables $F640-$F6F3; words from $F6F4.
-Logic bank: program and tables end at $FE40; words from there. Music: bank 6, $F08A, 2256 bytes.
-Pictures: 32 sprites (56 frames), 4 scenes, 44 items on 7 chooser pages. bank 1: code $F0A0-$F3DF, data to $FAA5; bank 2: code $F0A0-$F522, data to $FE3D; bank 3: code $F0A0-$F280, data to $F514.
+Logic bank: program and tables end at $FE46; words from there. Music: bank 6, $F08A, 2256 bytes.
+Pictures: 32 sprites (56 frames), 4 scenes, 44 items on 7 chooser pages. bank 1: code $F0A0-$F3DF, data to $FAA5; bank 2: code $F0A0-$F527, data to $FE45; bank 3: code $F0A0-$F280, data to $F514.
 RAM: variables end at $00F0; 16 bytes left for the stack.
-ROM: build/two-voices-hymns.bin, 32768 bytes (F4); about 1150 bytes free in all.
+ROM: build/two-voices-hymns.bin, 32768 bytes (F4); about 1136 bytes free in all.
