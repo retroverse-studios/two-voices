@@ -28,11 +28,11 @@
 <main class="in doc-wrap">
   
   <article class="doc">
-<p>The paintings on the boxes and cartridge labels, one for each of the ten volumes. Made with a generative image model on 22 December 2026: limn, through SwarmUI, with the SDXL model <code>juggernautXL_v9</code>, at 896x1152. The model cannot spell, so the prompt asks for no lettering and all the type is set afterwards by <code>tools/compose_print.py</code> (<code>make print</code>). The method is County Seat's and Wake Diver's. Every volume has the same style line and negative, so the ten read as a set.</p>
+<p>The paintings on the boxes and cartridge labels, one for each volume. Made with a generative image model on 22 December 2026: limn, through SwarmUI, with the SDXL model <code>juggernautXL_v9</code>, at 896x1152. The model cannot spell, so the prompt asks for no lettering and all the type is set afterwards by <code>tools/compose_print.py</code> (<code>make print</code>). The method is County Seat's and Wake Diver's. Every volume has the same style line and negative, so they read as a set.</p>
 <pre><code>STYLE=&quot;1981 vintage video game box art, epic airbrushed painting, rich saturated gouache and airbrush, 1980s illustration, no text&quot;
 NEG=&quot;text, letters, numbers, words, typography, logo, watermark, signature, frame, border, photo, 3d render, anime, cartoon, blurry, people faces close up, weapons, guns, national flags&quot;
 limn -m juggernautXL_v9 -s 896x1152 --seed SEED --negative &quot;$NEG&quot; -o VOLUME-SEED.png &quot;$STYLE, PROMPT&quot;</code></pre>
-<p>Seeds 11, 23 and 37 were tried for every volume. Marching, Around the World and Originals were painted again with a second prompt at seeds 41, 53 and 67. The seeds not kept are not in git.</p>
+<p>Seeds 11, 23 and 37 were tried for every volume. Marching, Around the World, Originals and Lullabies were painted again with a second prompt at seeds 41, 53 and 67. The seeds not kept are not in git.</p>
 <table>
 <thead>
 <tr>
@@ -103,6 +103,24 @@ limn -m juggernautXL_v9 -s 896x1152 --seed SEED --negative &quot;$NEG&quot; -o V
 <td>0</td>
 <td>Second prompt. A yellow cottage in the rain at dusk, lit windows, a red umbrella over the door, a ginger cat on the step, wet flagstones and flowers. No washing line or socks, and the rain is faint. First prompt (11, 23, 37): the house is a wall and a window, with no cat; 23 has a red umbrella and is the best of the three. 41 is a thatched cottage with a red door and no cat; 53 is darker</td>
 </tr>
+<tr>
+<td><code>lullabies.png</code></td>
+<td>41</td>
+<td>0</td>
+<td>Second prompt. A nursery at night: a wooden rocking cradle with a teddy in it beside a tall window, a crescent moon and stars over the sea outside, a night lamp, a teddy on a patchwork quilt in the corner. The cradle looks more like a rocking chair with sides. First prompt (11, 23, 37): none has a cradle; 11 is a teddy on a chair by a window with the moon over the sea, 23 is close to it, and 37 has two moons, one full and one a crescent. 53 and 67 have a rocking chair and no cradle</td>
+</tr>
+<tr>
+<td><code>bush-songs.png</code></td>
+<td>37</td>
+<td>50</td>
+<td>A campfire on red earth beside a billabong at dusk, ghost gums with white trunks, a sheep with curled horns drinking at the fire's edge, gum trees beyond. No billy, swag or hat, and no Southern Cross. 11 has a tent where the swag should be; 23 is a billabong at sunset with no camp. A scribble like a signature in the bottom right is cut off</td>
+</tr>
+<tr>
+<td><code>classics.png</code></td>
+<td>37</td>
+<td>0</td>
+<td>A gilded opera house with red curtains and boxes, a great chandelier, and a small orchestra with a conductor seen from behind on the lit stage. No organ pipes. 11 has gold organ pipes and a grand piano on the stage, with no conductor; 23 is a long gilded hall with a piano</td>
+</tr>
 </tbody>
 </table>
 <p>"Cut" is how many lines <code>tools/compose_print.py</code> cuts off the bottom of the painting, to lose a scribble like a signature. It also sets, for each volume, how far down the painting each window is centred.</p>
@@ -131,9 +149,17 @@ hymns: a quiet small white country chapel with a little steeple on a green hill 
 
 originals (first, 11 23 37): a cosy little cottage in the rain at dusk, warm yellow lit windows, rain running off the roof, puddles on the garden path, a washing line with colourful socks, a cat sitting in a lit window, a red umbrella by the door, wet garden flowers
 
-originals (second, 41 53 67): a cosy little thatched cottage seen whole from the garden gate in the rain at dusk, warm yellow lit windows, a ginger cat sitting in a lit window, rain falling and running off the roof, puddles on the garden path, a washing line with a row of colourful socks, a red umbrella by the front door, smoke from the chimney, wet flowers</code></pre>
+originals (second, 41 53 67): a cosy little thatched cottage seen whole from the garden gate in the rain at dusk, warm yellow lit windows, a ginger cat sitting in a lit window, rain falling and running off the roof, puddles on the garden path, a washing line with a row of colourful socks, a red umbrella by the front door, smoke from the chimney, wet flowers
+
+lullabies (first, 11 23 37): a child&#39;s bedroom at night seen from the open doorway, lit only by a small warm glowing night lamp, a wooden cradle with a patchwork quilt beside a tall window, a crescent moon and stars over a quiet sea outside the window, a teddy bear sitting on a wooden chair, soft deep blues and violets with a little gold lamplight, peaceful and sleepy, no people
+
+lullabies (second, 41 53 67): a quiet nursery at night, an old wooden rocking cradle with a patchwork quilt in the middle of the room beside a tall open window, outside a crescent moon and stars over a calm moonlit sea, a small warm night lamp glowing on a little table, a teddy bear on a wooden chair, a rocking horse in the shadows, soft deep blues and violets with a little gold lamplight, peaceful and sleepy, no people
+
+bush-songs: a swagman&#39;s camp at dusk beside a billabong in the Australian bush, white-trunked ghost gum eucalyptus trees leaning over still water that holds the last orange light, a small campfire on the bank with a blackened billy can hanging over it, a rolled swag and a battered bush hat beside the fire, a few merino sheep at the water&#39;s edge on the far bank, a deep blue sky with the first stars and the Southern Cross low over the gum trees, dry golden grass, no people
+
+classics: a grand concert hall seen from the back of the stalls in the evening, a gilded proscenium arch and curving tiers of red and gold theatre boxes, an orchestra as small distant figures on a brightly lit stage, tall golden organ pipes rising behind the orchestra, a conductor with a raised arm in silhouette seen from behind, a great crystal chandelier glowing overhead, rows of red velvet seats, warm golden light</code></pre>
 <h2 id="the-series-design">The series design</h2>
-<p>Every box and label has the same parts: a band in the volume's colour with TWO VOICES in the cartridges' own narrow font, the volume's name in Helvetica Neue Condensed Bold, two rules for the two voices (the site's melody red, and its bass blue a little shorter), and the painting in a window. The ten colours are TIA colours, so each could be shown on the console:</p>
+<p>Every box and label has the same parts: a band in the volume's colour with TWO VOICES in the cartridges' own narrow font, the volume's name in Helvetica Neue Condensed Bold, two rules for the two voices (the site's melody red, and its bass blue a little shorter), and the painting in a window. The colours are TIA colours, so each could be shown on the console:</p>
 <table>
 <thead>
 <tr>
@@ -182,9 +208,21 @@ originals (second, 41 53 67): a cosy little thatched cottage seen whole from the
 <td>Originals</td>
 <td>$74 indigo</td>
 </tr>
+<tr>
+<td>Lullabies</td>
+<td>$7A lavender</td>
+</tr>
+<tr>
+<td>Australian Bush Songs</td>
+<td>$E6 olive</td>
+</tr>
+<tr>
+<td>Popular Classics</td>
+<td>$42 deep red</td>
+</tr>
 </tbody>
 </table>
-<p>The back has the volume's songs, a line for each mode, three screenshots from the cartridge (SING, PLAY and a LISTEN scene, from <code>preview/&lt;volume&gt;/</code>), the specification line, the site's address, a line on how AI was used, as County Seat's box has, and the trademark line. The labels carry no AI or credit line.</p>
+<p>The back has the volume's songs, a line for each mode, three screenshots from the cartridge (SING, PLAY and a LISTEN scene, from <code>preview/&lt;volume&gt;/</code>), the specification line, the site's address, a line on how AI was used, as County Seat's box has, and the trademark line. The labels carry no AI or credit line. Popular Classics has no words, so its box says A PLAY-ALONG CARTRIDGE where the others say A SINGALONG CARTRIDGE, counts PIECES, not SONGS, and its SING line describes the note signs.</p>
 <p>Michael has not yet said whether he likes these paintings or the design. They are a first try.</p>
 <p>Under CC BY-NC-SA 4.0 with the docs: <code>LICENSE-DOCS</code>.</p>
 
