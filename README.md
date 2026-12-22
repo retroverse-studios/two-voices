@@ -173,7 +173,8 @@ SPECIFICATION.md        technical specification, as built
 SOURCES.md              where the songs and sprites come from
 MANUAL.md               the manual for every cartridge (site/manual.html, site/manual.pdf)
 FITTING.md              handout: fitting songs into a 2600 (site/fitting.html, site/fitting.pdf)
-Makefile                make, make test, make preview, make sheet, make songbooks, make stella
+tools/poster.py         the two A2 posters, sprites and scenes (make posters; site/posters/)
+Makefile                make, make test, make preview, make sheet, make songbooks, make posters, make stella
 songs/christmas.txt     the Christmas volume (edit this)
 songs/sea-shanties.txt  the Sea Shanties volume
 songs/birthday-party.txt  the Birthday and Party volume (Party Songs)

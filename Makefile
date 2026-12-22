@@ -40,7 +40,10 @@ sheet:
 songbooks:
 	$(PYTHON) tools/songbook.py
 
+posters:
+	$(PYTHON) tools/poster.py
+
 stella: build/two-voices-$(VOL).bin
 	stella build/two-voices-$(VOL).bin
 
-.PHONY: all test preview sheet songbooks stella
+.PHONY: posters all test preview sheet songbooks stella
