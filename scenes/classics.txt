@@ -1,0 +1,134 @@
+# Two Voices: the Popular Classics volume's pictures. tools/picc.py reads
+# this; scenes/christmas.txt explains the format. AUTO shows the scenes in
+# turn by song: concert hall, piano, ballroom, opera house, then again.
+
+sprites: classics general music-note two-notes trumpet drum harp
+
+parade: conductor 1 violinist 3 gap 40 speed 4
+parade: waltzers 1 waltzers 2 gap 44 speed 5
+parade: diva 1 music-note 3 gap 40 speed 4
+parade: violin 3 harp 1 gap 48 speed 5
+
+scene: concert
+name: CONCERT
+icon: icon-concert-scene
+sky: $22
+frames: still
+colours: note
+prop: violinist x 20 y 15 colour black copies 6 anim 16
+prop: conductor x 120 y 22 colour black anim 32
+frame:
+  #################### darkred
+  #.#.#.#.#.#.#.#.#.#. gold
+  ............#.#.#.#. gold/yellow/orange/yellow
+  ...........##.#.#.#. gold/yellow/orange/yellow
+  ..........###.#.#.#. yellow/gold/yellow/orange
+  .........########### gold
+  .........########### wood
+  ....................
+  ....................
+  ....................
+  ....................
+  ....................
+  ....................
+  ....................
+  #################### wood
+  #################### brown
+  ....................
+  #################### tan
+  #.##.##.##.##.##.##. darkgrey
+  #################### darkgrey
+end
+
+scene: piano
+name: PIANO
+icon: icon-piano-scene
+sky: $80
+frames: still
+colours: note
+prop: pianist x 58 y 25 colour black copies 5 anim 16
+prop: grand-piano x 76 y 24 colour black copies 5
+frame:
+  #################### darkred
+  #.#.#.#.#.#.#.#.#.#. gold
+  ..................## $04/$06/$08/$06
+  ..................## $04/$06/$08/$06
+  .................### $04/$06/$08/$06
+  .................### $04/$06/$08/$06
+  ................#### $04/$06/$08/$06
+  ................#### $04/$06/$08/$06
+  ...............##### $04/$06/$08/$06
+  ...............##### $04/$06/$08/$06
+  ..............###### $04/$06/$08/$06
+  ..............###### $04/$06/$08/$06
+  .............####### $04/$06/$08/$06
+  .............####### $04/$06/$08/$06
+  ............######## $04/$06/$08/$06
+  ............######## $04/$06/$08/$06
+  ...........######### $04/$06/$08/$06
+  #################### wood
+  #################### brown
+  #.#.#.#.#.#.#.#.#.#. wood
+end
+
+scene: ballroom
+name: BALLROOM
+icon: icon-ballroom-scene
+sky: $70
+frames: still
+colours: note
+prop: chandelier x 36 y 0 colour gold copies 6 anim 8
+prop: waltzers x 0 y 21 colour pink copies 2 move anim 16
+frame:
+  #################### gold
+  ....................
+  ...##......##....... lightblue/cyan/white/cyan
+  ..####....####...... lightblue/cyan/white/cyan
+  ..####....####...... cyan/white/cyan/lightblue
+  ..####....####...... cyan/white/cyan/lightblue
+  ..####....####...... white/cyan/lightblue/cyan
+  ..####....####...... white/cyan/lightblue/cyan
+  ..####....####...... cyan/lightblue/cyan/white
+  ..####....####...... cyan/lightblue/cyan/white
+  ....................
+  #################### gold
+  ....................
+  ....................
+  ....................
+  #.#.#.#.#.#.#.#.#.#. tan
+  .#.#.#.#.#.#.#.#.#.# tan
+  #.#.#.#.#.#.#.#.#.#. tan
+  .#.#.#.#.#.#.#.#.#.# tan
+  #.#.#.#.#.#.#.#.#.#. tan
+end
+
+scene: opera
+name: OPERA HOUSE
+icon: icon-opera-scene
+sky: $82
+frames: still
+colours: note
+prop: diva x 72 y 16 colour pink anim 32
+prop: two-notes x 0 y 4 colour yellow move
+frame:
+  #################### darkred
+  #################### gold
+  ######.............. gold
+  #.#.##.............. darkred
+  ######.............. gold
+  .....#.............. gold
+  ######.............. yellow/gold/orange/gold
+  #.#.##.............. darkred
+  ######.............. gold/yellow/gold/orange
+  .....#.............. gold
+  ######.............. gold/orange/yellow/gold
+  #.#.##.............. darkred
+  ######.............. orange/gold/gold/yellow
+  .....#.............. gold
+  #################### wood
+  #################### brown
+  #################### $F0
+  #.##.##.##.##.##.##. darkgrey
+  #################### darkgrey
+  #################### darkgrey
+end

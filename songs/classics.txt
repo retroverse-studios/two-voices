@@ -1,0 +1,317 @@
+# Two Voices: Popular Classics
+#
+# Well-known classical tunes with no words, to listen to and to play along
+# with. Every piece is a play-along piece ("words: none"): SING shows a
+# note sign for each note with the ball hopping along, and PLAY and LISTEN
+# work as for any song.
+#
+# Every composer here died long ago, but a modern edition or arrangement
+# can carry its own copyright. So each tune was read from a scan of an old
+# printed edition, published before 1930, and its source: line names it.
+# Only the tune line was taken; the bass comes from the chords, as on the
+# other volumes. The format is described at the top of songs/christmas.txt.
+#
+# PLAY needs melody notes at least 4 frames apart, and the tempo must
+# divide every note length. Each piece's tempo was chosen for that; the
+# source: line says what was changed to fit the cartridge.
+
+volume: CLASSICS
+sky: $00
+ball: $1E
+words: $0E
+next: $06
+dim: $2A
+
+
+song: Ode to Joy
+title: ODE TO JOY
+source: Ludwig van Beethoven (died 1827), Symphony No. 9, Op. 125, finale,
+  1824. The theme as the cellos and basses first play it (Allegro assai),
+  read from Breitkopf & Haertel's arrangement for piano four hands
+  (Symphonien von L. van Beethoven, Arrangement fuer das Pianoforte zu
+  vier Haenden, Neue Ausgabe, vol. 2, Leipzig, plate V.A. 42; IMSLP scan
+  on archive.org imslp-no9-op125-beethoven-ludwig-van), Secondo, p. 240,
+  written an octave higher. The whole theme with its repeat, played twice.
+time: 4/4
+tempo: 28
+melody:
+  F#4h G4q A4q | A4q G4q F#4q E4q | D4h E4q F#4q | F#4q. E4e E4h |
+  F#4h G4q A4q | A4q G4q F#4q E4q | D4h E4q F#4q | E4q. D4e D4h |
+  E4h F#4q D4q | E4q F#4e G4e F#4q D4q | E4q F#4e G4e F#4q E4q | D4q E4q A3q F#4q |
+  ~q F#4q G4q A4q | A4q G4q F#4q E4q | D4h E4q F#4q | E4q. D4e D4h |
+  E4h F#4q D4q | E4q F#4e G4e F#4q D4q | E4q F#4e G4e F#4q E4q | D4q E4q A3q F#4q |
+  ~q F#4q G4q A4q | A4q G4q F#4q E4q | D4h E4q F#4q | E4q. D4e D4h |
+  F#4h G4q A4q | A4q G4q F#4q E4q | D4h E4q F#4q | F#4q. E4e E4h |
+  F#4h G4q A4q | A4q G4q F#4q E4q | D4h E4q F#4q | E4q. D4e D4h |
+  E4h F#4q D4q | E4q F#4e G4e F#4q D4q | E4q F#4e G4e F#4q E4q | D4q E4q A3q F#4q |
+  ~q F#4q G4q A4q | A4q G4q F#4q E4q | D4h E4q F#4q | E4q. D4e D4h |
+  E4h F#4q D4q | E4q F#4e G4e F#4q D4q | E4q F#4e G4e F#4q E4q | D4q E4q A3q F#4q |
+  ~q F#4q G4q A4q | A4q G4q F#4q E4q | D4h E4q F#4q | E4q. D4e D4h
+chords:
+  D | A | D | A | D | A | D | A:2 D:2 |
+  A | A:2 D:2 | A | D:2 A:2 | D | A | D | A:2 D:2 |
+  A | A:2 D:2 | A | D:2 A:2 | D | A | D | A:2 D:2 |
+  D | A | D | A | D | A | D | A:2 D:2 |
+  A | A:2 D:2 | A | D:2 A:2 | D | A | D | A:2 D:2 |
+  A | A:2 D:2 | A | D:2 A:2 | D | A | D | A:2 D:2
+words: none
+end
+
+
+song: Fur Elise
+title: FUR ELISE
+source: Ludwig van Beethoven (died 1827), Bagatelle in A minor, WoO 59,
+  "Fuer Elise", first published 1867. Read from "Albumblatt fuer Elise",
+  G. Schirmer, New York, Oeuvres choisies no. 103, 1880 (Library of
+  Congress; archive.org loc-american-sheet-mus-2023838437-albumblatt-f-r-elise),
+  p. 3. The opening section and the passage after it, with their repeats,
+  as printed: A, A, B, A, B, A. The bass rests where the left hand does,
+  and plays B, the G chord's third, under the B section's second bar,
+  where G would be out of tune on the 2600.
+time: 3/8
+tempo: 44
+melody:
+  E5s D#5s |
+  E5s D#5s E5s B4s D5s C5s | A4e Rs C4s E4s A4s | B4e Rs E4s G#4s B4s | C5e Rs E4s E5s D#5s |
+  E5s D#5s E5s B4s D5s C5s | A4e Rs C4s E4s A4s | B4e Rs E4s C5s B4s | A4e Re E5s D#5s |
+  E5s D#5s E5s B4s D5s C5s | A4e Rs C4s E4s A4s | B4e Rs E4s G#4s B4s | C5e Rs E4s E5s D#5s |
+  E5s D#5s E5s B4s D5s C5s | A4e Rs C4s E4s A4s | B4e Rs E4s C5s B4s | A4e Rs B4s C5s D5s |
+  E5e. G4s F5s E5s | D5e. F4s E5s D5s | C5e. E4s D5s C5s | B4e Rs E4s E5s Rs |
+  Rs E5s E6s Rs Rs D#5s | E5s Rs Rs D#5s E5s D#5s |
+  E5s D#5s E5s B4s D5s C5s | A4e Rs C4s E4s A4s | B4e Rs E4s G#4s B4s | C5e Rs E4s E5s D#5s |
+  E5s D#5s E5s B4s D5s C5s | A4e Rs C4s E4s A4s | B4e Rs E4s C5s B4s | A4e Rs B4s C5s D5s |
+  E5e. G4s F5s E5s | D5e. F4s E5s D5s | C5e. E4s D5s C5s | B4e Rs E4s E5s Rs |
+  Rs E5s E6s Rs Rs D#5s | E5s Rs Rs D#5s E5s D#5s |
+  E5s D#5s E5s B4s D5s C5s | A4e Rs C4s E4s A4s | B4e Rs E4s G#4s B4s | C5e Rs E4s E5s D#5s |
+  E5s D#5s E5s B4s D5s C5s | A4e Rs C4s E4s A4s | B4e Rs E4s C5s B4s | A4q.
+chords:
+  - |
+  - | Am | E | Am | - | Am | E | Am |
+  - | Am | E | Am | - | Am | E | Am |
+  C:3 | B:3 | Am | E | - | - |
+  - | Am | E | Am | - | Am | E | Am |
+  C:3 | B:3 | Am | E | - | - |
+  - | Am | E | Am | - | Am | E | Am
+words: none
+end
+
+
+song: The Blue Danube
+title: THE BLUE / DANUBE
+source: Johann Strauss II (died 1899), "An der schoenen blauen Donau",
+  Op. 314, 1867. The first waltz, read from "Blue Danube Waltz", arranged
+  by Carl Hess, M. Gray, San Francisco, 1871 (Popular Melodies; Library of
+  Congress; archive.org
+  loc-american-sheet-mus-2023816301-blue-danube-waltz-popular-melodies),
+  pp. 2-3, the top line: the waltz, its second strain, and the waltz again
+  (Da capo al Fine), as printed.
+time: 3/4
+tempo: 20
+melody:
+  D4q F#4q A4q | A4h A5q | A5q Rq F#5q | F#5q Rq D4q |
+  D4q F#4q A4q | A4h A5q | A5q Rq G5q | G5q Rq C#4q |
+  C#4q E4q B4q | B4h B5q | B5q Rq G5q | G5q Rq C#4q |
+  C#4q E4q B4q | B4h B5q | B5q Rq F#5q | F#5q Rq D4q |
+  D4q F#4q A4q | D5h D6q | D6q Rq A5q | A5q Rq D4q |
+  D4q F#4q A4q | D5h D6q | D6q Rq B5q | B5q Rq E5q |
+  E5q G5q B5q | B5h. | ~q G#5q A5q | F#6h. |
+  ~q D6q F#5q | F#5h E5q | B5h A5q | D5q Re D5e D5q |
+  G5q Rq A5q | G5q Rq A5q | F#6h. | ~q E6q A5q |
+  F#5q Rq A5q | F#5q Rq A5q | F#6h. | ~q D6q A5q |
+  G5q Rq A5q | G5q Rq A5q | F#6h. | ~q E6q A5q |
+  D5q E5q F#5q | A5h G5q | F#5q F#5q E5e C#5e | D5q Rq Rq |
+  D4q F#4q A4q | A4h A5q | A5q Rq F#5q | F#5q Rq D4q |
+  D4q F#4q A4q | A4h A5q | A5q Rq G5q | G5q Rq C#4q |
+  C#4q E4q B4q | B4h B5q | B5q Rq G5q | G5q Rq C#4q |
+  C#4q E4q B4q | B4h B5q | B5q Rq F#5q | F#5q Rq D4q |
+  D4q F#4q A4q | D5h D6q | D6q Rq A5q | A5q Rq D4q |
+  D4q F#4q A4q | D5h D6q | D6q Rq B5q | B5q Rq E5q |
+  E5q G5q B5q | B5h. | ~q G#5q A5q | F#6h. |
+  ~q D6q F#5q | F#5h E5q | B5h A5q | D5h.
+chords:
+  D | D | D | D | D | A | A | A |
+  A | A | A | A | A | D | D | D |
+  D | D | D | D | D | G | G | G |
+  E | E | E | D | D | A | A | D |
+  A | A | A | A | D | D | D | D |
+  A | A | A | A | D | G | A | D |
+  D | D | D | D | D | A | A | A |
+  A | A | A | A | A | D | D | D |
+  D | D | D | D | D | G | G | G |
+  E | E | E | D | D | A | A | D
+words: none
+end
+
+
+song: Can-Can
+title: CAN-CAN
+source: Jacques Offenbach (died 1880), "Galop infernal" from Orphee aux
+  enfers, 1858. Read from "Orpheus Galop", arranged by W. S. Milton,
+  J. L. Carncross & Co., Philadelphia, 1870 (Library of Congress;
+  archive.org loc-american-sheet-mus-2023813134-orpheus-galop), pp. 2-3,
+  the top line: the can-can tune twice, as printed. The bass keeps to C
+  and G, so that it sits in tune on the 2600.
+time: 2/4
+tempo: 24
+melody:
+  C5h |
+  D5e F5e E5e D5e | G5q G5q | G5e A5e E5e F5e | D5q D5q |
+  D5e F5e E5e D5e | C5e C6e B5e A5e | G5e F5e E5e D5e | C5h |
+  D5e F5e E5e D5e | G5q G5q | G5e A5e E5e F5e | D5q D5q |
+  D5e F5e E5e D5e | C5e G5e D5e E5e | C5q G4q | C5h |
+  D5e F5e E5e D5e | G5q G5q | G5e A5e E5e F5e | D5q D5q |
+  D5e F5e E5e D5e | C5e C6e B5e A5e | G5e F5e E5e D5e | C5h |
+  D5e F5e E5e D5e | G5q G5q | G5e A5e E5e F5e | D5q D5q |
+  D5e F5e E5e D5e | C5e G5e D5e E5e | C5h
+chords:
+  C |
+  G:1 G:1 | C | C | G:1 G:1 | G:1 G:1 | C | G:1 G:1 | C |
+  G:1 G:1 | C | C | G:1 G:1 | G:1 G:1 | C:1 G:1 | C | C |
+  G:1 G:1 | C | C | G:1 G:1 | G:1 G:1 | C | G:1 G:1 | C |
+  G:1 G:1 | C | C | G:1 G:1 | G:1 G:1 | C:1 G:1 | C
+words: none
+end
+
+
+song: Morning
+title: MORNING
+source: Edvard Grieg (died 1907), "Morgenstimmung" (Morning Mood), Peer
+  Gynt Suite No. 1, Op. 46, 1888, in the composer's own arrangement for
+  piano. Read from Schirmer's Library of Musical Classics vol. 205,
+  G. Schirmer, New York, copyright 1899 (University of Toronto copy;
+  archive.org 31761045200615), p. 3, the tune line: the theme and its
+  answer, bars 1 to 8.
+time: 6/8
+tempo: 40
+melody:
+  B5e G#5e F#5e E5e F#5e G#5e | B5e G#5e F#5e E5e F#5s G#5s F#5s G#5s |
+  B5e G#5e B5e C#6e G#5e C#6e | B5e G#5e F#5e E5q Re |
+  B4e G#4e F#4e E4e F#4e G#4e | B4e G#4e F#4e E4e F#4s G#4s F#4s G#4s |
+  B4e G#4e B4e C#5e G#4e C#5e | D#5e B#4e A#4e G#4q Re
+chords:
+  E | E | E:3 A:3 | B:3 E:3 |
+  C# | C# | G#:3 C#:3 | D#:3 G#:3
+words: none
+end
+
+
+song: The Entertainer
+title: THE / ENTERTAINER
+source: Scott Joplin (died 1917), "The Entertainer: A Rag Time Two Step",
+  John Stark & Son, St. Louis, 1902. Read from the first edition (Library
+  of Congress scan, on Wikimedia Commons as "Entertainer 2.jpg" and
+  "Entertainer 3.jpg"), pp. 2-3, the top line: the introduction and the
+  first strain with its repeat. Written in 4/4, two of the print's 2/4
+  bars to a bar, so that the notes tied over the print's bar lines can be
+  written. The introduction's second bar is played an octave higher than
+  printed (its notes fall below what the 2600's bass and tune can share in
+  tune), and the key is set so that the bass sits in tune.
+time: 4/4
+tempo: 36
+transpose: -6
+melody:
+  D6s E6s C6s A5e B5s G5e D5s E5s C5s A4e B4s G4e |
+  D5s E5s C5s A4e B4s A4s Ab4s G4e Re G5e D4s D#4s |
+  E4s C5e E4s C5e E4s C5s~q~s C6s D6s D#6s |
+  E6s C6s D6s E6s~s B5s D6e C6q~e D4s D#4s |
+  E4s C5e E4s C5e E4s C5s~q. A5s G5s |
+  F#5s A5s C6s E6s~s D6s C6s A5s D6q~e D4s D#4s |
+  E4s C5e E4s C5e E4s C5s~q~s C6s D6s D#6s |
+  E6s C6s D6s E6s~s B5s D6e C6q~e C6s D6s |
+  E6s C6s D6s E6s~s C6s D6s C6s E6s C6s D6s E6s~s C6s D6s C6s |
+  E6s C6s D6s E6s~s B5s D6e C6q~e D4s D#4s |
+  E4s C5e E4s C5e E4s C5s~q~s C6s D6s D#6s |
+  E6s C6s D6s E6s~s B5s D6e C6q~e D4s D#4s |
+  E4s C5e E4s C5e E4s C5s~q. A5s G5s |
+  F#5s A5s C6s E6s~s D6s C6s A5s D6q~e D4s D#4s |
+  E4s C5e E4s C5e E4s C5s~q~s C6s D6s D#6s |
+  E6s C6s D6s E6s~s B5s D6e C6q~e C6s D6s |
+  E6s C6s D6s E6s~s C6s D6s C6s E6s C6s D6s E6s~s C6s D6s C6s |
+  E6s C6s D6s E6s~s B5s D6e C6h
+chords:
+  - | G |
+  C:1 G:1 F:1 E:1 | G:2 C:1 G:1 | C:1 G:1 F:1 Eb:1 | D:2 G:2 |
+  C:1 G:1 F:1 E:1 | G:2 C:2 | C:1 Bb:1 A:1 Ab:1 | G:2 C:1 G:1 |
+  C:1 G:1 F:1 E:1 | G:2 C:1 G:1 | C:1 G:1 F:1 Eb:1 | D:2 G:2 |
+  C:1 G:1 F:1 E:1 | G:2 C:2 | C:1 Bb:1 A:1 Ab:1 | G:2 C:2
+words: none
+end
+
+
+song: Eine kleine Nachtmusik
+title: EINE KLEINE / NACHTMUSIK
+source: Wolfgang Amadeus Mozart (died 1791), Serenade in G, K. 525, 1787,
+  first movement. The opening theme, bars 1 to 10, read from the Primo
+  part of C. F. Peters' arrangement for piano four hands by Otto Singer
+  (Edition Peters no. 8898, Leipzig; IMSLP scan on archive.org
+  imslp-kleine-nachtmusik-k525-mozart-wolfgang-amadeus), p. 3. The trills
+  and grace notes are left out.
+time: 4/4
+tempo: 28
+melody:
+  G5q Re D5e G5q Re D5e | G5e D5e G5e B5e D6q Rq |
+  C6q Re A5e C6q Re A5e | C6e A5e F#5e A5e D5q Rq |
+  G5e Re G5q. B5e A5e G5e | G5e F#5e F#5q. A5e C6e F#5e |
+  A5e G5e G5q. B5e A5e G5e | G5e F#5e F#5q. A5e C6e F#5e |
+  G5e G5e G5s F#5s E5s F#5s G5e A5e B5s A5s G5s A5s |
+  B5e B5e D6s C6s B5s C6s D6q Rq
+chords:
+  G | G | D | D | G | D | G | D | G:2 D:2 | G:2 D:1 G:1
+words: none
+end
+
+
+song: In the Hall of the Mountain King
+title: HALL OF THE / MOUNTAIN / KING
+source: Edvard Grieg (died 1907), "In der Halle des Bergkoenigs", Peer
+  Gynt Suite No. 1, Op. 46, 1888, in the composer's own arrangement for
+  piano. Read from Schirmer's Library of Musical Classics vol. 205,
+  G. Schirmer, New York, copyright 1899 (University of Toronto copy;
+  archive.org 31761045200615), pp. 12-13, the tune line, bars 1 to 24.
+  Written two octaves above the print, where the 2600 can play it, and at
+  one steady tempo: the print speeds up all the way through.
+time: 4/4
+tempo: 26
+melody:
+  B3e C#4e D4e E4e F#4e D4e F#4q | F4e C#4e F4q E4e C4e E4q |
+  B3e C#4e D4e E4e F#4e D4e F#4e B4e | A4e F#4e D4e F#4e A4h |
+  B3e C#4e D4e E4e F#4e D4e F#4q | F4e C#4e F4q E4e C4e E4q |
+  B3e C#4e D4e E4e F#4e D4e F#4e B4e | A4e F#4e D4e F#4e A4h |
+  F#4e G#4e A#4e B4e C#5e A#4e C#5q | D5e A#4e D5q C#5e A#4e C#5q |
+  F#4e G#4e A#4e B4e C#5e A#4e C#5q | D5e A#4e D5q C#5h |
+  F#5e G#5e A#5e B5e C#6e A#5e C#6q | D6e A#5e D6q C#6e A#5e C#6q |
+  F#5e G#5e A#5e B5e C#6e A#5e C#6q | D6e A#5e D6q C#6h |
+  B3e C#4e D4e E4e F#4e D4e F#4q | F4e C#4e F4q E4e C4e E4q |
+  B3e C#4e D4e E4e F#4e D4e F#4e B4e | A4e F#4e D4e F#4e A4h |
+  B3e C#4e D4e E4e F#4e D4e F#4q | F4e C#4e F4q E4e C4e E4q |
+  B3e C#4e D4e E4e F#4e D4e F#4e B4e | F#4e D4e F#4e B4e B3h
+chords:
+  Bm | Bm | Bm | Bm | Bm | Bm | Bm | Bm |
+  F# | F# | F# | F# | F# | F# | F# | F# |
+  Bm | Bm | Bm | Bm | Bm | Bm | Bm | Bm
+words: none
+end
+
+
+song: William Tell Overture
+title: WILLIAM TELL
+source: Gioachino Rossini (died 1868), overture to Guillaume Tell, 1829,
+  the finale (Allegro vivace). The galop's first strain, read from the
+  first-violin part of an orchestral edition, J. Schott's Edition, 1885
+  (Library of Congress; archive.org
+  loc-american-sheet-mus-2023857835-overture-william-tell), p. 5: the
+  strain and its repeat. The last note is held to end on E.
+time: 2/4
+tempo: 24
+melody:
+  B3s B3s |
+  B3e B3s B3s B3e B3s B3s | E4e F#4e G#4e B3s B3s | B3e B3s B3s E4e G#4s G#4s | F#4e D#4e B3e B3s B3s |
+  B3e B3s B3s B3e B3s B3s | E4e F#4e G#4e E4s G#4s | B4q~s A4s G#4s F#4s | E4e G#4e E4e B3s B3s |
+  B3e B3s B3s B3e B3s B3s | E4e F#4e G#4e B3s B3s | B3e B3s B3s E4e G#4s G#4s | F#4e D#4e B3e B3s B3s |
+  B3e B3s B3s B3e B3s B3s | E4e F#4e G#4e E4s G#4s | B4q~s A4s G#4s F#4s | E4e G#4e E4q
+chords:
+  - |
+  E | E | E | B | E | E | B | E |
+  E | E | E | B | E | E | B | E
+words: none
+end

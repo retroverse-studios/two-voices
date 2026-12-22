@@ -1,0 +1,284 @@
+# Popular Classics sprites, drawn for Two Voices: the Popular Classics volume.
+
+sprite: conductor
+name: CONDUCTOR
+tags: classics
+from: drawn for Two Voices
+colour: grey
+frame:
+  ..XX...X  silver
+  ..XXX.X.  skin
+  ...X.X..  skin
+  .XXXXX..  white
+  X.XXX...  grey
+  X.XXX...  grey
+  X.XXX...  grey
+  ..XXX...  grey
+  .XXXXX..  grey
+  .XX.XX..  grey
+  .X...X..  grey
+  .X...X..  grey
+  XX...XX.  grey
+frame:
+  ..XX....  silver
+  ..XXX...  skin
+  ...X....  skin
+  .XXXXX..  white
+  X.XXX.X.  grey
+  X.XXX..X  grey
+  X.XXX...  grey
+  ..XXX...  grey
+  .XXXXX..  grey
+  .XX.XX..  grey
+  .X...X..  grey
+  .X...X..  grey
+  XX...XX.  grey
+end
+
+sprite: violinist
+name: VIOLINIST
+tags: classics
+from: drawn for Two Voices
+colour: grey
+frame:
+  ..XX....  brown
+  ..XXX...  skin
+  ...X....  skin
+  .XXXXXX.  wood
+  XXXXX..X  grey
+  .XXX..X.  grey
+  .XXX.X..  grey
+  .XXX....  grey
+  .XXX....  grey
+  .XXX....  grey
+  .X.X....  grey
+  .X.X....  grey
+  XX.XX...  grey
+frame:
+  ..XX....  brown
+  ..XXX...  skin
+  ...X....  skin
+  .XXXXXX.  wood
+  XXXXXXXX  grey
+  .XXX....  grey
+  .XXX....  grey
+  .XXX....  grey
+  .XXX....  grey
+  .XXX....  grey
+  .X.X....  grey
+  .X.X....  grey
+  XX.XX...  grey
+end
+
+sprite: violin
+name: VIOLIN
+tags: classics
+from: drawn for Two Voices
+colour: orange
+frame:
+  .......X  white
+  ..XX..X.  grey
+  ..XX.X..  grey
+  .XXXX...  orange
+  .XXXX...  orange
+  ..XX....  orange
+  .XXXX...  orange
+  XXXXXX..  orange
+  XXXXXX..  orange
+  .XXXX...  orange
+  X.......  white
+end
+
+sprite: grand-piano
+name: GRAND PIANO
+tags: classics
+from: drawn for Two Voices
+colour: grey
+frame:
+  .....XX.  grey
+  ....XXX.  grey
+  ...XXXX.  grey
+  ..XXXXX.  grey
+  XXXXXXXX  grey
+  XXXXXXXX  white
+  XXXXXXXX  grey
+  .X....X.  grey
+  .X....X.  grey
+  XX...XX.  gold
+end
+
+sprite: pianist
+name: PIANIST
+tags: classics
+from: drawn for Two Voices
+colour: grey
+frame:
+  ...XX...  brown
+  ...XXX..  skin
+  ....X...  skin
+  ...XXXX.  grey
+  ...XXXXX  grey
+  ...XXX..  grey
+  ...XXXXX  grey
+  .XXXXXXX  wood
+  .X..X..X  grey
+  .X..X..X  grey
+frame:
+  ...XX...  brown
+  ...XXX..  skin
+  ....X...  skin
+  ...XXXXX  grey
+  ...XXX..  grey
+  ...XXX..  grey
+  ...XXXXX  grey
+  .XXXXXXX  wood
+  .X..X..X  grey
+  .X..X..X  grey
+end
+
+sprite: waltzers
+name: WALTZERS
+tags: classics
+from: drawn for Two Voices
+colour: pink
+frame:
+  .XX.....  skin
+  .XX..XX.  skin
+  ..XXXXX.  grey
+  .XXXXXX.  grey
+  .XXX.XX.  grey
+  .XX..XX.  pink
+  .XX.XXXX  pink
+  .XX.XXXX  pink
+  .XXXXXXX  pink
+  .X.XXXXX  pink
+  XX.XXXXX  pink
+frame:
+  .XX.....  skin
+  .XX..XX.  skin
+  ..XXXXX.  grey
+  .XXXXXX.  grey
+  .XXX.XX.  grey
+  .XX..XX.  pink
+  .XX..XXX  pink
+  .XX.XXXX  pink
+  .XXXXXXX  pink
+  XX.XXXXX  pink
+  X..XXXXX  pink
+end
+
+sprite: diva
+name: DIVA
+tags: classics
+from: drawn for Two Voices
+colour: magenta
+frame:
+  ..XXX...  gold
+  ..XXX...  skin
+  ...X....  skin
+  X.XXX.X.  skin
+  .XXXXX..  magenta
+  ..XXX...  magenta
+  ..XXX...  magenta
+  .XXXXX..  magenta
+  .XXXXX..  magenta
+  XXXXXXX.  magenta
+  XXXXXXX.  magenta
+  XXXXXXX.  magenta
+frame:
+  X.XXX.X.  gold
+  X.XXX.X.  skin
+  .X.X.X..  skin
+  ..XXX...  skin
+  .XXXXX..  magenta
+  ..XXX...  magenta
+  ..XXX...  magenta
+  .XXXXX..  magenta
+  .XXXXX..  magenta
+  XXXXXXX.  magenta
+  XXXXXXX.  magenta
+  XXXXXXX.  magenta
+end
+
+sprite: chandelier
+name: CHANDELIER
+tags: classics
+from: drawn for Two Voices
+colour: gold
+frame:
+  ...X....  gold
+  ...X....  gold
+  X.X.X.X.  yellow
+  XXXXXXX.  gold
+  .XXXXX..  gold
+  ..X.X...  white
+  ...X....  gold
+frame:
+  ...X....  gold
+  ...X....  gold
+  .X.X.X..  yellow
+  XXXXXXX.  gold
+  .XXXXX..  gold
+  .X...X..  white
+  ...X....  gold
+end
+
+sprite: icon-concert-scene
+name: CONCERT
+tags: icon
+from: drawn for Two Voices
+colour: wood
+frame:
+  .....X..  white
+  .XX.X...  wood
+  .XXX....  wood
+  ..X.....  wood
+  .XXX....  wood
+  XXXXX...  wood
+  .XXX....  wood
+end
+
+sprite: icon-piano-scene
+name: PIANO
+tags: icon
+from: drawn for Two Voices
+colour: grey
+frame:
+  ....XX..  grey
+  ...XXX..  grey
+  XXXXXXXX  grey
+  XXXXXXXX  white
+  XXXXXXXX  grey
+  .X....X.  grey
+  .X....X.  grey
+end
+
+sprite: icon-ballroom-scene
+name: BALLROOM
+tags: icon
+from: drawn for Two Voices
+colour: gold
+frame:
+  ...X....  gold
+  X.X.X.X.  yellow
+  XXXXXXX.  gold
+  .XXXXX..  gold
+  ..X.X...  white
+  ...X....  gold
+  ........  gold
+end
+
+sprite: icon-opera-scene
+name: OPERA
+tags: icon
+from: drawn for Two Voices
+colour: red
+frame:
+  XXXXXXXX  red
+  XX....XX  red
+  X.X..X.X  gold
+  X..XX..X  red
+  X......X  red
+  X......X  red
+  XXXXXXXX  wood
+end
