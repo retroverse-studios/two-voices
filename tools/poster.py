@@ -38,7 +38,8 @@ VOLUMES = [("christmas", "CHRISTMAS"), ("sea-shanties", "SEA SHANTIES"),
 GROUPS = {"christmas": "CHRISTMAS", "halloween": "HALLOWEEN", "sea": "THE SEA",
           "party": "PARTY", "birthday": "BIRTHDAY", "nursery": "NURSERY",
           "marching": "MARCHING", "music-hall": "MUSIC HALL", "world": "AROUND THE WORLD",
-          "folk": "CAMPFIRE AND FOLK", "hymns": "HYMNS", "home": "HOME",
+          "folk": "CAMPFIRE AND FOLK", "hymns": "HYMNS", "lullaby": "LULLABIES",
+          "bush": "BUSH SONGS", "classics": "CLASSICS", "home": "HOME",
           "general": "EVERYDAY THINGS", "arcade": "ARCADE",
           "games": "FROM OTHER GAMES"}
 
