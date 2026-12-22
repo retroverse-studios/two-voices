@@ -20,7 +20,7 @@
 <body>
 <div class="bar"><div class="in">
   <a class="mark" href="./"><span class="voices" aria-hidden="true"><i></i><i></i></span>TWO VOICES</a>
-  <nav aria-label="The site"><a href="#play">Play</a><a href="#screens">Screens</a><a href="#pictures">Pictures</a><a href="#listen">Listen</a><a href="manual.html">Manual</a><a href="volumes.html">Volumes</a><a href="ai-use.html">How it is made</a><a href="https://github.com/retroverse-studios/two-voices">GitHub</a></nav>
+  <nav aria-label="The site"><a href="#play">Cartridges</a><a href="#how-to-play">How to play</a><a href="#pictures">Pictures</a><a href="#songbooks">Songbooks</a><a href="manual.html">Manual</a><a href="volumes.html">Volumes</a><a href="ai-use.html">How it is made</a><a href="https://github.com/retroverse-studios/two-voices">GitHub</a></nav>
 </div></div>
 
 <header class="hero"><div class="in">
@@ -39,21 +39,23 @@
 </div></header>
 
 <main>
-<section id="play"><div class="in two">
-  <div>
-    <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Play</h2>
-    <div class="vols" role="group" aria-label="Choose the cartridge">
-      <button class="btn" type="button" data-vol="christmas" aria-pressed="true">Christmas</button>
-      <button class="btn" type="button" data-vol="sea-shanties" aria-pressed="false">Sea Shanties</button>
-      <button class="btn" type="button" data-vol="birthday-party" aria-pressed="false">Party Songs</button>
-      <button class="btn" type="button" data-vol="nursery-rhymes" aria-pressed="false">Nursery</button>
-      <button class="btn" type="button" data-vol="marching" aria-pressed="false">Marching</button>
-      <button class="btn" type="button" data-vol="music-hall" aria-pressed="false">Music Hall</button>
-      <button class="btn" type="button" data-vol="around-the-world" aria-pressed="false">Around the World</button>
-      <button class="btn" type="button" data-vol="campfire" aria-pressed="false">Campfire</button>
-      <button class="btn" type="button" data-vol="hymns" aria-pressed="false">Hymns</button>
-      <button class="btn" type="button" data-vol="originals" aria-pressed="false">Originals</button>
-    </div>
+<section id="play"><div class="in">
+  <h2 id="cartridges"><span class="voices" aria-hidden="true"><i></i><i></i></span>Cartridges</h2>
+  <p class="sub">Choose a cartridge. It goes into the player, and its screens and songs are below its name.</p>
+  <div class="tabs" role="tablist" aria-label="The cartridges">
+    <a role="tab" id="christmas" href="#christmas" aria-controls="panel-christmas" aria-selected="true">Christmas</a>
+    <a role="tab" id="sea-shanties" href="#sea-shanties" aria-controls="panel-sea-shanties" aria-selected="false" tabindex="-1">Sea Shanties</a>
+    <a role="tab" id="party-songs" href="#party-songs" aria-controls="panel-party-songs" aria-selected="false" tabindex="-1">Party Songs</a>
+    <a role="tab" id="nursery" href="#nursery" aria-controls="panel-nursery" aria-selected="false" tabindex="-1">Nursery</a>
+    <a role="tab" id="marching" href="#marching" aria-controls="panel-marching" aria-selected="false" tabindex="-1">Marching</a>
+    <a role="tab" id="music-hall" href="#music-hall" aria-controls="panel-music-hall" aria-selected="false" tabindex="-1">Music Hall</a>
+    <a role="tab" id="around-the-world" href="#around-the-world" aria-controls="panel-around-the-world" aria-selected="false" tabindex="-1">Around the World</a>
+    <a role="tab" id="campfire" href="#campfire" aria-controls="panel-campfire" aria-selected="false" tabindex="-1">Campfire</a>
+    <a role="tab" id="hymns" href="#hymns" aria-controls="panel-hymns" aria-selected="false" tabindex="-1">Hymns and Spirituals</a>
+    <a role="tab" id="originals" href="#originals" aria-controls="panel-originals" aria-selected="false" tabindex="-1">Originals</a>
+  </div>
+  <div class="stage" id="screens">
+  <div class="player">
     <div class="screen" id="screen" tabindex="0" aria-label="The Atari 2600 screen. Click it, then use the arrow keys and Space.">
       <canvas id="tv"></canvas>
       <div class="cover" id="cover">
@@ -70,6 +72,315 @@
     </div>
     <p class="keys">Click the screen, then use the arrow keys for the joystick and <kbd>Space</kbd> for fire. <kbd>M</kbd> turns the sound off and on. A gamepad works too.</p>
   </div>
+  <div class="panels" id="listen">
+    <div class="cart" role="tabpanel" id="panel-christmas" aria-labelledby="christmas" data-vol="christmas" tabindex="0">
+      <div class="cart-head">
+        <a class="cart-box" href="print/christmas/box-front.jpg"><img src="print/christmas/box-front-small.jpg" width="600" height="800" alt="The Christmas box: TWO VOICES on a coloured band, CHRISTMAS, and a painting of a snowy green house at night with lit windows and a red door." loading="lazy"></a>
+        <div>
+          <h3>Christmas</h3>
+          <p class="sub">A tree whose lights change with the tune</p>
+          <p class="get"><a class="btn go" href="two-voices-christmas.bin" download>Download the ROM&nbsp;<small>32K</small></a></p>
+          <p class="get"><span>Songbook <small>16 pages</small></span><a class="btn" href="songbooks/christmas.pdf">To read</a><a class="btn" href="songbooks/christmas-print.pdf">To print</a></p>
+          <p class="get"><span>Box and labels</span><a class="btn" href="print/christmas/two-voices-christmas-box.pdf">Box&nbsp;<small>PDF</small></a><a class="btn" href="print/christmas/two-voices-christmas-labels-a4.pdf">Labels A4</a><a class="btn" href="print/christmas/two-voices-christmas-labels-letter.pdf">Labels Letter</a></p>
+          <p class="sub small"><a href="print/christmas/box-back.png">The back of the box</a></p>
+        </div>
+      </div>
+      <h4 class="vol-head">Screens</h4>
+      <div class="shots">
+        <figure><img src="img/christmas/title.png" width="640" height="424" loading="lazy" alt="The Christmas title: a tree with a star, TWO VOICES CHRISTMAS, a parade of reindeer and a sleigh, and SING between two arrows."><figcaption>Title</figcaption></figure>
+        <figure><img src="img/christmas/sing.png" width="640" height="424" loading="lazy" alt="SING: a tall Christmas tree in falling snow, and below it the words with the ball."><figcaption>SING</figcaption></figure>
+        <figure><img src="img/christmas/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the Christmas tree in the snow, filling the screen."><figcaption>LISTEN</figcaption></figure>
+        <figure><img src="img/christmas/start-play.png" width="640" height="424" loading="lazy" alt="PLAY's start screen: the song's number and title, LEVEL NORMAL, STICK STEP and START."><figcaption>PLAY's start screen</figcaption></figure>
+        <figure><img src="img/christmas/sing-snow.png" width="640" height="424" loading="lazy" alt="SING with the house: snow falling past the lit windows, above the words."><figcaption>Snow at the house</figcaption></figure>
+      </div>
+      <h4 class="vol-head">Songs</h4>
+      <div class="songs">
+        <details><summary><span class="n">1</span><b>Jingle Bells</b></summary><p>James Lord Pierpont, 1857 · four verses</p><audio controls preload="none" src="audio/christmas/01-jingle-bells.mp3"></audio></details>
+        <details><summary><span class="n">2</span><b>We Wish You a Merry Christmas</b></summary><p>West Country carol, as arranged by Arthur Warrell, 1935</p><audio controls preload="none" src="audio/christmas/02-we-wish-you-a-merry-christmas.mp3"></audio></details>
+        <details><summary><span class="n">3</span><b>Deck the Halls</b></summary><p>Welsh tune "Nos Galan"; words by Thomas Oliphant, 1862</p><audio controls preload="none" src="audio/christmas/03-deck-the-halls.mp3"></audio></details>
+        <details><summary><span class="n">4</span><b>Good King Wenceslas</b></summary><p>Tune from <i>Piae Cantiones</i>, 1582; words by John Mason Neale · five verses</p><audio controls preload="none" src="audio/christmas/04-good-king-wenceslas.mp3"></audio></details>
+        <details><summary><span class="n">5</span><b>Silent Night</b></summary><p>Franz Xaver Gruber and Joseph Mohr</p><audio controls preload="none" src="audio/christmas/05-silent-night.mp3"></audio></details>
+        <details><summary><span class="n">6</span><b>Hark! The Herald Angels Sing</b></summary><p>Felix Mendelssohn; words by Charles Wesley</p><audio controls preload="none" src="audio/christmas/06-hark-the-herald-angels-sing.mp3"></audio></details>
+        <details><summary><span class="n">7</span><b>Deck the Den</b></summary><p>Deck the Halls with new words about the 2600, from <a href="https://third-voice.retroverse.studio/seasons.html">Third Voice</a></p><audio controls preload="none" src="audio/christmas/07-deck-the-den.mp3"></audio></details>
+      </div>
+    </div>
+    <div class="cart" role="tabpanel" id="panel-sea-shanties" aria-labelledby="sea-shanties" data-vol="sea-shanties" tabindex="0">
+      <div class="cart-head">
+        <a class="cart-box" href="print/sea-shanties/box-front.jpg"><img src="print/sea-shanties/box-front-small.jpg" width="600" height="800" alt="The Sea Shanties box: TWO VOICES on a coloured band, SEA SHANTIES, and a painting of a three-masted ship under full sail on a green sea." loading="lazy"></a>
+        <div>
+          <h3>Sea Shanties</h3>
+          <p class="sub">A ship on the waves</p>
+          <p class="get"><a class="btn go" href="two-voices-sea-shanties.bin" download>Download the ROM&nbsp;<small>32K</small></a></p>
+          <p class="get"><span>Songbook <small>12 pages</small></span><a class="btn" href="songbooks/sea-shanties.pdf">To read</a><a class="btn" href="songbooks/sea-shanties-print.pdf">To print</a></p>
+          <p class="get"><span>Box and labels</span><a class="btn" href="print/sea-shanties/two-voices-sea-shanties-box.pdf">Box&nbsp;<small>PDF</small></a><a class="btn" href="print/sea-shanties/two-voices-sea-shanties-labels-a4.pdf">Labels A4</a><a class="btn" href="print/sea-shanties/two-voices-sea-shanties-labels-letter.pdf">Labels Letter</a></p>
+          <p class="sub small"><a href="print/sea-shanties/box-back.png">The back of the box</a></p>
+        </div>
+      </div>
+      <h4 class="vol-head">Screens</h4>
+      <div class="shots">
+        <figure><img src="img/sea-shanties/title.png" width="640" height="424" loading="lazy" alt="The Sea Shanties title: a ship with white sails on the waves, TWO VOICES SEA SHANTIES, a small ship and gulls passing, and SING between two arrows."><figcaption>Title</figcaption></figure>
+        <figure><img src="img/sea-shanties/sing.png" width="640" height="424" loading="lazy" alt="SING: the ship under sail above the words of Drunken Sailor."><figcaption>SING</figcaption></figure>
+        <figure><img src="img/sea-shanties/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the ship under sail with gulls, filling the screen."><figcaption>LISTEN</figcaption></figure>
+        <figure><img src="img/sea-shanties/start-sing.png" width="640" height="424" loading="lazy" alt="SING's start screen: the song's number and title, PICTURE AUTO and START."><figcaption>SING's start screen</figcaption></figure>
+      </div>
+      <h4 class="vol-head">Songs</h4>
+      <div class="songs">
+        <details><summary><span class="n">1</span><b>Drunken Sailor</b></summary><p>Traditional · five verses</p><audio controls preload="none" src="audio/sea-shanties/01-drunken-sailor.mp3"></audio></details>
+        <details><summary><span class="n">2</span><b>Spanish Ladies</b></summary><p>Traditional English naval song · five verses</p><audio controls preload="none" src="audio/sea-shanties/02-spanish-ladies.mp3"></audio></details>
+        <details><summary><span class="n">3</span><b>Blow the Man Down</b></summary><p>Traditional halyard shanty · eight couplets</p><audio controls preload="none" src="audio/sea-shanties/03-blow-the-man-down.mp3"></audio></details>
+        <details><summary><span class="n">4</span><b>Leave Her Johnny</b></summary><p>Traditional pumping shanty · four verses</p><audio controls preload="none" src="audio/sea-shanties/04-leave-her-johnny.mp3"></audio></details>
+        <details><summary><span class="n">5</span><b>Shenandoah</b></summary><p>Traditional American · four verses</p><audio controls preload="none" src="audio/sea-shanties/05-shenandoah.mp3"></audio></details>
+      </div>
+    </div>
+    <div class="cart" role="tabpanel" id="panel-party-songs" aria-labelledby="party-songs" data-vol="birthday-party" tabindex="0">
+      <div class="cart-head">
+        <a class="cart-box" href="print/birthday-party/box-front.jpg"><img src="print/birthday-party/box-front-small.jpg" width="600" height="800" alt="The Party Songs box: TWO VOICES on a coloured band, PARTY SONGS, and a painting of a garden party table with a birthday cake, balloons and bunting." loading="lazy"></a>
+        <div>
+          <h3>Party Songs</h3>
+          <p class="sub">A cake whose candles flicker with the tune</p>
+          <p class="get"><a class="btn go" href="two-voices-birthday-party.bin" download>Download the ROM&nbsp;<small>32K</small></a></p>
+          <p class="get"><span>Songbook <small>12 pages</small></span><a class="btn" href="songbooks/birthday-party.pdf">To read</a><a class="btn" href="songbooks/birthday-party-print.pdf">To print</a></p>
+          <p class="get"><span>Box and labels</span><a class="btn" href="print/birthday-party/two-voices-birthday-party-box.pdf">Box&nbsp;<small>PDF</small></a><a class="btn" href="print/birthday-party/two-voices-birthday-party-labels-a4.pdf">Labels A4</a><a class="btn" href="print/birthday-party/two-voices-birthday-party-labels-letter.pdf">Labels Letter</a></p>
+          <p class="sub small"><a href="print/birthday-party/box-back.png">The back of the box</a></p>
+        </div>
+      </div>
+      <h4 class="vol-head">Screens</h4>
+      <div class="shots">
+        <figure><img src="img/birthday-party/title.png" width="640" height="424" loading="lazy" alt="The Party Songs title: a birthday cake with candles, balloons and confetti, TWO VOICES PARTY SONGS, and SING between two arrows."><figcaption>Title</figcaption></figure>
+        <figure><img src="img/birthday-party/sing.png" width="640" height="424" loading="lazy" alt="SING: the birthday cake above the words of Happy Birthday."><figcaption>SING</figcaption></figure>
+        <figure><img src="img/birthday-party/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the cake, balloons and falling confetti, filling the screen."><figcaption>LISTEN</figcaption></figure>
+        <figure><img src="img/birthday-party/listen-scene.png" width="640" height="424" loading="lazy" alt="LISTEN with another of the volume's scenes."><figcaption>Another scene</figcaption></figure>
+      </div>
+      <h4 class="vol-head">Songs</h4>
+      <div class="songs">
+        <details><summary><span class="n">1</span><b>Happy Birthday to You</b></summary><p>Tune by Mildred and Patty Hill, 1893</p><audio controls preload="none" src="audio/birthday-party/01-happy-birthday-to-you.mp3"></audio></details>
+        <details><summary><span class="n">2</span><b>For He's a Jolly Good Fellow</b></summary><p>Tune of the French air Malbrough · two verses</p><audio controls preload="none" src="audio/birthday-party/02-for-he-s-a-jolly-good-fellow.mp3"></audio></details>
+        <details><summary><span class="n">3</span><b>Auld Lang Syne</b></summary><p>Robert Burns, 1796; tune from Thomson, 1799 · five verses</p><audio controls preload="none" src="audio/birthday-party/03-auld-lang-syne.mp3"></audio></details>
+        <details><summary><span class="n">4</span><b>Pop Goes the Weasel</b></summary><p>Tune from 1852; street verses of the 1850s · five verses</p><audio controls preload="none" src="audio/birthday-party/04-pop-goes-the-weasel.mp3"></audio></details>
+        <details><summary><span class="n">5</span><b>Here We Go Round the Mulberry Bush</b></summary><p>Traditional, printed 1849 · six verses</p><audio controls preload="none" src="audio/birthday-party/05-here-we-go-round-the-mulberry-bush.mp3"></audio></details>
+        <details><summary><span class="n">6</span><b>When the Saints Go Marching In</b></summary><p>Traditional; verses from Winsett, 1929 · six verses</p><audio controls preload="none" src="audio/birthday-party/06-when-the-saints-go-marching-in.mp3"></audio></details>
+      </div>
+    </div>
+    <div class="cart" role="tabpanel" id="panel-nursery" aria-labelledby="nursery" data-vol="nursery-rhymes" tabindex="0">
+      <div class="cart-head">
+        <a class="cart-box" href="print/nursery-rhymes/box-front.jpg"><img src="print/nursery-rhymes/box-front-small.jpg" width="600" height="800" alt="The Nursery box: TWO VOICES on a coloured band, NURSERY, and a painting of a red barn under the moon, sheep and a stone bridge over a stream." loading="lazy"></a>
+        <div>
+          <h3>Nursery</h3>
+          <p class="sub">A starry night, a farm, a river and a clock tower</p>
+          <p class="get"><a class="btn go" href="two-voices-nursery-rhymes.bin" download>Download the ROM&nbsp;<small>32K</small></a></p>
+          <p class="get"><span>Songbook <small>16 pages</small></span><a class="btn" href="songbooks/nursery-rhymes.pdf">To read</a><a class="btn" href="songbooks/nursery-rhymes-print.pdf">To print</a></p>
+          <p class="get"><span>Box and labels</span><a class="btn" href="print/nursery-rhymes/two-voices-nursery-rhymes-box.pdf">Box&nbsp;<small>PDF</small></a><a class="btn" href="print/nursery-rhymes/two-voices-nursery-rhymes-labels-a4.pdf">Labels A4</a><a class="btn" href="print/nursery-rhymes/two-voices-nursery-rhymes-labels-letter.pdf">Labels Letter</a></p>
+          <p class="sub small"><a href="print/nursery-rhymes/box-back.png">The back of the box</a></p>
+        </div>
+      </div>
+      <h4 class="vol-head">Screens</h4>
+      <div class="shots">
+        <figure><img src="img/nursery-rhymes/title.png" width="640" height="424" loading="lazy" alt="The Nursery title: a starry night over green hills with a lamb, TWO VOICES NURSERY, and SING between two arrows."><figcaption>Title</figcaption></figure>
+        <figure><img src="img/nursery-rhymes/sing.png" width="640" height="424" loading="lazy" alt="SING: the starry night above the words of Twinkle, Twinkle, Little Star."><figcaption>SING</figcaption></figure>
+        <figure><img src="img/nursery-rhymes/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the starry night with a lamb on the hill, filling the screen."><figcaption>LISTEN</figcaption></figure>
+        <figure><img src="img/nursery-rhymes/listen-scene.png" width="640" height="424" loading="lazy" alt="LISTEN with another of the volume's scenes."><figcaption>Another scene</figcaption></figure>
+      </div>
+      <h4 class="vol-head">Songs</h4>
+      <div class="songs">
+        <details><summary><span class="n">1</span><b>Twinkle, Twinkle, Little Star</b></summary><p>Jane Taylor, 1806, to a French air of 1761 · five verses</p><audio controls preload="none" src="audio/nursery-rhymes/01-twinkle-twinkle-little-star.mp3"></audio></details>
+        <details><summary><span class="n">2</span><b>Mary Had a Little Lamb</b></summary><p>Sarah Josepha Hale, 1830</p><audio controls preload="none" src="audio/nursery-rhymes/02-mary-had-a-little-lamb.mp3"></audio></details>
+        <details><summary><span class="n">3</span><b>Row, Row, Row Your Boat</b></summary><p>Printed 1852 and 1881 · sung as a round</p><audio controls preload="none" src="audio/nursery-rhymes/03-row-row-row-your-boat.mp3"></audio></details>
+        <details><summary><span class="n">4</span><b>Hickory Dickory Dock</b></summary><p>Words 1744; tune by J. W. Elliott, 1870</p><audio controls preload="none" src="audio/nursery-rhymes/04-hickory-dickory-dock.mp3"></audio></details>
+        <details><summary><span class="n">5</span><b>Frère Jacques</b></summary><p>French, about 1780 · in French and English, as a round</p><audio controls preload="none" src="audio/nursery-rhymes/05-frere-jacques.mp3"></audio></details>
+        <details><summary><span class="n">6</span><b>Old MacDonald Had a Farm</b></summary><p>Traditional; animals from 1917 · six verses</p><audio controls preload="none" src="audio/nursery-rhymes/06-old-macdonald-had-a-farm.mp3"></audio></details>
+        <details><summary><span class="n">7</span><b>London Bridge Is Falling Down</b></summary><p>Traditional; tune from 1879</p><audio controls preload="none" src="audio/nursery-rhymes/07-london-bridge-is-falling-down.mp3"></audio></details>
+        <details><summary><span class="n">8</span><b>Humpty Dumpty</b></summary><p>Words 1797; tune by J. W. Elliott, 1870</p><audio controls preload="none" src="audio/nursery-rhymes/08-humpty-dumpty.mp3"></audio></details>
+        <details><summary><span class="n">9</span><b>Baa, Baa, Black Sheep</b></summary><p>Words 1744, to the French air of Twinkle Twinkle</p><audio controls preload="none" src="audio/nursery-rhymes/09-baa-baa-black-sheep.mp3"></audio></details>
+      </div>
+    </div>
+    <div class="cart" role="tabpanel" id="panel-marching" aria-labelledby="marching" data-vol="marching" tabindex="0">
+      <div class="cart-head">
+        <a class="cart-box" href="print/marching/box-front.jpg"><img src="print/marching/box-front-small.jpg" width="600" height="800" alt="The Marching box: TWO VOICES on a coloured band, MARCHING, and a painting of a red and gold bandstand on a sunny lawn with the band inside." loading="lazy"></a>
+        <div>
+          <h3>Marching</h3>
+          <p class="sub">A parade down a town street</p>
+          <p class="get"><a class="btn go" href="two-voices-marching.bin" download>Download the ROM&nbsp;<small>32K</small></a></p>
+          <p class="get"><span>Songbook <small>16 pages</small></span><a class="btn" href="songbooks/marching.pdf">To read</a><a class="btn" href="songbooks/marching-print.pdf">To print</a></p>
+          <p class="get"><span>Box and labels</span><a class="btn" href="print/marching/two-voices-marching-box.pdf">Box&nbsp;<small>PDF</small></a><a class="btn" href="print/marching/two-voices-marching-labels-a4.pdf">Labels A4</a><a class="btn" href="print/marching/two-voices-marching-labels-letter.pdf">Labels Letter</a></p>
+          <p class="sub small"><a href="print/marching/box-back.png">The back of the box</a></p>
+        </div>
+      </div>
+      <h4 class="vol-head">Screens</h4>
+      <div class="shots">
+        <figure><img src="img/marching/title.png" width="640" height="424" loading="lazy" alt="The Marching title: soldiers marching past town houses under bunting, TWO VOICES MARCHING, a parade of drummers, and SING between two arrows."><figcaption>Title</figcaption></figure>
+        <figure><img src="img/marching/sing.png" width="640" height="424" loading="lazy" alt="SING: the parade above the words of When Johnny Comes Marching Home."><figcaption>SING</figcaption></figure>
+        <figure><img src="img/marching/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: soldiers marching down the street, filling the screen."><figcaption>LISTEN</figcaption></figure>
+      </div>
+      <h4 class="vol-head">Songs</h4>
+      <div class="songs">
+        <details><summary><span class="n">1</span><b>When Johnny Comes Marching Home</b></summary><p>Patrick Gilmore, 1863 · four verses</p><audio controls preload="none" src="audio/marching/01-when-johnny-comes-marching-home.mp3"></audio></details>
+        <details><summary><span class="n">2</span><b>The Grand Old Duke of York</b></summary><p>Traditional rhyme, to "A-Hunting We Will Go"</p><audio controls preload="none" src="audio/marching/02-the-grand-old-duke-of-york.mp3"></audio></details>
+        <details><summary><span class="n">3</span><b>The British Grenadiers</b></summary><p>Traditional march · two verses</p><audio controls preload="none" src="audio/marching/03-the-british-grenadiers.mp3"></audio></details>
+        <details><summary><span class="n">4</span><b>Yankee Doodle</b></summary><p>Traditional · seven verses</p><audio controls preload="none" src="audio/marching/04-yankee-doodle.mp3"></audio></details>
+        <details><summary><span class="n">5</span><b>It's a Long Way to Tipperary</b></summary><p>Jack Judge and Harry Williams, 1912</p><audio controls preload="none" src="audio/marching/05-it-s-a-long-way-to-tipperary.mp3"></audio></details>
+        <details><summary><span class="n">6</span><b>Over There</b></summary><p>George M. Cohan, 1917</p><audio controls preload="none" src="audio/marching/06-over-there.mp3"></audio></details>
+        <details><summary><span class="n">7</span><b>Pack Up Your Troubles</b></summary><p>Felix Powell, 1915 · to play along with</p><audio controls preload="none" src="audio/marching/07-pack-up-your-troubles.mp3"></audio></details>
+        <details><summary><span class="n">8</span><b>The Stars and Stripes Forever</b></summary><p>John Philip Sousa, 1896 · to play along with</p><audio controls preload="none" src="audio/marching/08-the-stars-and-stripes-forever.mp3"></audio></details>
+        <details><summary><span class="n">9</span><b>Colonel Bogey</b></summary><p>Kenneth Alford, 1914 · to play along with</p><audio controls preload="none" src="audio/marching/09-colonel-bogey.mp3"></audio></details>
+      </div>
+    </div>
+    <div class="cart" role="tabpanel" id="panel-music-hall" aria-labelledby="music-hall" data-vol="music-hall" tabindex="0">
+      <div class="cart-head">
+        <a class="cart-box" href="print/music-hall/box-front.jpg"><img src="print/music-hall/box-front-small.jpg" width="600" height="800" alt="The Music Hall box: TWO VOICES on a coloured band, MUSIC HALL, and a painting of a gilded theatre with red curtains and a painted sea backdrop." loading="lazy"></a>
+        <div>
+          <h3>Music Hall</h3>
+          <p class="sub">A stage with curtains and footlights</p>
+          <p class="get"><a class="btn go" href="two-voices-music-hall.bin" download>Download the ROM&nbsp;<small>32K</small></a></p>
+          <p class="get"><span>Songbook <small>12 pages</small></span><a class="btn" href="songbooks/music-hall.pdf">To read</a><a class="btn" href="songbooks/music-hall-print.pdf">To print</a></p>
+          <p class="get"><span>Box and labels</span><a class="btn" href="print/music-hall/two-voices-music-hall-box.pdf">Box&nbsp;<small>PDF</small></a><a class="btn" href="print/music-hall/two-voices-music-hall-labels-a4.pdf">Labels A4</a><a class="btn" href="print/music-hall/two-voices-music-hall-labels-letter.pdf">Labels Letter</a></p>
+          <p class="sub small"><a href="print/music-hall/box-back.png">The back of the box</a></p>
+        </div>
+      </div>
+      <h4 class="vol-head">Screens</h4>
+      <div class="shots">
+        <figure><img src="img/music-hall/title.png" width="640" height="424" loading="lazy" alt="The Music Hall title: singers on a stage between red curtains, TWO VOICES MUSIC HALL, and SING between two arrows."><figcaption>Title</figcaption></figure>
+        <figure><img src="img/music-hall/sing.png" width="640" height="424" loading="lazy" alt="SING: the stage above the words of Daisy Bell."><figcaption>SING</figcaption></figure>
+        <figure><img src="img/music-hall/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: a singer on the stage with footlights, filling the screen."><figcaption>LISTEN</figcaption></figure>
+      </div>
+      <h4 class="vol-head">Songs</h4>
+      <div class="songs">
+        <details><summary><span class="n">1</span><b>Daisy Bell</b></summary><p>Harry Dacre, 1892 · three verses</p><audio controls preload="none" src="audio/music-hall/01-daisy-bell.mp3"></audio></details>
+        <details><summary><span class="n">2</span><b>Oh! I Do Like to Be Beside the Seaside</b></summary><p>John Glover-Kind, 1907</p><audio controls preload="none" src="audio/music-hall/02-oh-i-do-like-to-be-beside-the-seaside.mp3"></audio></details>
+        <details><summary><span class="n">3</span><b>In the Good Old Summer Time</b></summary><p>George Evans and Ren Shields, 1902</p><audio controls preload="none" src="audio/music-hall/03-in-the-good-old-summer-time.mp3"></audio></details>
+        <details><summary><span class="n">4</span><b>Waiting at the Church</b></summary><p>Henry Pether and Fred W. Leigh, 1906</p><audio controls preload="none" src="audio/music-hall/04-waiting-at-the-church.mp3"></audio></details>
+      </div>
+    </div>
+    <div class="cart" role="tabpanel" id="panel-around-the-world" aria-labelledby="around-the-world" data-vol="around-the-world" tabindex="0">
+      <div class="cart-head">
+        <a class="cart-box" href="print/around-the-world/box-front.jpg"><img src="print/around-the-world/box-front-small.jpg" width="600" height="800" alt="The Around the World box: TWO VOICES on a coloured band, AROUND THE WORLD, and a painting of a windmill, cherry blossom, a mountain and a stone bridge." loading="lazy"></a>
+        <div>
+          <h3>Around the World</h3>
+          <p class="sub">The bridge at Avignon, Vesuvius, a cherry tree, a globe, a Dublin street</p>
+          <p class="get"><a class="btn go" href="two-voices-around-the-world.bin" download>Download the ROM&nbsp;<small>32K</small></a></p>
+          <p class="get"><span>Songbook <small>16 pages</small></span><a class="btn" href="songbooks/around-the-world.pdf">To read</a><a class="btn" href="songbooks/around-the-world-print.pdf">To print</a></p>
+          <p class="get"><span>Box and labels</span><a class="btn" href="print/around-the-world/two-voices-around-the-world-box.pdf">Box&nbsp;<small>PDF</small></a><a class="btn" href="print/around-the-world/two-voices-around-the-world-labels-a4.pdf">Labels A4</a><a class="btn" href="print/around-the-world/two-voices-around-the-world-labels-letter.pdf">Labels Letter</a></p>
+          <p class="sub small"><a href="print/around-the-world/box-back.png">The back of the box</a></p>
+        </div>
+      </div>
+      <h4 class="vol-head">Screens</h4>
+      <div class="shots">
+        <figure><img src="img/around-the-world/title.png" width="640" height="424" loading="lazy" alt="The World Songs title: dancers on the bridge at Avignon, TWO VOICES WORLD SONGS, a parade of dancers, and SING between two arrows."><figcaption>Title</figcaption></figure>
+        <figure><img src="img/around-the-world/sing.png" width="640" height="424" loading="lazy" alt="SING: the bridge at Avignon above the French words of Sur le Pont d'Avignon."><figcaption>SING</figcaption></figure>
+        <figure><img src="img/around-the-world/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: dancers on the bridge over the river, filling the screen."><figcaption>LISTEN</figcaption></figure>
+      </div>
+      <h4 class="vol-head">Songs</h4>
+      <div class="songs">
+        <details><summary><span class="n">1</span><b>Sur le Pont d'Avignon</b></summary><p>French, traditional · in French, two verses</p><audio controls preload="none" src="audio/around-the-world/01-sur-le-pont-d-avignon.mp3"></audio></details>
+        <details><summary><span class="n">2</span><b>Funiculì, Funiculà</b></summary><p>Luigi Denza and Peppino Turco, 1880 · in Neapolitan, two verses</p><audio controls preload="none" src="audio/around-the-world/02-funiculi-funicula.mp3"></audio></details>
+        <details><summary><span class="n">3</span><b>Sakura Sakura</b></summary><p>Japanese, printed 1888 · in Japanese</p><audio controls preload="none" src="audio/around-the-world/03-sakura-sakura.mp3"></audio></details>
+        <details><summary><span class="n">4</span><b>Alouette</b></summary><p>French Canadian, printed 1879 · in French, six verses</p><audio controls preload="none" src="audio/around-the-world/04-alouette.mp3"></audio></details>
+        <details><summary><span class="n">5</span><b>Molly Malone</b></summary><p>Anonymous, printed 1876 · three verses</p><audio controls preload="none" src="audio/around-the-world/05-molly-malone.mp3"></audio></details>
+        <details><summary><span class="n">6</span><b>Muss i denn</b></summary><p>Swabian, set by Friedrich Silcher · in German, two verses</p><audio controls preload="none" src="audio/around-the-world/06-muss-i-denn.mp3"></audio></details>
+        <details><summary><span class="n">7</span><b>Santa Lucia</b></summary><p>Neapolitan; words by Teodoro Cottrau, 1849 · in Italian, three verses</p><audio controls preload="none" src="audio/around-the-world/07-santa-lucia.mp3"></audio></details>
+        <details><summary><span class="n">8</span><b>La Cucaracha</b></summary><p>Mexican, traditional · in Spanish, three verses</p><audio controls preload="none" src="audio/around-the-world/08-la-cucaracha.mp3"></audio></details>
+        <details><summary><span class="n">9</span><b>Loch Lomond</b></summary><p>Scottish, traditional · three verses</p><audio controls preload="none" src="audio/around-the-world/09-loch-lomond.mp3"></audio></details>
+      </div>
+    </div>
+    <div class="cart" role="tabpanel" id="panel-campfire" aria-labelledby="campfire" data-vol="campfire" tabindex="0">
+      <div class="cart-head">
+        <a class="cart-box" href="print/campfire/box-front.jpg"><img src="print/campfire/box-front-small.jpg" width="600" height="800" alt="The Campfire box: TWO VOICES on a coloured band, CAMPFIRE, and a painting of a campfire and a covered wagon on the prairie at night." loading="lazy"></a>
+        <div>
+          <h3>Campfire</h3>
+          <p class="sub">A fire under the stars, the prairie, a canal, a mountain train</p>
+          <p class="get"><a class="btn go" href="two-voices-campfire.bin" download>Download the ROM&nbsp;<small>32K</small></a></p>
+          <p class="get"><span>Songbook <small>16 pages</small></span><a class="btn" href="songbooks/campfire.pdf">To read</a><a class="btn" href="songbooks/campfire-print.pdf">To print</a></p>
+          <p class="get"><span>Box and labels</span><a class="btn" href="print/campfire/two-voices-campfire-box.pdf">Box&nbsp;<small>PDF</small></a><a class="btn" href="print/campfire/two-voices-campfire-labels-a4.pdf">Labels A4</a><a class="btn" href="print/campfire/two-voices-campfire-labels-letter.pdf">Labels Letter</a></p>
+          <p class="sub small"><a href="print/campfire/box-back.png">The back of the box</a></p>
+        </div>
+      </div>
+      <h4 class="vol-head">Screens</h4>
+      <div class="shots">
+        <figure><img src="img/campfire/title.png" width="640" height="424" loading="lazy" alt="The Campfire title: two cowboys by a fire under the stars, TWO VOICES CAMPFIRE, a cowboy and his horse, and SING between two arrows."><figcaption>Title</figcaption></figure>
+        <figure><img src="img/campfire/sing.png" width="640" height="424" loading="lazy" alt="SING: the campfire above the words of Clementine."><figcaption>SING</figcaption></figure>
+        <figure><img src="img/campfire/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the campfire under the stars, filling the screen."><figcaption>LISTEN</figcaption></figure>
+      </div>
+      <h4 class="vol-head">Songs</h4>
+      <div class="songs">
+        <details><summary><span class="n">1</span><b>Oh My Darling, Clementine</b></summary><p>Percy Montrose, 1884 · four verses</p><audio controls preload="none" src="audio/campfire/01-oh-my-darling-clementine.mp3"></audio></details>
+        <details><summary><span class="n">2</span><b>Home on the Range</b></summary><p>Brewster Higley and Daniel Kelley, 1870s · four verses</p><audio controls preload="none" src="audio/campfire/02-home-on-the-range.mp3"></audio></details>
+        <details><summary><span class="n">3</span><b>Low Bridge, Everybody Down (The Erie Canal)</b></summary><p>Thomas S. Allen, 1912 · two verses</p><audio controls preload="none" src="audio/campfire/03-low-bridge-everybody-down.mp3"></audio></details>
+        <details><summary><span class="n">4</span><b>On Top of Old Smoky</b></summary><p>Appalachian, collected 1916 · seven verses</p><audio controls preload="none" src="audio/campfire/04-on-top-of-old-smoky.mp3"></audio></details>
+        <details><summary><span class="n">5</span><b>Red River Valley</b></summary><p>Traditional, known by 1879 · four verses</p><audio controls preload="none" src="audio/campfire/05-red-river-valley.mp3"></audio></details>
+        <details><summary><span class="n">6</span><b>Down in the Valley</b></summary><p>Traditional, collected by 1909 · five verses</p><audio controls preload="none" src="audio/campfire/06-down-in-the-valley.mp3"></audio></details>
+        <details><summary><span class="n">7</span><b>This Old Man</b></summary><p>Traditional, printed 1906 · ten verses</p><audio controls preload="none" src="audio/campfire/07-this-old-man.mp3"></audio></details>
+        <details><summary><span class="n">8</span><b>She'll Be Coming Round the Mountain</b></summary><p>Traditional, sung in the 1890s · three verses</p><audio controls preload="none" src="audio/campfire/08-she-ll-be-coming-round-the-mountain.mp3"></audio></details>
+      </div>
+    </div>
+    <div class="cart" role="tabpanel" id="panel-hymns" aria-labelledby="hymns" data-vol="hymns" tabindex="0">
+      <div class="cart-head">
+        <a class="cart-box" href="print/hymns/box-front.jpg"><img src="print/hymns/box-front-small.jpg" width="600" height="800" alt="The Hymns and Spirituals box: TWO VOICES on a coloured band, HYMNS AND SPIRITUALS, and a painting of a white chapel on a green hill at sunrise, with a sheep." loading="lazy"></a>
+        <div>
+          <h3>Hymns and Spirituals</h3>
+          <p class="sub">A stained-glass window, a sunrise, a riverside, a chariot in the evening sky</p>
+          <p class="get"><a class="btn go" href="two-voices-hymns.bin" download>Download the ROM&nbsp;<small>32K</small></a></p>
+          <p class="get"><span>Songbook <small>16 pages</small></span><a class="btn" href="songbooks/hymns.pdf">To read</a><a class="btn" href="songbooks/hymns-print.pdf">To print</a></p>
+          <p class="get"><span>Box and labels</span><a class="btn" href="print/hymns/two-voices-hymns-box.pdf">Box&nbsp;<small>PDF</small></a><a class="btn" href="print/hymns/two-voices-hymns-labels-a4.pdf">Labels A4</a><a class="btn" href="print/hymns/two-voices-hymns-labels-letter.pdf">Labels Letter</a></p>
+          <p class="sub small"><a href="print/hymns/box-back.png">The back of the box</a></p>
+        </div>
+      </div>
+      <h4 class="vol-head">Screens</h4>
+      <div class="shots">
+        <figure><img src="img/hymns/title.png" width="640" height="424" loading="lazy" alt="The Hymns title: a stained-glass window between two candles, TWO VOICES HYMNS, a horse and chariot crossing, and SING between two arrows."><figcaption>Title</figcaption></figure>
+        <figure><img src="img/hymns/sing.png" width="640" height="424" loading="lazy" alt="SING: the stained-glass window above the words of Amazing Grace."><figcaption>SING</figcaption></figure>
+        <figure><img src="img/hymns/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the stained-glass window and candles, filling the screen."><figcaption>LISTEN</figcaption></figure>
+      </div>
+      <h4 class="vol-head">Songs</h4>
+      <p>The four spirituals were made by enslaved African Americans. The cartridge takes each from the collection that first printed it.</p>
+      <div class="songs">
+        <details><summary><span class="n">1</span><b>Amazing Grace</b></summary><p>John Newton, 1779; tune New Britain, anonymous American</p><audio controls preload="none" src="audio/hymns/01-amazing-grace.mp3"></audio></details>
+        <details><summary><span class="n">2</span><b>All Things Bright and Beautiful</b></summary><p>Cecil Frances Alexander, 1848; tune by W. H. Monk</p><audio controls preload="none" src="audio/hymns/02-all-things-bright-and-beautiful.mp3"></audio></details>
+        <details><summary><span class="n">3</span><b>Michael, Row the Boat Ashore</b></summary><p>Spiritual, from <i>Slave Songs of the United States</i>, 1867</p><audio controls preload="none" src="audio/hymns/03-michael-row-the-boat-ashore.mp3"></audio></details>
+        <details><summary><span class="n">4</span><b>Swing Low, Sweet Chariot</b></summary><p>Spiritual, as sung by the Fisk Jubilee Singers, 1872</p><audio controls preload="none" src="audio/hymns/04-swing-low-sweet-chariot.mp3"></audio></details>
+        <details><summary><span class="n">5</span><b>Abide with Me</b></summary><p>Henry Francis Lyte, 1847; tune Eventide by W. H. Monk, 1861</p><audio controls preload="none" src="audio/hymns/05-abide-with-me.mp3"></audio></details>
+        <details><summary><span class="n">6</span><b>Go Tell It on the Mountain</b></summary><p>Christmas spiritual, printed 1909</p><audio controls preload="none" src="audio/hymns/06-go-tell-it-on-the-mountain.mp3"></audio></details>
+        <details><summary><span class="n">7</span><b>Down by the Riverside</b></summary><p>Spiritual, printed 1918</p><audio controls preload="none" src="audio/hymns/07-down-by-the-riverside.mp3"></audio></details>
+        <details><summary><span class="n">8</span><b>The Battle Hymn of the Republic</b></summary><p>Julia Ward Howe, 1862; tune John Brown's Body</p><audio controls preload="none" src="audio/hymns/08-the-battle-hymn-of-the-republic.mp3"></audio></details>
+      </div>
+    </div>
+    <div class="cart" role="tabpanel" id="panel-originals" aria-labelledby="originals" data-vol="originals" tabindex="0">
+      <div class="cart-head">
+        <a class="cart-box" href="print/originals/box-front.jpg"><img src="print/originals/box-front-small.jpg" width="600" height="800" alt="The Originals box: TWO VOICES on a coloured band, ORIGINALS, and a painting of a yellow cottage in the rain with a red umbrella and a ginger cat." loading="lazy"></a>
+        <div>
+          <h3>Originals</h3>
+          <p class="sub">A house with washing on the line, rain, bedtime</p>
+          <p class="get"><a class="btn go" href="two-voices-originals.bin" download>Download the ROM&nbsp;<small>32K</small></a></p>
+          <p class="get"><span>Songbook <small>12 pages</small></span><a class="btn" href="songbooks/originals.pdf">To read</a><a class="btn" href="songbooks/originals-print.pdf">To print</a></p>
+          <p class="get"><span>Box and labels</span><a class="btn" href="print/originals/two-voices-originals-box.pdf">Box&nbsp;<small>PDF</small></a><a class="btn" href="print/originals/two-voices-originals-labels-a4.pdf">Labels A4</a><a class="btn" href="print/originals/two-voices-originals-labels-letter.pdf">Labels Letter</a></p>
+          <p class="sub small"><a href="print/originals/box-back.png">The back of the box</a></p>
+        </div>
+      </div>
+      <h4 class="vol-head">Screens</h4>
+      <div class="shots">
+        <figure><img src="img/originals/title.png" width="640" height="424" loading="lazy" alt="The Originals title: a house with socks on the washing line and a cat, TWO VOICES ORIGINALS, a parade of socks and wellies, and SING between two arrows."><figcaption>Title</figcaption></figure>
+        <figure><img src="img/originals/sing.png" width="640" height="424" loading="lazy" alt="SING: the house and washing line above the words of The Odd Sock."><figcaption>SING</figcaption></figure>
+        <figure><img src="img/originals/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the house and washing line, filling the screen."><figcaption>LISTEN</figcaption></figure>
+      </div>
+      <h4 class="vol-head">Songs</h4>
+      <p>Words and tunes by RetroVerse Studios, written for Two Voices with generative AI models, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: use them as you like, and say where they came from. <a href="lyrics.html">All the words</a>.</p>
+      <div class="songs">
+        <details><summary><span class="n">1</span><b>The Odd Sock</b></summary><p>A nursery rhyme · three verses</p><audio controls preload="none" src="audio/originals/01-the-odd-sock.mp3"></audio></details>
+        <details><summary><span class="n">2</span><b>Rain on the Roof</b></summary><p>A round for two voices</p><audio controls preload="none" src="audio/originals/02-rain-on-the-roof.mp3"></audio></details>
+        <details><summary><span class="n">3</span><b>Pass It On</b></summary><p>A party song, for pass the parcel · three verses</p><audio controls preload="none" src="audio/originals/03-pass-it-on.mp3"></audio></details>
+        <details><summary><span class="n">4</span><b>Toast It Slow</b></summary><p>A campfire song about marshmallows · three verses</p><audio controls preload="none" src="audio/originals/04-toast-it-slow.mp3"></audio></details>
+        <details><summary><span class="n">5</span><b>Sleepy House</b></summary><p>A lullaby · three verses</p><audio controls preload="none" src="audio/originals/05-sleepy-house.mp3"></audio></details>
+        <details><summary><span class="n">6</span><b>The Tidy-Up March</b></summary><p>A march · three verses</p><audio controls preload="none" src="audio/originals/06-the-tidy-up-march.mp3"></audio></details>
+      </div>
+    </div>
+    <div class="listen-note">
+  <p>These recordings are the cartridges themselves: every note is a value the ROM writes to the console's sound chip, turned into sound, through every verse. Nothing is added.</p>
+  <p class="sub">They are going on <a href="https://third-voice.retroverse.studio/">Third Voice</a> too, beside the studio's songs about the 2600, to play on its radio station between the songs.</p>
+    </div>
+  </div>
+  </div>
+</div></section>
+
+<section id="how-to-play"><div class="in">
+  <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>How to play</h2>
   <div class="prose">
     <p>On the title, choose SING, PLAY or LISTEN with left and right, and press fire. Each mode has a start screen with only its own settings: choose a row with up and down, change it with left and right, and press fire to start.</p>
     <table>
@@ -87,75 +398,6 @@
     <p><b>PLAY.</b> The tune's notes fall in three lanes by pitch. Move the catcher to the lane and press fire as a note reaches the line. A push moves it one lane and it stays there, wrapping round at the ends; STICK on PLAY's start screen switches to HOLD, where it follows the stick and springs back to the middle, or to CATCH, where you steer as before and a note plays by itself when it reaches the line in your lane: no fire needed. A note you miss stays silent while the bass plays on, so you hear the tune only as well as you play it. The notes change colour as your streak grows, every ten hits. Miss ten in a row and the song stops, and the notes flash red as a warning first. At the end you get your hits, your score, your longest streak, and whether you finished.</p>
     <p><b>LISTEN.</b> The picture fills the whole screen and the song plays through, then the next one, round the cartridge for as long as you like (PLAYLIST LOOP ALL). ONE plays the chosen song and goes back, ALL plays to the last song and goes back, LOOP ONE plays one song again and again. Set PICTURE to CYCLE and the picture changes by itself about every 17 seconds.</p>
     <p>The 2600 can't play every note exactly, so the song compiler tries every key and a little sharp or flat, and keeps the version closest to true. A few notes still land off. That is part of how 2600 music sounds.</p>
-  </div>
-</div></section>
-
-<section id="screens"><div class="in">
-  <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Screens</h2>
-  <h3 class="vol-head">Christmas <small>· a tree whose lights change with the tune</small></h3>
-  <div class="shots">
-    <figure><img src="img/christmas/title.png" width="640" height="424" loading="lazy" alt="The Christmas title: a tree with a star, TWO VOICES CHRISTMAS, a parade of reindeer and a sleigh, and SING between two arrows."><figcaption>Title</figcaption></figure>
-    <figure><img src="img/christmas/sing.png" width="640" height="424" loading="lazy" alt="SING: a tall Christmas tree in falling snow, and below it the words with the ball."><figcaption>SING</figcaption></figure>
-    <figure><img src="img/christmas/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the Christmas tree in the snow, filling the screen."><figcaption>LISTEN</figcaption></figure>
-    <figure><img src="img/christmas/start-play.png" width="640" height="424" loading="lazy" alt="PLAY's start screen: the song's number and title, LEVEL NORMAL, STICK STEP and START."><figcaption>PLAY's start screen</figcaption></figure>
-    <figure><img src="img/christmas/sing-snow.png" width="640" height="424" loading="lazy" alt="SING with the house: snow falling past the lit windows, above the words."><figcaption>Snow at the house</figcaption></figure>
-  </div>
-  <h3 class="vol-head">Sea Shanties <small>· a ship on the waves</small></h3>
-  <div class="shots">
-    <figure><img src="img/sea-shanties/title.png" width="640" height="424" loading="lazy" alt="The Sea Shanties title: a ship with white sails on the waves, TWO VOICES SEA SHANTIES, a small ship and gulls passing, and SING between two arrows."><figcaption>Title</figcaption></figure>
-    <figure><img src="img/sea-shanties/sing.png" width="640" height="424" loading="lazy" alt="SING: the ship under sail above the words of Drunken Sailor."><figcaption>SING</figcaption></figure>
-    <figure><img src="img/sea-shanties/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the ship under sail with gulls, filling the screen."><figcaption>LISTEN</figcaption></figure>
-    <figure><img src="img/sea-shanties/start-sing.png" width="640" height="424" loading="lazy" alt="SING's start screen: the song's number and title, PICTURE AUTO and START."><figcaption>SING's start screen</figcaption></figure>
-  </div>
-  <h3 class="vol-head">Party Songs <small>· a cake whose candles flicker with the tune</small></h3>
-  <div class="shots">
-    <figure><img src="img/birthday-party/title.png" width="640" height="424" loading="lazy" alt="The Party Songs title: a birthday cake with candles, balloons and confetti, TWO VOICES PARTY SONGS, and SING between two arrows."><figcaption>Title</figcaption></figure>
-    <figure><img src="img/birthday-party/sing.png" width="640" height="424" loading="lazy" alt="SING: the birthday cake above the words of Happy Birthday."><figcaption>SING</figcaption></figure>
-    <figure><img src="img/birthday-party/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the cake, balloons and falling confetti, filling the screen."><figcaption>LISTEN</figcaption></figure>
-    <figure><img src="img/birthday-party/listen-scene.png" width="640" height="424" loading="lazy" alt="LISTEN with another of the volume's scenes."><figcaption>Another scene</figcaption></figure>
-  </div>
-  <h3 class="vol-head">Nursery <small>· a starry night, a farm, a river and a clock tower</small></h3>
-  <div class="shots">
-    <figure><img src="img/nursery-rhymes/title.png" width="640" height="424" loading="lazy" alt="The Nursery title: a starry night over green hills with a lamb, TWO VOICES NURSERY, and SING between two arrows."><figcaption>Title</figcaption></figure>
-    <figure><img src="img/nursery-rhymes/sing.png" width="640" height="424" loading="lazy" alt="SING: the starry night above the words of Twinkle, Twinkle, Little Star."><figcaption>SING</figcaption></figure>
-    <figure><img src="img/nursery-rhymes/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the starry night with a lamb on the hill, filling the screen."><figcaption>LISTEN</figcaption></figure>
-    <figure><img src="img/nursery-rhymes/listen-scene.png" width="640" height="424" loading="lazy" alt="LISTEN with another of the volume's scenes."><figcaption>Another scene</figcaption></figure>
-  </div>
-  <h3 class="vol-head">Marching <small>· a parade down a town street</small></h3>
-  <div class="shots">
-    <figure><img src="img/marching/title.png" width="640" height="424" loading="lazy" alt="The Marching title: soldiers marching past town houses under bunting, TWO VOICES MARCHING, a parade of drummers, and SING between two arrows."><figcaption>Title</figcaption></figure>
-    <figure><img src="img/marching/sing.png" width="640" height="424" loading="lazy" alt="SING: the parade above the words of When Johnny Comes Marching Home."><figcaption>SING</figcaption></figure>
-    <figure><img src="img/marching/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: soldiers marching down the street, filling the screen."><figcaption>LISTEN</figcaption></figure>
-  </div>
-  <h3 class="vol-head">Music Hall <small>· a stage with curtains and footlights</small></h3>
-  <div class="shots">
-    <figure><img src="img/music-hall/title.png" width="640" height="424" loading="lazy" alt="The Music Hall title: singers on a stage between red curtains, TWO VOICES MUSIC HALL, and SING between two arrows."><figcaption>Title</figcaption></figure>
-    <figure><img src="img/music-hall/sing.png" width="640" height="424" loading="lazy" alt="SING: the stage above the words of Daisy Bell."><figcaption>SING</figcaption></figure>
-    <figure><img src="img/music-hall/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: a singer on the stage with footlights, filling the screen."><figcaption>LISTEN</figcaption></figure>
-  </div>
-  <h3 class="vol-head">Around the World <small>· the bridge at Avignon, Vesuvius, a cherry tree, a globe, a Dublin street</small></h3>
-  <div class="shots">
-    <figure><img src="img/around-the-world/title.png" width="640" height="424" loading="lazy" alt="The World Songs title: dancers on the bridge at Avignon, TWO VOICES WORLD SONGS, a parade of dancers, and SING between two arrows."><figcaption>Title</figcaption></figure>
-    <figure><img src="img/around-the-world/sing.png" width="640" height="424" loading="lazy" alt="SING: the bridge at Avignon above the French words of Sur le Pont d'Avignon."><figcaption>SING</figcaption></figure>
-    <figure><img src="img/around-the-world/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: dancers on the bridge over the river, filling the screen."><figcaption>LISTEN</figcaption></figure>
-  </div>
-  <h3 class="vol-head">Campfire <small>· a fire under the stars, the prairie, a canal, a mountain train</small></h3>
-  <div class="shots">
-    <figure><img src="img/campfire/title.png" width="640" height="424" loading="lazy" alt="The Campfire title: two cowboys by a fire under the stars, TWO VOICES CAMPFIRE, a cowboy and his horse, and SING between two arrows."><figcaption>Title</figcaption></figure>
-    <figure><img src="img/campfire/sing.png" width="640" height="424" loading="lazy" alt="SING: the campfire above the words of Clementine."><figcaption>SING</figcaption></figure>
-    <figure><img src="img/campfire/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the campfire under the stars, filling the screen."><figcaption>LISTEN</figcaption></figure>
-  </div>
-  <h3 class="vol-head">Hymns and Spirituals <small>· a stained-glass window, a sunrise, a riverside, a chariot in the evening sky</small></h3>
-  <div class="shots">
-    <figure><img src="img/hymns/title.png" width="640" height="424" loading="lazy" alt="The Hymns title: a stained-glass window between two candles, TWO VOICES HYMNS, a horse and chariot crossing, and SING between two arrows."><figcaption>Title</figcaption></figure>
-    <figure><img src="img/hymns/sing.png" width="640" height="424" loading="lazy" alt="SING: the stained-glass window above the words of Amazing Grace."><figcaption>SING</figcaption></figure>
-    <figure><img src="img/hymns/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the stained-glass window and candles, filling the screen."><figcaption>LISTEN</figcaption></figure>
-  </div>
-  <h3 class="vol-head">Originals <small>· a house with washing on the line, rain, bedtime</small></h3>
-  <div class="shots">
-    <figure><img src="img/originals/title.png" width="640" height="424" loading="lazy" alt="The Originals title: a house with socks on the washing line and a cat, TWO VOICES ORIGINALS, a parade of socks and wellies, and SING between two arrows."><figcaption>Title</figcaption></figure>
-    <figure><img src="img/originals/sing.png" width="640" height="424" loading="lazy" alt="SING: the house and washing line above the words of The Odd Sock."><figcaption>SING</figcaption></figure>
-    <figure><img src="img/originals/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the house and washing line, filling the screen."><figcaption>LISTEN</figcaption></figure>
   </div>
   <h3 class="vol-head">PLAY <small>· the same on every cartridge</small></h3>
   <div class="shots">
@@ -191,160 +433,30 @@
   <p class="keys">The whole sprite library, 273 drawings with their names: <a href="img/sprites.png">the contact sheet</a>. Each cartridge carries the ones that suit its volume.</p>
 </div></section>
 
-<section id="listen"><div class="in two">
+<section id="songbooks"><div class="in">
+  <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Manual, handout and posters</h2>
+  <div class="two">
   <div class="prose">
-    <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Listen</h2>
-    <p>These recordings are the cartridges themselves: every note is a value the ROM writes to the console's sound chip, turned into sound, through every verse. Nothing is added.</p>
-    <p class="sub">They are going on <a href="https://third-voice.retroverse.studio/">Third Voice</a> too, beside the studio's songs about the 2600, to play on its radio station between the songs.</p>
-    <div id="songbooks">
-      <h3 class="vol-head">Manual and songbooks</h3>
-      <p><a class="btn" href="manual.pdf" download>The manual&nbsp;<small>PDF</small></a> <a href="manual.html">Read it as a page</a>. One manual for every cartridge: how to play, the title and the start screens, SING, PLAY, LISTEN, the settings, the switches and the pictures.</p>
-      <p><a class="btn" href="fitting.pdf" download>Fitting songs into a 2600&nbsp;<small>PDF</small></a> <a href="fitting.html">Read it as a page</a>. A six-page handout: the notes the console can play, how each song is moved to fit them, how the words get on screen, what fills a cartridge, and where the songs come from.</p>
-      <p>Two posters, A2, to print or pin up: <a class="btn" href="posters/sprites.pdf" download>The sprite library&nbsp;<small>PDF</small></a> every one of the 222 sprites, and <a class="btn" href="posters/scenes.pdf" download>The scenes&nbsp;<small>PDF</small></a> all 39 scenes from the ten cartridges. <a href="posters/sprites.png">Sprites</a> and <a href="posters/scenes.png">scenes</a> as pictures.</p>
-      <p>A songbook for each cartridge has every word it sings, so everyone can sing along, and says where each song comes from and how it was fitted into the 2600. They are A5 booklets.</p>
-      <ol class="songs">
-        <li><b>Christmas</b><span>16 pages · <a href="songbooks/christmas.pdf">to read</a> · <a href="songbooks/christmas-print.pdf">to print</a></span></li>
-        <li><b>Sea Shanties</b><span>12 pages · <a href="songbooks/sea-shanties.pdf">to read</a> · <a href="songbooks/sea-shanties-print.pdf">to print</a></span></li>
-        <li><b>Party Songs</b><span>12 pages · <a href="songbooks/birthday-party.pdf">to read</a> · <a href="songbooks/birthday-party-print.pdf">to print</a></span></li>
-        <li><b>Nursery</b><span>16 pages · <a href="songbooks/nursery-rhymes.pdf">to read</a> · <a href="songbooks/nursery-rhymes-print.pdf">to print</a></span></li>
-        <li><b>Marching</b><span>16 pages · <a href="songbooks/marching.pdf">to read</a> · <a href="songbooks/marching-print.pdf">to print</a></span></li>
-        <li><b>Music Hall</b><span>12 pages · <a href="songbooks/music-hall.pdf">to read</a> · <a href="songbooks/music-hall-print.pdf">to print</a></span></li>
-        <li><b>Around the World</b><span>16 pages · <a href="songbooks/around-the-world.pdf">to read</a> · <a href="songbooks/around-the-world-print.pdf">to print</a></span></li>
-        <li><b>Campfire</b><span>16 pages · <a href="songbooks/campfire.pdf">to read</a> · <a href="songbooks/campfire-print.pdf">to print</a></span></li>
-        <li><b>Hymns and Spirituals</b><span>16 pages · <a href="songbooks/hymns.pdf">to read</a> · <a href="songbooks/hymns-print.pdf">to print</a></span></li>
-        <li><b>Originals</b><span>12 pages · <a href="songbooks/originals.pdf">to read</a> · <a href="songbooks/originals-print.pdf">to print</a></span></li>
-        <li><b>Every song</b><span>100 pages, all ten volumes in one · <a href="songbooks/all-songs.pdf">to read</a></span></li>
-      </ol>
-      <p class="sub">To make a booklet, print the "to print" file on A4, double-sided, flipping on the short edge, at actual size. Fold the sheets in half together and staple twice along the fold.</p>
-    </div>
-    <div id="box-art">
-      <h3 class="vol-head">Box and labels</h3>
-      <p>Each cartridge has a box and labels to print, in one design for the series. The box PDF holds the front and back, 5 by 6 2/3 inches a page. The labels PDF holds a front label, 2 3/4 by 3 3/8 inches, and an end label, twice, with bleed and crop marks, on A4 or US Letter. Print at actual size. The paintings were made with a generative image model; <a href="art.html">how they were made</a>.</p>
-      <ul class="boxes">
-        <li><a href="print/christmas/box-front.jpg"><img src="print/christmas/box-front-small.jpg" width="600" height="800" loading="lazy" alt="The Christmas box: TWO VOICES on a coloured band, CHRISTMAS, and a painting of a snowy green house at night with lit windows and a red door."></a><b>Christmas</b><span><a href="print/christmas/two-voices-christmas-box.pdf">box</a> · <a href="print/christmas/box-back.png">back</a> · labels <a href="print/christmas/two-voices-christmas-labels-a4.pdf">A4</a> · <a href="print/christmas/two-voices-christmas-labels-letter.pdf">Letter</a></span></li>
-        <li><a href="print/sea-shanties/box-front.jpg"><img src="print/sea-shanties/box-front-small.jpg" width="600" height="800" loading="lazy" alt="The Sea Shanties box: TWO VOICES on a coloured band, SEA SHANTIES, and a painting of a three-masted ship under full sail on a green sea."></a><b>Sea Shanties</b><span><a href="print/sea-shanties/two-voices-sea-shanties-box.pdf">box</a> · <a href="print/sea-shanties/box-back.png">back</a> · labels <a href="print/sea-shanties/two-voices-sea-shanties-labels-a4.pdf">A4</a> · <a href="print/sea-shanties/two-voices-sea-shanties-labels-letter.pdf">Letter</a></span></li>
-        <li><a href="print/birthday-party/box-front.jpg"><img src="print/birthday-party/box-front-small.jpg" width="600" height="800" loading="lazy" alt="The Party Songs box: TWO VOICES on a coloured band, PARTY SONGS, and a painting of a garden party table with a birthday cake, balloons and bunting."></a><b>Party Songs</b><span><a href="print/birthday-party/two-voices-birthday-party-box.pdf">box</a> · <a href="print/birthday-party/box-back.png">back</a> · labels <a href="print/birthday-party/two-voices-birthday-party-labels-a4.pdf">A4</a> · <a href="print/birthday-party/two-voices-birthday-party-labels-letter.pdf">Letter</a></span></li>
-        <li><a href="print/nursery-rhymes/box-front.jpg"><img src="print/nursery-rhymes/box-front-small.jpg" width="600" height="800" loading="lazy" alt="The Nursery box: TWO VOICES on a coloured band, NURSERY, and a painting of a red barn under the moon, sheep and a stone bridge over a stream."></a><b>Nursery</b><span><a href="print/nursery-rhymes/two-voices-nursery-rhymes-box.pdf">box</a> · <a href="print/nursery-rhymes/box-back.png">back</a> · labels <a href="print/nursery-rhymes/two-voices-nursery-rhymes-labels-a4.pdf">A4</a> · <a href="print/nursery-rhymes/two-voices-nursery-rhymes-labels-letter.pdf">Letter</a></span></li>
-        <li><a href="print/marching/box-front.jpg"><img src="print/marching/box-front-small.jpg" width="600" height="800" loading="lazy" alt="The Marching box: TWO VOICES on a coloured band, MARCHING, and a painting of a red and gold bandstand on a sunny lawn with the band inside."></a><b>Marching</b><span><a href="print/marching/two-voices-marching-box.pdf">box</a> · <a href="print/marching/box-back.png">back</a> · labels <a href="print/marching/two-voices-marching-labels-a4.pdf">A4</a> · <a href="print/marching/two-voices-marching-labels-letter.pdf">Letter</a></span></li>
-        <li><a href="print/music-hall/box-front.jpg"><img src="print/music-hall/box-front-small.jpg" width="600" height="800" loading="lazy" alt="The Music Hall box: TWO VOICES on a coloured band, MUSIC HALL, and a painting of a gilded theatre with red curtains and a painted sea backdrop."></a><b>Music Hall</b><span><a href="print/music-hall/two-voices-music-hall-box.pdf">box</a> · <a href="print/music-hall/box-back.png">back</a> · labels <a href="print/music-hall/two-voices-music-hall-labels-a4.pdf">A4</a> · <a href="print/music-hall/two-voices-music-hall-labels-letter.pdf">Letter</a></span></li>
-        <li><a href="print/around-the-world/box-front.jpg"><img src="print/around-the-world/box-front-small.jpg" width="600" height="800" loading="lazy" alt="The Around the World box: TWO VOICES on a coloured band, AROUND THE WORLD, and a painting of a windmill, cherry blossom, a mountain and a stone bridge."></a><b>Around the World</b><span><a href="print/around-the-world/two-voices-around-the-world-box.pdf">box</a> · <a href="print/around-the-world/box-back.png">back</a> · labels <a href="print/around-the-world/two-voices-around-the-world-labels-a4.pdf">A4</a> · <a href="print/around-the-world/two-voices-around-the-world-labels-letter.pdf">Letter</a></span></li>
-        <li><a href="print/campfire/box-front.jpg"><img src="print/campfire/box-front-small.jpg" width="600" height="800" loading="lazy" alt="The Campfire box: TWO VOICES on a coloured band, CAMPFIRE, and a painting of a campfire and a covered wagon on the prairie at night."></a><b>Campfire</b><span><a href="print/campfire/two-voices-campfire-box.pdf">box</a> · <a href="print/campfire/box-back.png">back</a> · labels <a href="print/campfire/two-voices-campfire-labels-a4.pdf">A4</a> · <a href="print/campfire/two-voices-campfire-labels-letter.pdf">Letter</a></span></li>
-        <li><a href="print/hymns/box-front.jpg"><img src="print/hymns/box-front-small.jpg" width="600" height="800" loading="lazy" alt="The Hymns and Spirituals box: TWO VOICES on a coloured band, HYMNS AND SPIRITUALS, and a painting of a white chapel on a green hill at sunrise, with a sheep."></a><b>Hymns and Spirituals</b><span><a href="print/hymns/two-voices-hymns-box.pdf">box</a> · <a href="print/hymns/box-back.png">back</a> · labels <a href="print/hymns/two-voices-hymns-labels-a4.pdf">A4</a> · <a href="print/hymns/two-voices-hymns-labels-letter.pdf">Letter</a></span></li>
-        <li><a href="print/originals/box-front.jpg"><img src="print/originals/box-front-small.jpg" width="600" height="800" loading="lazy" alt="The Originals box: TWO VOICES on a coloured band, ORIGINALS, and a painting of a yellow cottage in the rain with a red umbrella and a ginger cat."></a><b>Originals</b><span><a href="print/originals/two-voices-originals-box.pdf">box</a> · <a href="print/originals/box-back.png">back</a> · labels <a href="print/originals/two-voices-originals-labels-a4.pdf">A4</a> · <a href="print/originals/two-voices-originals-labels-letter.pdf">Letter</a></span></li>
-      </ul>
-    </div>
-    <div id="download">
-      <h3 class="vol-head">Download the ROMs</h3>
-      <p><a class="btn" href="two-voices-christmas.bin" download>Christmas&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-sea-shanties.bin" download>Sea Shanties&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-birthday-party.bin" download>Party Songs&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-nursery-rhymes.bin" download>Nursery&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-marching.bin" download>Marching&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-music-hall.bin" download>Music Hall&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-around-the-world.bin" download>Around the World&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-campfire.bin" download>Campfire&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-originals.bin" download>Originals&nbsp;<small>32K</small></a></p>
-      <p>Hymns and spirituals have a cartridge of their own, so no other cartridge carries religious songs: <a class="btn" href="two-voices-hymns.bin" download>Hymns and Spirituals&nbsp;<small>32K</small></a></p>
-      <p class="sub">NTSC, F4 bank switching, no extra chips. They run in <a href="https://stella-emu.github.io/">Stella</a> or on a 2600 from a flash cartridge. In Stella: arrow keys and Space, F1 for SELECT, F2 for RESET, F5 and F6 for the left difficulty switch, which also sets LEVEL for PLAY.</p>
-    </div>
+    <p><a class="btn" href="manual.pdf" download>The manual&nbsp;<small>PDF</small></a> <a href="manual.html">Read it as a page</a>. One manual for every cartridge: how to play, the title and the start screens, SING, PLAY, LISTEN, the settings, the switches and the pictures.</p>
+    <p><a class="btn" href="fitting.pdf" download>Fitting songs into a 2600&nbsp;<small>PDF</small></a> <a href="fitting.html">Read it as a page</a>. A six-page handout: the notes the console can play, how each song is moved to fit them, how the words get on screen, what fills a cartridge, and where the songs come from.</p>
+    <p>Two posters, A2, to print or pin up: <a class="btn" href="posters/sprites.pdf" download>The sprite library&nbsp;<small>PDF</small></a> every one of the 222 sprites, and <a class="btn" href="posters/scenes.pdf" download>The scenes&nbsp;<small>PDF</small></a> all 39 scenes from the ten cartridges. <a href="posters/sprites.png">Sprites</a> and <a href="posters/scenes.png">scenes</a> as pictures.</p>
+    <p>A songbook for each cartridge has every word it sings, so everyone can sing along, and says where each song comes from and how it was fitted into the 2600. They are A5 booklets.</p>
+    <p>Each cartridge's songbook is on its tab above, and all ten are in one book: <a class="btn" href="songbooks/all-songs.pdf">Every song&nbsp;<small>100 pages</small></a></p>
+    <p class="sub">To make a booklet, print the "to print" file on A4, double-sided, flipping on the short edge, at actual size. Fold the sheets in half together and staple twice along the fold.</p>
   </div>
-  <div>
-    <h3 class="vol-head">Christmas</h3>
-    <ol class="songs">
-      <li><b>Jingle Bells</b><span>James Lord Pierpont, 1857 · four verses</span><audio controls preload="none" src="audio/christmas/01-jingle-bells.mp3"></audio></li>
-      <li><b>We Wish You a Merry Christmas</b><span>West Country carol, as arranged by Arthur Warrell, 1935</span><audio controls preload="none" src="audio/christmas/02-we-wish-you-a-merry-christmas.mp3"></audio></li>
-      <li><b>Deck the Halls</b><span>Welsh tune "Nos Galan"; words by Thomas Oliphant, 1862</span><audio controls preload="none" src="audio/christmas/03-deck-the-halls.mp3"></audio></li>
-      <li><b>Good King Wenceslas</b><span>Tune from <i>Piae Cantiones</i>, 1582; words by John Mason Neale · five verses</span><audio controls preload="none" src="audio/christmas/04-good-king-wenceslas.mp3"></audio></li>
-      <li><b>Silent Night</b><span>Franz Xaver Gruber and Joseph Mohr</span><audio controls preload="none" src="audio/christmas/05-silent-night.mp3"></audio></li>
-      <li><b>Hark! The Herald Angels Sing</b><span>Felix Mendelssohn; words by Charles Wesley</span><audio controls preload="none" src="audio/christmas/06-hark-the-herald-angels-sing.mp3"></audio></li>
-      <li><b>Deck the Den</b><span>Deck the Halls with new words about the 2600, from <a href="https://third-voice.retroverse.studio/seasons.html">Third Voice</a></span><audio controls preload="none" src="audio/christmas/07-deck-the-den.mp3"></audio></li>
-    </ol>
-    <h3 class="vol-head">Sea Shanties</h3>
-    <ol class="songs">
-      <li><b>Drunken Sailor</b><span>Traditional · five verses</span><audio controls preload="none" src="audio/sea-shanties/01-drunken-sailor.mp3"></audio></li>
-      <li><b>Spanish Ladies</b><span>Traditional English naval song · five verses</span><audio controls preload="none" src="audio/sea-shanties/02-spanish-ladies.mp3"></audio></li>
-      <li><b>Blow the Man Down</b><span>Traditional halyard shanty · eight couplets</span><audio controls preload="none" src="audio/sea-shanties/03-blow-the-man-down.mp3"></audio></li>
-      <li><b>Leave Her Johnny</b><span>Traditional pumping shanty · four verses</span><audio controls preload="none" src="audio/sea-shanties/04-leave-her-johnny.mp3"></audio></li>
-      <li><b>Shenandoah</b><span>Traditional American · four verses</span><audio controls preload="none" src="audio/sea-shanties/05-shenandoah.mp3"></audio></li>
-    </ol>
-    <h3 class="vol-head">Party Songs</h3>
-    <ol class="songs">
-      <li><b>Happy Birthday to You</b><span>Tune by Mildred and Patty Hill, 1893</span><audio controls preload="none" src="audio/birthday-party/01-happy-birthday-to-you.mp3"></audio></li>
-      <li><b>For He's a Jolly Good Fellow</b><span>Tune of the French air Malbrough · two verses</span><audio controls preload="none" src="audio/birthday-party/02-for-he-s-a-jolly-good-fellow.mp3"></audio></li>
-      <li><b>Auld Lang Syne</b><span>Robert Burns, 1796; tune from Thomson, 1799 · five verses</span><audio controls preload="none" src="audio/birthday-party/03-auld-lang-syne.mp3"></audio></li>
-      <li><b>Pop Goes the Weasel</b><span>Tune from 1852; street verses of the 1850s · five verses</span><audio controls preload="none" src="audio/birthday-party/04-pop-goes-the-weasel.mp3"></audio></li>
-      <li><b>Here We Go Round the Mulberry Bush</b><span>Traditional, printed 1849 · six verses</span><audio controls preload="none" src="audio/birthday-party/05-here-we-go-round-the-mulberry-bush.mp3"></audio></li>
-      <li><b>When the Saints Go Marching In</b><span>Traditional; verses from Winsett, 1929 · six verses</span><audio controls preload="none" src="audio/birthday-party/06-when-the-saints-go-marching-in.mp3"></audio></li>
-    </ol>
-    <h3 class="vol-head">Nursery</h3>
-    <ol class="songs">
-      <li><b>Twinkle, Twinkle, Little Star</b><span>Jane Taylor, 1806, to a French air of 1761 · five verses</span><audio controls preload="none" src="audio/nursery-rhymes/01-twinkle-twinkle-little-star.mp3"></audio></li>
-      <li><b>Mary Had a Little Lamb</b><span>Sarah Josepha Hale, 1830</span><audio controls preload="none" src="audio/nursery-rhymes/02-mary-had-a-little-lamb.mp3"></audio></li>
-      <li><b>Row, Row, Row Your Boat</b><span>Printed 1852 and 1881 · sung as a round</span><audio controls preload="none" src="audio/nursery-rhymes/03-row-row-row-your-boat.mp3"></audio></li>
-      <li><b>Hickory Dickory Dock</b><span>Words 1744; tune by J. W. Elliott, 1870</span><audio controls preload="none" src="audio/nursery-rhymes/04-hickory-dickory-dock.mp3"></audio></li>
-      <li><b>Frère Jacques</b><span>French, about 1780 · in French and English, as a round</span><audio controls preload="none" src="audio/nursery-rhymes/05-frere-jacques.mp3"></audio></li>
-      <li><b>Old MacDonald Had a Farm</b><span>Traditional; animals from 1917 · six verses</span><audio controls preload="none" src="audio/nursery-rhymes/06-old-macdonald-had-a-farm.mp3"></audio></li>
-      <li><b>London Bridge Is Falling Down</b><span>Traditional; tune from 1879</span><audio controls preload="none" src="audio/nursery-rhymes/07-london-bridge-is-falling-down.mp3"></audio></li>
-      <li><b>Humpty Dumpty</b><span>Words 1797; tune by J. W. Elliott, 1870</span><audio controls preload="none" src="audio/nursery-rhymes/08-humpty-dumpty.mp3"></audio></li>
-      <li><b>Baa, Baa, Black Sheep</b><span>Words 1744, to the French air of Twinkle Twinkle</span><audio controls preload="none" src="audio/nursery-rhymes/09-baa-baa-black-sheep.mp3"></audio></li>
-    </ol>
-    <h3 class="vol-head">Marching</h3>
-    <ol class="songs">
-      <li><b>When Johnny Comes Marching Home</b><span>Patrick Gilmore, 1863 · four verses</span><audio controls preload="none" src="audio/marching/01-when-johnny-comes-marching-home.mp3"></audio></li>
-      <li><b>The Grand Old Duke of York</b><span>Traditional rhyme, to "A-Hunting We Will Go"</span><audio controls preload="none" src="audio/marching/02-the-grand-old-duke-of-york.mp3"></audio></li>
-      <li><b>The British Grenadiers</b><span>Traditional march · two verses</span><audio controls preload="none" src="audio/marching/03-the-british-grenadiers.mp3"></audio></li>
-      <li><b>Yankee Doodle</b><span>Traditional · seven verses</span><audio controls preload="none" src="audio/marching/04-yankee-doodle.mp3"></audio></li>
-      <li><b>It's a Long Way to Tipperary</b><span>Jack Judge and Harry Williams, 1912</span><audio controls preload="none" src="audio/marching/05-it-s-a-long-way-to-tipperary.mp3"></audio></li>
-      <li><b>Over There</b><span>George M. Cohan, 1917</span><audio controls preload="none" src="audio/marching/06-over-there.mp3"></audio></li>
-      <li><b>Pack Up Your Troubles</b><span>Felix Powell, 1915 · to play along with</span><audio controls preload="none" src="audio/marching/07-pack-up-your-troubles.mp3"></audio></li>
-      <li><b>The Stars and Stripes Forever</b><span>John Philip Sousa, 1896 · to play along with</span><audio controls preload="none" src="audio/marching/08-the-stars-and-stripes-forever.mp3"></audio></li>
-      <li><b>Colonel Bogey</b><span>Kenneth Alford, 1914 · to play along with</span><audio controls preload="none" src="audio/marching/09-colonel-bogey.mp3"></audio></li>
-    </ol>
-    <h3 class="vol-head">Music Hall</h3>
-    <ol class="songs">
-      <li><b>Daisy Bell</b><span>Harry Dacre, 1892 · three verses</span><audio controls preload="none" src="audio/music-hall/01-daisy-bell.mp3"></audio></li>
-      <li><b>Oh! I Do Like to Be Beside the Seaside</b><span>John Glover-Kind, 1907</span><audio controls preload="none" src="audio/music-hall/02-oh-i-do-like-to-be-beside-the-seaside.mp3"></audio></li>
-      <li><b>In the Good Old Summer Time</b><span>George Evans and Ren Shields, 1902</span><audio controls preload="none" src="audio/music-hall/03-in-the-good-old-summer-time.mp3"></audio></li>
-      <li><b>Waiting at the Church</b><span>Henry Pether and Fred W. Leigh, 1906</span><audio controls preload="none" src="audio/music-hall/04-waiting-at-the-church.mp3"></audio></li>
-    </ol>
-    <h3 class="vol-head">Around the World</h3>
-    <ol class="songs">
-      <li><b>Sur le Pont d'Avignon</b><span>French, traditional · in French, two verses</span><audio controls preload="none" src="audio/around-the-world/01-sur-le-pont-d-avignon.mp3"></audio></li>
-      <li><b>Funiculì, Funiculà</b><span>Luigi Denza and Peppino Turco, 1880 · in Neapolitan, two verses</span><audio controls preload="none" src="audio/around-the-world/02-funiculi-funicula.mp3"></audio></li>
-      <li><b>Sakura Sakura</b><span>Japanese, printed 1888 · in Japanese</span><audio controls preload="none" src="audio/around-the-world/03-sakura-sakura.mp3"></audio></li>
-      <li><b>Alouette</b><span>French Canadian, printed 1879 · in French, six verses</span><audio controls preload="none" src="audio/around-the-world/04-alouette.mp3"></audio></li>
-      <li><b>Molly Malone</b><span>Anonymous, printed 1876 · three verses</span><audio controls preload="none" src="audio/around-the-world/05-molly-malone.mp3"></audio></li>
-      <li><b>Muss i denn</b><span>Swabian, set by Friedrich Silcher · in German, two verses</span><audio controls preload="none" src="audio/around-the-world/06-muss-i-denn.mp3"></audio></li>
-      <li><b>Santa Lucia</b><span>Neapolitan; words by Teodoro Cottrau, 1849 · in Italian, three verses</span><audio controls preload="none" src="audio/around-the-world/07-santa-lucia.mp3"></audio></li>
-      <li><b>La Cucaracha</b><span>Mexican, traditional · in Spanish, three verses</span><audio controls preload="none" src="audio/around-the-world/08-la-cucaracha.mp3"></audio></li>
-      <li><b>Loch Lomond</b><span>Scottish, traditional · three verses</span><audio controls preload="none" src="audio/around-the-world/09-loch-lomond.mp3"></audio></li>
-    </ol>
-    <h3 class="vol-head">Campfire</h3>
-    <ol class="songs">
-      <li><b>Oh My Darling, Clementine</b><span>Percy Montrose, 1884 · four verses</span><audio controls preload="none" src="audio/campfire/01-oh-my-darling-clementine.mp3"></audio></li>
-      <li><b>Home on the Range</b><span>Brewster Higley and Daniel Kelley, 1870s · four verses</span><audio controls preload="none" src="audio/campfire/02-home-on-the-range.mp3"></audio></li>
-      <li><b>Low Bridge, Everybody Down (The Erie Canal)</b><span>Thomas S. Allen, 1912 · two verses</span><audio controls preload="none" src="audio/campfire/03-low-bridge-everybody-down.mp3"></audio></li>
-      <li><b>On Top of Old Smoky</b><span>Appalachian, collected 1916 · seven verses</span><audio controls preload="none" src="audio/campfire/04-on-top-of-old-smoky.mp3"></audio></li>
-      <li><b>Red River Valley</b><span>Traditional, known by 1879 · four verses</span><audio controls preload="none" src="audio/campfire/05-red-river-valley.mp3"></audio></li>
-      <li><b>Down in the Valley</b><span>Traditional, collected by 1909 · five verses</span><audio controls preload="none" src="audio/campfire/06-down-in-the-valley.mp3"></audio></li>
-      <li><b>This Old Man</b><span>Traditional, printed 1906 · ten verses</span><audio controls preload="none" src="audio/campfire/07-this-old-man.mp3"></audio></li>
-      <li><b>She'll Be Coming Round the Mountain</b><span>Traditional, sung in the 1890s · three verses</span><audio controls preload="none" src="audio/campfire/08-she-ll-be-coming-round-the-mountain.mp3"></audio></li>
-    </ol>
-    <h3 class="vol-head">Hymns and Spirituals</h3>
-    <p>The four spirituals were made by enslaved African Americans. The cartridge takes each from the collection that first printed it.</p>
-    <ol class="songs">
-      <li><b>Amazing Grace</b><span>John Newton, 1779; tune New Britain, anonymous American</span><audio controls preload="none" src="audio/hymns/01-amazing-grace.mp3"></audio></li>
-      <li><b>All Things Bright and Beautiful</b><span>Cecil Frances Alexander, 1848; tune by W. H. Monk</span><audio controls preload="none" src="audio/hymns/02-all-things-bright-and-beautiful.mp3"></audio></li>
-      <li><b>Michael, Row the Boat Ashore</b><span>Spiritual, from <i>Slave Songs of the United States</i>, 1867</span><audio controls preload="none" src="audio/hymns/03-michael-row-the-boat-ashore.mp3"></audio></li>
-      <li><b>Swing Low, Sweet Chariot</b><span>Spiritual, as sung by the Fisk Jubilee Singers, 1872</span><audio controls preload="none" src="audio/hymns/04-swing-low-sweet-chariot.mp3"></audio></li>
-      <li><b>Abide with Me</b><span>Henry Francis Lyte, 1847; tune Eventide by W. H. Monk, 1861</span><audio controls preload="none" src="audio/hymns/05-abide-with-me.mp3"></audio></li>
-      <li><b>Go Tell It on the Mountain</b><span>Christmas spiritual, printed 1909</span><audio controls preload="none" src="audio/hymns/06-go-tell-it-on-the-mountain.mp3"></audio></li>
-      <li><b>Down by the Riverside</b><span>Spiritual, printed 1918</span><audio controls preload="none" src="audio/hymns/07-down-by-the-riverside.mp3"></audio></li>
-      <li><b>The Battle Hymn of the Republic</b><span>Julia Ward Howe, 1862; tune John Brown's Body</span><audio controls preload="none" src="audio/hymns/08-the-battle-hymn-of-the-republic.mp3"></audio></li>
-    </ol>
-    <h3 class="vol-head">Originals</h3>
-    <p>Words and tunes by RetroVerse Studios, written for Two Voices with generative AI models, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: use them as you like, and say where they came from. <a href="lyrics.html">All the words</a>.</p>
-    <ol class="songs">
-      <li><b>The Odd Sock</b><span>A nursery rhyme · three verses</span><audio controls preload="none" src="audio/originals/01-the-odd-sock.mp3"></audio></li>
-      <li><b>Rain on the Roof</b><span>A round for two voices</span><audio controls preload="none" src="audio/originals/02-rain-on-the-roof.mp3"></audio></li>
-      <li><b>Pass It On</b><span>A party song, for pass the parcel · three verses</span><audio controls preload="none" src="audio/originals/03-pass-it-on.mp3"></audio></li>
-      <li><b>Toast It Slow</b><span>A campfire song about marshmallows · three verses</span><audio controls preload="none" src="audio/originals/04-toast-it-slow.mp3"></audio></li>
-      <li><b>Sleepy House</b><span>A lullaby · three verses</span><audio controls preload="none" src="audio/originals/05-sleepy-house.mp3"></audio></li>
-      <li><b>The Tidy-Up March</b><span>A march · three verses</span><audio controls preload="none" src="audio/originals/06-the-tidy-up-march.mp3"></audio></li>
-    </ol>
+  <div class="prose" id="box-art">
+    <h3 class="vol-head first">Box and labels</h3>
+    <p>Each cartridge has a box and labels to print, in one design for the series. The box PDF holds the front and back, 5 by 6 2/3 inches a page. The labels PDF holds a front label, 2 3/4 by 3 3/8 inches, and an end label, twice, with bleed and crop marks, on A4 or US Letter. Print at actual size. The paintings were made with a generative image model; <a href="art.html">how they were made</a>.</p>
+    <p>Each cartridge's box and labels are on its tab above.</p>
   </div>
+  </div>
+</div></section>
+
+<section id="download"><div class="in prose">
+  <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Download the ROMs</h2>
+  <p><a class="btn" href="two-voices-christmas.bin" download>Christmas&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-sea-shanties.bin" download>Sea Shanties&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-birthday-party.bin" download>Party Songs&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-nursery-rhymes.bin" download>Nursery&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-marching.bin" download>Marching&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-music-hall.bin" download>Music Hall&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-around-the-world.bin" download>Around the World&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-campfire.bin" download>Campfire&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-originals.bin" download>Originals&nbsp;<small>32K</small></a></p>
+  <p>Hymns and spirituals have a cartridge of their own, so no other cartridge carries religious songs: <a class="btn" href="two-voices-hymns.bin" download>Hymns and Spirituals&nbsp;<small>32K</small></a></p>
+  <p class="sub">NTSC, F4 bank switching, no extra chips. They run in <a href="https://stella-emu.github.io/">Stella</a> or on a 2600 from a flash cartridge. In Stella: arrow keys and Space, F1 for SELECT, F2 for RESET, F5 and F6 for the left difficulty switch, which also sets LEVEL for PLAY.</p>
 </div></section>
 
 <section id="looked-at"><div class="in">
@@ -401,6 +513,62 @@
 
 <script src="player/player.js"></script>
 <script>
+// One tab per cartridge. The tab shows that cartridge's panel and puts its ROM
+// into the one player. The address (#christmas, #sea-shanties...) names the tab.
+(() => {
+  const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+  const alias = { "birthday-party": "party-songs", "nursery-rhymes": "nursery" };
+  const listeners = [];
+  let current = null;
+  function tabFor(hash) {
+    const id = alias[hash] || hash;
+    return tabs.find((t) => t.id === id) || null;
+  }
+  function choose(i, how) {
+    how = how || {};
+    if (i === current) return;
+    current = i;
+    tabs.forEach((t, j) => {
+      const on = j === i;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      panels[j].hidden = !on;
+      if (!on) panels[j].querySelectorAll("audio").forEach((a) => a.pause());
+    });
+    if (how.focus) tabs[i].focus();
+    if (how.address) history.replaceState(null, "", "#" + tabs[i].id);
+    listeners.forEach((f) => f(panels[i].dataset.vol));
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", (e) => { e.preventDefault(); choose(i, { address: true }); });
+    t.addEventListener("keydown", (e) => {
+      const n = tabs.length;
+      const go = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: n - 1 }[e.key];
+      if (go === undefined) return;
+      e.preventDefault();
+      choose((go + n) % n, { focus: true, address: true });
+    });
+  });
+  // The address names a tab, and the browser scrolls to it. The old names of
+  // two volumes (#birthday-party, #nursery-rhymes) have no element to scroll to.
+  function fromAddress() {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    const t = tabFor(hash);
+    if (!t) return false;
+    choose(tabs.indexOf(t));
+    if (alias[hash]) t.scrollIntoView({ behavior: "instant", block: "center" });
+    return true;
+  }
+  window.addEventListener("hashchange", fromAddress);
+  if (!fromAddress()) choose(0);
+  // One song at a time.
+  document.addEventListener("play", (e) => {
+    document.querySelectorAll("audio").forEach((a) => { if (a !== e.target) a.pause(); });
+  }, true);
+  window.TwoVoicesTabs = { onChoose: (f) => { listeners.push(f); f(panels[current].dataset.vol); } };
+})();
+
 // The cartridges in the page: 6502.ts's Stellerator, with the console's switches as buttons.
 (() => {
   const screen = document.getElementById("screen");
@@ -412,13 +580,13 @@
   const select = document.getElementById("select");
   const lanes = document.getElementById("lanes");
   const sound = document.getElementById("sound");
-  const vols = document.querySelectorAll(".vols button");
   if (!window.TwoVoicesPlayer) {
     power.disabled = true;
     status.textContent = "The emulator did not load. Reload the page to try again.";
     return;
   }
   const rom = (v) => "two-voices-" + v + ".bin";
+  let vol = null;
   const player = window.TwoVoicesPlayer.mount({
     canvas: document.getElementById("tv"),
     rom: rom("christmas"),
@@ -445,15 +613,20 @@
       status.textContent = "The emulator could not start: " + e.message;
     });
   });
-  // Choosing a volume swaps the cartridge; if it is running, the new one starts.
-  vols.forEach((b) => b.addEventListener("click", () => {
-    if (b.getAttribute("aria-pressed") === "true") return;
-    vols.forEach((o) => o.setAttribute("aria-pressed", o === b ? "true" : "false"));
-    coverImg.src = "img/" + b.dataset.vol + "/title.png";
-    player.load(rom(b.dataset.vol)).then(() => {
-      if (cover.hidden) { setLanes(threeLanes); screen.focus(); }
+  // Choosing a tab swaps the cartridge; if it is running, the new one starts.
+  // Arrowing along the tabs waits a moment, so only the one you stop on loads.
+  let wait = 0;
+  window.TwoVoicesTabs.onChoose((v) => {
+    if (v === vol) return;
+    const first = vol === null;
+    vol = v;
+    coverImg.src = "img/" + v + "/title.png";
+    clearTimeout(wait);
+    const load = () => player.load(rom(v)).then(() => {
+      if (cover.hidden) setLanes(threeLanes);
     }).catch((e) => { status.textContent = "The emulator could not start: " + e.message; cover.hidden = false; power.disabled = false; });
-  }));
+    if (first) load(); else wait = setTimeout(load, 250);
+  });
   lanes.addEventListener("click", () => { setLanes(!threeLanes); if (cover.hidden) screen.focus(); });
   // RESET and SELECT are held while the button is down, for at least a tenth of a second.
   function hold(button, set) {
