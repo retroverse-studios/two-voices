@@ -2,7 +2,7 @@
 
 Two Voices is a series of singalong cartridges for the Atari 2600: songs everyone knows, played on the console's two sound channels, with the words on screen and a bouncing ball to follow. Each cartridge is a volume, built from one engine and its own song file. There are four volumes: *Two Voices: Christmas*, *Two Voices: Sea Shanties*, *Two Voices: Party Songs* (the Birthday and Party volume) and *Two Voices: Nursery* (the Nursery Rhymes volume), the last two added 21 December 2026.
 
-This document describes version 2 as built, 20 December 2026, with the full songs added the same day (every traditional verse, 32K cartridges), the pictures added on 21 December 2026 (scenes, patterns, a sprite library, the chooser and the title's parade; section 18), and the screens changed the same day: a menu of two rows, an options screen, LISTEN, a taller picture in SING, and three levels for PLAY (sections 3, 11 and 12). It is the reference for changing or extending the project. `README.md` covers playing and building it. Version 1 was a 4K cartridge that played six carols with a Christmas tree on screen; its music engine, song format and tuning search carried over into version 2 and are described here as they now stand.
+This document describes version 2 as built, 20 December 2026, with the full songs added the same day (every traditional verse, 32K cartridges), the pictures added on 21 December 2026 (scenes, patterns, a sprite library, the chooser and the title's parade; section 18), and the screens changed the same day: a menu of two rows, an options screen, LISTEN, a taller picture in SING, and three levels for PLAY (sections 3, 11 and 12). On 22 December 2026 the menu and the options screen gave way to a title that picks the mode and a start screen for each mode, and Christmas's house got falling snow (section 3). It is the reference for changing or extending the project. `README.md` covers playing and building it. Version 1 was a 4K cartridge that played six carols with a Christmas tree on screen; its music engine, song format and tuning search carried over into version 2 and are described here as they now stand.
 
 ---
 
@@ -17,8 +17,8 @@ This document describes version 2 as built, 20 December 2026, with the full song
 | TV | NTSC, exactly 262 lines a frame, checked in two emulators |
 | Songs | Public domain only, words and tune. Our own words (Deck the Den, and the Originals to come) are CC BY 4.0. A piece can be a tune with no words, to play along with (5.5) |
 | Modes | SING (words and a bouncing ball), PLAY (press fire on the beat) and LISTEN (the picture over the whole screen, the songs one after another) |
-| Settings | Every setting is on the options screen, the left difficulty switch's included: LEVEL, PICTURE and AFTER. The switch still works, and acts when it is moved (section 3.1). Settings hold until the console is switched off |
-| Pictures | A band at the top of the title and the menu, most of the screen in SING and all of it in LISTEN, shows the picture chosen on the options screen: a scene, a pattern, or a sprite from the library as tiles or BIG (section 18) |
+| Settings | Each mode's start screen has its own: SONG and PICTURE for SING; SONG, LEVEL and STICK for PLAY; SONG, PLAYLIST and PICTURE for LISTEN. The left difficulty switch still sets LEVEL, and acts when it is moved (section 3.3). Settings hold until the console is switched off |
+| Pictures | A band at the top of the title, most of the screen in SING and all of it in LISTEN, shows the picture chosen on a start screen: a scene, a pattern, or a sprite from the library as tiles or BIG (section 18) |
 | Words | Lines up to 48 pixels wide, about 12 letters, in a narrow font |
 
 ## 2. Platform
@@ -47,50 +47,83 @@ AUDC 4 and 12 sound the same, so the compiler mixes them in the melody to get mo
 
 ## 3. Screens and controls
 
+Changed 22 December 2026: the title picks the mode, each mode has a start screen with only its own settings, and the options screen is gone. Michael found the old menu (up and down for the song, left and right for the mode, settings on a separate screen) confusing.
+
+### 3.1 The screens
+
 | Screen | What it shows | Sound |
 | --- | --- | --- |
-| Title | The picture band, TWO VOICES, the volume's name, a parade of sprites, PRESS FIRE | The pickup and first four bars of song 1, once |
-| Menu | Two rows: the song (a small picture band, SONG 3 OF 7, the title on up to three lines) and the mode between arrows: `< SING >`, PLAY, LISTEN or OPTIONS | The pickup and first two bars of the chosen song, at half volume |
-| Options | OPTIONS, then four lines: LEVEL and its value, PICTURE, AFTER and its value, BACK. The chosen line is bright, with a marker to its left | The menu's preview carries on |
-| Picture chooser | The page's name, three rows of six pictures with a cursor, the name of the one under it, TILE or BIG for a sprite, FIRE TO PICK | The menu's preview carries on |
+| Title | The picture band, TWO VOICES, the volume's name, a parade of sprites, and one row: the mode between arrows, `< SING >`, `< PLAY >` or `< LISTEN >` | The pickup and first four bars of song 1, once |
+| Start screen | One for each mode. The mode's name, then its rows, one under the other. The chosen row is bright with a marker beside it. Under the rows, FIRE TO PICK when the PICTURE row is chosen and its value is a sprite | The pickup and first two bars of the chosen song, at half volume |
+| Picture chooser | As before (section 18.4): the page's name, three rows of six pictures with a cursor, the name of the one under it, TILE or BIG for a sprite, FIRE TO PICK | The start screen's preview carries on |
 | SING | The picture, 120 lines tall; under it two lines of words, each with a band above it for the ball | The song, verse after verse, 45 frames apart |
-| LISTEN | The picture over the whole screen (188 of the 192 lines). For the first seconds of each song the picture stops 20 lines short and the song's title shows under it, a line at a time, 2 seconds a line; then it is gone | The song, every verse, then what AFTER says |
-| PLAY | The score line (hits and streak in big digits), three lanes of falling notes (one at EASY), the catcher. The notes' colour shows the streak; they flash red when the song is near stopping | One verse of the song; a missed note's melody is silent |
-| Result | The song's title, FINISHED or STOPPED, then hits, notes, percentage and longest streak in big digits | None |
+| LISTEN | The picture over the whole screen (188 of the 192 lines). For the first seconds of each song the picture stops 20 lines short and the song's title shows under it, a line at a time, 2 seconds a line | The song, every verse, then what PLAYLIST says |
+| PLAY | The score line, three lanes of falling notes (one at EASY), the catcher. The notes' colour shows the streak; they flash red when the song is near stopping | One verse of the song; a missed note's melody is silent |
+| Result | The song's title, FINISHED or STOPPED, hits, notes, percentage and longest streak, PRESS FIRE | None |
 
-| Input | Title | Menu | Options | Chooser | SING | LISTEN | PLAY | Result |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Joystick up / down | | Previous / next song (wraps) | Line up / down | A row up / down; down from the last row to TILE / BIG (a sprite) | | | | |
-| Joystick left / right | | SING / PLAY / LISTEN / OPTIONS (stops at the ends) | Change LEVEL, AFTER or STICK | Previous / next picture, on across pages (wraps); on the TILE / BIG line, TILE / BIG | Previous / next song, from its start (wraps) | Previous / next song, title first (wraps) | Move the catcher (STICK, section 3.1) | |
-| Fire | Menu | Start, or open the options | On PICTURE, open the chooser; on any other line, back to the menu | Choose, back to the options | Menu, the song stopped | Menu | Hit the note. Held for about 2 seconds from a fresh press: menu | Menu |
-| Game Select | Menu, next song | Next song | Menu, next song | Menu, next song | Menu, next song | The next song, playing | Menu, next song | Menu, next song |
-| Game Reset | Menu | Menu | Menu | Menu | Menu | Menu | Menu | Menu |
-| Left difficulty | Moved to B: LEVEL is EASY. Moved to A: NORMAL. On any screen | | | | | | | |
+The start screens' rows:
 
-Inputs act once per press; holding one down does not repeat it. A fire press that started a song does not also end it: SING and LISTEN act on a new press, and PLAY counts its 2 seconds from a new press. After the last verse in SING the menu returns with the next song chosen. After PLAY the result stays until fire is pressed.
+| Mode | Rows, top to bottom |
+| --- | --- |
+| SING | SONG, PICTURE, START |
+| PLAY | SONG, LEVEL, STICK, START |
+| LISTEN | SONG, PLAYLIST, PICTURE, START |
 
-The joystick can do everything the console switches do (Michael's rule for all his games, added 21 December 2026). Game Reset is fire in SING and LISTEN, and fire held for 2 seconds in PLAY, where a short press is a hit. Game Select is right in SING and LISTEN (left goes the other way); on the menu it is down. The left difficulty switch is LEVEL on the options screen. The switches still work.
+| Row | Lines on screen | Values (left and right step through them and go round) | At power-on |
+| --- | --- | --- | --- |
+| SONG | SONG 3 OF 7, then the title on up to three lines | Every song on the cartridge | Song 1 |
+| PICTURE | PICTURE, then the value's name, drawn into RAM from the chooser's font | AUTO, CYCLE, each of the volume's scenes, the six patterns (RAINBOW, CIRCLE OUT, CIRCLE IN, PULSE, FLASH, MAZE), then the sprites. Stepping onto the sprites chooses the first sprite as tiles, and the row shows its name; fire there opens the chooser for any sprite, TILE or BIG. SING and LISTEN share the choice | AUTO |
+| LEVEL | LEVEL and its value on one line | EASY, NORMAL, HARD (section 11) | NORMAL |
+| STICK | STICK and its value on one line | STEP, HOLD, CATCH (section 3.3) | STEP |
+| PLAYLIST | PLAYLIST, then the value | ONE: the chosen song, then back to the start screen. ALL: from the chosen song to the last, then back. LOOP ALL: on round the whole cartridge until stopped. LOOP ONE: the chosen song again and again | LOOP ALL |
+| START | START | | |
 
-### 3.1 Options
+Settings are kept until the console is switched off.
 
-| Line | Values | At power-on |
-| --- | --- | --- |
-| LEVEL | EASY: every note in the middle lane, fire alone hits, and the song never stops early. NORMAL: three lanes; the song stops after 10 misses in a row. HARD: three lanes, a tighter window, and the song stops after 5 misses in a row (section 11) | NORMAL, whatever the switch says |
-| PICTURE | Fire opens the picture chooser (section 18.4); choosing comes back to this line. AUTO or CYCLE (section 18.3) or one picture | AUTO |
-| AFTER | What LISTEN does at the end of a song. STOP: back to the menu, with the next song chosen. NEXT: the next song, stopping at the menu after the last. LOOP: the next song, from the last round to the first, until a button is pressed | LOOP |
-| STICK | How the catcher moves in PLAY. STEP: each new push left or right moves it one lane and it stays when the stick is let go; right from the high lane goes round to the low lane, left from the low lane to the high one; holding a push does not repeat it; each song starts in the middle lane. HOLD: it follows the stick, left low, centre middle, right high. CATCH: it moves as at STEP, and a note in the catcher's lane plays by itself as it reaches the line (section 3.1); fire does not play, and fire held about 2 seconds still goes to the menu. Left and right on this line go round STEP, HOLD, CATCH, both ways. At EASY there is one lane and fire plays, whatever STICK says | STEP |
-| BACK | Fire goes back to the menu | |
+### 3.2 Inputs
 
-- The settings are one byte, `opts`: bits 0-1 the level, bits 2-3 AFTER, bit 5 STICK is CATCH, bit 6 the left difficulty switch as last read, bit 7 STICK is HOLD (both clear: STEP; never both set). They hold until the console is switched off.
-- PLAY keeps its state in one byte, `oneLane`, as RAM has 3 bytes to spare: bit 7 is EASY (one lane), bits 0-2 the catcher's lane (1 low, 2 middle, 4 high), bits 3-6 how long fire has been held since a fresh press, in steps of 16 frames. A fresh press sets the count to 1; each 16th frame while fire stays down adds one; at 9 (8 steps, 113 to 128 frames) PLAY goes to the menu. `HOLD_STEPS` sets it.
-- The switch is read by change. Each frame the program compares SWCHB bit 6 with bit 6 of `opts`; when it differs, B sets EASY and A sets NORMAL. The last change wins, the switch's or the options screen's. At power-on the reading is stored and LEVEL is NORMAL, so a console or an emulator that starts with the switch at B still plays three lanes. Stella starts with it at B.
-- The left difficulty switch is the only console switch the cartridge reads besides Select and Reset; the right one and the colour switch do nothing.
+| Input | Title | Start screen | Chooser | SING | LISTEN | PLAY | Result |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Up / down | | The row above or below (stops at the ends) | A row of pictures; down from the last row to TILE / BIG | | | | |
+| Left / right | The mode: SING, PLAY, LISTEN, round | Change the chosen row's value (round). On SONG the preview starts again | The previous or next picture, page after page | The previous or next song, from its start (round) | The previous or next song, title first (round) | Move the catcher (STICK) | |
+| Fire, pressed and let go | That mode's start screen | On PICTURE with a sprite: the chooser. On any other row: start the mode with the chosen song | Choose; back to the start screen, on PICTURE | Back to SING's start screen | Back to LISTEN's start screen | Hit the note | PLAY's start screen |
+| Fire held about 2 seconds | | Back to the title | | (the press has already gone back) | (the press has already gone back) | Back to PLAY's start screen | |
+| Game Select | The next mode | The next song | The start screen, next song | The next song, from its start | The next song, title first | The next song, from the start of PLAY | PLAY's start screen, next song |
+| Game Reset | The title | The title | The title | The title | The title | The title | The title |
+| Left difficulty | Moved to B: LEVEL is EASY. Moved to A: NORMAL. On any screen | | | | | | |
 
-### 3.2 LISTEN
+- Each push or press acts once; holding it does not repeat it.
+- A fire press counts only if it started on the screen showing. The press that leaves the title, or the one that stops SING or LISTEN, does nothing on the start screen until it is let go and pressed again. The same holds in PLAY, as before.
+- On a start screen fire acts when it is let go, so that a long hold can mean "back". The hold is counted from a fresh press, a step every 16 frames: at 9 steps (113 to 128 frames) it goes to the title, and letting go then does nothing.
+- At the end of a song in SING, the start screen comes back with the next song chosen. In LISTEN, PLAYLIST decides: ONE and ALL go back to the start screen with the next song chosen (after the last song, song 1).
+- Going back to the title keeps the song and the settings. The title always plays the start of song 1.
+- The joystick can do everything the console switches do: Game Select is right in SING and LISTEN and right on the SONG row; Game Reset is fire held on a start screen; the difficulty switch is LEVEL on PLAY's start screen. The switches still work.
+
+### 3.3 STICK and the settings byte
+
+STEP: each new push left or right moves the catcher one lane and it stays; right from the high lane goes round to the low lane, left from the low lane to the high one; each song starts in the middle lane. HOLD: it follows the stick, left low, centre middle, right high. CATCH: it moves as at STEP, and a note in the catcher's lane plays by itself as it reaches the line; fire does not play, and fire held about 2 seconds still goes back. At EASY there is one lane and fire plays, whatever STICK says.
+
+- The settings are one byte, `opts`: bits 0-1 LEVEL (0 EASY, 1 NORMAL, 2 HARD), bits 2-3 PLAYLIST (0 ONE, 1 ALL, 2 LOOP ALL, 3 LOOP ONE), bits 4-5 STICK (0 STEP, 1 HOLD, 2 CATCH), bit 6 the left difficulty switch as last read. A row's value is stepped with three small tables (its mask, its step, its last value), so every row goes round the same way.
+- PLAY keeps its state in `oneLane`: bit 7 is EASY (one lane), bits 0-2 the catcher's lane, bits 3-6 how long fire has been held since a fresh press, in steps of 16 frames. At 9 PLAY goes to its start screen. `HOLD_STEPS` sets it.
+- The switch is read by change. Each frame the program compares SWCHB bit 6 with bit 6 of `opts`; when it differs, B sets EASY and A sets NORMAL. The last change wins, the switch's or the LEVEL row's. At power-on LEVEL is NORMAL whatever the switch says.
+- The start screen keeps its row (`stRow`) and its hold count (`holdS`) in the union; the PICTURE row's name uses the chooser's name buffer and drawing code (bank 3). The name is drawn two letters a frame in vertical blank. The end of a song sends the cartridge to the start screen from the music code, also in vertical blank, and sets the name up there; on that frame nothing else is done after the music, because setting up the name and drawing it in the same vertical blank made the frame too long. No new RAM: the options' row byte and the menu's band are gone.
+
+### 3.4 LISTEN
 
 - It starts like SING, at verse 1, with the song's title in slots 1 to 3. `lsT` counts down from 180, one every 2 frames; the line shown is slot 1 above 120, slot 2 above 60, then slot 3. When the next line is blank the count ends early, so a title of one line shows for 2 seconds, two lines for 4.
 - While `lsT` is not 0 the band is 168 lines and the title line sits under it; then the band is 188 lines and the title is gone.
-- Every verse plays, 45 frames apart, as in SING. At the end of the last verse AFTER decides (section 3.1). LOOP and NEXT start the next song with its title.
+- Every verse plays, 45 frames apart, as in SING. At the end of the last verse PLAYLIST decides (section 3.1). LOOP ALL, ALL and LOOP ONE start their next song with its title.
+
+### 3.5 Snow (the missiles and the ball)
+
+A scene can have `snow: <colour>` (section 18.2). Its flakes are the two missiles and the ball, which no picture uses otherwise, so a scene with two props can still have snow. Christmas's HOUSE is the only scene with it.
+
+- Missile 0 and missile 1 each draw a column of flakes, one flake every 8 steps of the band, so five or six a column; missile 0 repeats across the screen with player 0's copies. Missile 0 falls a step every 4 frames and missile 1 a step every 8. The ball is one flake that falls through the top 16 steps of the band (the sky above the roof) a step every 4 frames, then starts again at the top; at the house it falls into the chimney. The columns sway a pixel every 64 frames.
+- Missile 0's column runs through the middle of player 0's prop (the house's lit windows, x 48 and 112), so on the prop's steps, where player 0's colour is the prop's, its flake is hidden in the window. Missile 1's column is at x 138, the ball's at x 78 (`snow: <colour> ball <x>` moves it).
+- The flakes are 2 pixels wide and one step tall (3 lines in SING, 4 in LISTEN).
+- Missiles take their player's colour and the ball the playfield's. So the scene kernel sets player 0's colour each step, late in the line, past the window's second copy: the prop's colour on the steps where the prop is drawn, the snow colour on the others. Player 1's prop takes the snow scene's own colour (the house's smoke is silver). The scene's empty sky rows take the snow colour, which only the ball shows.
+- The scene kernel leaves its loop as soon as it passes step 0, before it reads the next step's tables: with the step at $FF those reads could cross pages, which the four cycles of the colour change no longer left room for (it made Marching's last step a line too long).
+- Timing: the flakes are switched on and off in the spare line each step has in SING and LISTEN, with the "PHP to the enable registers" method: the stack pointer points at ENABL, ENAM1 and ENAM0, and PHP writes each compare's zero flag there (bit 1, the enable bit). The title's band has no spare line, so the title shows the house without snow.
 
 ---
 
@@ -126,7 +159,7 @@ The pictures are in their own file, `scenes/<volume>.txt` (section 18.2). An old
 
 ```
 song: Silent Night
-title: SILENT / NIGHT              two lines for the menu
+title: SILENT / NIGHT              two lines for the start screen
 source: where the tune and words come from (can carry on on
   indented lines)
 time: 6/8
@@ -243,7 +276,7 @@ The last term was added in version 2. A melody note more than 50 cents out sound
 
 | Limit | Reason |
 | --- | --- |
-| 1 to 9 songs a volume | One digit on the menu |
+| 1 to 9 songs a volume | One digit on the start screen |
 | 255 tones | A tone is one byte |
 | 255 frames a note | A duration is one byte |
 | 255 melody notes in a song's first tune | PLAY counts in one byte |
@@ -270,7 +303,7 @@ Data ends at $FFF4.
 
 - `src/common.inc` is the same in every bank, at the same addresses. Code there can switch bank in the middle and carry on at the next instruction in the other bank. The kernel in bank 0 calls `TextGo`, which switches to the bank holding the line's picture, draws the line, and switches back to bank 0 before it returns.
 - `FetchMusic` reads one byte of a tune for the music engine: it switches to the bank in `mBank`, reads `(tmp),y`, and switches back to the logic bank. Each verse's tables give its tune's bank and the addresses of its two streams, so no bank number is fixed in the code.
-- A line of words is 30 bytes (six 8-pixel columns of 5 rows, bottom row first) and never crosses a page, so the drawing loop takes the same time on every line.
+- A line of words is 30 bytes (six 8-pixel columns of 5 rows, bottom row first) and never crosses a page, so the drawing loop takes the same time on every line. Since 22 December 2026 a line can start inside the blank bytes at the end of the line before it, when its own first bytes are blank: a short line centred on the screen has two blank columns at each end, so it shares 10 bytes with each neighbour. The compiler takes next the line that shares the most with the one before, and still keeps every line within a page.
 - A song's words stream (one byte a note), its line list and its lanes are packed into the space left at the ends of pages.
 - Every piece of data is found through a bank number and an address in a table (titles, words, line lists, lanes, tunes). A line list gives a line's bank in 4 bits, so a volume's words can reach 16 banks of 4K (64K).
 
@@ -306,7 +339,7 @@ The kernel for each screen is a list of sections. Each section is called early i
 | Section | Lines | What it draws |
 | --- | --- | --- |
 | `Blank` | Y | Background only |
-| `PicBand` | band + 8 (88 on the title, 48 on the menu, 128 in SING) | The picture band, drawn by a kernel in bank 1 or 2 (`PicCall`), then `RepoText` |
+| `PicBand` | band + 8 (88 on the title, 128 in SING) | The picture band, drawn by a kernel in bank 1 or 2 (`PicCall`), then `RepoText` |
 | `Parade` | PARADE_H + 14 (46) | The title's parade (bank 1), then `RepoText` |
 | `Repo` | 4 | Moves both players; each gets a line of its own, so any x takes the same time |
 | `RepoText` | 6 | Puts the players, playfield and ball back as the text expects |
@@ -317,15 +350,16 @@ The kernel for each screen is a list of sections. Each section is called early i
 | `Field` | LEAD + 1 | PLAY's falling notes |
 | `Lanes` | Y + 1 | Lane markers |
 | `Catcher` | 7 | The catcher's lane (`oneLane` bits 0-2); bright for a moment after a hit |
-| `OptLine` | 12 | A line of the options, bright with the marker (the ball, 8 lines tall) if it is the chosen one |
+| A start screen's row | 13, or 25 for PICTURE and PLAYLIST, 49 for SONG | A line before it sets the colour: bright, with the marker (the ball) beside it, if it is the chosen row. PICTURE's name is text slot 12, drawn in RAM |
+| `BallSing` | 3 | SING: puts the ball back over the words after the band has used it for snow |
 
 The screens changed on 21 December 2026, in lines from the top:
 
 | Screen | Lines |
 | --- | --- |
-| Menu | 18 blank, the band (40 + 8), 12, SONG 3 OF 7 (12), 4, the title (3 x 12), 16, the mode (12), 34 |
-| Options | 24, OPTIONS (12), 16, four lines of 12 with 8 between, 64 |
-| SING | 2, the band (120 + 8), 3, then twice the ball's band (17) and a line of words (12), 1 |
+| Title | The band (80 + 8), the names, the parade, 4, the mode between arrows (12), the rest blank |
+| A start screen | 1, 5, a blank to centre it (`StartTop`), the heading (12), 6, each row and a gap of 4, 1, FIRE TO PICK or blank (12), the rest blank (`StartRest`) |
+| SING | 2, the band (120 + 8), `BallSing` (3), then twice the ball's band (17) and a line of words (12), 1 |
 | LISTEN, title showing | 1, the band (168 + 2), `RepoText` (6), the title line (12), 3 |
 | LISTEN | 1, the band (188 + 2), 1 |
 | Result | As before, with FINISHED or STOPPED (12) under the title |
@@ -337,7 +371,6 @@ The scene and pattern kernels draw a band in steps of 2 lines, each followed by 
 | Band | Steps | Lines a step | Lines |
 | --- | --- | --- | --- |
 | Title | 40 | 2 | 80 |
-| Menu | 20 | 2 | 40 |
 | SING | 40 | 3 | 120 |
 | LISTEN, title showing | 42 | 4 | 168 |
 | LISTEN | 47 | 4 | 188 |
@@ -361,7 +394,7 @@ Players are placed once a frame in vertical blank by `PosObject` (divide by 15 f
 | `tone,x` | Current tone (the picture's lights follow the melody's) |
 | `gap` | Frames of silence left after a verse |
 | `musicOn` | 0 = silent |
-| `quiet` | 1 = half volume (the menu) |
+| `quiet` | 1 = half volume (the start screens' preview) |
 | `prevLo/Hi` | Frames left of a preview; 0 = play to the end |
 | `mute` | PLAY: the melody's current note was not hit |
 | `mBank` | The bank holding the tune now playing (`fetchX` keeps X while `FetchMusic` runs) |
@@ -381,7 +414,7 @@ When a melody note starts, the SING code moves the ball and words on (section 12
 
 Each channel of each tune is `duration, tone, duration, tone, ..., 0`. Duration is 1 to 255 frames; tone indexes `ToneC` and `ToneF` (in the logic bank); 0 is a rest. Both channels of a tune have the same length. Streams that come out the same are stored once (Deck the Den's are Deck the Halls'; the verses of one song with the same tune share it).
 
-Each verse starts its own tune: `StartVerse` loads `VMusB`, `VMelL/H` and `VBasL/H` for the verse. The title, the menu's preview and PLAY use the song's first verse.
+Each verse starts its own tune: `StartVerse` loads `VMusB`, `VMelL/H` and `VBasL/H` for the verse. The title, the start screens' preview and PLAY use the song's first verse.
 
 ---
 
@@ -429,7 +462,7 @@ The picture, 120 lines tall, then two places for words. (The dim title line that
 
 The 128 bytes hold the music engine, control, the kernel's pointers and scratch, and a 55-byte area shared by the screens, because the screens never run at once. Variables end at $F0 (the first free byte), leaving 16 bytes for the stack; the deepest the stack goes in the tests is $F3, and `make test` checks it never reaches the variables. `src/ram.inc` lists every byte. The pictures added three bytes of their own: `picSel` (the chosen picture), `beat` (frames since a melody note started) and `frameHi` (a slow clock); everything else they use is shared (section 18.6).
 
-The changes of 21 December 2026 added one byte of its own, `opts` (section 3.1). The rest is shared: in the screen area, `optRow` (the options' line), `resLine` (FINISHED or STOPPED), `rmp` (2 bytes, the band's map), `lsT` (LISTEN's title clock), `bandT` (the band's kind) and `missRun` (misses in a row); in the kernels' scratch, `idle` (the band's idle lines a step), `ScAdj` (the props' offset) and `fieldCol` (the notes' colour this frame).
+The changes of 21 December 2026 added one byte of its own, `opts` (section 3.3). The rest is shared: in the screen area, `stRow` and `holdS` (the start screen's row and fire's hold count, since 22 December 2026, in place of the options' line), `resLine` (FINISHED or STOPPED), `rmp` (2 bytes, the band's map), `lsT` (LISTEN's title clock), `bandT` (the band's kind) and `missRun` (misses in a row); in the kernels' scratch, `idle` (the band's idle lines a step), `ScAdj` (the props' offset) and `fieldCol` (the notes' colour this frame). The snow (22 December 2026) uses eight bytes of the picture block, which only the scene kernel's set-up uses at other times, and saves the stack pointer there while the scene kernel points it at the enable registers.
 
 ---
 
@@ -462,22 +495,23 @@ Source code uses only unique global labels, so it assembles the same with both a
 | --- | --- |
 | Timer | The RIOT timer counts as the real chip does |
 | Lines | Every frame on every screen is 262 lines with 192 visible |
-| Menu | Up and down change song and wrap; left and right go SING, PLAY, LISTEN, OPTIONS and stop at the ends, with the mode's line drawn; the mode is the last line; Select moves on; the menu shows the chosen song's title; fire starts SING, PLAY or LISTEN or opens the options; Reset returns to the menu from SING, PLAY, LISTEN and the options |
-| Options | At power-on LEVEL is NORMAL, AFTER is LOOP and STICK is STEP. Every line and value: up and down move the line and stop at the ends; left and right change LEVEL (EASY, NORMAL, HARD) and AFTER (STOP, NEXT, LOOP) and stop at the ends, change STICK (STEP, HOLD, CATCH) round both ways, and do nothing on PICTURE; each time every line is drawn with its value and the marker is beside the chosen line only. Fire on LEVEL, AFTER, STICK or BACK goes to the menu; fire on PICTURE opens the chooser, and choosing comes back to PICTURE; the settings are kept; Select goes to the menu with the next song |
-| Left difficulty switch | Power-on at B or A: NORMAL. The options set HARD with the switch at B; moving it to A sets NORMAL, to B EASY, and it stays EASY; the options set HARD again and the switch, not moved, leaves it; moving it sets NORMAL; PLAY at NORMAL has three lanes; the switch moved to B during PLAY makes the next PLAY one lane |
-| CYCLE | CYCLE is item 1, on the first page beside AUTO, with its name drawn, and fire chooses it; its list is the scenes, the patterns and up to six sprites, every CYCSTEP-th, tiles and BIG by turns; in LISTEN each value of frameHi / 4 shows its picture, round again after the last; in real time the picture changes once as frameHi steps, and goes back to the first when frameHi wraps; over 1100 untouched frames it changes once, at frame 1024; SING, the title and the menu show a scene, a pattern, tiles and BIG as frameHi steps; AUTO, a chosen scene, pattern and BIG sprite stay the same whatever frameHi says; every frame 262 lines, and the studio's checker runs LISTEN with CYCLE for 1200 frames, past the first change |
-| Chooser | Fire on the options' PICTURE opens it at AUTO with the name drawn; RIGHT steps through every picture on every page and round to AUTO, each with its page, place and name drawn letter for letter as the compiler would draw it; LEFT from AUTO wraps to the last; fire on a scene chooses it and goes back to the options, and the menu's band shows it; it opens again at the chosen picture; DOWN to the TILE / BIG line, RIGHT, UP and back, fire: the sprite is chosen BIG |
-| Every picture | Every scene, pattern and sprite (as tiles and BIG) on the title, the menu, in SING, and in LISTEN with the title and without: every frame 262 lines with 192 visible |
+| Title | At power-on the title, mode SING, with a tune; the mode row is drawn at the bottom; right and left step SING, PLAY, LISTEN round both ways with only that mode's row drawn; up and down change nothing; Select steps the mode; fire goes to each mode's start screen, heading at the top, on SONG; Reset from each start screen returns to the title with the mode kept; the title keeps the chosen song and plays its tune at full volume |
+| Start screens | At power-on LEVEL NORMAL, PLAYLIST LOOP ALL, STICK STEP, PICTURE AUTO. On each mode's start screen: its rows drawn in order with the song's number and title, the marker beside the chosen row only, FIRE TO PICK only on PICTURE holding a sprite; the first bars play quietly; up and down move the marker and stop at the ends; on SONG right and left change the song round both ways and Select picks the next; LEVEL, STICK and PLAYLIST step through every value round both ways, each value's line drawn; PICTURE steps through AUTO, CYCLE, the scenes, the patterns and the sprites (the first sprite) and round, each name drawn, and is shared by SING and LISTEN. Fire on every row starts the mode when it is let go, not while held; on PICTURE with a sprite it opens the chooser, where Select goes back with the next song. Fire held from a fresh press goes to the title after 105 to 135 frames and starts nothing when let go; held 100 frames and let go, it starts the mode; fire held over from the title does nothing |
+| Left difficulty switch | Power-on at B or A: NORMAL. PLAY's start screen sets HARD with the switch at B; moving it to A sets NORMAL (and the screen shows it), to B EASY, and it stays EASY; HARD set again, the switch not moved leaves it; moving it sets NORMAL; PLAY at NORMAL has three lanes; the switch moved to B during PLAY and Select: the next song plays at EASY, one lane |
+| CYCLE | CYCLE is item 1, on the first page beside AUTO, with its name drawn, and fire chooses it and goes back to the start screen; on the PICTURE row it sits between AUTO and the first scene; its list is the scenes, the patterns and up to six sprites, every CYCSTEP-th, tiles and BIG by turns; in LISTEN each value of frameHi / 4 shows its picture, round again after the last; in real time the picture changes once as frameHi steps, and goes back to the first when frameHi wraps; over 1100 untouched frames it changes once, at frame 1024; SING and the title show a scene, a pattern, tiles and BIG as frameHi steps; AUTO, a chosen scene, pattern and BIG sprite stay the same whatever frameHi says; every frame 262 lines, and the studio's checker runs LISTEN with CYCLE for 1200 frames, past the first change |
+| Chooser | Fire on PICTURE with the sprites opens it at the first sprite with the name drawn; RIGHT steps through every picture on every page and round, each with its page, place and name drawn letter for letter as the compiler would draw it; LEFT to AUTO and from AUTO to the last; fire on a scene chooses it and goes back to the start screen on PICTURE, with its name, and SING shows it; it opens again at the chosen sprite; DOWN to the TILE / BIG line, RIGHT, UP and back, fire: back on PICTURE with the name and FIRE TO PICK, and SING shows the sprite BIG |
+| Snow | The scenes without snow and the patterns switch no missile on, in SING and LISTEN; the title with the snowy scene has no snow; in SING and LISTEN missile 0's flakes move down a step every 4 frames and missile 1's every 8, every line of the 8-step round reached, the ball's flake moves near the top, and flakes of the snow's colour are drawn at missile 0's place; every frame 262 lines |
+| Every picture | Every scene, pattern and sprite (as tiles and BIG) on the title, in SING, and in LISTEN with the title and without: every frame 262 lines with 192 visible |
 | Parades | Each of the volume's parades sets up its own sprites and moves |
 | SING's picture | The band is 120 lines: the playfield is written down to its last line; the words are under it; the title is not on the screen |
-| LISTEN | The song with the longest title: the band is 168 lines and the title's lines show under it in turn, 120 frames each; then the title is gone and the picture is written to the last lines of the screen. A one-line title shows for 120 frames. AFTER STOP: every verse plays, then the menu with the next song. NEXT from song 1 plays song 2; NEXT from the last song goes to the menu with song 1; LOOP from song 1 plays song 2, and from the last song song 1, title first; STOP from the last song goes to the menu with song 1. Select plays the next song, title first; fire goes to the menu |
+| LISTEN | The song with the longest title: the band is 168 lines and the title's lines show under it in turn, 120 frames each; then the title is gone and the picture is written to the last lines of the screen. A one-line title shows for 120 frames. PLAYLIST ONE: every verse plays, then the start screen with the next song. ONE from song 1 or the last goes to the start screen with the next song (song 1 after the last); ALL from song 1 plays song 2 and from the last goes to the start screen with song 1; LOOP ALL from song 1 plays song 2, and from the last song song 1, title first; LOOP ONE plays the same song again, title first. Select plays the next song, title first; fire goes to the start screen |
 | Stack | Over every run, the stack never reaches the variables |
 | SING, verses | Every verse in the song file is sung: the count of `words:` and `verse:` entries, read from the file apart from the compiler, matches the verses SING goes through |
 | SING | For every song and every verse, every note is reached; at each note's start the ball is on that syllable's centre, in the right band, and the right line is showing; the picture shows the ball and the words there |
 | SING, tunes | In every verse the notes start on the frames that verse's own tune gives |
-| Next song | After the last verse, the menu has the next song chosen |
+| Next song | After the last verse, SING's start screen has the next song chosen |
 | PLAY, perfect | At STEP, one push left or right 3 frames before each note whose lane differs from the last, and fire at every note, scores 100%; the result says FINISHED. At HOLD, the stick held to each note's lane and fire scores 100%. At CATCH, on every song, one push left or right as each note starts whose lane differs from the last, and no fire, scores 100% |
-| Controls | STEP: PLAY starts in the middle lane; right and left, each held 30 frames, move one lane and do not repeat, the catcher stays when let go, and both go round (high to low, low to high). HOLD: right high, centre middle, left low, middle when let go. CATCH: the catcher moves as at STEP; with it left in the middle, with or without fire on every note, only the middle lane's notes play; fire pressed every 5 frames changes nothing; a note whose lane the catcher is not moved to is missed; at EASY, fire on every note scores 100% and no fire scores nothing; fire held goes to the menu after 105 to 135 frames. EASY: the stick does not move the one lane. PLAY: twelve short presses and fire held 60 and 100 frames keep playing; fire held from a fresh press goes to the menu after 105 to 135 frames, and the menu does not act on it while it is still held; fire held over from the menu for 4 seconds does not end PLAY. SING and LISTEN: fire held over from the menu does not end them, a fresh press goes to the menu once; right, left, and left on song 1, each held 40 frames, start the next, previous and last song once; right on the last song gives song 1; Select and Reset still work. The studio's checker plays PLAY with pushes and fire held to the menu, and PLAY at CATCH with pushes and fire: 262 lines |
+| Controls | STEP: PLAY starts in the middle lane; right and left, each held 30 frames, move one lane and do not repeat, the catcher stays when let go, and both go round (high to low, low to high). HOLD: right high, centre middle, left low, middle when let go. CATCH: the catcher moves as at STEP; with it left in the middle, with or without fire on every note, only the middle lane's notes play; fire pressed every 5 frames changes nothing; a note whose lane the catcher is not moved to is missed; at EASY, fire on every note scores 100% and no fire scores nothing; fire held goes to PLAY's start screen after 105 to 135 frames. EASY: the stick does not move the one lane. PLAY: twelve short presses and fire held 60 and 100 frames keep playing; fire held from a fresh press goes to PLAY's start screen after 105 to 135 frames, and the start screen does not act on it; Select plays the next song from its start; Reset goes to the title. The result: fire goes to PLAY's start screen with the same song and does not start it; Select goes there with the next song. SING and LISTEN: a press of fire goes to the start screen once, and held it stays there; right, left, and left on song 1, each held 40 frames, start the next, previous and last song once; right on the last song gives song 1; up and down change nothing; Select plays the next song; Reset goes to the title with the song and mode kept. The studio's checker plays PLAY with pushes and fire held to the start screen, and PLAY at CATCH with pushes and fire: 262 lines |
 | PLAY, windows | On up to 8 notes that start at the start of a 4-frame slot, with no other note within 20 frames, no two of them next to each other, played off time while the rest are played on time: NORMAL hits 5 frames early and 8 late and misses 8 early and 11 late; HARD hits 3 early and 6 late and misses 6 early and 9 late |
 | PLAY, lanes | With the joystick centred only the middle-lane notes are hit (or, where the song has 10 or more notes in a row outside the middle lane, it stops there) |
 | PLAY, EASY | Fire alone scores 100% |
@@ -485,7 +519,7 @@ Source code uses only unique global labels, so it assembles the same with both a
 | PLAY, colours | The notes take the streak's colour every frame; after a miss they are white again. On the volume's longest song played perfectly they go white, yellow, orange, red and purple |
 | Result | Stays on screen until fire |
 
-It also runs the ROM in the studio's 2600 checker, a separate emulator by other people, ending on each screen (title, menu, options, SING, LISTEN with the title and without, PLAY, PLAY at HARD with no input to the result, the result, the chooser, and SING and LISTEN each with a scene, the rainbow, the maze, the flash, a sprite as tiles and a sprite BIG chosen through the options and the chooser), and checks every frame there is 262 lines. With `tools/check6502.mjs` it checks that 6502.ts reads the cartridge as the scheme it was built for, Select during SING, that the ball is on the first syllable in that emulator's picture, and the left difficulty switch: at A or B from power-on PLAY has three lanes; moved to B, one; moved A, B, then A, three (`--flip`). If Stella is installed, `stella -rominfo` must read the scheme too.
+It also runs the ROM in the studio's 2600 checker, a separate emulator by other people, ending on each screen (the title, the three start screens, fire held on a start screen, SING, LISTEN with the title and without, PLAY, PLAY at HARD with no input to the result, the result, the chooser, SING and LISTEN each with a scene, the rainbow, the maze, the flash and a sprite as tiles chosen on the PICTURE row, and a sprite BIG chosen in the chooser, and SING and LISTEN with snow where a volume has it), and checks every frame there is 262 lines. With `tools/check6502.mjs` it checks that 6502.ts reads the cartridge as the scheme it was built for, Select and Reset during SING, that the ball is on the first syllable in that emulator's picture, and the left difficulty switch: at A or B from power-on PLAY has three lanes; moved to B, one; moved A, B, then A, three (`--flip`). If Stella is installed, `stella -rominfo` must read the scheme too.
 
 It writes the screenshots to `build/<volume>/screens/`, one WAV a song to `build/<volume>/audio/` (made from the cartridge's own sound-register writes), and `timing.json`. `make preview` turns the WAVs into MP3s in `preview/<volume>/` and copies the screenshots there.
 
@@ -495,15 +529,15 @@ It writes the screenshots to `build/<volume>/screens/`, one WAV a song to `build
 
 | Volume | Songs | Scenes | Cartridge |
 | --- | --- | --- | --- |
-| Christmas | Jingle Bells, We Wish You a Merry Christmas, Deck the Halls, Good King Wenceslas, Silent Night, Hark! The Herald Angels Sing, Deck the Den | Tree, log fire, snowman, house, Santa | 32K F4, about 270 bytes free (see the build report) |
-| Sea Shanties | Drunken Sailor, Spanish Ladies, Blow the Man Down, Leave Her Johnny, Shenandoah | Ship, lighthouse | 32K F4, about 4,200 bytes free (see the build report) |
-| Birthday and Party (Party Songs) | Happy Birthday to You, For He's a Jolly Good Fellow, Auld Lang Syne, Pop Goes the Weasel, Here We Go Round the Mulberry Bush, When the Saints Go Marching In | Cake, party, fireworks | 32K F4, about 8,300 bytes free (see the build report) |
-| Nursery Rhymes (Nursery) | Twinkle Twinkle Little Star, Mary Had a Little Lamb, Row Row Row Your Boat, Hickory Dickory Dock, Frere Jacques, Old MacDonald Had a Farm, London Bridge Is Falling Down, Humpty Dumpty, Baa Baa Black Sheep | Night, farm, river, clock | 32K F4, about 4,600 bytes free (see the build report) |
-| Marching | When Johnny Comes Marching Home, The Grand Old Duke of York, The British Grenadiers, Yankee Doodle, It's a Long Way to Tipperary, Over There; play-along pieces with no words: Pack Up Your Troubles, The Stars and Stripes Forever, Colonel Bogey | Parade, hill, bandstand, flags | 32K F4, about 1,650 bytes free (see the build report) |
-| Music Hall | Daisy Bell, Oh! I Do Like to Be Beside the Seaside, In the Good Old Summer Time, Waiting at the Church | Stage, pier, bicycle | 32K F4, about 2,500 bytes free (see the build report) |
-| Around the World (World Songs) | Sur le Pont d'Avignon, Funiculì Funiculà, Sakura Sakura, Alouette, Molly Malone, Muss i denn, Santa Lucia, La Cucaracha, Loch Lomond, each in its own language in plain capitals | Bridge, Vesuvius, cherry tree, world, Dublin | 32K F4, about 750 bytes free (see the build report) |
-| Campfire and Folk (Campfire) | Clementine, Home on the Range, Low Bridge (the Erie Canal), On Top of Old Smoky, Red River Valley, Down in the Valley, This Old Man, She'll Be Coming Round the Mountain | Campfire, prairie, canal, mountain | 32K F4, about 230 bytes free (see the build report) |
-| Hymns and Spirituals (Hymns) | Amazing Grace, All Things Bright and Beautiful, Michael Row the Boat Ashore, Swing Low Sweet Chariot, Abide with Me, Go Tell It on the Mountain, Down by the Riverside, The Battle Hymn of the Republic | Window, sunrise, riverside, chariot | 32K F4, about 250 bytes free (see the build report) |
+| Christmas | Jingle Bells, We Wish You a Merry Christmas, Deck the Halls, Good King Wenceslas, Silent Night, Hark! The Herald Angels Sing, Deck the Den | Tree, log fire, snowman, house, Santa | 32K F4, about 1,150 bytes free (see the build report) |
+| Sea Shanties | Drunken Sailor, Spanish Ladies, Blow the Man Down, Leave Her Johnny, Shenandoah | Ship, lighthouse | 32K F4, about 4,650 bytes free (see the build report) |
+| Birthday and Party (Party Songs) | Happy Birthday to You, For He's a Jolly Good Fellow, Auld Lang Syne, Pop Goes the Weasel, Here We Go Round the Mulberry Bush, When the Saints Go Marching In | Cake, party, fireworks | 32K F4, about 8,400 bytes free (see the build report) |
+| Nursery Rhymes (Nursery) | Twinkle Twinkle Little Star, Mary Had a Little Lamb, Row Row Row Your Boat, Hickory Dickory Dock, Frere Jacques, Old MacDonald Had a Farm, London Bridge Is Falling Down, Humpty Dumpty, Baa Baa Black Sheep | Night, farm, river, clock | 32K F4, about 5,200 bytes free (see the build report) |
+| Marching | When Johnny Comes Marching Home, The Grand Old Duke of York, The British Grenadiers, Yankee Doodle, It's a Long Way to Tipperary, Over There; play-along pieces with no words: Pack Up Your Troubles, The Stars and Stripes Forever, Colonel Bogey | Parade, hill, bandstand, flags | 32K F4, about 1,800 bytes free (see the build report) |
+| Music Hall | Daisy Bell, Oh! I Do Like to Be Beside the Seaside, In the Good Old Summer Time, Waiting at the Church | Stage, pier, bicycle | 32K F4, about 3,200 bytes free (see the build report) |
+| Around the World (World Songs) | Sur le Pont d'Avignon, Funiculì Funiculà, Sakura Sakura, Alouette, Molly Malone, Muss i denn, Santa Lucia, La Cucaracha, Loch Lomond, each in its own language in plain capitals | Bridge, Vesuvius, cherry tree, world, Dublin | 32K F4, about 1,300 bytes free (see the build report) |
+| Campfire and Folk (Campfire) | Clementine, Home on the Range, Low Bridge (the Erie Canal), On Top of Old Smoky, Red River Valley, Down in the Valley, This Old Man, She'll Be Coming Round the Mountain | Campfire, prairie, canal, mountain | 32K F4, about 900 bytes free (see the build report) |
+| Hymns and Spirituals (Hymns) | Amazing Grace, All Things Bright and Beautiful, Michael Row the Boat Ashore, Swing Low Sweet Chariot, Abide with Me, Go Tell It on the Mountain, Down by the Riverside, The Battle Hymn of the Republic | Window, sunrise, riverside, chariot | 32K F4, about 1,150 bytes free (see the build report) |
 | Originals | The Odd Sock, Rain on the Roof (a round), Pass It On, Toast It Slow, Sleepy House, The Tidy-Up March: words and tunes by RetroVerse Studios, CC BY 4.0 | Home, rain, party, campfire, bedtime | 32K F4, about 8,500 bytes free (see the build report) |
 | Later | Western and campfire (Streets of Laredo, The Fox); classics with words (Ode to Joy); instrumental classics and ragtime | | |
 
@@ -561,7 +595,7 @@ Each song's MP3, rendered from the cartridge's own sound, is kept here with its 
 
 ## 17. Known limits
 
-- **Space.** All six volumes are 32K F4. The pictures took most of Christmas's spare room, and the options, LISTEN and the taller bands about 1,100 bytes more on each volume, STICK with the joystick's switch controls about 200 more, and CATCH about 90 more: Christmas has about 270 bytes left. The build report gives what is left. The music engine reads tunes from another bank through `FetchMusic`, which costs about 20 cycles a byte; the checks show every frame still 262 lines. A volume larger than 32K would need a larger plain scheme, and a line list can only name 16 banks.
+- **Space.** All six volumes are 32K F4. The pictures took most of Christmas's spare room, and the options, LISTEN and the taller bands about 1,100 bytes more on each volume, STICK with the joystick's switch controls about 200 more, and CATCH about 90 more: Christmas had about 340 bytes left. On 22 December 2026 the start screens and the snow cost about 400 bytes of code, and the compiler began to let each line of text start inside the blank columns at the end of the line before it, which gave back more than that on every volume: Christmas now has about 1,150 bytes left and Campfire, the fullest, about 900. The build report gives what is left. The music engine reads tunes from another bank through `FetchMusic`, which costs about 20 cycles a byte; the checks show every frame still 262 lines. A volume larger than 32K would need a larger plain scheme, and a line list can only name 16 banks.
 - **We Wish You a Merry Christmas.** The cartridge has the first verse and "Oh, bring us some figgy pudding". The other verses usually sung ("We won't go until we get some", "We all like our figgy pudding") were left out: the earliest known printing of the figgy-pudding verses is Arthur Warrell's arrangement of 1935, so their public-domain status is not certain everywhere. The second verse already on the cartridge has the same question.
 - **Fitting new verses.** Verses 2 to 4 of Jingle Bells, the scuppers verse of Drunken Sailor, verse 4 of Spanish Ladies, two couplets of Blow the Man Down, and the verses with tunes of their own on Party Songs and Nursery (section 16) split or join notes of the tune to fit their words. Holds (`_`) are used where a verse has fewer syllables. Other singers may fit them differently.
 - **Tuning.** A few notes sit 25 to 50 cents off, and some bass notes more than 50. That is the TIA's divider table.
@@ -575,7 +609,7 @@ Each song's MP3, rendered from the cartridge's own sound, is kept here with its 
 
 ## 18. Pictures
 
-Added 21 December 2026. The band at the top of the title and the menu, most of the screen in SING and the whole screen in LISTEN shows a picture the player chooses. The title also has a parade of sprites under its name.
+Added 21 December 2026. The band at the top of the title, most of the screen in SING and the whole screen in LISTEN shows a picture the player chooses. The title also has a parade of sprites under its name.
 
 ### 18.1 The sprite library (`sprites/*.txt`)
 
@@ -598,7 +632,7 @@ On the cartridge a frame is a 16-byte slot (bottom row first, padded with zeros,
 
 ### 18.2 A volume's pictures (`scenes/<volume>.txt`)
 
-The comments at the top of `scenes/christmas.txt` give the format. It names the sprites (by tag or id), the title's parades and the scenes. A scene is 20 rows of 20 playfield cells (mirrored), drawn two lines a row in the big band and one in the menu's, with up to eight frames, up to four colour lists, a background colour and up to two sprites over it ("props"). Frames and colour lists take turns by a rule: still, with the melody's note, every 8, 16 or 32 frames, or flicker (both note and time). A prop can drift right, fall and repeat (snow) and swap its two frames.
+The comments at the top of `scenes/christmas.txt` give the format. It names the sprites (by tag or id), the title's parades and the scenes. A scene is 20 rows of 20 playfield cells (mirrored), drawn two lines a row in the title's band, three in SING's and four in LISTEN's, with up to eight frames, up to four colour lists, a background colour and up to two sprites over it ("props"). Frames and colour lists take turns by a rule: still, with the melody's note, every 8, 16 or 32 frames, or flicker (both note and time). A prop can drift right, fall and repeat (snow) and swap its two frames. A scene can also have `snow: <colour> [ball <x>]`: flakes drawn with the missiles and the ball (section 3.5).
 
 | Volume | Scenes |
 | --- | --- |
@@ -617,7 +651,7 @@ The comments at the top of `scenes/christmas.txt` give the format. It names the 
 
 | Mode | What it shows | Bank |
 | --- | --- | --- |
-| AUTO | The first scene on the title; on the menu, in SING and in LISTEN, the scenes take turns by song (song 1 the first scene and so on) | |
+| AUTO | The first scene on the title; in SING and in LISTEN, the scenes take turns by song (song 1 the first scene and so on) | |
 | CYCLE | A new picture every 1024 frames (about 17 seconds), on every screen with a band: the scenes, the six patterns, then up to six sprites (every CYCSTEP-th of the volume's, CYCSTEP = the sprites / 6), tiles and BIG by turns; then round again. The step is frameHi / 4 mod NCYCLE, worked out in `PicSetup` each frame in vertical blank, so the picture changes between two frames. No RAM: frameHi already counts. When frameHi wraps (every 18 minutes) the list starts again from the first scene | as the picture shown |
 | Scene | Section 18.2 | 2, `KScene` |
 | Tiles | One sprite, six copies across (two players of three), drifting 16 pixels right and starting again, bobbing on the beat; two-frame sprites swap frames | 1, `KPair` |
@@ -633,7 +667,7 @@ Patterns are drawn in the playfield, mirrored, from tables: 17 disc profiles (on
 
 ### 18.4 The chooser
 
-Fire on the options screen's PICTURE line opens it; choosing goes back there. Each page has a heading, up to 18 pictures in three rows of six, a cursor under the one chosen, its name, and for a sprite TILE or BIG. Page 1 is PICTURES: AUTO, CYCLE, the scenes and the patterns, each with an icon sprite. The next pages are the volume's sprites, by tag (CHRISTMAS, PARTY, ARCADE; AT SEA, OUR GAMES, ARCADE; PARTY, BIRTHDAY, EVERYDAY, ARCADE; NURSERY, EVERYDAY; MARCHING, PARTY, EVERYDAY; MUSIC HALL, EVERYDAY; WORLD, EVERYDAY; FOLK, EVERYDAY, OUR GAMES; HYMNS, EVERYDAY, NURSERY, CHRISTMAS, OUR GAMES; AT HOME, EVERYDAY, PARTY, OUR GAMES), numbered when a tag needs two pages. Christmas has 66 items on 5 pages, Sea Shanties 80 on 6, Party Songs 73 on 6, Nursery 48 on 4, Marching 46 on 5, Music Hall 41 on 4, World Songs 45 on 4, Campfire 44 on 5, Hymns 44 on 7, Originals 44 on 6.
+Fire on a start screen's PICTURE row, when it holds the sprites, opens it at the sprite chosen; choosing any picture goes back to that row. Each page has a heading, up to 18 pictures in three rows of six, a cursor under the one chosen, its name, and for a sprite TILE or BIG. Page 1 is PICTURES: AUTO, CYCLE, the scenes and the patterns, each with an icon sprite. The next pages are the volume's sprites, by tag (CHRISTMAS, PARTY, ARCADE; AT SEA, OUR GAMES, ARCADE; PARTY, BIRTHDAY, EVERYDAY, ARCADE; NURSERY, EVERYDAY; MARCHING, PARTY, EVERYDAY; MUSIC HALL, EVERYDAY; WORLD, EVERYDAY; FOLK, EVERYDAY, OUR GAMES; HYMNS, EVERYDAY, NURSERY, CHRISTMAS, OUR GAMES; AT HOME, EVERYDAY, PARTY, OUR GAMES), numbered when a tag needs two pages. Christmas has 66 items on 5 pages, Sea Shanties 80 on 6, Party Songs 73 on 6, Nursery 48 on 4, Marching 46 on 5, Music Hall 41 on 4, World Songs 45 on 4, Campfire 44 on 5, Hymns 44 on 7, Originals 44 on 6.
 
 - The grid is the six-sprite display: both players at three copies 16 pixels apart, rewritten in a 76-cycle loop, so each row is six different sprites. Each row is 16 sprite rows of two lines plus the cursor: 39 lines.
 - The name is drawn into 30 bytes of RAM, two letters a frame in overscan, from a copy of the words' font with `&` added. It is the same picture the compiler would store: the tests compare them.

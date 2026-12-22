@@ -65,27 +65,27 @@
     <div class="switches">
       <button class="btn" id="select" type="button" disabled>SELECT</button>
       <button class="btn" id="reset" type="button" disabled>RESET</button>
-      <button class="btn" id="lanes" type="button" aria-pressed="false" title="The left difficulty switch: A sets NORMAL (three lanes), B sets EASY (one lane). OPTIONS on the cartridge has HARD too">Level: Normal</button>
+      <button class="btn" id="lanes" type="button" aria-pressed="false" title="The left difficulty switch: A sets NORMAL (three lanes), B sets EASY (one lane). PLAY's start screen on the cartridge has HARD too">Level: Normal</button>
       <button class="btn" id="sound" type="button">Sound on</button>
     </div>
     <p class="keys">Click the screen, then use the arrow keys for the joystick and <kbd>Space</kbd> for fire. <kbd>M</kbd> turns the sound off and on. A gamepad works too.</p>
   </div>
   <div class="prose">
-    <p>Press fire on the title, choose a song with up and down, and SING, PLAY, LISTEN or OPTIONS with left and right. Fire starts it.</p>
+    <p>On the title, choose SING, PLAY or LISTEN with left and right, and press fire. Each mode has a start screen with only its own settings: choose a row with up and down, change it with left and right, and press fire to start.</p>
     <table>
       <tr><th>Joystick or switch</th><th>What it does</th></tr>
-      <tr><td>Up and down</td><td>Choose the song, on the menu</td></tr>
-      <tr><td>Left and right</td><td>SING, PLAY, LISTEN or OPTIONS, on the menu. On OPTIONS: change the setting. In SING and LISTEN: the previous or next song. In PLAY: move between the lanes</td></tr>
-      <tr><td>Fire</td><td>Start, or open OPTIONS. In PLAY, hit the note. In SING and LISTEN, back to the menu</td></tr>
-      <tr><td>Hold fire (2 seconds)</td><td>In PLAY, back to the menu</td></tr>
-      <tr><td>SELECT</td><td>The next song, from anywhere (or push right in SING and LISTEN)</td></tr>
-      <tr><td>RESET</td><td>Back to the menu, from anywhere (or fire, as above)</td></tr>
-      <tr><td>Level (left difficulty)</td><td>Flip to A for NORMAL, to B for EASY. The same setting is on the OPTIONS screen</td></tr>
+      <tr><td>Left and right</td><td>On the title: SING, PLAY or LISTEN. On a start screen: change the chosen row (the song, LEVEL, STICK, PLAYLIST or PICTURE). In SING and LISTEN: the previous or next song. In PLAY: move between the lanes</td></tr>
+      <tr><td>Up and down</td><td>On a start screen: choose a row</td></tr>
+      <tr><td>Fire</td><td>On the title: the mode's start screen. On a start screen: start (when you let go), or on PICTURE with a sprite, open the picture chooser. In PLAY, hit the note. In SING and LISTEN, and on the result: back to the start screen</td></tr>
+      <tr><td>Hold fire (2 seconds)</td><td>On a start screen: back to the title. In PLAY: back to the start screen</td></tr>
+      <tr><td>SELECT</td><td>The next song (or push right in SING and LISTEN). On the title, the next mode</td></tr>
+      <tr><td>RESET</td><td>Back to the title, from anywhere (or hold fire on a start screen)</td></tr>
+      <tr><td>Level (left difficulty)</td><td>Flip to A for NORMAL, to B for EASY. The same setting is on PLAY's start screen</td></tr>
     </table>
+    <p><b>The start screens.</b> SING has SONG, PICTURE and START. PLAY has SONG, LEVEL, STICK and START. LISTEN has SONG, PLAYLIST, PICTURE and START. The song's first two bars play quietly while you choose. LEVEL is EASY (one lane, fire alone, never stops), NORMAL (three lanes) or HARD (a tighter timing window, and five misses in a row end the song). PICTURE steps through AUTO (a scene for each song), CYCLE (every picture in turn), each scene and each pattern by name, and then the sprites, where fire opens the chooser (<a href="#pictures">more below</a>). PLAYLIST sets what LISTEN plays: ONE, ALL, LOOP ALL or LOOP ONE.</p>
     <p><b>SING.</b> The picture fills the top of the screen, and the words come two lines at a time below it: the line being sung is bright, the next one waits below it. The ball hops along and lands on each syllable as it is sung, through every verse.</p>
-    <p><b>PLAY.</b> The tune's notes fall in three lanes by pitch. Move the catcher to the lane and press fire as a note reaches the line. A push moves it one lane and it stays there, wrapping round at the ends; STICK on the OPTIONS screen switches to HOLD, where it follows the stick and springs back to the middle, or to CATCH, where you steer as before and a note plays by itself when it reaches the line in your lane: no fire needed. A note you miss stays silent while the bass plays on, so you hear the tune only as well as you play it. The notes change colour as your streak grows, every ten hits. Miss ten in a row and the song stops, and the notes flash red as a warning first. At the end you get your hits, your score, your longest streak, and whether you finished.</p>
-    <p><b>LISTEN.</b> The picture fills the whole screen and the song plays through, then the next one, round the cartridge for as long as you like. Set PICTURE to CYCLE and the picture changes by itself about every 17 seconds.</p>
-    <p><b>OPTIONS.</b> LEVEL is EASY (one lane, fire alone, never stops), NORMAL (three lanes) or HARD (a tighter timing window, and five misses in a row end the song). PICTURE chooses what shows: a scene for each song (AUTO), every picture in turn (CYCLE), one scene, a moving pattern, or any sprite on the cartridge as tiles or one big one (<a href="#pictures">more below</a>). AFTER sets what LISTEN does when a song ends: STOP, NEXT or LOOP. STICK is STEP, HOLD or CATCH, as in PLAY above.</p>
+    <p><b>PLAY.</b> The tune's notes fall in three lanes by pitch. Move the catcher to the lane and press fire as a note reaches the line. A push moves it one lane and it stays there, wrapping round at the ends; STICK on PLAY's start screen switches to HOLD, where it follows the stick and springs back to the middle, or to CATCH, where you steer as before and a note plays by itself when it reaches the line in your lane: no fire needed. A note you miss stays silent while the bass plays on, so you hear the tune only as well as you play it. The notes change colour as your streak grows, every ten hits. Miss ten in a row and the song stops, and the notes flash red as a warning first. At the end you get your hits, your score, your longest streak, and whether you finished.</p>
+    <p><b>LISTEN.</b> The picture fills the whole screen and the song plays through, then the next one, round the cartridge for as long as you like (PLAYLIST LOOP ALL). ONE plays the chosen song and goes back, ALL plays to the last song and goes back, LOOP ONE plays one song again and again. Set PICTURE to CYCLE and the picture changes by itself about every 17 seconds.</p>
     <p>The 2600 can't play every note exactly, so the song compiler tries every key and a little sharp or flat, and keeps the version closest to true. A few notes still land off. That is part of how 2600 music sounds.</p>
   </div>
 </div></section>
@@ -94,65 +94,66 @@
   <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Screens</h2>
   <h3 class="vol-head">Christmas <small>· a tree whose lights change with the tune</small></h3>
   <div class="shots">
-    <figure><img src="img/christmas/title.png" width="640" height="424" loading="lazy" alt="The Christmas title: a tree with a star in falling snow, TWO VOICES CHRISTMAS, a parade of reindeer and a sleigh, PRESS FIRE."><figcaption>Title</figcaption></figure>
+    <figure><img src="img/christmas/title.png" width="640" height="424" loading="lazy" alt="The Christmas title: a tree with a star, TWO VOICES CHRISTMAS, a parade of reindeer and a sleigh, and SING between two arrows."><figcaption>Title</figcaption></figure>
     <figure><img src="img/christmas/sing.png" width="640" height="424" loading="lazy" alt="SING: a tall Christmas tree in falling snow, and below it the words with the ball."><figcaption>SING</figcaption></figure>
     <figure><img src="img/christmas/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the Christmas tree in the snow, filling the screen."><figcaption>LISTEN</figcaption></figure>
-    <figure><img src="img/christmas/options.png" width="640" height="424" loading="lazy" alt="OPTIONS: LEVEL NORMAL, PICTURE, AFTER LOOP, STICK STEP and BACK."><figcaption>Options</figcaption></figure>
+    <figure><img src="img/christmas/start-play.png" width="640" height="424" loading="lazy" alt="PLAY's start screen: the song's number and title, LEVEL NORMAL, STICK STEP and START."><figcaption>PLAY's start screen</figcaption></figure>
+    <figure><img src="img/christmas/sing-snow.png" width="640" height="424" loading="lazy" alt="SING with the house: snow falling past the lit windows, above the words."><figcaption>Snow at the house</figcaption></figure>
   </div>
   <h3 class="vol-head">Sea Shanties <small>· a ship on the waves</small></h3>
   <div class="shots">
-    <figure><img src="img/sea-shanties/title.png" width="640" height="424" loading="lazy" alt="The Sea Shanties title: a ship with white sails on the waves, TWO VOICES SEA SHANTIES, a small ship and gulls passing, PRESS FIRE."><figcaption>Title</figcaption></figure>
+    <figure><img src="img/sea-shanties/title.png" width="640" height="424" loading="lazy" alt="The Sea Shanties title: a ship with white sails on the waves, TWO VOICES SEA SHANTIES, a small ship and gulls passing, and SING between two arrows."><figcaption>Title</figcaption></figure>
     <figure><img src="img/sea-shanties/sing.png" width="640" height="424" loading="lazy" alt="SING: the ship under sail above the words of Drunken Sailor."><figcaption>SING</figcaption></figure>
     <figure><img src="img/sea-shanties/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the ship under sail with gulls, filling the screen."><figcaption>LISTEN</figcaption></figure>
-    <figure><img src="img/sea-shanties/menu.png" width="640" height="424" loading="lazy" alt="The menu: a small picture, the song number and title, and the mode."><figcaption>The menu</figcaption></figure>
+    <figure><img src="img/sea-shanties/start-sing.png" width="640" height="424" loading="lazy" alt="SING's start screen: the song's number and title, PICTURE AUTO and START."><figcaption>SING's start screen</figcaption></figure>
   </div>
   <h3 class="vol-head">Party Songs <small>· a cake whose candles flicker with the tune</small></h3>
   <div class="shots">
-    <figure><img src="img/birthday-party/title.png" width="640" height="424" loading="lazy" alt="The Party Songs title: a birthday cake with candles, balloons and confetti, TWO VOICES PARTY SONGS, PRESS FIRE."><figcaption>Title</figcaption></figure>
+    <figure><img src="img/birthday-party/title.png" width="640" height="424" loading="lazy" alt="The Party Songs title: a birthday cake with candles, balloons and confetti, TWO VOICES PARTY SONGS, and SING between two arrows."><figcaption>Title</figcaption></figure>
     <figure><img src="img/birthday-party/sing.png" width="640" height="424" loading="lazy" alt="SING: the birthday cake above the words of Happy Birthday."><figcaption>SING</figcaption></figure>
     <figure><img src="img/birthday-party/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the cake, balloons and falling confetti, filling the screen."><figcaption>LISTEN</figcaption></figure>
     <figure><img src="img/birthday-party/listen-scene.png" width="640" height="424" loading="lazy" alt="LISTEN with another of the volume's scenes."><figcaption>Another scene</figcaption></figure>
   </div>
   <h3 class="vol-head">Nursery <small>· a starry night, a farm, a river and a clock tower</small></h3>
   <div class="shots">
-    <figure><img src="img/nursery-rhymes/title.png" width="640" height="424" loading="lazy" alt="The Nursery title: a starry night over green hills with a lamb, TWO VOICES NURSERY, PRESS FIRE."><figcaption>Title</figcaption></figure>
+    <figure><img src="img/nursery-rhymes/title.png" width="640" height="424" loading="lazy" alt="The Nursery title: a starry night over green hills with a lamb, TWO VOICES NURSERY, and SING between two arrows."><figcaption>Title</figcaption></figure>
     <figure><img src="img/nursery-rhymes/sing.png" width="640" height="424" loading="lazy" alt="SING: the starry night above the words of Twinkle, Twinkle, Little Star."><figcaption>SING</figcaption></figure>
     <figure><img src="img/nursery-rhymes/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the starry night with a lamb on the hill, filling the screen."><figcaption>LISTEN</figcaption></figure>
     <figure><img src="img/nursery-rhymes/listen-scene.png" width="640" height="424" loading="lazy" alt="LISTEN with another of the volume's scenes."><figcaption>Another scene</figcaption></figure>
   </div>
   <h3 class="vol-head">Marching <small>· a parade down a town street</small></h3>
   <div class="shots">
-    <figure><img src="img/marching/title.png" width="640" height="424" loading="lazy" alt="The Marching title: soldiers marching past town houses under bunting, TWO VOICES MARCHING, a parade of drummers, PRESS FIRE."><figcaption>Title</figcaption></figure>
+    <figure><img src="img/marching/title.png" width="640" height="424" loading="lazy" alt="The Marching title: soldiers marching past town houses under bunting, TWO VOICES MARCHING, a parade of drummers, and SING between two arrows."><figcaption>Title</figcaption></figure>
     <figure><img src="img/marching/sing.png" width="640" height="424" loading="lazy" alt="SING: the parade above the words of When Johnny Comes Marching Home."><figcaption>SING</figcaption></figure>
     <figure><img src="img/marching/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: soldiers marching down the street, filling the screen."><figcaption>LISTEN</figcaption></figure>
   </div>
   <h3 class="vol-head">Music Hall <small>· a stage with curtains and footlights</small></h3>
   <div class="shots">
-    <figure><img src="img/music-hall/title.png" width="640" height="424" loading="lazy" alt="The Music Hall title: singers on a stage between red curtains, TWO VOICES MUSIC HALL, PRESS FIRE."><figcaption>Title</figcaption></figure>
+    <figure><img src="img/music-hall/title.png" width="640" height="424" loading="lazy" alt="The Music Hall title: singers on a stage between red curtains, TWO VOICES MUSIC HALL, and SING between two arrows."><figcaption>Title</figcaption></figure>
     <figure><img src="img/music-hall/sing.png" width="640" height="424" loading="lazy" alt="SING: the stage above the words of Daisy Bell."><figcaption>SING</figcaption></figure>
     <figure><img src="img/music-hall/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: a singer on the stage with footlights, filling the screen."><figcaption>LISTEN</figcaption></figure>
   </div>
   <h3 class="vol-head">Around the World <small>· the bridge at Avignon, Vesuvius, a cherry tree, a globe, a Dublin street</small></h3>
   <div class="shots">
-    <figure><img src="img/around-the-world/title.png" width="640" height="424" loading="lazy" alt="The World Songs title: dancers on the bridge at Avignon, TWO VOICES WORLD SONGS, a parade of dancers, PRESS FIRE."><figcaption>Title</figcaption></figure>
+    <figure><img src="img/around-the-world/title.png" width="640" height="424" loading="lazy" alt="The World Songs title: dancers on the bridge at Avignon, TWO VOICES WORLD SONGS, a parade of dancers, and SING between two arrows."><figcaption>Title</figcaption></figure>
     <figure><img src="img/around-the-world/sing.png" width="640" height="424" loading="lazy" alt="SING: the bridge at Avignon above the French words of Sur le Pont d'Avignon."><figcaption>SING</figcaption></figure>
     <figure><img src="img/around-the-world/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: dancers on the bridge over the river, filling the screen."><figcaption>LISTEN</figcaption></figure>
   </div>
   <h3 class="vol-head">Campfire <small>· a fire under the stars, the prairie, a canal, a mountain train</small></h3>
   <div class="shots">
-    <figure><img src="img/campfire/title.png" width="640" height="424" loading="lazy" alt="The Campfire title: two cowboys by a fire under the stars, TWO VOICES CAMPFIRE, a cowboy and his horse, PRESS FIRE."><figcaption>Title</figcaption></figure>
+    <figure><img src="img/campfire/title.png" width="640" height="424" loading="lazy" alt="The Campfire title: two cowboys by a fire under the stars, TWO VOICES CAMPFIRE, a cowboy and his horse, and SING between two arrows."><figcaption>Title</figcaption></figure>
     <figure><img src="img/campfire/sing.png" width="640" height="424" loading="lazy" alt="SING: the campfire above the words of Clementine."><figcaption>SING</figcaption></figure>
     <figure><img src="img/campfire/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the campfire under the stars, filling the screen."><figcaption>LISTEN</figcaption></figure>
   </div>
   <h3 class="vol-head">Hymns and Spirituals <small>· a stained-glass window, a sunrise, a riverside, a chariot in the evening sky</small></h3>
   <div class="shots">
-    <figure><img src="img/hymns/title.png" width="640" height="424" loading="lazy" alt="The Hymns title: a stained-glass window between two candles, TWO VOICES HYMNS, a horse and chariot crossing, PRESS FIRE."><figcaption>Title</figcaption></figure>
+    <figure><img src="img/hymns/title.png" width="640" height="424" loading="lazy" alt="The Hymns title: a stained-glass window between two candles, TWO VOICES HYMNS, a horse and chariot crossing, and SING between two arrows."><figcaption>Title</figcaption></figure>
     <figure><img src="img/hymns/sing.png" width="640" height="424" loading="lazy" alt="SING: the stained-glass window above the words of Amazing Grace."><figcaption>SING</figcaption></figure>
     <figure><img src="img/hymns/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the stained-glass window and candles, filling the screen."><figcaption>LISTEN</figcaption></figure>
   </div>
   <h3 class="vol-head">Originals <small>· a house with washing on the line, rain, bedtime</small></h3>
   <div class="shots">
-    <figure><img src="img/originals/title.png" width="640" height="424" loading="lazy" alt="The Originals title: a house with socks on the washing line and a cat, TWO VOICES ORIGINALS, a parade of socks and wellies, PRESS FIRE."><figcaption>Title</figcaption></figure>
+    <figure><img src="img/originals/title.png" width="640" height="424" loading="lazy" alt="The Originals title: a house with socks on the washing line and a cat, TWO VOICES ORIGINALS, a parade of socks and wellies, and SING between two arrows."><figcaption>Title</figcaption></figure>
     <figure><img src="img/originals/sing.png" width="640" height="424" loading="lazy" alt="SING: the house and washing line above the words of The Odd Sock."><figcaption>SING</figcaption></figure>
     <figure><img src="img/originals/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the house and washing line, filling the screen."><figcaption>LISTEN</figcaption></figure>
   </div>
@@ -168,7 +169,7 @@
 <section id="pictures"><div class="in">
   <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Pictures</h2>
   <div class="prose">
-    <p>Choose OPTIONS on the menu, then PICTURE, and press fire. The first page has AUTO, CYCLE, the volume's scenes and six patterns. The pages after it are sprites. Move the cursor to one, choose TILE or BIG, and press fire. The picture stays until the console is switched off.</p>
+    <p>On SING's or LISTEN's start screen, PICTURE steps through AUTO, CYCLE, the scenes and the patterns. Its last value is the sprites: press fire there and the chooser opens. The first page has AUTO, CYCLE, the volume's scenes and six patterns. The pages after it are sprites. Move the cursor to one, choose TILE or BIG, and press fire. The picture stays until the console is switched off.</p>
     <p>AUTO gives each song a scene of its own. CYCLE changes the picture by itself about every 17 seconds: the scenes, the patterns, then six of the cartridge's sprites, as tiles and one big one by turns, and round again. It is made for LISTEN, and works in SING too.</p>
     <ul>
       <li><b>Scenes.</b> Christmas has the tree, a log fire, a snowman, a house in the snow with smoke from the chimney, and Santa. Sea Shanties has the ship on the waves and a lighthouse. Lights and flames change with the tune.</li>
@@ -197,7 +198,7 @@
     <p class="sub">They are going on <a href="https://third-voice.retroverse.studio/">Third Voice</a> too, beside the studio's songs about the 2600, to play on its radio station between the songs.</p>
     <div id="songbooks">
       <h3 class="vol-head">Manual and songbooks</h3>
-      <p><a class="btn" href="manual.pdf" download>The manual&nbsp;<small>PDF</small></a> <a href="manual.html">Read it as a page</a>. One manual for every cartridge: how to play, the menu, SING, PLAY, LISTEN, the options, the switches and the pictures.</p>
+      <p><a class="btn" href="manual.pdf" download>The manual&nbsp;<small>PDF</small></a> <a href="manual.html">Read it as a page</a>. One manual for every cartridge: how to play, the title and the start screens, SING, PLAY, LISTEN, the settings, the switches and the pictures.</p>
       <p>A songbook for each cartridge has every word it sings, so everyone can sing along, and says where each song comes from and how it was fitted into the 2600. They are A5 booklets.</p>
       <ol class="songs">
         <li><b>Christmas</b><span>16 pages · <a href="songbooks/christmas.pdf">to read</a> · <a href="songbooks/christmas-print.pdf">to print</a></span></li>

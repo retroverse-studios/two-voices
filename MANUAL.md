@@ -2,14 +2,13 @@
 
 Two Voices is a series of singalong cartridges for the Atari 2600. Each cartridge is a volume of songs: Christmas, Sea Shanties, Party Songs, Nursery, Marching, Music Hall, Around the World, Campfire, Hymns and Spirituals, and Originals. The console's sound chip has two voices. One sings the tune and the other plays a bass line under it.
 
-Every cartridge works the same way, so this one manual covers them all. Each one has four things to do with its songs:
+Every cartridge works the same way, so this one manual covers them all. Each one has three things to do with its songs:
 
 - **SING**: the words on screen, two lines at a time, with a ball that bounces from syllable to syllable.
 - **PLAY**: the notes of the tune fall down the screen, and the tune only sounds when you catch them in time.
 - **LISTEN**: the picture fills the screen and the songs play one after another.
-- **OPTIONS**: the level, the picture, what LISTEN does at the end of a song, and how the joystick moves in PLAY.
 
-![The Christmas title screen: a tree in the snow, the names, and a parade of reindeer](site/img/christmas/title.png)
+![The Christmas title screen: a tree, the names, a parade of reindeer and SING between two arrows](site/img/christmas/title.png)
 
 ## Getting started
 
@@ -29,27 +28,52 @@ On a Mac laptop, hold Fn with the F keys: Fn+F2 is Reset.
 
 **On a 2600.** Copy the ROM to a flash cartridge such as the Harmony and play it on the console. The cartridges are NTSC, 32K each, with F4 bank switching and no extra chips.
 
-You never need the console's switches. Everything they do can be done with the joystick and the OPTIONS screen (see [Switches and the joystick](#switches-and-the-joystick)).
+You never need the console's switches. Everything they do can be done with the joystick (see [Switches and the joystick](#switches-and-the-joystick)).
 
-## The menu
+## The title
 
-Press fire on the title to reach the menu. It has two rows.
+The title shows the volume's picture, its name, a parade of its sprites, and one row at the bottom: the mode between two arrows, `< SING >`. Push left and right to choose SING, PLAY or LISTEN. Press fire to go to that mode's start screen.
 
-- **The song.** A small picture, the song's number and its title. Push up and down to choose.
-- **The mode.** SING, PLAY, LISTEN or OPTIONS. Push left and right to choose.
+## The start screens
 
-The first two bars of the chosen song play quietly while you choose. Press fire to start.
+Each mode has a start screen with only the settings it uses. The chosen row is bright, with a marker beside it.
 
-![The menu: SONG 3 OF 7, DECK THE HALLS, and SING between two arrows](site/img/manual/menu.png)
+- Push up and down to choose a row.
+- Push left and right to change it.
+- Press fire to start. Fire acts when you let it go.
+- Hold fire down for about 2 seconds to go back to the title.
+
+| Mode | Rows |
+| --- | --- |
+| SING | SONG, PICTURE, START |
+| PLAY | SONG, LEVEL, STICK, START |
+| LISTEN | SONG, PLAYLIST, PICTURE, START |
+
+**SONG** shows the song's number and title. Left and right choose the song, and its first two bars play quietly while you choose.
+
+Fire on START starts the song. Fire on any other row does too, except on PICTURE when it holds a sprite: then fire opens the picture chooser (see [Pictures](#pictures)).
+
+![SING's start screen: SONG 3 OF 7, DECK THE HALLS, PICTURE AUTO and START](site/img/manual/start-sing.png) ![PLAY's start screen: the song, LEVEL NORMAL, STICK STEP and START](site/img/manual/start-play.png) ![LISTEN's start screen: the song, PLAYLIST LOOP ALL, PICTURE AUTO and START](site/img/manual/start-listen.png)
+
+The settings are below. They hold until the console is switched off, and SING and LISTEN share the same PICTURE.
+
+| Row | Settings | What it does |
+| --- | --- | --- |
+| LEVEL | EASY, NORMAL, HARD | **EASY**: one lane, press fire only, and the song never stops early. **NORMAL**: three lanes; the song stops after 10 misses in a row. **HARD**: three lanes, less time either side of each note, and the song stops after 5 misses in a row. It starts at NORMAL. |
+| STICK | STEP, HOLD, CATCH | How the catcher moves in PLAY (below). It starts at STEP. |
+| PLAYLIST | ONE, ALL, LOOP ALL, LOOP ONE | What LISTEN plays. **ONE**: the chosen song, then back to the start screen. **ALL**: from the chosen song to the last, then back. **LOOP ALL**: every song, round and round. **LOOP ONE**: the chosen song again and again. It starts at LOOP ALL. |
+| PICTURE | AUTO, CYCLE, a scene, a pattern, the sprites | Left and right step through them, and the row shows the name. The last value is the sprites: press fire there to choose one in the chooser. It starts at AUTO. |
+
+Left and right go round: from the last setting to the first, and back.
 
 ## SING
 
 The picture fills the top of the screen. The words come two lines at a time below it. The line being sung is bright and the next one waits below it in grey. The ball hops along the words and lands on each syllable as it is sung.
 
-Every verse on the cartridge is sung. Then the menu comes back with the next song chosen.
+Every verse on the cartridge is sung. Then SING's start screen comes back with the next song chosen.
 
 - Push right for the next song, or left for the one before. Each starts from its beginning.
-- Press fire to stop and go back to the menu.
+- Press fire to stop and go back to the start screen.
 
 A few pieces on Marching are marches with no words: Pack Up Your Troubles, The Stars and Stripes Forever and Colonel Bogey. In SING the cartridge shows a row of note signs for them, one for each note, and the ball hops along those.
 
@@ -64,7 +88,7 @@ The notes of the tune fall down the screen in three lanes: low notes on the left
 - Hits and your current streak show at the top of the screen.
 - **Streak colours.** The notes change colour as your streak grows: white, then yellow at 10, orange at 20, red at 30 and purple at 40. A miss turns them white again.
 - **Stopping.** At NORMAL the song stops after 10 misses in a row, and at HARD after 5. When you are three misses from stopping, the notes flash red as a warning. At EASY the song never stops.
-- **Back to the menu.** Hold fire down for about 2 seconds.
+- **Back to the start screen.** Hold fire down for about 2 seconds.
 
 ![PLAY: notes falling in three lanes towards the line](site/img/christmas/play-difficulty-a.png)
 
@@ -72,7 +96,7 @@ The notes of the tune fall down the screen in three lanes: low notes on the left
 
 ![PLAY after several misses in a row: the notes flash red](site/img/christmas/play-warning.png)
 
-**The result.** At the end of the song the screen says FINISHED, or STOPPED if too many notes were missed in a row. Then it shows the notes you hit, out of how many, your score as a percentage, and your longest streak. Press fire to go back to the menu.
+**The result.** At the end of the song the screen says FINISHED, or STOPPED if too many notes were missed in a row. Then it shows the notes you hit, out of how many, your score as a percentage, and your longest streak. Press fire to go back to PLAY's start screen.
 
 ![The result: FINISHED, notes hit 52 out of 52, score 100%, best streak 52](site/img/christmas/result-finished.png)
 
@@ -80,30 +104,18 @@ The notes of the tune fall down the screen in three lanes: low notes on the left
 
 The picture fills the whole screen and the song plays, every verse. For the first few seconds the song's title shows at the bottom, a line at a time, then it goes.
 
-The picture is the one chosen under PICTURE on the OPTIONS screen. Choose CYCLE there and LISTEN goes through the pictures on its own, a new one about every 17 seconds (see [Pictures](#pictures)).
+The picture is the one chosen under PICTURE on the start screen. Choose CYCLE there and LISTEN goes through the pictures on its own, a new one about every 17 seconds (see [Pictures](#pictures)).
 
-When the song ends, the AFTER setting on the OPTIONS screen decides what happens next. As it starts, LISTEN plays on round the whole cartridge for as long as you like.
+When the song ends, PLAYLIST decides what happens next. As it starts, it is LOOP ALL: LISTEN plays on round the whole cartridge for as long as you like.
 
 - Push right for the next song, or left for the one before.
-- Press fire to stop and go back to the menu.
+- Press fire to stop and go back to the start screen.
 
 ![LISTEN with the title showing under the picture](site/img/manual/listen-title.png) ![LISTEN: the picture over the whole screen](site/img/christmas/listen.png)
 
-## OPTIONS
+## STICK
 
-Choose OPTIONS on the menu and press fire. Push up and down to choose a line, and left and right to change it.
-
-![The options screen: LEVEL NORMAL, PICTURE, AFTER LOOP, STICK STEP and BACK](site/img/christmas/options.png)
-
-| Line | Settings | What it does |
-| --- | --- | --- |
-| LEVEL | EASY, NORMAL, HARD | **EASY**: one lane, press fire only, and the song never stops early. **NORMAL**: three lanes; the song stops after 10 misses in a row. **HARD**: three lanes, less time either side of each note, and the song stops after 5 misses in a row. It starts at NORMAL. |
-| PICTURE | AUTO, CYCLE, or one picture | Press fire to open the picture chooser (see [Pictures](#pictures)). It starts at AUTO. |
-| AFTER | STOP, NEXT, LOOP | What LISTEN does when a song ends. **STOP**: back to the menu. **NEXT**: play the next song, and stop after the last. **LOOP**: play the next song, and go round from the last to the first. It starts at LOOP. |
-| STICK | STEP, HOLD, CATCH | How the catcher moves in PLAY (below). It starts at STEP. |
-| BACK | | Back to the menu. Fire on any line but PICTURE does this too. |
-
-**STICK.** Three ways to move the catcher in PLAY:
+Three ways to move the catcher in PLAY:
 
 - **STEP.** Each push left or right moves the catcher one lane, and it stays there when you let go. From the high lane, right goes round to the low lane; from the low lane, left goes round to the high lane. Each song starts in the middle lane.
 - **HOLD.** The catcher follows the stick: left for the low lane, centre for the middle, right for the high lane.
@@ -113,41 +125,41 @@ At EASY there is one lane and fire plays the notes, whatever STICK says.
 
 ![PLAY at STICK CATCH: the catcher steers into the lane of the next note](site/img/manual/play-catch.png)
 
-The settings hold until the console is switched off.
-
 ## Switches and the joystick
 
 The 2600's switches work, and the joystick can do everything they do.
 
 | Switch | What it does | Or with the joystick |
 | --- | --- | --- |
-| Game Select | The next song, from anywhere. In LISTEN the next song plays. | In SING and LISTEN, push right |
-| Game Reset | Back to the menu, from anywhere | Fire in SING and LISTEN; hold fire for 2 seconds in PLAY |
-| Left difficulty switch | Moving it to B sets LEVEL to EASY; moving it to A sets NORMAL | LEVEL on the OPTIONS screen |
+| Game Select | The next song. On a start screen it is chosen; in SING, PLAY and LISTEN it plays. On the title it steps the mode. | Right on SONG, or in SING and LISTEN |
+| Game Reset | Back to the title, from anywhere | Hold fire for 2 seconds on a start screen |
+| Left difficulty switch | Moving it to B sets LEVEL to EASY; moving it to A sets NORMAL | LEVEL on PLAY's start screen |
 
-The difficulty switch counts only when it is moved, not by where it sits. The cartridge always starts at NORMAL, whichever way the switch is set. The switch and the OPTIONS screen both set LEVEL, and the last change counts.
+To go back one step with the joystick: fire in SING and LISTEN, fire held for 2 seconds in PLAY, and fire on the result, all go to the mode's start screen.
 
-Each push or press acts once: holding it down does not repeat it. A fire press still held when a song starts does nothing until you let go and press again.
+The difficulty switch counts only when it is moved, not by where it sits. The cartridge always starts at NORMAL, whichever way the switch is set. The switch and PLAY's start screen both set LEVEL, and the last change counts.
+
+Each push or press acts once: holding it down does not repeat it. A fire press still held from the screen before does nothing until you let go and press again.
 
 ## Pictures
 
-Choose OPTIONS, then PICTURE, and press fire. The chooser opens.
+On SING's or LISTEN's start screen, PICTURE steps through AUTO, CYCLE, the scenes and the patterns with left and right. The last value is the sprites: press fire there and the chooser opens.
 
 - **The first page** has AUTO, CYCLE, the volume's scenes and six patterns.
 - **The other pages** are sprites, the small drawings the cartridge carries, six to a row.
 
-Push the stick to move the cursor; the name of the picture under it shows at the bottom. Left and right go to the previous or next picture, page after page. Up and down move a row. On a sprite page, push down to the **TILE / BIG** line: TILE shows the sprite as a row of six small tiles that drift and bob to the beat, BIG shows one sprite four times as wide. Press fire to choose, and the chooser goes back to the options.
+Push the stick to move the cursor; the name of the picture under it shows at the bottom. Left and right go to the previous or next picture, page after page. Up and down move a row. On a sprite page, push down to the **TILE / BIG** line: TILE shows the sprite as a row of six small tiles that drift and bob to the beat, BIG shows one sprite four times as wide. Press fire to choose, and the chooser goes back to the start screen. The chooser has the scenes and patterns too, so you can choose any picture there.
 
 ![The picture chooser: AUTO, CYCLE, the scenes and the patterns](site/img/christmas/pick.png)
 
 - **AUTO.** Each song has a scene of its own: song 1 the first scene, song 2 the second, and so on. The title shows the first scene. The cartridge starts at AUTO.
-- **CYCLE.** The picture changes by itself about every 17 seconds: each of the volume's scenes, then the six patterns, then six of its sprites, as tiles and BIG by turns, then round again. It is meant for LISTEN, and it works in SING, on the title and on the menu too.
+- **CYCLE.** The picture changes by itself about every 17 seconds: each of the volume's scenes, then the six patterns, then six of its sprites, as tiles and BIG by turns, then round again. It is meant for LISTEN, and it works in SING and on the title too.
 - **Scenes.** Each volume has its own (listed under [The ten cartridges](#the-ten-cartridges)). Lights, flames and candles in them change with the tune.
 - **Patterns.** RAINBOW (moving bands of colour), CIRCLE OUT and CIRCLE IN (a circle growing out or in), PULSE and FLASH (on every note), and MAZE (a maze that draws itself path by path).
 - **Sprites.** Each cartridge carries the sprites that suit its volume. Some come from the studio's other 2600 games: the diver from Wake Diver, the keeper and the dinosaurs from Keepers, and more. The whole library is on the [contact sheet](site/img/sprites.png).
 - **The title parade.** Under the title, a few of the volume's sprites walk or fly across. Four parades take turns.
 
-The picture you choose shows in SING, LISTEN, on the title and on the menu, until the console is switched off.
+The picture you choose shows in SING, LISTEN and on the title, until the console is switched off.
 
 ![SING with tiles: a row of small Christmas trees](site/img/christmas/sing-sprite-tile.png) ![SING with one big sprite: a sprig of holly](site/img/christmas/sing-sprite-big.png) ![SING with the rainbow pattern](site/img/christmas/sing-pattern-rainbow.png)
 
@@ -159,7 +171,9 @@ Each cartridge has its songs, its scenes and a songbook. The songbooks have ever
 
 Jingle Bells, We Wish You a Merry Christmas, Deck the Halls, Good King Wenceslas, Silent Night, Hark! The Herald Angels Sing, and Deck the Den, new words to Deck the Halls written for the studio's Third Voice albums.
 
-Scenes: a Christmas tree whose lights follow the tune, a log fire, a snowman, a house in the snow, Santa.
+Scenes: a Christmas tree whose lights follow the tune, a log fire, a snowman, a house with snow falling round it, Santa. The snow falls in SING and LISTEN; the title has no time to draw it.
+
+![SING with the house: snow falling past the lit windows](site/img/christmas/sing-snow.png)
 
 ![The Christmas title](site/img/christmas/title.png)
 
