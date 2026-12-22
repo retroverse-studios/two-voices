@@ -673,3 +673,14 @@ Michael asked whether visitors could pick songs or cartridges and have a cartrid
 - **How full.** A mix of long songs runs out of room: six random songs with 32 verses between them did not fit. `make mix` measures what each song takes by building it alone (a few minutes), and the page shows a bar of how full the cartridge will be. Against 56 builds of random mixes, every one estimated at 97% or less fitted, one at 99.5% did not, and none over 100% did. A cartridge too full says so in words; so does a name the font cannot draw or that is too wide.
 - **Tests after the rebuild.** All thirteen volumes: 0 FAIL, with the same number of checks passed as before (Christmas 394, Sea Shanties 354, Party Songs 366, Nursery 403, Marching 393, Music Hall 337, Around the World 414, Campfire 399, Hymns 398, Originals 368, Lullabies 408, Bush Songs 338, Classics 377). The rebuilt ROMs are now the ones on the site.
 - **A mix tested.** The full checks (`tools/test_rom.py mix`) on the five-song mix the page built (Jingle Bells, Deck the Den, Abide with Me, Ode to Joy, Waltzing Matilda, with the Campfire pictures): 350 PASS, 0 FAIL. It is the same ROM, byte for byte, as the one the page made in the browser.
+
+## 2026-12-22: The site after an audit
+
+Michael asked for an audit of the site: is the layout right, and does Build your own make sense?
+
+- **A shorter main page.** From about 14 screens to under 8 on a desktop, and from 19 to 11 on a phone. Build your own now comes straight after the cartridges. How to play is short, because the manual has every setting and picture. The table of songs left out is on the Sources page only, and the ROMs are on the tabs only. The menu has seven links in place of nine and scrolls away on a phone.
+- **A joystick for phones.** The player only told people about keys. On a touch screen there is now a round pad and a FIRE button (`site/pad.js`), on both pages. The emulator's own hidden touch zones are off there, since they stopped the page scrolling.
+- **Build your own.** The choice goes into the address as it is made, so a reload keeps it. When the choice changes after a build, the page says the cartridge below is the old one. On a phone a bar at the bottom counts the songs and goes to the cartridge.
+- **Wording.** The page said every song had all its verses, but some verses were cut. The descriptions for search engines and shared links named only Christmas and sea shanties.
+- **Checked** in headless Chrome at desktop and phone size, with simulated touches for the pad.
+- **Later, perhaps:** hearing a song in the builder before choosing it, a search box, and ready-made mixes.

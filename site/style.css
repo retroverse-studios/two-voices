@@ -84,6 +84,24 @@ section h2 .voices { margin-right: 14px; }
 .switches { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .switches .btn { padding: 8px 14px; font-size: 14px; }
 .keys { color: var(--muted); font-size: 15px; margin-top: 12px; }
+.pad, .keys.touch { display: none; }
+.pad { justify-content: space-between; align-items: center; margin: 18px 6px 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.pad-stick, .pad-fire { touch-action: none; cursor: pointer; }
+.pad-stick { position: relative; width: 156px; height: 156px; border-radius: 50%; border: 2px solid var(--line); background: rgba(255, 255, 255, .06); }
+.pad-stick i { position: absolute; left: 50%; top: 50%; width: 0; height: 0; border: 13px solid transparent; border-bottom: 18px solid var(--snow); border-top: 0; margin: -9px 0 0 -13px; }
+.pad-stick i:nth-child(1) { transform: translateY(-52px); }
+.pad-stick i:nth-child(2) { transform: translateX(52px) rotate(90deg); }
+.pad-stick i:nth-child(3) { transform: translateY(52px) rotate(180deg); }
+.pad-stick i:nth-child(4) { transform: translateX(-52px) rotate(270deg); }
+.pad-stick[data-lean="ArrowUp"] i:nth-child(1), .pad-stick[data-lean="ArrowRight"] i:nth-child(2), .pad-stick[data-lean="ArrowDown"] i:nth-child(3), .pad-stick[data-lean="ArrowLeft"] i:nth-child(4) { border-bottom-color: var(--star); }
+.pad-fire { display: flex; align-items: center; justify-content: center; width: 112px; height: 112px; border-radius: 50%; background: var(--melody); color: #fff; font: 400 18px/1 var(--head); }
+.pad-fire.down { background: #a83a3a; }
+@media (pointer: coarse) {
+  .pad { display: flex; }
+  .keys.touch { display: block; }
+  .keys.mouse { display: none; }
+  .screen canvas { pointer-events: none; }   /* the emulator's own touch zones would stop the page scrolling */
+}
 kbd { font: 600 13px/1 ui-monospace, monospace; background: rgba(255, 255, 255, .1); border: 1px solid var(--line); border-radius: 3px; padding: 3px 6px; }
 
 /* Songs: one fold each, the number and title showing, the recording and its source inside */
@@ -111,6 +129,11 @@ th { color: var(--muted); font-weight: 600; }
 .card p { margin: 0; color: var(--muted); font-size: 16px; }
 .card .tag { display: inline-block; font: 400 11px/1 var(--head); letter-spacing: .12em; padding: 5px 7px; border-radius: 3px; margin-bottom: 12px; background: var(--pine); }
 .card .tag.soon { background: rgba(255, 255, 255, .12); color: var(--muted); }
+
+.card .get { margin-top: 14px; }
+.card .get .btn { padding: 8px 14px; font-size: 14px; }
+.two.gap { margin-top: 30px; }
+.sub.wide { max-width: 44rem; margin-top: 28px; }
 
 footer { padding: 40px 0 56px; color: var(--muted); font-size: 15px; }
 footer p { margin: 0 0 .6em; max-width: 54rem; }
@@ -203,8 +226,12 @@ footer p { margin: 0 0 .6em; max-width: 54rem; }
   .player { position: static; }
 }
 @media (max-width: 520px) {
-  [id] { scroll-margin-top: 130px; }
-  .tabs [role="tab"] { scroll-margin-top: 190px; }
+  .bar { position: static; }
+  .bar .in { gap: 8px 16px; padding-top: 14px; padding-bottom: 12px; }
+  .bar nav { display: flex; flex-wrap: wrap; gap: 6px 13px; }
+  .bar nav a { margin-left: 0; white-space: nowrap; font-size: 14px; }
+  [id] { scroll-margin-top: 20px; }
+  .tabs [role="tab"] { scroll-margin-top: 80px; }
   .tabs { gap: 6px; }
   .tabs [role="tab"] { padding: 6px 10px; font-size: 14px; }
   .cart-head { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; }

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Two Voices · singalong cartridges for the Atari 2600</title>
-<meta name="description" content="Songs everyone knows on the Atari 2600's two sound channels, with the words on screen and a ball that bounces along them. Or play the tune yourself. Christmas carols and sea shanties, full songs, open source. Play in your browser or download the ROMs.">
+<meta name="description" content="Songs everyone knows on the Atari 2600's two sound channels, with the words on screen and a ball that bounces along them. Or play the tune yourself. Thirteen cartridges, from carols and sea shanties to lullabies and popular classics, or build your own. Play in your browser or download the ROMs. Open source.">
 <meta property="og:title" content="Two Voices: sing along with the Atari 2600">
-<meta property="og:description" content="Christmas carols and sea shanties on the 2600's two sound channels, with the words on screen and a bouncing ball. Open source, with songs from the public domain.">
+<meta property="og:description" content="Thirteen singalong cartridges, from carols and sea shanties to lullabies and popular classics, with the words on screen and a bouncing ball. Play them in your browser, or build your own.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://two-voices.retroverse.studio/img/christmas/sing.png">
 <meta name="theme-color" content="#070b2e">
@@ -23,7 +23,7 @@
 <body>
 <div class="bar"><div class="in">
   <a class="mark" href="./"><span class="voices" aria-hidden="true"><i></i><i></i></span>TWO VOICES</a>
-  <nav aria-label="The site"><a href="#play">Cartridges</a><a href="mix.html">Build your own</a><a href="#how-to-play">How to play</a><a href="#pictures">Pictures</a><a href="#songbooks">Songbooks</a><a href="manual.html">Manual</a><a href="volumes.html">Volumes</a><a href="ai-use.html">How it is made</a><a href="https://github.com/retroverse-studios/two-voices">GitHub</a></nav>
+  <nav aria-label="The site"><a href="#play">Cartridges</a><a href="mix.html">Build your own</a><a href="#how-to-play">How to play</a><a href="#songbooks">To print</a><a href="manual.html">Manual</a><a href="ai-use.html">How it is made</a><a href="https://github.com/retroverse-studios/two-voices">GitHub</a></nav>
 </div></div>
 
 <header class="hero"><div class="in">
@@ -31,12 +31,11 @@
     <p class="over">Singalong cartridges for the Atari 2600</p>
     <h1>Two Voices<span>Sing along</span></h1>
     <p class="lede">Songs everyone knows, on the console's two sound channels: the tune on one, the bass on the other. Sing along with the words on screen and a ball that bounces from syllable to syllable, or play the tune yourself as the notes fall.</p>
-    <p class="sub">Thirteen cartridges so far: Christmas, Sea Shanties, Party Songs, Nursery, Marching, Music Hall, Around the World, Campfire, Hymns and Spirituals, Originals (songs written for Two Voices), Lullabies, Australian Bush Songs and Popular Classics (tunes to play along with), every song complete with all its verses. Open source, with songs from the public domain.</p>
+    <p class="sub">Thirteen cartridges so far: Christmas, Sea Shanties, Party Songs, Nursery, Marching, Music Hall, Around the World, Campfire, Hymns and Spirituals, Originals (songs written for Two Voices), Lullabies, Australian Bush Songs and Popular Classics (tunes to play along with), most songs with every verse. Open source, with songs from the public domain.</p>
     <div class="buttons">
       <a class="btn go" href="#play">Play it in your browser</a>
-      <a class="btn" href="#listen">Listen</a>
-      <a class="btn" href="#download">Download the ROMs</a>
       <a class="btn" href="mix.html">Build your own</a>
+      <a class="btn" href="#listen">Listen to the songs</a>
     </div>
   </div>
   <!-- trailer --><div class="rv-side"><a class="rv-card" data-trailer data-captions="trailer/two-voices.vtt" href="trailer/two-voices.mp4" aria-label="Watch the Two Voices trailer, 52 seconds"><img src="trailer/two-voices.jpg" width="1280" height="720" alt=""><span class="rv-play" aria-hidden="true"></span><span class="rv-label"><span>Watch the trailer</span><span>0:52</span></span></a><!-- /trailer --><!-- trailer-end --></div><!-- /trailer-end -->
@@ -45,7 +44,7 @@
 <main>
 <section id="play"><div class="in">
   <h2 id="cartridges"><span class="voices" aria-hidden="true"><i></i><i></i></span>Cartridges</h2>
-  <p class="sub">Choose a cartridge. It goes into the player, and its screens and songs are below its name.</p>
+  <p class="sub">Choose a cartridge to play it here. Its ROM, songbook, box and songs come with it.</p>
   <div class="tabs" role="tablist" aria-label="The cartridges">
     <a role="tab" id="christmas" href="#christmas" aria-controls="panel-christmas" aria-selected="true">Christmas</a>
     <a role="tab" id="sea-shanties" href="#sea-shanties" aria-controls="panel-sea-shanties" aria-selected="false" tabindex="-1">Sea Shanties</a>
@@ -77,7 +76,12 @@
       <button class="btn" id="lanes" type="button" aria-pressed="false" title="The left difficulty switch: A sets NORMAL (three lanes), B sets EASY (one lane). PLAY's start screen on the cartridge has HARD too">Level: Normal</button>
       <button class="btn" id="sound" type="button">Sound on</button>
     </div>
-    <p class="keys">Click the screen, then use the arrow keys for the joystick and <kbd>Space</kbd> for fire. <kbd>M</kbd> turns the sound off and on. A gamepad works too.</p>
+    <div class="pad" id="pad" aria-hidden="true">
+      <div class="pad-stick"><i></i><i></i><i></i><i></i></div>
+      <div class="pad-fire">FIRE</div>
+    </div>
+    <p class="keys touch">The pad is the joystick: slide your thumb to a side. FIRE is the button. Hold FIRE for two seconds to go back.</p>
+    <p class="keys mouse">Click the screen, then use the arrow keys for the joystick and <kbd>Space</kbd> for fire. <kbd>M</kbd> turns the sound off and on. A gamepad works too.</p>
   </div>
   <div class="panels" id="listen">
     <div class="cart" role="tabpanel" id="panel-christmas" aria-labelledby="christmas" data-vol="christmas" tabindex="0">
@@ -337,7 +341,7 @@
         <figure><img src="img/hymns/listen.png" width="640" height="424" loading="lazy" alt="LISTEN: the stained-glass window and candles, filling the screen."><figcaption>LISTEN</figcaption></figure>
       </div>
       <h4 class="vol-head">Songs</h4>
-      <p>The four spirituals were made by enslaved African Americans. The cartridge takes each from the collection that first printed it.</p>
+      <p>The four spirituals were made by enslaved African Americans. The cartridge takes each from the collection that first printed it. Hymns and spirituals are on a cartridge of their own, so that people can choose whether to have it.</p>
       <div class="songs">
         <details><summary><span class="n">1</span><b>Amazing Grace</b></summary><p>John Newton, 1779; tune New Britain, anonymous American</p><audio controls preload="none" src="audio/hymns/01-amazing-grace.mp3"></audio></details>
         <details><summary><span class="n">2</span><b>All Things Bright and Beautiful</b></summary><p>Cecil Frances Alexander, 1848; tune by W. H. Monk</p><audio controls preload="none" src="audio/hymns/02-all-things-bright-and-beautiful.mp3"></audio></details>
@@ -476,133 +480,64 @@
   </div>
 </div></section>
 
-<section id="how-to-play"><div class="in">
-  <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>How to play</h2>
-  <div class="prose">
-    <p>On the title, choose SING, PLAY or LISTEN with left and right, and press fire. Each mode has a start screen with only its own settings: choose a row with up and down, change it with left and right, and press fire to start.</p>
-    <table>
-      <tr><th>Joystick or switch</th><th>What it does</th></tr>
-      <tr><td>Left and right</td><td>On the title: SING, PLAY or LISTEN. On a start screen: change the chosen row (the song, LEVEL, STICK, PLAYLIST or PICTURE). In SING and LISTEN: the previous or next song. In PLAY: move between the lanes</td></tr>
-      <tr><td>Up and down</td><td>On a start screen: choose a row</td></tr>
-      <tr><td>Fire</td><td>On the title: the mode's start screen. On a start screen: start (when you let go), or on PICTURE with a sprite, open the picture chooser. In PLAY, hit the note. In SING and LISTEN, and on the result: back to the start screen</td></tr>
-      <tr><td>Hold fire (2 seconds)</td><td>On a start screen: back to the title. In PLAY: back to the start screen</td></tr>
-      <tr><td>SELECT</td><td>The next song (or push right in SING and LISTEN). On the title, the next mode</td></tr>
-      <tr><td>RESET</td><td>Back to the title, from anywhere (or hold fire on a start screen)</td></tr>
-      <tr><td>Level (left difficulty)</td><td>Flip to A for NORMAL, to B for EASY. The same setting is on PLAY's start screen</td></tr>
-    </table>
-    <p><b>The start screens.</b> SING has SONG, PICTURE and START. PLAY has SONG, LEVEL, STICK and START. LISTEN has SONG, PLAYLIST, PICTURE and START. The song's first two bars play quietly while you choose. LEVEL is EASY (one lane, fire alone, never stops), NORMAL (three lanes) or HARD (a tighter timing window, and five misses in a row end the song). PICTURE steps through AUTO (a scene for each song), CYCLE (every picture in turn), each scene and each pattern by name, and then the sprites, where fire opens the chooser (<a href="#pictures">more below</a>). PLAYLIST sets what LISTEN plays: ONE, ALL, LOOP ALL or LOOP ONE.</p>
-    <p><b>SING.</b> The picture fills the top of the screen, and the words come two lines at a time below it: the line being sung is bright, the next one waits below it. The ball hops along and lands on each syllable as it is sung, through every verse.</p>
-    <p><b>PLAY.</b> The tune's notes fall in three lanes by pitch. Move the catcher to the lane and press fire as a note reaches the line. A push moves it one lane and it stays there, wrapping round at the ends; STICK on PLAY's start screen switches to HOLD, where it follows the stick and springs back to the middle, or to CATCH, where you steer as before and a note plays by itself when it reaches the line in your lane: no fire needed. A note you miss stays silent while the bass plays on, so you hear the tune only as well as you play it. The notes change colour as your streak grows, every ten hits. Miss ten in a row and the song stops, and the notes flash red as a warning first. At the end you get your hits, your score, your longest streak, and whether you finished.</p>
-    <p><b>LISTEN.</b> The picture fills the whole screen and the song plays through, then the next one, round the cartridge for as long as you like (PLAYLIST LOOP ALL). ONE plays the chosen song and goes back, ALL plays to the last song and goes back, LOOP ONE plays one song again and again. Set PICTURE to CYCLE and the picture changes by itself about every 17 seconds.</p>
-    <p>The 2600 can't play every note exactly, so the song compiler tries every key and a little sharp or flat, and keeps the version closest to true. A few notes still land off. That is part of how 2600 music sounds.</p>
+<section id="build-your-own"><div class="in">
+  <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Build your own</h2>
+  <div class="two">
+    <div class="prose">
+      <p>Choose up to nine songs from any of the cartridges, pick one cartridge's pictures, and put your own name on the title screen. The cartridge is built in your browser, to play there or download.</p>
+      <p><a class="btn go" href="mix.html">Build your own cartridge</a></p>
+    </div>
+    <div class="card" id="next"><span class="tag soon">COMING SOON</span><h3>Two Voices: Complete</h3><p>Every volume on one larger cartridge, still with no ARM chip, with room for the verses and songs cut from the smaller ones. <a href="volumes.html">The volumes</a> lists the whole series.</p></div>
   </div>
-  <h3 class="vol-head">PLAY <small>· the same on every cartridge</small></h3>
-  <div class="shots">
-    <figure><img src="img/christmas/play-difficulty-a.png" width="640" height="424" loading="lazy" alt="PLAY at NORMAL: hits and streak at the top, notes falling in three lanes towards the line."><figcaption>Three lanes</figcaption></figure>
-    <figure><img src="img/christmas/play-streak.png" width="640" height="384" loading="lazy" alt="PLAY with a streak of 22: the falling notes have turned orange."><figcaption>A streak of 20 turns the notes orange</figcaption></figure>
-    <figure><img src="img/christmas/play-warning.png" width="640" height="384" loading="lazy" alt="PLAY after several misses in a row: the falling notes flash red as a warning."><figcaption>Misses in a row: the warning</figcaption></figure>
-    <figure><img src="img/christmas/result-finished.png" width="640" height="384" loading="lazy" alt="The result: WE WISH YOU, FINISHED, notes hit 52 out of 52, score 100%, best streak 52."><figcaption>The result</figcaption></figure>
-  </div>
+  <p class="sub wide" id="looked-at">Looking for a song that is not here? Many favourites are still in copyright. <a href="sources.html#songs-left-out-and-why">Songs left out, and why</a> has the list, and you can <a href="https://github.com/retroverse-studios/two-voices/issues">suggest a song</a>.</p>
 </div></section>
 
-<section id="pictures"><div class="in">
-  <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Pictures</h2>
-  <div class="prose">
-    <p>On SING's or LISTEN's start screen, PICTURE steps through AUTO, CYCLE, the scenes and the patterns. Its last value is the sprites: press fire there and the chooser opens. The first page has AUTO, CYCLE, the volume's scenes and six patterns. The pages after it are sprites. Move the cursor to one, choose TILE or BIG, and press fire. The picture stays until the console is switched off.</p>
-    <p>AUTO gives each song a scene of its own. CYCLE changes the picture by itself about every 17 seconds: the scenes, the patterns, then six of the cartridge's sprites, as tiles and one big one by turns, and round again. It is made for LISTEN, and works in SING too.</p>
-    <ul>
-      <li><b>Scenes.</b> Christmas has the tree, a log fire, a snowman, a house in the snow with smoke from the chimney, and Santa. Sea Shanties has the ship on the waves and a lighthouse. Lights and flames change with the tune.</li>
-      <li><b>Patterns.</b> Rainbow bars, a circle growing out or in, a pulse and a flash on every note, and a maze that draws itself path by path.</li>
-      <li><b>Sprites.</b> Each cartridge carries the sprites that suit it, from 30 to 70, as six-across tiles that drift and bob to the beat, or one sprite four times as wide. On Sea Shanties many come from the studio's other 2600 games: the diver from Wake Diver, the keeper and the dinosaurs from Keepers, and more.</li>
-      <li><b>Title parade.</b> Under the title, a few of the volume's sprites walk or fly across. Four parades take turns.</li>
-    </ul>
+<section id="how-to-play"><div class="in">
+  <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>How to play</h2>
+  <div class="cards">
+    <div class="card"><h3>Sing</h3><p>The words come two lines at a time, and the ball lands on each syllable as it is sung.</p></div>
+    <div class="card"><h3>Play</h3><p>The tune's notes fall in three lanes. Move to the lane and press fire as a note reaches the line. EASY has one lane, and never stops.</p></div>
+    <div class="card"><h3>Listen</h3><p>The picture fills the screen, and the songs play one after another for as long as you like.</p></div>
+  </div>
+  <div class="two gap">
+    <table>
+      <tr><th>Joystick</th><th>What it does</th></tr>
+      <tr><td>Left and right</td><td>Choose SING, PLAY or LISTEN, then change a setting. In a song, the next song or the next lane</td></tr>
+      <tr><td>Up and down</td><td>Move between the settings</td></tr>
+      <tr><td>Fire</td><td>Start. In PLAY, hit the note</td></tr>
+      <tr><td>Hold fire</td><td>Two seconds: go back</td></tr>
+    </table>
+    <div class="prose" id="pictures">
+      <p>Each song has a picture that moves with the tune. PICTURE on the start screen changes it: other scenes, patterns, or small sprites as tiles or one big one.</p>
+      <p>The <a href="manual.html">manual</a> has every setting and <a href="manual.html#pictures">every kind of picture</a>.</p>
+    </div>
   </div>
   <div class="shots">
-    <figure><img src="img/christmas/pick.png" width="640" height="424" loading="lazy" alt="The picture chooser: PICTURES, two rows of small icons for AUTO, CYCLE, the scenes and the patterns, with a cursor under AUTO, and FIRE TO PICK."><figcaption>The chooser</figcaption></figure>
-    <figure><img src="img/christmas/sing-sprite-tile.png" width="640" height="424" loading="lazy" alt="SING with tiles: rows of small Christmas trees, six across, above the words."><figcaption>Tiles</figcaption></figure>
-    <figure><img src="img/christmas/sing-sprite-big.png" width="640" height="424" loading="lazy" alt="SING with one big sprite: a sprig of holly with red berries above the words."><figcaption>One big sprite</figcaption></figure>
-    <figure><img src="img/christmas/sing-pattern-rainbow.png" width="640" height="424" loading="lazy" alt="SING with the rainbow pattern: bands of every colour above the words."><figcaption>Rainbow</figcaption></figure>
-    <figure><img src="img/sea-shanties/sing-pattern-maze.png" width="640" height="424" loading="lazy" alt="SING with the maze: a mirrored black maze over coloured bands, above the words DRUNKEN SAILOR."><figcaption>Maze</figcaption></figure>
-    <figure><img src="img/sea-shanties/sing-sprite-tile.png" width="640" height="424" loading="lazy" alt="Sea Shanties with tiles: rows of small sailing ships above the words."><figcaption>Tiles</figcaption></figure>
-    <figure><img src="img/sea-shanties/sing-sprite-big.png" width="640" height="424" loading="lazy" alt="Sea Shanties with one big sprite: a treasure chest above the words."><figcaption>One big sprite</figcaption></figure>
-    <figure><img src="img/sea-shanties/pick.png" width="640" height="424" loading="lazy" alt="The Sea Shanties chooser: icons for AUTO, CYCLE, the ship, the lighthouse and the patterns."><figcaption>The chooser</figcaption></figure>
+    <figure><img src="img/christmas/play-difficulty-a.png" width="640" height="424" loading="lazy" alt="PLAY at NORMAL: hits and streak at the top, notes falling in three lanes towards the line."><figcaption>PLAY: three lanes</figcaption></figure>
+    <figure><img src="img/christmas/result-finished.png" width="640" height="384" loading="lazy" alt="The result: WE WISH YOU, FINISHED, notes hit 52 out of 52, score 100%, best streak 52."><figcaption>PLAY: the result</figcaption></figure>
+    <figure><img src="img/christmas/pick.png" width="640" height="424" loading="lazy" alt="The picture chooser: PICTURES, two rows of small icons for AUTO, CYCLE, the scenes and the patterns, with a cursor under AUTO, and FIRE TO PICK."><figcaption>The picture chooser</figcaption></figure>
+    <figure><img src="img/sea-shanties/sing-pattern-maze.png" width="640" height="424" loading="lazy" alt="SING with the maze: a mirrored black maze over coloured bands, above the words DRUNKEN SAILOR."><figcaption>SING with the maze</figcaption></figure>
   </div>
-  <p class="keys">The whole sprite library, 310 drawings with their names: <a href="img/sprites.png">the contact sheet</a>. Each cartridge carries the ones that suit its volume.</p>
+  <p class="sub wide" id="download">Every cartridge's ROM is on its tab <a href="#play">above</a>: 32K, NTSC, F4 bank switching, no extra chips. They run in <a href="https://stella-emu.github.io/">Stella</a>, or on a 2600 from a flash cartridge. In Stella, use the arrow keys and Space; F1 is SELECT and F2 is RESET.</p>
 </div></section>
 
 <section id="songbooks"><div class="in">
-  <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Manual, handout and posters</h2>
-  <div class="two">
-  <div class="prose">
-    <p><a class="btn" href="manual.pdf" download>The manual&nbsp;<small>PDF</small></a> <a href="manual.html">Read it as a page</a>. One manual for every cartridge: how to play, the title and the start screens, SING, PLAY, LISTEN, the settings, the switches and the pictures.</p>
-    <p><a class="btn" href="fitting.pdf" download>Fitting songs into a 2600&nbsp;<small>PDF</small></a> <a href="fitting.html">Read it as a page</a>. A six-page handout: the notes the console can play, how each song is moved to fit them, how the words get on screen, what fills a cartridge, and where the songs come from.</p>
-    <p>Two posters, A2, to print or pin up: <a class="btn" href="posters/sprites.pdf" download>The sprite library&nbsp;<small>PDF</small></a> every one of the 246 sprites, and <a class="btn" href="posters/scenes.pdf" download>The scenes&nbsp;<small>PDF</small></a> all 52 scenes from the thirteen cartridges. <a href="posters/sprites.png">Sprites</a> and <a href="posters/scenes.png">scenes</a> as pictures.</p>
-    <p>A songbook for each cartridge has every word it sings, so everyone can sing along, and says where each song comes from and how it was fitted into the 2600. They are A5 booklets.</p>
-    <p>Each cartridge's songbook is on its tab above, and all thirteen are in one book: <a class="btn" href="songbooks/all-songs.pdf">Every song&nbsp;<small>124 pages</small></a></p>
-    <p class="sub">To make a booklet, print the "to print" file on A4, double-sided, flipping on the short edge, at actual size. Fold the sheets in half together and staple twice along the fold.</p>
-  </div>
-  <div class="prose" id="box-art">
-    <h3 class="vol-head first">Box and labels</h3>
-    <p>Each cartridge has a box and labels to print, in one design for the series. The box PDF holds the front and back, 5 by 6 2/3 inches a page. The labels PDF holds a front label, 2 3/4 by 3 3/8 inches, and an end label, twice, with bleed and crop marks, on A4 or US Letter. Print at actual size. The paintings were made with a generative image model; <a href="art.html">how they were made</a>.</p>
-    <p>Each cartridge's box and labels are on its tab above.</p>
-  </div>
-  </div>
-</div></section>
-
-<section id="download"><div class="in prose">
-  <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Download the ROMs</h2>
-  <p><a class="btn" href="two-voices-christmas.bin" download>Christmas&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-sea-shanties.bin" download>Sea Shanties&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-birthday-party.bin" download>Party Songs&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-nursery-rhymes.bin" download>Nursery&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-marching.bin" download>Marching&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-music-hall.bin" download>Music Hall&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-around-the-world.bin" download>Around the World&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-campfire.bin" download>Campfire&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-originals.bin" download>Originals&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-lullabies.bin" download>Lullabies&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-bush-songs.bin" download>Australian Bush Songs&nbsp;<small>32K</small></a> <a class="btn" href="two-voices-classics.bin" download>Popular Classics&nbsp;<small>32K</small></a></p>
-  <p>Hymns and spirituals have a cartridge of their own, so no other cartridge carries religious songs: <a class="btn" href="two-voices-hymns.bin" download>Hymns and Spirituals&nbsp;<small>32K</small></a></p>
-  <p class="sub">NTSC, F4 bank switching, no extra chips. They run in <a href="https://stella-emu.github.io/">Stella</a> or on a 2600 from a flash cartridge. In Stella: arrow keys and Space, F1 for SELECT, F2 for RESET, F5 and F6 for the left difficulty switch, which also sets LEVEL for PLAY.</p>
-</div></section>
-
-<section id="looked-at"><div class="in">
-  <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Songs we looked at</h2>
-  <div class="prose">
-    <p>Every song on a cartridge has to be free to use everywhere: in the public domain in the US, the UK, Europe and Australia, or under a free licence. Many favourites are newer than they sound, or have a writer who died recently enough to keep them in copyright. These are the ones people ask about most.</p>
-    <table>
-      <tr><th>Song</th><th>Why it is not on a cartridge</th></tr>
-      <tr><td>Itsy Bitsy Spider</td><td>The tune is first printed in 1948, and who wrote it is not known</td></tr>
-      <tr><td>The Wheels on the Bus</td><td>Verna Hills, 1939: still in copyright</td></tr>
-      <tr><td>Kookaburra Sits in the Old Gum Tree</td><td>Marion Sinclair, 1932: still in copyright, and enforced in court</td></tr>
-      <tr><td>The Hokey Cokey, If You're Happy and You Know It</td><td>Songs of the 1940s and 1950s with more than one claimed writer</td></tr>
-      <tr><td>The Wellerman</td><td>No source old enough to be sure of</td></tr>
-      <tr><td>Rudolph, Frosty, White Christmas, Jingle Bell Rock</td><td>20th-century songs, still in copyright</td></tr>
-      <tr><td>The Lion Sleeps Tonight</td><td>From Solomon Linda's "Mbube", 1939: still in copyright</td></tr>
-      <tr><td>Take Me Out to the Ball Game</td><td>Free in the US, but in copyright elsewhere until the end of 2029</td></tr>
-      <tr><td>O Sole Mio</td><td>An Italian court named a third writer, who died in 1972</td></tr>
-      <tr><td>Kumbaya</td><td>Sung by 1926, but its tune was not printed until 1931, and a writer claimed it in 1939</td></tr>
-      <tr><td>He's Got the Whole World in His Hands</td><td>The only early print is an arrangement of 1927 by Edward Boatner, who died in 1981</td></tr>
-      <tr><td>Morning Has Broken</td><td>Eleanor Farjeon's words, 1931: in copyright until the end of 2035</td></tr>
-      <tr><td>Camptown Races, Jimmy Crack Corn, Turkey in the Straw, Dixie</td><td>Free, but they come from minstrel shows and their words mock Black people</td></tr>
-    </table>
-    <p>Still being checked: We Wish You a Merry Christmas (its tune as sung dates from 1935), Hava Nagila, Mexico's Las Mañanitas and Cielito Lindo, and Kalinka and Arirang (no print of their tunes old enough to be sure of has been found yet). Happy Birthday to You was on this list until a US court and the end of its European term set it free in 2016 and 2017.</p>
-    <p><a href="sources.html">Sources</a> gives the dates and the evidence for every song, on the cartridges and off them. To suggest a song, <a href="https://github.com/retroverse-studios/two-voices/issues">open an issue</a> and say where it comes from.</p>
-  </div>
-</div></section>
-
-<section id="build-your-own"><div class="in">
-  <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Build your own</h2>
-  <div class="prose">
-    <p>Choose up to nine songs from any of the cartridges, pick one cartridge's pictures, and put your own name on the title screen. The page builds the cartridge in your browser, with the same program that builds these, and you can play it there or download the ROM.</p>
-    <p><a class="btn go" href="mix.html">Build your own cartridge</a></p>
-  </div>
-</div></section>
-
-<section id="next"><div class="in">
-  <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Coming next</h2>
-  <div class="prose">
-    <p>Each volume is a cartridge of its own, a series that grows to a full set of singalong songs. Plain bank switching, no extra chips. <a href="volumes.html">The volumes</a> lists them all.</p>
-  </div>
+  <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>To read and print</h2>
+  <p class="sub">Each cartridge's own songbook, box and labels are on its tab <a href="#play">above</a>.</p>
   <div class="cards">
-    <div class="card"><span class="tag soon">COMING SOON</span><h3>Two Voices: Complete</h3><p>Every volume on one larger cartridge, still with no ARM chip, with room for the verses and songs cut from the smaller ones.</p></div>
+    <div class="card"><h3>Manual</h3><p>One manual for every cartridge.</p><p class="get"><a class="btn" href="manual.html">Read</a> <a class="btn" href="manual.pdf" download>PDF</a></p></div>
+    <div class="card"><h3>Every song</h3><p>All thirteen songbooks in one book, 124 pages, with every word.</p><p class="get"><a class="btn" href="songbooks/all-songs.pdf">PDF</a></p></div>
+    <div class="card"><h3>Fitting songs into a 2600</h3><p>A six-page handout on the notes the console can play.</p><p class="get"><a class="btn" href="fitting.html">Read</a> <a class="btn" href="fitting.pdf" download>PDF</a></p></div>
+    <div class="card"><h3>Sprite poster</h3><p>All 246 sprites, on A2.</p><p class="get"><a class="btn" href="posters/sprites.png">See</a> <a class="btn" href="posters/sprites.pdf" download>PDF</a></p></div>
+    <div class="card"><h3>Scene poster</h3><p>All 52 scenes, on A2.</p><p class="get"><a class="btn" href="posters/scenes.png">See</a> <a class="btn" href="posters/scenes.pdf" download>PDF</a></p></div>
+    <div class="card" id="box-art"><h3>Printing</h3><p>Print boxes and labels at actual size. For a booklet, print the "to print" file on A4, double-sided, flipping on the short edge, then fold and staple. <a href="art.html">How the box paintings were made</a>.</p></div>
   </div>
 </div></section>
 
 <section id="made"><div class="in prose">
   <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Who made this, and how</h2>
   <p>Two Voices is made with the help of generative AI models, under the direction of Michael Borck: the song files, the song compiler, the 6507 code, the pictures, the words and tunes of the Originals, and these pages. <a href="ai-use.html">How AI was used</a> says which parts, what the models did not make, and how the work is checked.</p>
-  <p>It is built clean room: none of its code comes from other cartridges. The code, ROMs and song files are open source under the MIT licence, and the songs come from the public domain, apart from Deck the Den's words, which are the studio's own. <a href="sources.html">Sources</a> says where each song comes from, which songs were left out and why, and which other 2600 cartridges have played songs before.</p>
+  <p>It is built clean room: none of its code comes from other cartridges. The code, ROMs and song files are open source under the MIT licence, and the songs come from the public domain, apart from the six Originals and Deck the Den's words, which are the studio's own (CC BY 4.0). <a href="sources.html">Sources</a> says where each song comes from, which songs were left out and why, and which other 2600 cartridges have played songs before.</p>
   <p>The studio's songs with words about the console are on <a href="https://third-voice.retroverse.studio/">Third Voice</a>. More of its 2600 work is at <a href="https://2600.retroverse.studio/">2600.retroverse.studio</a>.</p>
   <p><a href="manual.html">The manual</a> · <a href="#songbooks">The songbooks</a> · <a href="#box-art">Box and labels</a> · <a href="volumes.html">The volumes</a> · <a href="sources.html">Sources</a> · <a href="spec.html">The specification</a> · <a href="journal.html">The journal</a> · <a href="https://github.com/retroverse-studios/two-voices">The code on GitHub</a></p>
 </div></section>
@@ -615,6 +550,7 @@
 </div></footer>
 
 <script src="player/player.js"></script>
+<script src="pad.js"></script>
 <script>
 // One tab per cartridge. The tab shows that cartridge's panel and puts its ROM
 // into the one player. The address (#christmas, #sea-shanties...) names the tab.
@@ -696,6 +632,7 @@
     worker: "player/worker.js",
     keys: screen
   });
+  window.TwoVoicesPad.mount(screen, document.getElementById("pad"));
   let threeLanes = true;
   function setLanes(three) {
     threeLanes = three;

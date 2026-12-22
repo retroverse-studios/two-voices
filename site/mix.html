@@ -72,7 +72,12 @@
 .result { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: start; }
 .report pre { white-space: pre-wrap; font: 13px/1.45 ui-monospace, monospace; color: var(--muted); background: rgba(0, 0, 0, .25); padding: 14px; border-radius: 6px; max-height: 420px; overflow: auto; }
 .report summary { cursor: pointer; color: var(--star); }
+.stale { border: 2px solid var(--star); border-radius: 6px; padding: 12px 14px; }
+.stale .btn { margin-left: 6px; padding: 6px 12px; font-size: 15px; }
+.mini { display: none; }
 @media (max-width: 860px) {
+  .mini:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; padding: 10px 22px calc(10px + env(safe-area-inset-bottom)); background: var(--sky); border-top: 1px solid var(--line); }
+  .mini .btn { padding: 10px 14px; flex: none; }
   .mix, .result { grid-template-columns: minmax(0, 1fr); }
   .yours { position: static; }
 }
@@ -145,13 +150,19 @@
         <button class="btn" id="lanes" type="button" aria-pressed="false" title="The left difficulty switch: A sets NORMAL (three lanes), B sets EASY (one lane)">Level: Normal</button>
         <button class="btn" id="sound" type="button">Sound on</button>
       </div>
-      <p class="keys">Click the screen, then use the arrow keys for the joystick and <kbd>Space</kbd> for fire. <kbd>M</kbd> turns the sound off and on.</p>
+    <div class="pad" id="pad" aria-hidden="true">
+      <div class="pad-stick"><i></i><i></i><i></i><i></i></div>
+      <div class="pad-fire">FIRE</div>
+    </div>
+      <p class="keys touch">The pad is the joystick: slide your thumb to a side. FIRE is the button. Hold FIRE for two seconds to go back.</p>
+      <p class="keys mouse">Click the screen, then use the arrow keys for the joystick and <kbd>Space</kbd> for fire. <kbd>M</kbd> turns the sound off and on.</p>
     </div>
     <div class="prose">
       <p id="result-what"></p>
+      <p class="stale" id="stale" role="status" hidden>You have changed your choice since this was built. <button class="btn" id="rebuild" type="button">Build again</button></p>
       <p><a class="btn go" id="download" href="#" download>Download the ROM&nbsp;<small>32K</small></a></p>
       <p>It plays in <a href="https://stella-emu.github.io/">Stella</a> and on a real console from a flash cartridge, like the others. The <a href="manual.html">manual</a> explains SING, PLAY and LISTEN.</p>
-      <p>Change the songs above and build again as often as you like. The address of this page now holds your choice, so you can keep it or send it to someone: <a id="share" href="#">a link to this cartridge</a>.</p>
+      <p>Change the songs above and build again as often as you like. The address of this page holds your choice, so you can keep it or send it to someone: <a id="share" href="#">a link to this cartridge</a>.</p>
       <details class="report"><summary>The build report</summary><pre id="report"></pre></details>
     </div>
   </div>
@@ -164,12 +175,15 @@
 </div></section>
 </main>
 
+<div class="mini" id="mini" hidden><span id="mini-text"></span><button class="btn go" id="mini-go" type="button">Your cartridge</button></div>
+
 <footer><div class="in">
   <p>RetroVerse Studios · Michael Borck · 2026. Code, ROMs and song files under MIT; documents under CC BY-NC-SA 4.0. Browser emulator: <a href="https://github.com/6502ts/6502.ts">6502.ts</a> (MIT). Python in the browser: <a href="https://pyodide.org/">Pyodide</a> (MPL 2.0). Made with generative AI models: <a href="ai-use.html">how it is made</a>.</p>
   <p>Atari and Atari 2600 are trademarks of their owner. This is a fan project, not made or endorsed by them.</p>
 </div></footer>
 
 <script src="player/player.js"></script>
+<script src="pad.js"></script>
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -274,7 +288,7 @@
     if (!picks.length) {
       const li = document.createElement("li");
       li.className = "none";
-      li.textContent = "No songs yet. Tick some on the left.";
+      li.textContent = "No songs yet. Open a cartridge in the list and tick some.";
       chosenList.appendChild(li);
       return;
     }
@@ -319,18 +333,22 @@
     count.textContent = picks.length + " of " + cat.max_songs + (full ? ": full" : "");
     renderChosen();
     showRoom();
-    buildBtn.disabled = !picks.length || !!nameProblem();
+    buildBtn.disabled = building || !picks.length || !!nameProblem();
+    keep();
+    showStale();
+    showMini();
   }
 
   // ---- how full: an estimate from each song's size, measured by tools/mix.py.
   // Up to 97% has always fitted when tried; over 100% has never fitted.
+  let roomPct = 0;
   function showRoom() {
     const box = $("room"), bar = $("room-bar"), text = $("room-text");
     const r = cat.room;
     const words = picks.reduce((n, p) => n + songOf[key(p.vid, p.title)].bytes, r.fixed) / r.pictures[picSel.value];
     const music = picks.reduce((n, p) => n + songOf[key(p.vid, p.title)].music, 0) / r.music;
     const used = picks.length ? Math.max(words, music) : 0;
-    const pct = Math.round(used * 100);
+    const pct = roomPct = Math.round(used * 100);
     bar.style.width = Math.min(100, pct) + "%";
     box.classList.toggle("near", used > 0.97 && used <= 1);
     box.classList.toggle("over", used > 1);
@@ -348,6 +366,38 @@
     picks.forEach((p) => q.append("song", p.vid + ":" + p.title));
     return "#" + q.toString();
   }
+  // Kept as you go, so a reload or Back brings it back. Waits for a pause:
+  // browsers limit how often the address may change.
+  let keepWait = 0;
+  function keep() {
+    clearTimeout(keepWait);
+    keepWait = setTimeout(() => {
+      const plain = !picks.length && cleanName() === "MY SONGS" && picSel.value === "campfire";
+      const want = plain ? location.pathname + location.search : toHash();
+      if (plain ? location.hash : location.hash !== want) try { history.replaceState(null, "", want); } catch (e) {}
+    }, 250);
+  }
+  // The cartridge below is the last one built; say so once the choice moves on.
+  let building = false, builtHash = null;
+  function showStale() {
+    const old = builtHash !== null && builtHash !== toHash();
+    $("stale").hidden = !old;
+    $("rebuild").disabled = buildBtn.disabled;
+  }
+  // On a phone the list is long and the cartridge is below it: a bar at the
+  // bottom counts the songs and goes there, until it can be seen.
+  let yoursSeen = false;
+  function showMini() {
+    $("mini").hidden = !picks.length || yoursSeen;
+    $("mini-text").textContent = picks.length + (picks.length === 1 ? " song" : " songs") + " \u00b7 " + roomPct + "% full";
+  }
+  new IntersectionObserver((es) => {
+    const e = es[es.length - 1];
+    yoursSeen = e.isIntersecting || e.boundingClientRect.top < 0;
+    if (cat) showMini();
+  }, { rootMargin: "0px 0px -80px 0px" }).observe(document.querySelector(".yours"));
+  $("mini-go").addEventListener("click", () => document.querySelector(".yours").scrollIntoView({ behavior: "smooth", block: "start" }));
+
   function fromHash() {
     if (location.hash.length < 2) return;
     const q = new URLSearchParams(location.hash.slice(1));
@@ -406,6 +456,7 @@
     }
     if (!player) {
       player = window.TwoVoicesPlayer.mount({ canvas: $("tv"), rom: url, worker: "player/worker.js", keys: screen });
+      window.TwoVoicesPad.mount(screen, $("pad"));
       setSound(soundOn);
       hold($("reset"), (d) => player.reset(d));
       hold($("select"), (d) => player.select(d));
@@ -435,16 +486,19 @@
 
   // ---- building
   function slug(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "my-songs"; }
+  $("rebuild").addEventListener("click", () => buildBtn.click());
   buildBtn.addEventListener("click", () => {
     const name = cleanName() || "MY SONGS";
     const job = { name, pictures: picSel.value, picks: picks.map((p) => [p.vid, p.title]) };
-    buildBtn.disabled = true;
+    const jobHash = toHash();
+    building = true;
+    update();
     buildStatus.classList.remove("bad");
     buildStatus.textContent = warm ? "Building..." : "Loading Python and the song files (the first time only), then building...";
     const started = Date.now();
-    history.replaceState(null, "", toHash());
     ask({ kind: "build", job }).then((r) => {
-      buildBtn.disabled = !picks.length || !!nameProblem();
+      building = false;
+      update();
       if (!r.ok) {
         buildStatus.classList.add("bad");
         buildStatus.textContent = "Not built: " + r.error.charAt(0).toUpperCase() + r.error.slice(1) + ".";
@@ -460,7 +514,9 @@
       const dl = $("download");
       dl.href = romUrl;
       dl.setAttribute("download", "two-voices-" + slug(name) + ".bin");
-      $("share").href = toHash();
+      $("share").href = jobHash;
+      builtHash = jobHash;
+      showStale();
       $("report").textContent = r.report;
       $("cover-img").src = "img/" + job.pictures + "/title.png";
       $("result").hidden = false;
@@ -468,9 +524,11 @@
       $("result").scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
+  // A link opened while the page is already open.
+  window.addEventListener("hashchange", () => { if (!cat) return; fromHash(); showLook(); showName(); });
   clearBtn.addEventListener("click", () => { picks = []; update(); });
   nameBox.addEventListener("input", showName);
-  picSel.addEventListener("change", () => { showLook(); showRoom(); });
+  picSel.addEventListener("change", () => { showLook(); update(); });
 
   fetch("mix/songs.json", { cache: "no-cache" }).then((r) => r.json()).then((c) => {
     cat = c;

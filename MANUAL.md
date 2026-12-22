@@ -12,7 +12,7 @@ Every cartridge works the same way, so this one manual covers them all. Each one
 
 ## Getting started
 
-**In your browser.** The [Two Voices site](https://two-voices.retroverse.studio/) runs each cartridge's own ROM in the page. Choose a cartridge, press **Switch on**, click the screen, then use the arrow keys for the joystick and Space for fire. M turns the sound off and on. A gamepad works too. The buttons under the screen are the console's SELECT and RESET switches and the left difficulty switch.
+**In your browser.** The [Two Voices site](https://two-voices.retroverse.studio/) runs each cartridge's own ROM in the page. Choose a cartridge, press **Switch on**, click the screen, then use the arrow keys for the joystick and Space for fire. M turns the sound off and on. A gamepad works too. On a phone or tablet, a round pad and a FIRE button under the screen are the joystick. The buttons under the screen are the console's SELECT and RESET switches and the left difficulty switch.
 
 **In Stella.** Download a ROM from the site and open it in [Stella](https://stella-emu.github.io/), the free 2600 emulator. The keys:
 
