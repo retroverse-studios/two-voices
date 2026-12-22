@@ -40,7 +40,8 @@ ROWS = 20                    # rows in a scene
 GRID = 18                    # pictures on a chooser page
 
 HEADS = {"christmas": "CHRISTMAS", "halloween": "HALLOWEEN", "sea": "AT SEA", "party": "PARTY",
-         "birthday": "BIRTHDAY", "nursery": "NURSERY", "marching": "MARCHING", "music-hall": "MUSIC HALL", "world": "WORLD", "folk": "FOLK", "hymns": "HYMNS", "home": "AT HOME",
+         "birthday": "BIRTHDAY", "nursery": "NURSERY", "marching": "MARCHING", "music-hall": "MUSIC HALL", "world": "WORLD", "folk": "FOLK", "hymns": "HYMNS",
+         "lullaby": "LULLABY", "bush": "THE BUSH", "classics": "CLASSICS", "home": "AT HOME",
          "general": "EVERYDAY", "arcade": "ARCADE", "games": "OUR GAMES"}
 PATTERNS = [("RAINBOW", "icon-rainbow"), ("CIRCLE OUT", "icon-circle-out"),
             ("CIRCLE IN", "icon-circle-in"), ("PULSE", "icon-pulse"),
