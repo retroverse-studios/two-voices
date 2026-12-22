@@ -1,0 +1,290 @@
+# Two Voices: Australian Bush Songs
+#
+# Every tune and every set of words here is in the public domain in the
+# United States, the United Kingdom and the EU, and Australia. Each song
+# says on its source: line which old print its tune and words were read
+# from. The format is described at the top of songs/christmas.txt.
+
+volume: BUSH SONGS
+sky: $82
+ball: $1E
+words: $0E
+next: $FA
+dim: $86
+
+song: Waltzing Matilda
+title: WALTZING / MATILDA
+source: Words by A. B. Paterson (died 1941), 1895, as adapted for the
+  Inglis edition; music arranged by Marie Cowan (died 1919) from Christina
+  Macpherson's tune. Tune (the voice line) and words read from "Waltzing
+  Matilda", song, words by A. B. Paterson, music arranged by Marie Cowan
+  ("printed and published for the proprietors", James Inglis & Co., Sydney,
+  1903, this copy catalogued about 1905), National Library of Australia
+  nla.obj-166639875. All four verses, each with the chorus, whose third line
+  changes with the verse. The print's "Whose'" is sung as "Who's". The
+  four-bar piano introduction is not played.
+time: 4/4
+tempo: 32
+melody:
+  A4e. A4s A4e A4e G4q G4q | F4q A4e F4e D4e E4e F4q | C4q F4e. A4s C5q C5e C5e | C5e C5e C5q C5e Re F4e G4e |
+  A4q A4e A4e G4q G4q | F4e G4e A4e F4e D4e E4e F4q | C4q F4e. A4s C5q Bb4e A4e | G4q G4e G4e F4q Rq |
+  C5q C5e. C5s C5q A4q | F5q F5e. E5s D5q C5q | C5q C5e. C5s D5q C5e. C5s | C5q Bb4e A4e G4e Re F4e G4e |
+  A4q A4e A4e G4q G4q | F4e G4e A4e F4e D4e E4e F4q | C4q F4e. A4s C5q Bb4e A4e | G4q G4e G4e F4q
+chords:
+  F | F | F | F:2 C:2 |
+  F | F:2 C:2 | F | C:2 F:2 |
+  F | Bb:2 F:2 | F | C |
+  F | F:2 C:2 | F | C:2 F
+words:
+  Once a jol-ly / swag-man / camped by a / bil-la-bong, / Un-der the /
+  shade of a / cool-i-bah / tree, and he / sang as he / watched and /
+  wait-ed till / his bil-ly / boiled, / You'll come / a-waltz-ing /
+  Ma-til-da / with me. / Waltz-ing / Ma-til-da, / waltz-ing / Ma-til-da, /
+  You'll come / a-waltz-ing / Ma-til-da / with me, / and he sang / as he /
+  watched and / wait-ed till / his bil-ly / boiled, / You'll come /
+  a-waltz-ing / Ma-til-da / with me.
+verse:
+  Down came / a jum-buck to / drink at that / bil-la-bong, / Up jumped /
+  the swag-man / and grabbed / him with / glee, / And he sang /
+  as he shoved / that jum-buck / in his tuck-er / bag, / You'll come /
+  a-waltz-ing / Ma-til-da / with me. / Waltz-ing / Ma-til-da, / waltz-ing /
+  Ma-til-da, / You'll come / a-waltz-ing / Ma-til-da / with me, /
+  and he sang / as he shoved / that jum-buck / in his tuck-er / bag, /
+  You'll come / a-waltz-ing / Ma-til-da / with me.
+verse:
+  Up rode the / squat-ter / mount-ed on / his thor-ough- / bred, /
+  Down came / the troop-ers, / one, two, / three, / Who's _ that / jol-ly /
+  jum-buck / you've got in / your tuck-er / bag? / You'll come /
+  a-waltz-ing / Ma-til-da / with me. / Waltz-ing / Ma-til-da, / waltz-ing /
+  Ma-til-da, / You'll come / a-waltz-ing / Ma-til-da / with me, /
+  Who's _ that / jol-ly / jum-buck / you've got in / your tuck-er / bag? /
+  You'll come / a-waltz-ing / Ma-til-da / with me.
+melody:
+  A4q A4e A4e G4q G4q | F4e G4e A4e F4e D4e E4e F4q | C4q F4e. A4s C5q C5q | C5q C5q C5e Re F4e G4e |
+  A4q A4e A4e G4q G4q | F4e G4e A4e F4e D4e E4e F4q | C4q F4e. A4s C5q Bb4e A4e | G4q G4e G4e F4q Rq |
+  C5q C5e. C5s C5q A4q | F5q F5e. E5s D5q C5q | C5q C5e. C5s D5q C5e. C5s | C5q Bb4e A4e G4e Re F4e G4e |
+  A4q A4e A4e G4q G4q | F4e G4e A4e F4e D4e E4e F4q | C4q F4e. A4s C5q Bb4e A4e | G4q G4e G4e F4q
+verse:
+  Up jumped / the swag-man / and sprang / in-to the / bil-la-bong, /
+  You'll nev-er / catch me / a-live, said he, / And his ghost / may be /
+  heard as you / pass by that / bil-la-bong, / You'll come / a-waltz-ing /
+  Ma-til-da / with me. / Waltz-ing / Ma-til-da, / waltz-ing / Ma-til-da, /
+  You'll come / a-waltz-ing / Ma-til-da / with me, / and his ghost /
+  may be heard / as you pass / by that / bil-la-bong, / You'll come /
+  a-waltz-ing / Ma-til-da / with me.
+melody:
+  A4e. A4s A4e A4e G4q G4q | F4e G4e A4e F4e D4e E4e F4q | C4q F4e. A4s C5q C5e C5e | C5q C5q C5e Re F4e G4e |
+  A4q A4e A4e G4q G4q | F4e G4e A4e F4e D4e E4e F4q | C4q F4e. A4s C5q Bb4e A4e | G4q G4e G4e F4q Rq |
+  C5q C5e. C5s C5q A4q | F5q F5e. E5s D5q C5q | C5q C5e. C5s D5q C5e. C5s | C5q Bb4e A4e G4e Re F4e G4e |
+  A4q A4e A4e G4q G4q | F4e G4e A4e F4e D4e E4e F4q | C4q F4e. A4s C5q Bb4e A4e | G4q G4e G4e F4q
+end
+
+song: Click Go the Shears
+title: CLICK GO / THE SHEARS
+source: Words "The Bare Belled Ewe", signed "C. C.", Eynesbury, 20 November
+  1891, printed in the Bacchus Marsh Express, 5 December 1891, page 7,
+  "Tune: Ring the bell, watchman" (Trove nla.news-article89280995). Tune by
+  Henry Clay Work (died 1884), "Ring the Bell, Watchman!", 1865: the voice
+  line and the chorus air read from the Melbourne edition, W. H. Glen,
+  Collins Street (National Library of Australia nla.obj-167869246). Eight
+  of the print's eleven stanzas: each verse is sung to the verse tune and
+  the stanza after it to the chorus tune; where the print gives no stanza
+  of its own the "Click goes his shears" chorus is sung. The last three
+  stanzas (the shearers at the bar with the rum and the keg) are left out.
+  Notes are split or joined to fit the 1891 words, so each verse has a
+  tune of its own.
+time: 4/4
+tempo: 28
+melody:
+  F#4e F#4e F#4e. E4s D4e D4e F#4e. A4s | D5q D5e. C#5s B4h | A4q A4e. B4s A4q F#4e. D4s | E4q E4e. F#4s E4h |
+  F#4q F#4e. E4s D4q F#4e. A4s | D5q D5e. C#5s B4h | E5e. D5s C#5s C#5s B4e A4e G4e F#4s F#4s E4e | D4e D4e D5e. D5s D5q D5q |
+  E5e. E5s E5q C#5e E5q. | D5q F#5q E5h | B4q B4e. C#5s D5q B4e. B4s | A4e A4e D5e. F#4s E4h |
+  F#4e F#4e F#4e. E4s D4q F#4e. A4s | D5e D5e D5e. C#5s B4h | E5e. D5s C#5e B4e A4e G4e F#4e E4e | D4e D4e D5e. D5s D5h
+chords:
+  D | G | D | A |
+  D | G | A | D |
+  A | D | G | D:2 A:2 |
+  D | G | A | D
+words:
+  Oh, down at / the catch-ing / pen an old / shear-er / stands, /
+  Grasp-ing his / shears in his / long bon-y / hands, / Fixed is his /
+  gaze on a / bare belled _ / ewe, Say-ing, / If I can / on-ly get her, /
+  won't I make / the ring-er go. / Click _ goes his / shears, click, /
+  click, click. / Wide are / the blows, / and his / hand is / mov-ing quick, / The ring-er / looks round, / for he lost / it by a blow, /
+  And he curs-es / that old / shear-er / with the bare / belled ewe.
+verse:
+  At the end / of the board, / in a cane / bot-tomed / chair, / The boss /
+  re-mains / seat-ed / with his eyes / ev-ery-where, / He marks / well each / fleece / as it comes / to the / screen, / And he / watch-es / where it / comes from / if not tak-en / off clean. / Click _ goes his /
+  shears, click, / click, click. / Wide are / the blows, / and his / hand is / mov-ing quick, / The ring-er / looks round, / for he lost /
+  it by a blow, / And he curs-es / that old / shear-er / with the bare /
+  belled ewe.
+melody:
+  F#4e F#4e F#4e. E4s D4e D4e F#4e. A4s | D5q D5e. C#5s B4h | A4e A4e A4e. B4s A4e A4e F#4e. D4s | E4q E4e. F#4s E4h |
+  F#4e F#4e F#4e. E4s D4q F#4e. A4s | D5q D5e. C#5s B4h | E5e. D5s C#5e B4e A4e G4e F#4e E4e | D4e D4e D5e. D5s D5q D5q |
+  E5e. E5s E5q C#5e E5q. | D5q F#5q E5h | B4q B4e. C#5s D5q B4e. B4s | A4e A4e D5e. F#4s E4h |
+  F#4e F#4e F#4e. E4s D4q F#4e. A4s | D5e D5e D5e. C#5s B4h | E5e. D5s C#5e B4e A4e G4e F#4e E4e | D4e D4e D5e. D5s D5h
+verse:
+  The co-lon-ial / ex-pe-ri-ence / is there / of course. / With his /
+  sil-ver / buck-led / leg-gings, / he's just off / his horse, /
+  With the air / of a / con-nois-seur / he walks up / the floor, / And he /
+  whis-tles / that sweet / mel-o-dy, / I am a / per-fect cure. /
+  So, mas-ter / new chum, / you may now / be-gin, / Mus-ter num- / ber sev-en / pad-dock, / bring the / sheep all in, / Leave none /
+  be-hind you, / what-ev-er / you do, / And then / we'll say / you're fit / to be a / jack-e-roo.
+melody:
+  F#4e F#4e F#4e. E4s D4e D4e F#4e. A4s | D5q D5e. C#5s B4h | A4e A4e A4e. B4s A4e A4e F#4e. D4s | E4e E4e E4e. F#4s E4h |
+  F#4e F#4e F#4e. E4s D4q F#4e. A4s | D5e D5e D5e. C#5s B4q B4q | E5e. D5s C#5e B4e A4e G4e F#4e E4s E4s | D4e D4e D5e. D5s D5q D5q |
+  E5e. E5s E5q C#5e E5q. | D5e D5e F#5q E5q E5q | B4e B4e B4e. C#5s D5e D5e B4e. B4s | A4e A4e D5e. F#4s E4h |
+  F#4q F#4e. E4s D4q F#4e. A4s | D5q D5e. C#5s B4h | E5e. D5s C#5e B4e A4e G4e F#4e E4e | D4q D5e. D5s D5h
+verse:
+  The tar boy / is there, / a-wait-ing / all de-_-mands, / With his / black tar-ry / stick, in his / black tar-ry / hands. / He sees an / old ewe, /
+  with a cut / up-on / the back, / He hears / what he sup- / pos-es is, / Tar here, _ / Jack. / Tar _ on the / back, Jack, / tar, boy, tar. /
+  Tar from / the mid-dle / to both ends / of the board. / Jack jumps /
+  a-round, / for he has / no time / to sleep, / And tars the / shear-er's /
+  backs / as well as / the _ sheep.
+melody:
+  F#4e F#4e F#4e. E4s D4e D4e F#4e. A4s | D5q D5e. C#5s B4h | A4e A4e A4e. B4s A4q F#4e. D4s | E4e E4e E4e. F#4s E4h |
+  F#4e F#4e F#4e. E4s D4q F#4e. A4s | D5e D5e D5e. C#5s B4h | E5e. D5s C#5e B4e A4e G4e F#4e E4e | D4q D5e. D5s D5h |
+  E5e. E5s E5e E5e C#5e E5q. | D5q F#5q E5h | B4q B4e. C#5s D5q B4e. B4s | A4e A4e D5e. F#4s E4h |
+  F#4q F#4e. E4s D4q F#4e. A4s | D5e D5e D5e. C#5s B4h | E5e. D5s C#5e B4e A4e G4e F#4e E4e | D4q D5e. D5s D5h
+verse:
+  So now the / shear-ing's / o-ver, each / man has got / his cheque, /
+  The hut is / as dull as / the dull-est / old wreck, / Where was /
+  man-y a noise / and bus-tle / on-ly a few / hours be-fore, / Now you can /
+  hear it / plain-ly if / a pin fall / on the floor. / Click _ goes his /
+  shears, click, / click, click. / Wide are / the blows, / and his / hand is / mov-ing quick, / The ring-er / looks round, / for he lost /
+  it by a blow, / And he curs-es / that old / shear-er / with the bare /
+  belled ewe.
+melody:
+  F#4e F#4e F#4e. E4s D4e D4e F#4e. A4s | D5e D5e D5e. C#5s B4h | A4e A4e A4e. B4s A4q F#4e. D4s | E4q E4e. F#4s E4h |
+  F#4e F#4s F#4s F#4e. E4s D4e D4e F#4e. A4s | D5e D5e D5e. C#5s B4e. B4s B4q | E5e. D5s C#5e B4e A4e G4e F#4e E4s E4s | D4q D5e. D5s D5q D5q |
+  E5e. E5s E5q C#5e E5q. | D5q F#5q E5h | B4q B4e. C#5s D5q B4e. B4s | A4e A4e D5e. F#4s E4h |
+  F#4e F#4e F#4e. E4s D4q F#4e. A4s | D5e D5e D5e. C#5s B4h | E5e. D5s C#5e B4e A4e G4e F#4e E4e | D4e D4e D5e. D5s D5h
+end
+
+song: Botany Bay
+title: BOTANY / BAY
+source: Words by H. P. Stephens (died 1903) and William Yardley (died
+  1900), music arranged for the burlesque Little Jack Sheppard (Gaiety
+  Theatre, London, 1885; music by Meyer Lutz, died 1903, and others).
+  Tune (the voice line) and words read from Selection of Words and Music
+  from Little Jack Sheppard (1886?), No. 11 "Botany Bay", pp. 42-45,
+  National Library of Australia nla.obj-167236403. All five verses, each
+  with the refrain. The two bars marked "Whistle" are left out.
+time: 3/4
+tempo: 24
+melody:
+  Eb4e F4e |
+  G4q Bb4q Bb4q | F4q Ab4q Ab4q | G4e F4e Eb4h | ~q Rq Bb4e Bb4e |
+  G4q Bb4q Eb5q | Ab4q C5q Eb5q | Bb4h. | ~q Rq Bb4e Bb4e |
+  Eb5q D5q Eb5q | F5q Eb5q C5q | Bb4e G4e Eb4h | ~q Rq Eb4e F4e |
+  G4q Bb4q Bb4q | F4q Ab4q G4q | Eb4h. | ~q Rq Eb4e F4e |
+  G4q Bb4q Bb4q | F4q Ab4q Ab4q | G4e F4e Eb4h | ~q Rq Bb4e Bb4e |
+  G4q Bb4q Eb5q | Ab4q C5q Eb5q | Bb4h. | ~q Rq Bb4e Bb4e |
+  Eb5q D5q Eb5q | F5q Eb5q C5q | Bb4e G4e Eb4h | ~q Rq Eb4e F4e |
+  G4q Bb4q Bb4q | F4q Ab4q G4q | Eb4h.
+chords:
+  - |
+  Eb | Bb | Eb | Eb |
+  Eb | Ab | Eb | Bb |
+  Eb | Ab | Eb | Eb |
+  Eb | Bb | Eb | Eb |
+  Eb | Bb | Eb | Eb |
+  Eb | Ab | Eb | Bb |
+  Eb | Ab | Eb | Eb |
+  Eb | Bb | Eb
+words:
+  Fare-_-well to / Old Eng-land / for ev-_-er, / Fare-_-well to /
+  my rum culls / as well, / Fare-_-well to / the well / known / Old Bai-_-lee, / Where I used / for to cut / such a swell. / Sing-ing /
+  too-ral, / li oor-al, / li ad-di-ty, / Sing-ing / too-ral, / li oor-al, /
+  li ay, / Sing-ing / too-ral, / li oor-al, / li ad-di-ty, / Sing-ing /
+  too-ral, / li oor-al, / li ay.
+verse:
+  There's the / cap-tain / as is our / com-man-_-dier, / There's the /
+  bo'-sun and / all the ship's / crew, / There's the / first and the /
+  sec-ond class / pas-sen-gers / Knows _ what / we poor / con-victs goes /
+  through. / Sing-ing / too-ral, / li oor-al, / li ad-di-ty, / Sing-ing /
+  too-ral, / li oor-al, / li ay, / Sing-ing / too-ral, / li oor-al, /
+  li ad-di-ty, / Sing-ing / too-ral, / li oor-al, / li ay.
+verse:
+  'Taint _ / leav-ing Old / Eng-land we / cares a-bout, / 'Taint _ cos /
+  we mis-spells / wot / we knows, / But be-cos / all we light / fin-ger'd /
+  gen-_-try / Hops a-round / with a log / on our toes. / Sing-ing /
+  too-ral, / li oor-al, / li ad-di-ty, / Sing-ing / too-ral, / li oor-al, /
+  li ay, / Sing-ing / too-ral, / li oor-al, / li ad-di-ty, / Sing-ing /
+  too-ral, / li oor-al, / li ay.
+verse:
+  Oh, _ had / I the wings / of a / tur-tle dove! / I'd _ soar /
+  on my pin-ions / so high, / Slap _ bang / to the arms / of my Pol-ly /
+  love, And _ in / her sweet / pres-ence / I'd die. / Sing-ing / too-ral, /
+  li oor-al, / li ad-di-ty, / Sing-ing / too-ral, / li oor-al, /
+  li ay, / Sing-ing / too-ral, / li oor-al, / li ad-di-ty, / Sing-ing /
+  too-ral, / li oor-al, / li ay.
+verse:
+  Now _ all / my young / Dook-ies and / Duch-ess-es, / Take _ warn-ing /
+  from what / I've to say, / Mind _ all / is your own / as you /
+  touch-es-es, / Or you'll find / us in Bo-ta-ny / Bay. / Sing-ing /
+  too-ral, / li oor-al, / li ad-di-ty, / Sing-ing / too-ral, / li oor-al, /
+  li ay, / Sing-ing / too-ral, / li oor-al, / li ad-di-ty, / Sing-ing /
+  too-ral, / li oor-al, / li ay.
+end
+
+song: Bound for South Australia
+title: SOUTH / AUSTRALIA
+source: Traditional capstan shanty. Tune and words read from Laura
+  Alexandrine Smith (died 1902), The Music of the Waters (Kegan Paul,
+  Trench & Co., London, 1888), pp. 49-50, "given as I got it from a
+  coloured seaman at the Home" (archive.org cu31924022400059). The chorus,
+  then each couplet with its answers, as printed; the couplets about
+  drinking, the crosses at the bottom of the lines and publishing a name on
+  the main are left out. Where a line is short, a syllable is held.
+time: 4/4
+tempo: 28
+melody:
+  G4q. E4e G4h | A4q. E4e G4q C5q | B4q A4q G4q A4q | G4q G4q C4q. D4e |
+  E4q. E4e G4q E4q | D4q C4h C4q | C4q E4e F4e G4q A4q | G4q E4e D4e C4q G4e E4e |
+  G4h A4q E4q | G4h. C4q | C4q E4e F4e G4q A4q | G4q E4e D4e C4q D4q |
+  E4q. E4e G4q E4q | D4q C4q Rh
+chords:
+  C | F:2 C:2 | G | C |
+  C | G:1 C:3 | C:2 F:2 | C |
+  C | C | C:2 F:2 | C:2 G:2 |
+  C | G:1 C:3
+words:
+  Heave a-way, / heave a-way, _ / heave a-way, / you rul-er / king, /
+  I am bound / to South / Aus-tra-lia. / South / Aus-tra-lia /
+  is my na-tive / home, / Heave a-way! / Heave a-way! / South / Aus-tra-lia /
+  is my na-tive / home, / I am bound / to South / Aus-tra-lia.
+verse:
+  Heave a-way, / heave a-way, _ / heave a-way, / you rul-er / king, /
+  I am bound / to South / Aus-tra-lia. / There ain't / but the one /
+  thing grieves / my mind, / Heave a-way! / Heave a-way! / To leave my /
+  dear wife and / child be-hind, / I am bound / to South / Aus-tra-lia.
+verse:
+  Heave a-way, / heave a-way, _ / heave a-way, / you rul-er / king, /
+  I am bound / to South / Aus-tra-lia. / I see my wife / stand-ing /
+  on the quay, / Heave a-way! / Heave a-way! / The tears do / start as she /
+  waves to me, / I am bound / to South / Aus-tra-lia.
+verse:
+  Heave a-way, / heave a-way, _ / heave a-way, / you rul-er / king, /
+  I am bound / to South / Aus-tra-lia. / When I am / on a for-eign /
+  shore, _ / Heave a-way! / Heave a-way! / I'll think / of the wife /
+  that I a-dore, / I am bound / to South / Aus-tra-lia.
+verse:
+  Heave a-way, / heave a-way, _ / heave a-way, / you rul-er / king, /
+  I am bound / to South / Aus-tra-lia. / As I was / stand-ing /
+  on the pier, _ / Heave a-way! / Heave a-way! / A fair young / maid to me /
+  ap-peared, _ / I am bound / to South / Aus-tra-lia.
+verse:
+  Heave a-way, / heave a-way, _ / heave a-way, / you rul-er / king, /
+  I am bound / to South / Aus-tra-lia. / Li-za Lee, _ / she prom-ised /
+  me, _ / Heave a-way! / Heave a-way! / When / I re-turned / she would /
+  mar-ry me, / I am bound / to South / Aus-tra-lia.
+verse:
+  Heave a-way, / heave a-way, _ / heave a-way, / you rul-er / king, /
+  I am bound / to South / Aus-tra-lia. / With a / good ship / and a jol-ly /
+  crew, / Heave a-way! / Heave a-way! / A good / cap-tain / and chief /
+  mate, too, _ / I am bound / to South / Aus-tra-lia.
+verse:
+  Heave a-way, / heave a-way, _ / heave a-way, / you rul-er / king, /
+  I am bound / to South / Aus-tra-lia. / Now fare / thee well, _ / fare thee / well, _ / Heave a-way! / Heave a-way! / For / sweet news / to my girl / I'll tell, _ / I am bound / to South / Aus-tra-lia.
+end

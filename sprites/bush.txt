@@ -1,0 +1,300 @@
+# Bush sprites, drawn for Two Voices: the Australian Bush Songs volume.
+
+sprite: swagman
+name: SWAGMAN
+tags: bush
+from: drawn for Two Voices
+colour: wood
+frame:
+  ...XX...  wood
+  .XXXXXX.  wood
+  ...XX...  skin
+  XX.XXX..  darkred
+  XXXXXXX.  darkred
+  XX.XX.X.  darkred
+  ...XX.XX  grey
+  ...XX.XX  grey
+  ...XX...  brown
+  ..X..X..  brown
+  ..X..X..  darkgrey
+frame:
+  ...XX...
+  .XXXXXX.
+  ...XX...
+  XX.XXX..
+  XXXXXXX.
+  XX.XX.X.
+  ...XX.XX
+  ...XX.XX
+  ...XX...
+  ...XX...
+  ...XX...
+end
+
+sprite: merino
+name: MERINO
+tags: bush
+from: drawn for Two Voices
+colour: white
+frame:
+  ......XX  silver
+  .XXXXXXX  white
+  XXXXXXX.  white
+  XXXXXXX.  white
+  XXXXXXX.  white
+  .XXXXX..  white
+  .X...X..  silver
+  .X...X..  silver
+frame:
+  ......XX
+  .XXXXXXX
+  XXXXXXX.
+  XXXXXXX.
+  XXXXXXX.
+  .XXXXX..
+  ..X.X...
+  .X...X..
+end
+
+sprite: kangaroo
+name: KANGAROO
+tags: bush
+from: drawn for Two Voices
+colour: darkorange
+frame:
+  .....X..  darkorange
+  .....XX.  darkorange
+  .....XXX  darkorange
+  .....XX.  darkorange
+  ....XXX.  darkorange
+  ...XXXXX  darkorange
+  ..XXXXX.  darkorange
+  .XXXXXX.  darkorange
+  X..XXX..  darkorange
+  X....XXX  brown
+frame:
+  ......X.
+  ......XX
+  .....XXX
+  ....XX..
+  ...XXXX.
+  ..XXXX..
+  .XXXXX..
+  XXXXX...
+  X..XX...
+  ....XX..
+end
+
+sprite: emu
+name: EMU
+tags: bush
+from: drawn for Two Voices
+colour: brown
+frame:
+  ......XX  darkgrey
+  .....XXX  darkgrey
+  ......X.  darkgrey
+  ......X.  darkgrey
+  ..XXXXX.  brown
+  .XXXXXX.  brown
+  XXXXXXX.  brown
+  .XXXXX..  brown
+  ...X.X..  grey
+  ...X.X..  grey
+  ..X...X.  grey
+frame:
+  ......XX
+  .....XXX
+  ......X.
+  ......X.
+  ..XXXXX.
+  .XXXXXX.
+  XXXXXXX.
+  .XXXXX..
+  ...XX...
+  ...XX...
+  ...X.X..
+end
+
+sprite: kookaburra
+name: KOOKABURRA
+tags: bush
+from: drawn for Two Voices
+colour: tan
+frame:
+  ...XXX..  tan
+  ..XXXXXX  tan
+  ..XXX...  brown
+  .XXXX...  brown
+  XXXXX...  brown
+  X.XXX...  brown
+  ..XX....  tan
+  XXXXXXXX  wood
+frame:
+  ...XXX.X
+  ..XXXXX.
+  ..XXX...
+  .XXXX...
+  XXXXX...
+  X.XXX...
+  ..XX....
+  XXXXXXXX
+end
+
+sprite: kelpie
+name: KELPIE
+tags: bush
+from: drawn for Two Voices
+colour: darkgrey
+frame:
+  .....X.X  darkgrey
+  .....XXX  darkgrey
+  X....XXX  darkgrey
+  .XXXXXX.  darkgrey
+  .XXXXX..  darkgrey
+  .X...X..  tan
+  .X...X..  tan
+frame:
+  .....X.X
+  .....XXX
+  X....XXX
+  .XXXXXX.
+  .XXXXX..
+  X.....X.
+  X.....X.
+end
+
+sprite: gum-tree
+name: GUM TREE
+tags: bush
+from: drawn for Two Voices
+colour: olive
+frame:
+  ..XXX...  olive
+  .XXXXXX.  olive
+  XXXXXXXX  olive
+  XXX.XXXX  olive
+  .XX..XX.  olive
+  ...X.X..  white
+  ....XX..  white
+  ....X...  white
+  ....X...  white
+  ...XX...  white
+end
+
+sprite: billy
+name: BILLY
+tags: bush
+from: drawn for Two Voices
+colour: grey
+frame:
+  ..XXXX..  grey
+  .X....X.  grey
+  .XXXXXX.  silver
+  .XXXXXX.  grey
+  .XXXXXX.  grey
+  ..XXXX..  darkgrey
+end
+
+sprite: shears
+name: SHEARS
+tags: bush
+from: drawn for Two Voices
+colour: silver
+frame:
+  .X....X.  silver
+  .X....X.  silver
+  .XX..XX.  silver
+  .XX..XX.  silver
+  ..X..X..  silver
+  ..X..X..  grey
+  ..XXXX..  grey
+  ...XX...  grey
+frame:
+  ...XX...
+  ...XX...
+  ...XX...
+  ...XX...
+  ..X..X..
+  ..X..X..
+  ..XXXX..
+  ...XX...
+end
+
+sprite: southern-cross
+name: THE CROSS
+tags: bush
+from: drawn for Two Voices
+colour: white
+frame:
+  ....X...  white
+  ........  white
+  ........  white
+  .......X  white
+  X.......  white
+  ........  white
+  .....X..  white
+  ........  white
+  ........  white
+  ...X....  white
+end
+
+sprite: icon-bush-billabong
+name: BILLABONG
+tags: icon
+from: drawn for Two Voices
+colour: olive
+frame:
+  .XXXX...  olive
+  XXXXXX..  olive
+  .XXXX...  olive
+  ..X.....  white
+  ..X.....  white
+  XXXXXXXX  blue
+  .XXXXXX.  blue
+end
+
+sprite: icon-bush-shed
+name: SHED
+tags: icon
+from: drawn for Two Voices
+colour: silver
+frame:
+  ...XX...  silver
+  ..XXXX..  silver
+  .XXXXXX.  silver
+  XXXXXXXX  silver
+  .XX..XX.  wood
+  .XX..XX.  wood
+  .XX..XX.  wood
+end
+
+sprite: icon-bush-camp
+name: CAMPFIRE
+tags: icon
+from: drawn for Two Voices
+colour: grey
+frame:
+  .XXXXXX.  grey
+  .XXXXXX.  grey
+  ..XXXX..  grey
+  ...X....  yellow
+  ..XXX...  orange
+  .XXXXX..  red
+  XX.X.XX.  wood
+end
+
+sprite: icon-bush-outback
+name: OUTBACK
+tags: icon
+from: drawn for Two Voices
+colour: darkorange
+frame:
+  ......X.  darkorange
+  .....XXX  darkorange
+  ....XXX.  darkorange
+  ...XXXX.  darkorange
+  .XXXXX..  darkorange
+  X..XX...  darkorange
+  XXXXXXXX  red
+end
