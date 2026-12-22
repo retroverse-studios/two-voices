@@ -20,12 +20,12 @@ Distinct text lines: 457 (13710 bytes).
 
 Bank 0: 2379 of the 2383 bytes left after the code used; 4 free.
 Bank 1: 592 of the 610 bytes left after the code used; 18 free.
-Bank 2: 377 of the 395 bytes left after the code used; 18 free.
+Bank 2: 498 of the 502 bytes left after the code used; 4 free.
 Bank 3: 2583 of the 2601 bytes left after the code used; 18 free.
-Bank 4: 3922 of the 3946 bytes left after the code used; 24 free.
+Bank 4: 3921 of the 3946 bytes left after the code used; 25 free.
 Bank 5: 3920 of the 3946 bytes left after the code used; 26 free.
 Bank 6: 3936 of the 3946 bytes left after the code used; 10 free.
-Bank 7: 604 of the 715 bytes left after the code used; 111 free.
+Bank 7: 484 of the 715 bytes left after the code used; 231 free.
 
 Error is measured after the detune, so it is how far each note sits from
 the song's own (slightly shifted) tuning: what your ear actually judges.
@@ -34,6 +34,6 @@ Under about 25 cents sounds in tune; 25 to 50 sounds sour; above 50 is a wrong n
 Common code (every bank): $F000-$F089.
 Bank 0: kernels end at $F5C0; digits, picture and tables $F600-$F6A4; words from $F6A5.
 Logic bank: program and tables end at $FD29; words from there. Music: bank 6, $F08A, 1696 bytes.
-Pictures: 53 sprites (80 frames), 5 scenes, 66 items on 5 chooser pages. bank 1: code $F0A0-$F3E2, data to $FD91; bank 2: code $F0A0-$F4B1, data to $FE68; bank 3: code $F0A0-$F268, data to $F5CA.
+Pictures: 53 sprites (80 frames), 5 scenes, 66 items on 5 chooser pages. bank 1: code $F0A0-$F3E2, data to $FD91; bank 2: code $F0A0-$F4B1, data to $FDFD; bank 3: code $F0A0-$F268, data to $F5CA.
 RAM: variables end at $00F0; 16 bytes left for the stack.
-ROM: build/two-voices-christmas.bin, 32768 bytes (F4); about 229 bytes free in all.
+ROM: build/two-voices-christmas.bin, 32768 bytes (F4); about 336 bytes free in all.

@@ -39,8 +39,6 @@ icon: icon-tree-scene
 sky: $80
 frames: still
 colours: note
-prop: snowfall x 8 y 0 colour white copies 6 fall
-prop: snowfall x 88 y 0 colour silver copies 6 fall
 frame:
   ...................# yellow
   ..................## yellow
@@ -163,8 +161,6 @@ icon: icon-santa-scene
 sky: $80
 frames: still
 colours: still
-prop: snowfall x 8 y 0 colour white copies 6 fall
-prop: snowfall x 88 y 0 colour white copies 6 fall
 frame:
   ...................# white
   ..................## white
