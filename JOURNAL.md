@@ -684,3 +684,14 @@ Michael asked for an audit of the site: is the layout right, and does Build your
 - **Wording.** The page said every song had all its verses, but some verses were cut. The descriptions for search engines and shared links named only Christmas and sea shanties.
 - **Checked** in headless Chrome at desktop and phone size, with simulated touches for the pad.
 - **Later, perhaps:** hearing a song in the builder before choosing it, a search box, and ready-made mixes.
+
+## 2026-12-25: Your own songs in Build your own
+
+Michael wanted people to be able to make a cartridge of their own songs, and asked where that belongs: here, in Song to Atari, or in a new project like Picture Cart. He chose here. The thirteen volumes stay a curated series.
+
+- **Getting a song in.** Song to Atari has a "Put it on a cartridge" button. It opens Build your own with the tune in the part of the link after the #, which a browser does not send to a server. The tune joins the cartridge last worked on, so several can be added one after another. A saved song file can also be chosen or dropped on the page.
+- **Words** are optional: one syllable for each note, with hyphens. A line of the screen holds about 12 letters, so long lines are broken for you. If the count is wrong, the page says where the words run out or what is left over.
+- **Checking.** Each song is built alone first, which finds mistakes and measures how much room it takes.
+- **The link** to a cartridge holds your own songs and their words, and the page says so.
+- **Tried in Chrome** with no window: two tunes sent from Song to Atari, one with words, built into a cartridge with *Oh My Darling, Clementine*, and played.
+- **A mix tested.** The full checks on a cartridge with two songs of our own, one with words typed in, and *Home on the Range*: 318 PASS, 1 FAIL. The one is in *Home on the Range*, which the checks reach only when it is in a mix. It comes out the same on cartridges built with the code from before this change. A note is missed on the very frame that the next is hit, so the streak is 1 and white is the right colour; the check looks at the streak a frame earlier. The check has not been changed.

@@ -81,6 +81,21 @@
   .mix, .result { grid-template-columns: minmax(0, 1fr); }
   .yours { position: static; }
 }
+.own { border: 2px dashed var(--line); border-radius: 8px; padding: 18px; margin-bottom: 26px; position: relative; }
+.own.over { border-color: var(--star); background: rgba(255, 255, 255, .06); }
+.own h3 { margin: 0 0 6px; }
+.own input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.own input[type="file"]:focus-visible + .btn { outline: 3px solid var(--star); outline-offset: 3px; }
+.own ul { list-style: none; margin: 0; padding: 0; }
+.own li { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 12px; }
+.own .line { display: flex; align-items: baseline; gap: 10px; }
+.own .line label { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; cursor: pointer; font-weight: 700; overflow-wrap: anywhere; }
+.own .line input { accent-color: var(--melody); width: 18px; height: 18px; flex: none; position: relative; top: 3px; }
+.own .line .btn { padding: 6px 12px; font-size: 14px; }
+.own li p { color: var(--muted); font-size: 14px; margin: 6px 0; }
+.own .bad { color: #ff9a8a; }
+.own summary { cursor: pointer; color: var(--star); font-size: 15px; padding: 6px 0; }
+.own textarea { display: block; width: 100%; min-height: 130px; padding: 10px 12px; border-radius: 4px; border: 2px solid var(--line); background: var(--night); color: var(--snow); font: 16px/1.5 var(--body); }
 </style>
 </head>
 <body>
@@ -92,7 +107,7 @@
 <header class="hero mix-hero"><div class="in">
   <p class="over">Two Voices</p>
   <h1>Build your own<span>A cartridge of your songs</span></h1>
-  <p class="lede">Choose up to nine songs from any of the thirteen cartridges, pick the pictures, and give it a name. The cartridge is built in your browser, by the same program that builds the others. Play it here or download the ROM.</p>
+  <p class="lede">Choose up to nine songs from any of the thirteen cartridges, or add tunes of your own. Pick the pictures, and give it a name. The cartridge is built in your browser, by the same program that builds the others. Play it here or download the ROM.</p>
   <p class="sub">The first build loads Python into the page, about 10&nbsp;MB, so it takes a little while; after that a build takes a few seconds. Nothing you choose is sent anywhere: the build runs on your computer.</p>
 </div></header>
 
@@ -101,6 +116,13 @@
   <div class="mix">
     <div>
       <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>Songs</h2>
+      <div class="own" id="own">
+        <h3>Your own songs</h3>
+        <p class="hint">Hum a tune or open a MIDI file at <a href="https://song-to-atari.retroverse.studio/">Song to Atari</a>, and press "Put it on a cartridge" there. Or add a song file you saved from it.</p>
+        <input type="file" id="own-file" accept=".txt,text/plain" multiple><label class="btn" for="own-file">Add a song file</label>
+        <p class="check" id="own-says" role="status" aria-live="polite"></p>
+        <ul id="own-list"></ul>
+      </div>
       <p class="hint">Open a cartridge and tick the songs you want. Where each one comes from is on the <a href="sources.html">Sources</a> page.</p>
       <div class="picker" id="picker"><p class="hint">Loading the songs...</p></div>
     </div>
@@ -162,7 +184,7 @@
       <p class="stale" id="stale" role="status" hidden>You have changed your choice since this was built. <button class="btn" id="rebuild" type="button">Build again</button></p>
       <p><a class="btn go" id="download" href="#" download>Download the ROM&nbsp;<small>32K</small></a></p>
       <p>It plays in <a href="https://stella-emu.github.io/">Stella</a> and on a real console from a flash cartridge, like the others. The <a href="manual.html">manual</a> explains SING, PLAY and LISTEN.</p>
-      <p>Change the songs above and build again as often as you like. The address of this page holds your choice, so you can keep it or send it to someone: <a id="share" href="#">a link to this cartridge</a>.</p>
+      <p>Change the songs above and build again as often as you like. The address of this page holds your choice, so you can keep it or send it to someone: <a id="share" href="#">a link to this cartridge</a>.<span id="share-own" hidden> Your own songs and their words are in the link too.</span></p>
       <details class="report"><summary>The build report</summary><pre id="report"></pre></details>
     </div>
   </div>
@@ -172,6 +194,7 @@
   <h2><span class="voices" aria-hidden="true"><i></i><i></i></span>How it works</h2>
   <p>The thirteen cartridges are built by a set of Python programs: one turns the song files into music and words, one turns the scene files into pictures, and one assembles the 6502 code into a 32K ROM. This page loads <a href="https://pyodide.org/">Pyodide</a>, Python compiled to WebAssembly, and runs those same programs, with the same song, scene and sprite files, on your computer. The mixing step is <a href="https://github.com/retroverse-studios/two-voices/blob/main/tools/mix.py">tools/mix.py</a>, which also runs from the command line.</p>
   <p>A cartridge holds one to nine songs. The music for all of them shares one 4K bank, and the words fill the rest, so long songs with many verses fill it quickly: the bar under your list shows about how full it is, from each song's size measured beforehand. The pictures come whole from one cartridge, with its colours, and some sets of pictures leave a little more room than others. The songs keep the terms they have on their own cartridges.</p>
+  <p>A song of your own is built on your computer like the rest, and is not sent to us. If someone else wrote it, check that you may share it before you share the cartridge or its link.</p>
 </div></section>
 </main>
 
@@ -194,6 +217,83 @@
   let picks = [];                 // [{vid, title}]
   let volName = {};               // id -> site name
   let songOf = {};                // "vid\ttitle" -> song info
+
+  // ---- songs the visitor brings: { title, text, words, state, song, error, card }.
+  // state is "checking", "ok" or "bad". The worker builds each alone, to check and measure it.
+  const OWN = "own";
+  let own = [];
+  const ownNamed = (title) => own.find((o) => o.title === title);
+  const ownSays = (text, bad) => { $("own-says").textContent = text; $("own-says").classList.toggle("bad", !!bad); };
+  const tidy = (text) => text.replace(/\r\n?/g, "\n").split("\n").filter((l) => l.trim() && !/^\s*#(\s|$)/.test(l)).join("\n") + "\n";
+  function checkOwn(o) {
+    const turn = o.turn = (o.turn || 0) + 1;
+    o.state = "checking"; showOwn(o); update();
+    ask({ kind: "check", job: { own: { title: o.title, text: o.text, words: o.words }, fixed: cat.room.fixed, room0: cat.room.pictures.campfire } }).then((r) => {
+      if (turn !== o.turn || !own.includes(o)) return;           // changed again since, or taken away
+      warm = true;
+      o.state = r.ok ? "ok" : "bad"; o.error = r.ok ? "" : r.error;
+      if (r.ok) { o.song = r.song; songOf[key(OWN, o.title)] = r.song; }
+      showOwn(o); update();
+    });
+  }
+  function showOwn(o) {
+    const p = o.card.querySelector("p.state"), n = o.song && o.song.notes, some = o.words.trim();
+    p.classList.toggle("bad", o.state === "bad");
+    p.textContent = o.state === "checking" ? (warm ? "Checking it..." : "Checking it. The first time, this loads Python into the page...")
+      : o.state === "bad" ? "This will not go on the cartridge yet. " + o.error.charAt(0).toUpperCase() + o.error.slice(1) + "."
+      : n + " notes, " + (some ? "with words." : /^words:\s*none\s*$/m.test(o.text) ? "no words: play along." : "with the words in its file.");
+  }
+  // Returns what it was called, or "" if it could not be added
+  function addOwn(text, words, choose) {
+    text = tidy(text);
+    const m = text.match(/^song:[ \t]*(.*)$/m);
+    if (!m || text.length > 20000) return "";
+    const same = own.find((o) => o.text === text);
+    if (same) return same.title;
+    const base = (m[1].trim() || "My Tune").slice(0, 60);
+    const taken = (t) => ownNamed(t) || Object.keys(songOf).some((k) => k.split("\t")[1] === t);
+    let title = base;
+    for (let i = 2; taken(title); i++) title = base + " " + i;
+    const o = { title, text, words: words || "", state: "checking" }, li = o.card = document.createElement("li");
+    li.innerHTML = "<div class=\"line\"><label><input type=\"checkbox\"><span></span></label><button class=\"btn\" type=\"button\">Remove</button></div><p class=\"state\" aria-live=\"polite\"></p>" +
+      "<details><summary>Words, to sing along to</summary><p>One syllable for each note, with a hyphen between syllables: <b>Twin-kle, twin-kle, lit-tle star</b>. Long lines are broken to fit the screen, which holds about 12 letters. An empty line starts another verse. Use _ to hold a syllable for one more note.</p><textarea spellcheck=\"false\"></textarea></details>";
+    li.querySelector("label span").textContent = title;
+    const box = li.querySelector("input"), area = li.querySelector("textarea"), gone = li.querySelector("button");
+    box.addEventListener("change", () => {
+      if (box.checked) picks.push({ vid: OWN, title }); else picks = picks.filter((p) => p.vid !== OWN || p.title !== title);
+      update();
+    });
+    gone.setAttribute("aria-label", "Remove " + title);
+    gone.addEventListener("click", () => {
+      own = own.filter((x) => x !== o); picks = picks.filter((p) => p.vid !== OWN || p.title !== title); delete songOf[key(OWN, title)];
+      li.remove(); ownSays(title + " is taken off this page."); update();
+    });
+    area.setAttribute("aria-label", "Words for " + title);
+    area.value = o.words;
+    if (o.words) li.querySelector("details").open = true;
+    let wait = 0;
+    area.addEventListener("input", () => { o.words = area.value.slice(0, 10000); o.state = "checking"; update(); clearTimeout(wait); wait = setTimeout(() => { if (own.includes(o)) checkOwn(o); }, 900); });
+    songOf[key(OWN, title)] = { bytes: 0, music: 0 };
+    own.push(o);
+    $("own-list").appendChild(li);
+    if (choose && picks.length < cat.max_songs) picks.push({ vid: OWN, title });
+    checkOwn(o);
+    return title;
+  }
+  function dropOwn() { own.forEach((o) => { delete songOf[key(OWN, o.title)]; o.card.remove(); }); own = []; }
+  async function addFiles(files) {
+    for (const f of files) {
+      const text = f.size > 100000 ? "" : await f.text(), full = picks.length >= cat.max_songs, title = addOwn(text, "", true);
+      if (!title) { ownSays(f.name + " is not a song file. To make one from a hum, a recording or a MIDI file, use Song to Atari.", true); return; }
+      ownSays(title + (full ? " is added, but the cartridge is full. Take a song out, then tick it." : " is on your cartridge."));
+    }
+  }
+  $("own-file").addEventListener("change", (e) => { if (cat) addFiles([...e.target.files]); e.target.value = ""; });
+  for (const t of ["dragenter", "dragover", "dragleave", "drop"]) $("own").addEventListener(t, (e) => {
+    e.preventDefault();
+    if (t === "drop") { if (cat && e.dataTransfer) addFiles([...e.dataTransfer.files]); }
+    $("own").classList.toggle("over", t === "dragenter" || t === "dragover");
+  });
 
   // ---- the build worker, started when it is first wanted
   let worker = null, warm = false, nextId = 1;
@@ -326,6 +426,11 @@
       b.disabled = full && !b.checked;
       b.closest("label").classList.toggle("off", b.disabled);
     });
+    own.forEach((o) => {
+      const b = o.card.querySelector("input");
+      b.checked = on.has(key(OWN, o.title));
+      b.disabled = full && !b.checked;
+    });
     picker.querySelectorAll("details").forEach((d) => {
       const n = picks.filter((p) => p.vid === d.dataset.vid).length;
       d.querySelector(".got").textContent = n ? n + " chosen" : "";
@@ -333,7 +438,7 @@
     count.textContent = picks.length + " of " + cat.max_songs + (full ? ": full" : "");
     renderChosen();
     showRoom();
-    buildBtn.disabled = building || !picks.length || !!nameProblem();
+    buildBtn.disabled = building || !picks.length || !!nameProblem() || picks.some((p) => p.vid === OWN && ownNamed(p.title).state !== "ok");
     keep();
     showStale();
     showMini();
@@ -353,6 +458,7 @@
     box.classList.toggle("near", used > 0.97 && used <= 1);
     box.classList.toggle("over", used > 1);
     if (!picks.length) text.textContent = "Room on the cartridge: empty.";
+    else if (picks.some((p) => p.vid === OWN && ownNamed(p.title).state !== "ok")) text.textContent = "Room: about " + pct + "% used, before your own songs are checked.";
     else if (used > 1) text.textContent = "Room: about " + pct + "% used. Too much to fit: take a song out, or swap a long one for a shorter one.";
     else if (used > 0.97) text.textContent = "Room: about " + pct + "% used. Nearly full: it may not fit.";
     else text.textContent = "Room: about " + pct + "% used.";
@@ -363,6 +469,7 @@
     const q = new URLSearchParams();
     q.set("name", cleanName() || "MY SONGS");
     q.set("pictures", picSel.value);
+    own.forEach((o) => { q.append("own", o.text); q.append("words", o.words); });
     picks.forEach((p) => q.append("song", p.vid + ":" + p.title));
     return "#" + q.toString();
   }
@@ -372,9 +479,11 @@
   function keep() {
     clearTimeout(keepWait);
     keepWait = setTimeout(() => {
-      const plain = !picks.length && cleanName() === "MY SONGS" && picSel.value === "campfire";
+      const plain = !picks.length && !own.length && cleanName() === "MY SONGS" && picSel.value === "campfire";
       const want = plain ? location.pathname + location.search : toHash();
       if (plain ? location.hash : location.hash !== want) try { history.replaceState(null, "", want); } catch (e) {}
+      // for the next song that comes from Song to Atari: see fromHash
+      try { if (!plain) localStorage.setItem("two-voices-mix", want); } catch (e) {}
     }, 250);
   }
   // The cartridge below is the last one built; say so once the choice moves on.
@@ -400,15 +509,25 @@
 
   function fromHash() {
     if (location.hash.length < 2) return;
-    const q = new URLSearchParams(location.hash.slice(1));
+    let q = new URLSearchParams(location.hash.slice(1));
+    // Song to Atari sends one song, as "add": it joins the cartridge last worked on here
+    const add = q.get("add");
+    if (add) { let last = ""; try { last = localStorage.getItem("two-voices-mix") || ""; } catch (e) {} q = new URLSearchParams(last.slice(1)); }
+    dropOwn();
     if (q.get("name")) nameBox.value = q.get("name");
     if (q.get("pictures") && volName[q.get("pictures")]) picSel.value = q.get("pictures");
     picks = [];
+    const words = q.getAll("words");
+    q.getAll("own").slice(0, 30).forEach((text, i) => addOwn(text, (words[i] || "").slice(0, 10000), false));
     q.getAll("song").forEach((s) => {
       const i = s.indexOf(":");
       const vid = s.slice(0, i), title = s.slice(i + 1);
       if (songOf[key(vid, title)] && picks.length < cat.max_songs && !picks.some((p) => p.title === title)) picks.push({ vid, title });
     });
+    if (add) {
+      const full = picks.length >= cat.max_songs, had = own.length, title = addOwn(add, "", true);
+      ownSays(!title ? "The song from Song to Atari could not be read." : own.length === had ? title + " is here already." : title + (full ? " is added, but the cartridge is full. Take a song out, then tick it." : " is on your cartridge."), !title);
+    }
   }
 
   // ---- the pictures
@@ -489,7 +608,8 @@
   $("rebuild").addEventListener("click", () => buildBtn.click());
   buildBtn.addEventListener("click", () => {
     const name = cleanName() || "MY SONGS";
-    const job = { name, pictures: picSel.value, picks: picks.map((p) => [p.vid, p.title]) };
+    const job = { name, pictures: picSel.value, picks: picks.map((p) => [p.vid, p.title]),
+      own: picks.filter((p) => p.vid === OWN).map((p) => { const o = ownNamed(p.title); return { title: o.title, text: o.text, words: o.words }; }) };
     const jobHash = toHash();
     building = true;
     update();
@@ -515,6 +635,7 @@
       dl.href = romUrl;
       dl.setAttribute("download", "two-voices-" + slug(name) + ".bin");
       $("share").href = jobHash;
+      $("share-own").hidden = !own.length;
       builtHash = jobHash;
       showStale();
       $("report").textContent = r.report;
@@ -526,12 +647,13 @@
   });
   // A link opened while the page is already open.
   window.addEventListener("hashchange", () => { if (!cat) return; fromHash(); showLook(); showName(); });
-  clearBtn.addEventListener("click", () => { picks = []; update(); });
+  clearBtn.addEventListener("click", () => { picks = []; try { localStorage.removeItem("two-voices-mix"); } catch (e) {} update(); });
   nameBox.addEventListener("input", showName);
   picSel.addEventListener("change", () => { showLook(); update(); });
 
   fetch("mix/songs.json", { cache: "no-cache" }).then((r) => r.json()).then((c) => {
     cat = c;
+    volName[OWN] = "Your own song";
     cat.volumes.forEach((v) => {
       volName[v.id] = v.name;
       v.songs.forEach((s) => { songOf[key(v.id, s.title)] = s; });
@@ -545,6 +667,7 @@
     if (picks.length) picker.querySelectorAll("details").forEach((d) => { if (picks.some((p) => p.vid === d.dataset.vid)) d.open = true; });
     showLook();
     showName();
+    if (own.length && $("own-says").textContent) $("own").scrollIntoView({ block: "center" });
   }).catch(() => { picker.innerHTML = "<p class=\"hint\">The list of songs did not load. Reload the page to try again.</p>"; });
 })();
 </script>

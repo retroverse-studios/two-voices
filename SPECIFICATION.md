@@ -478,7 +478,7 @@ The changes of 21 December 2026 added one byte of its own, `opts` (section 3.3).
 | --- | --- |
 | dasm | The assembler |
 | `tools/asm2600.py` | Fallback assembler for the dasm subset used, run inside the build. Its ROM matches dasm's byte for byte: names are case-sensitive, unused bytes are $FF, and the gaps of `align` and `ds` are zeros |
-| `tools/mix.py` | A cartridge of up to nine songs chosen from any volumes, with one volume's pictures (`build/mix/`); `--kit` writes the Build your own page's files and measures each song's size |
+| `tools/mix.py` | A cartridge of up to nine songs chosen from any volumes, or brought as song files (`--own`), with one volume's pictures (`build/mix/`); `--kit` writes the Build your own page's files and measures each song's size |
 | `tools/songc.py` | Song compiler: parsing, bass, tuning, text, words, lanes, layout |
 | `tools/spritec.py` | Reads the sprite library (`sprites/*.txt`) and draws its contact sheet (`make sheet`: `preview/sprites.png`) |
 | `tools/picc.py` | Picture compiler: a volume's sprites, scenes, mazes, patterns' tables, the chooser's items and pages, the parades |
